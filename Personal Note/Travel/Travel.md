@@ -22,7 +22,7 @@ mindmap
       ["🐉 Вьетнам: Дракон Индокитая (12 дней)"]
       ["🏖️ Пхукет: Андаманский Бриз (5 дней)"]
       ["🇸🇬 Сингапур: Город Будущего (4 дня)"]
-      ["🇲🇾 Куала-Лумпур: Сердце Малайзии (3 дня)"]
+      ["🇲🇾 Малайзия: Куала-Лумпур и Пенанг (10 дней)"]
     🌎 Южная Америка
       ["🇵🇪 Перу: Империя Инков (10 дней)"]
 ```
@@ -46,7 +46,7 @@ mindmap
 |  🏖️ **Таиланд**   | **[[Personal Note/Travel/-- Phuket/Phuket\|Пхукет и Андаман]]**                                             | **5**  | Ката Бич, Большой Будда, Black Rock, Промтхеп, Пхукет-таун, Freedom Beach    |
 |   🇰🇷 **Корея**   | **[[Personal Note/Travel/-- South Korea/South Korea\|Южная Корея]]**                                        | **15** | Сеул (дворцы, неон), KTX, Пусан, древний Кёнджу (Силла), Чеджу (Халласан)    |
 | 🇸🇬 **Сингапур**  | **[[Personal Note/Travel/-- Singapore/Singapore\|Город Будущего]]**                                         | **4**  | Marina Bay Sands, Gardens by the Bay, Сентоза, Chinatown, Jewel Changi       |
-| 🇲🇾 **Малайзия**  | **[[Personal Note/Travel/-- Kuala Lumpur/Kuala Lumpur\|Куала-Лумпур]]**                                     | **3**  | Башни Петронас, пещеры Бату, Bukit Bintang, Merdeka 118, стритфуд Jalan Alor |
+| 🇲🇾 **Малайзия** | **[[Personal Note/Travel/-- Malaysia/Malaysia\|Куала-Лумпур и Пенанг]]** | **10** | Куала-Лумпур, ETS и паром, Джорджтаун ЮНЕСКО, Кек-Лок-Си, пещеры Бату |
 |   🇨🇳 **Китай**   | **[[Personal Note/Travel/-- The Southern Cloud Trail/The Southern Cloud Trail\|The Southern Cloud Trail]]** | **12** | Куньмин, Каменный лес, Дали, Лицзян, Ущелье Прыгающего Тигра, Шангри-Ла      |
 |   🇨🇳 **Китай**   | **[[Personal Note/Travel/01 Shanghai/Shanghai\|Шанхай]]**                                                   | **4**  | Набережная Вайтань, небоскребы Пудуна, сад Юйюань, Французская концессия     |
 |   🇨🇳 **Китай**   | **[[Personal Note/Travel/02 Zhangjiajie/Zhangjiajie\|Чжанцзяцзе]]**                                         | **4**  | Горы Аватара (Тяньцзы, Юаньцзяцзе), Стеклянный мост, гора Тяньмэнь           |
@@ -66,7 +66,7 @@ mindmap
 * 🏖️ [**-- Phuket**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20Phuket/Phuket.md) — 5 дней на Пхукете
 * 🇰🇷 [**-- South Korea**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20South%20Korea/South%20Korea.md) — 10 дней по Корее
 * 🇸🇬 [**-- Singapore**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20Singapore/Singapore.md) — 4 дня в Сингапуре
-* 🇲🇾 [**-- Kuala Lumpur**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20Kuala%20Lumpur/Kuala%20Lumpur.md) — 3 дня в Куала-Лумпуре
+* 🇲🇾 [[Personal Note/Travel/-- Malaysia/Malaysia|-- Malaysia]] — Куала-Лумпур и Пенанг, 1–10 января 2027
 * 🇨🇳 [**-- The Southern Cloud Trail**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20The%20Southern%20Cloud%20Trail/The%20Southern%20Cloud%20Trail.md) — 12 дней по Юньнани
 
 
@@ -134,6 +134,17 @@ bunx --bun @limiteddissolve/obsidian-importer \
   --api-url "https://trip-scheduler-api.limited-dissolve.ru" \
   --dir "~/Documents/obsidian-mark/Personal Note/Travel/-- Japan" \
   --start-date "2027-09-28" \
+  --status draft \
+  --visibility public \
+  --validate
+```
+
+### 🇲🇾 Малайзия (Malaysia)
+```bash
+bunx --bun @limiteddissolve/obsidian-importer \
+  --api-url "https://trip-scheduler-api.limited-dissolve.ru" \
+  --dir "~/My/obsidian-mark/Personal Note/Travel/-- Malaysia" \
+  --start-date "2027-01-01" \
   --status draft \
   --visibility public \
   --validate
