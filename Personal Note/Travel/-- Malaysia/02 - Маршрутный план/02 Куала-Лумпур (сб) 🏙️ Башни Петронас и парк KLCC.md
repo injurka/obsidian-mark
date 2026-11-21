@@ -39,8 +39,12 @@ is_ready: false
 > [!TIP] Лучшие ракурсы на смотровой и ограничения по багажу
 > На Skybridge сначала пройдите к северному окну (вид на озеро Symphony и парк KLCC), а затем к южному (вид на шпили Merdeka 118 и TRX). Крупные рюкзаки и штативы перед подъёмом бесплатно сдаются в камеру хранения у зоны безопасности на уровне Concourse.
 
-> [!INFO]- Картинки
-> ![[02_petronas_twin_towers.jpg]]
+```gallery
+title: "Башни Петронас (PETRONAS Twin Towers)"
+images: [
+  "02_petronas_twin_towers.jpg"
+]
+```
 
 * **11:30 - 13:45** — Прогулка по парку KLCC и обед в Suria KLCC:
     * *Контекст*: Тропический парк площадью 20 га у подножия башен стал последней крупной работой знаменитого бразильского ландшафтного архитектора Роберто Бурле Маркса: здесь высажено около 1 900 деревьев местной флоры для привлечения перелётных птиц.
@@ -48,8 +52,12 @@ is_ready: false
     * _Ссылка на локацию_: [KLCC Park](https://www.google.com/maps/search/?api=1&query=3.1544,101.7130)
     * _Хайкинг-трек_: [Google Maps: Круговой маршрут по парку KLCC](https://www.google.com/maps/dir/Suria+KLCC/KLCC+Park+Bridge+Viewpoint/Masjid+Asy-Syakirin+KLCC/Suria+KLCC/?travelmode=walking)
 
-> [!INFO]- Картинки
-> ![[02_klcc_park_symphony_lake.jpg]]
+```gallery
+title: "Парк KLCC и озеро Lake Symphony"
+images: [
+  "02_klcc_park_symphony_lake.jpg"
+]
+```
 
 ### Свободный день, Jalan Alor и вечерние фонтаны
 
@@ -65,8 +73,12 @@ is_ready: false
 > [!TIP] Выбор стола и оплата на Jalan Alor
 > На многих уличных лотках Jalan Alor принимают только наличные ринггиты (RM). Сверяйте цены в ламинированном меню перед заказом морепродуктов на вес.
 
-> [!INFO]- Картинки
-> ![[02_jalan_alor.jpg]]
+```gallery
+title: "Гастрономическая улица Jalan Alor"
+images: [
+  "02_jalan_alor.jpg"
+]
+```
 
 * **19:30 - 21:00** — Вечерняя прогулка или шоу фонтанов Lake Symphony и возвращение в отель:
     * *Маршрут и навигация*: По желанию прогуляйтесь по вечернему кварталу **Pavilion KL / Fahrenheit 88** (5 минут от Jalan Alor) либо подойдите к 19:50 к эспланаде Suria KLCC на светомузыкальное шоу фонтанов **Lake Symphony** (основной показ в **20:00**). После прогулки вернитесь пешком за 6 минут в **Sleeping Lion Suites**.

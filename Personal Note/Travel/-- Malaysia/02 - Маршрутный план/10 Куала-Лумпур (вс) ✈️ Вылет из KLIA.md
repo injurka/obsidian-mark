@@ -66,8 +66,12 @@ routes:
     * _Ссылка на локацию_: [KLIA Terminal 1](https://maps.google.com/?q=2.755000,101.704900)<iframe src="https://maps.google.com/maps?q=2.755000,101.704900&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
     * [KLIA Terminal 2](https://maps.google.com/?q=2.743060,101.689170)
 
-> [!INFO]- Картинки
-> ![[10_klia_terminal_interior.jpg]]
+```gallery
+title: "Международный аэропорт Куала-Лумпур (KLIA Terminal 1)"
+images: [
+  "10_klia_terminal_interior.jpg"
+]
+```
 
 * **17:25 - 18:25** — Предполётный досмотр у гейта, посадка и вылет из Малайзии:
     * *Важная особенность KLIA*: В аэропорту Куала-Лумпур основной предполетный досмотр ручной клади (с проверкой жидкостей до 100 мл) проводится **непосредственно на входе в накопитель вашего гейта** — воду, купленную в общей зоне дьюти-фри до гейта, пронести в салон нельзя (внутри накопителя после досмотра есть питьевые фонтанчики). Плановый вылет рейса **EK347** в Дубай — в **18:25**.
