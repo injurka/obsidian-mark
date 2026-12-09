@@ -1,0 +1,113 @@
+---
+day: 12
+cssclasses: activity-timeline
+date: "2027-01-12"
+weekday: "Вторник"
+title: "💻 Petronas и парк KLCC"
+location: "Куала-Лумпур ➔ KLCC ➔ City Central Hotel KL Sentral"
+phase: "💻 Воркейшн · работа 16:00–23:00 MYT"
+accommodation: "City Central Hotel KL Sentral, ночь 3 из 13, около 2 287 ₽ за ночь по тарифу от 10 декабря."
+highlight: >-
+  Петронас с уровня озера, дорожки между деревьями и несколько часов в центре без сдвига рабочего вечера.
+is_ready: false
+mode: workation
+base_city: Куала-Лумпур
+transport_types:
+  - metro
+booking_status: planned
+---
+
+# 🗓️ День 12: Вторник (12 января) — Petronas и парк KLCC
+
+---
+
+## Важная подготовка и городская логистика
+
+> [!IMPORTANT] План и время
+> Утренний план включает парк и вид на башни снаружи. Если захочется подняться на Skybridge, отдельно купить билет на официальном сайте и подойти за 15 минут до своего времени.
+
+> [!CAUTION] Обстановка на маршруте
+> При грозе из парка сразу перейти в Suria KLCC. Следом можно уехать на LRT с одноимённой станции.
+
+---
+
+## Маршрут
+
+### Утро до начала работы
+
+* **08:45 - 09:30** — LRT из KL Sentral в KLCC:
+    * Внутри KL Sentral идти по указателям LRT Kelana Jaya Line, направление Gombak. На KLCC выйти по указателям Suria KLCC и пройти к парку.
+    * _Ссылка на локацию_: [Google Maps: KLCC LRT Station](https://maps.google.com/?q=KLCC+LRT+Station)<iframe src="https://maps.google.com/maps?q=KLCC+LRT+Station&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+
+```transport
+type: metro
+title: "Rapid KL"
+routes:
+  - from: "KL Sentral (KJ15)"
+    to: "KLCC (KJ10)"
+    line: "Kelana Jaya Line"
+    code: "KJ"
+    direction: "Gombak"
+    stops: 5
+```
+
+* **09:30 - 10:40** — Озеро и башни Petronas из KLCC Park:
+    * От выхода Suria со стороны озера пройти по дорожкам подальше от фасада, откуда обе башни помещаются в кадр. Прогулка по открытым аллеям.
+    * _Ссылка на локацию_: [Google Maps: KLCC Park Kuala Lumpur](https://maps.google.com/?q=KLCC+Park+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=KLCC+Park+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+
+> [!TIP] Укрытие рядом
+> Уличную часть легко сократить до короткого захода к озеру. При дожде остаётся крытая часть комплекса.
+
+* **10:40 - 12:00** — Обед в Suria KLCC:
+    * Подняться в Signatures Food Court на втором уровне. Попробовать nasi kerabu у стойки с малайской кухней или взять рис с курицей.
+    * _Ссылка на локацию_: [Google Maps: Suria KLCC](https://maps.google.com/?q=Suria+KLCC)<iframe src="https://maps.google.com/maps?q=Suria+KLCC&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+
+* **12:00 - 12:50** — LRT обратно к KL Sentral:
+    * Со станции KLCC ехать по Kelana Jaya Line в сторону Putra Heights до KL Sentral. Затем пешком в отель.
+
+```transport
+type: metro
+title: "Rapid KL"
+routes:
+  - from: "KLCC (KJ10)"
+    to: "KL Sentral (KJ15)"
+    line: "Kelana Jaya Line"
+    code: "KJ"
+    direction: "Putra Heights"
+    stops: 5
+```
+
+### Работа из номера
+
+* **13:30 - 15:15** — Пауза в номере:
+    * Время на отдых. При необходимости доставку на ужин удобнее заказать на заранее выбранный перерыв.
+
+* **15:15 - 16:00** — Подготовка рабочего места:
+    * Поставить воду у рабочего места и открыть ссылки на вечерние созвоны. Если поезд задержался, остаток утреннего плана можно пропустить.
+
+* **16:00 - 23:00** — Рабочий блок из City Central Hotel KL Sentral:
+    * Рабочие часы по Москве — 11:00–18:00. Ужин запланировать на паузу между созвонами.
+    * При обрыве связи переключиться на уже проверенную мобильную точку доступа из номера.
+
+* **23:00 - 23:30** — Завершение работы и отдых:
+    * Сохранить работу. После созвонов поужинать или отдыхать в номере.
+
+---
+
+## 💰 Финансовые затраты на день
+
+* Транспорт: `161 ₽` (RM8).
+* Питание: `907 ₽` (RM45).
+* Входные билеты и активности: `0 ₽`.
+* Связь: `0 ₽`.
+* **Итого за день:** `1 068 ₽`.
+* Проживание, перелёты и страховой полис учтены отдельно в [[Финансы]].
+
+## Источники
+
+Ссылки проверены 9 декабря 2026 года. Временные окна в плане приблизительные.
+
+* [KLCC The Place](https://klcctheplace.com.my/about-us/)
+* [Маршрут к башням](https://www.petronastwintowers.com.my/plan-your-visit/getting-here/)
+* [Вход на башни Petronas](https://www.petronastwintowers.com.my/plan-your-visit/admission-ticketing/)
+* [Tourism Malaysia о фудкорте Signatures](https://www.malaysia.travel/explore/top-places-to-visit-in-kuala-lumpur)

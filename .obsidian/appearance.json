@@ -17,5 +17,6 @@
   ],
   "theme": "moonstone",
   "baseFontSize": 16,
-  "monospaceFontFamily": "Maple Mono"
+  "monospaceFontFamily": "Maple Mono",
+  "showRibbon": true
 }
