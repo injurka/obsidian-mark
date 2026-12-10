@@ -40,7 +40,7 @@ cssclasses: activity-timeline
     * Садись в машину сборной группы у заранее согласованной точки в Танах-Рате. На парковке BOH уточни время и место встречи с водителем.
     * _Ссылка на локацию_: [Google Maps: BOH Sungei Palas](https://maps.google.com/?q=BOH+Sungei+Palas+Tea+Centre)<iframe src="https://maps.google.com/maps?q=BOH+Sungei+Palas+Tea+Centre&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 * **08:45 - 10:45** — Плантация BOH Sungei Palas:
-    * Начни с открытой галереи и смотровой террасы для панорамы. Затем посмотри экспозицию о производстве чая и закажи чайник местного чёрного чая. Фабричную экскурсию вписывай, если совпадает время сеанса.
+    * Начни с открытой галереи и смотровой террасы для панорамы. Затем посмотри экспозицию о производстве чая и закажи чайник местного чёрного чая. BOH основан в 1929 году Дж. А. Расселом, а Sungei Palas компания приобрела в 1950-х; чайный центр с 20-футовым балконом J.A.'s Balcony открылся в 2007 году. Фабричную экскурсию вписывай, если совпадает время сеанса.
     * Для бюджета заложены общедоступные зоны. Платные пакеты оператора и покупки в магазине — по желанию. [Программа визита BOH](https://bohtea.com/visit-our-tea-gardens/sungei-palas-tea-garden/)
 
 > [!TIP] Если склоны в облаке, начни с экспозиции, вернись на террасу после чая и оставь в расписании запас на дорогу.
@@ -62,7 +62,7 @@ cssclasses: activity-timeline
     * Езжай через Tanah Rata на сторону Ringlet к чайному дому Bharat. Покажи водителю точную точку Tea House 2 и договорись, что он дождётся на парковке.
     * _Ссылка на локацию_: [Google Maps: Cameron Valley Tea House 2](https://www.google.com/maps/search/?api=1&query=Cameron+Valley+Tea+House+2)
 * **14:45 - 16:15** — Чайная плантация Cameron Valley:
-    * Начни со смотровой у здания. При открытой тропе купи проход и спустись среди рядов к разрешённым точкам, затем поднимись тем же проходом ко времени встречи. При скользких ступенях останься на террасе чайного дома. [Тариф прогулки Cameron Valley](https://bharattea.com.my/transportation/walk-in/)
+    * Начни со смотровой у здания. При открытой тропе купи проход и спустись среди рядов к разрешённым точкам, затем поднимись тем же проходом ко времени встречи. Cameron Valley принадлежит Bharat Group, чьи чайные сады появились здесь в 1930-х; с террасы Tea House 2 видно, как плантации спускаются к долине. При скользких ступенях останься на террасе чайного дома. [Тариф прогулки Cameron Valley](https://bharattea.com.my/transportation/walk-in/).
     * _Ссылка на локацию_: [Google Maps: Cameron Valley](https://maps.google.com/?q=Cameron+Valley+Tea+House+2)<iframe src="https://maps.google.com/maps?q=Cameron+Valley+Tea+House+2&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 * **16:15 - 16:45** — Возвращение в Heritage Hotel:
     * Вернись на согласованной машине. При задержке оставь вечернюю прогулку короткой.

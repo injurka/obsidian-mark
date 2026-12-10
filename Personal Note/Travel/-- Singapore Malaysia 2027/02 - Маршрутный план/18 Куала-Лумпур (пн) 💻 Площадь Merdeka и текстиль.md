@@ -21,7 +21,7 @@ booking_status: planned
 
 ---
 
-## Важная подготовка и городская логистика
+## Важная подготовка и городская / скоростная логистика
 
 > [!IMPORTANT] План и время
 > LRT до Masjid Jamek без пересадок. Музей текстиля работает 09:00–17:00 по данным JMM. Мечеть в этом маршруте осматриваем с публичной стороны берега.
@@ -51,11 +51,11 @@ routes:
 ```
 
 * **09:30 - 10:35** — Dataran Merdeka и River of Life:
-    * От станции пройти к виду на Masjid Jamek у слияния Кланга и Гомбака, затем по Jalan Raja к площади и фасаду Sultan Abdul Samad. В 1957 году на площади отмечали независимость.
+    * От станции пройти к виду на Masjid Jamek у слияния Кланга и Гомбака, затем по Jalan Raja к площади и фасаду Sultan Abdul Samad. 31 августа 1957 года здесь впервые подняли флаг независимой Малайи; Sultan Abdul Samad building построен в 1897 году, а королевский Selangor Club — в 1884. [Tourism Malaysia](https://www.malaysia.travel/explore/top-places-to-visit-in-kuala-lumpur)
     * _Ссылка на локацию_: [Google Maps: Dataran Merdeka Kuala Lumpur](https://maps.google.com/?q=Dataran+Merdeka+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Dataran+Merdeka+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 * **10:35 - 11:40** — Muzium Tekstil Negara:
-    * Пешком от южного края площади к зданию музея на Jalan Sultan Hishamuddin. Посмотреть, как отличаются рисунки резервного окрашивания батик и ткание узоров сонгкет.
+    * Пешком от южного края площади к зданию музея на Jalan Sultan Hishamuddin. Посмотреть, как отличаются рисунки резервного окрашивания батик и ткание узоров сонгкет. Здание построено в 1896 году для железнодорожного управления и само по себе служит образцом колониальной архитектуры с могольскими мотивами.
     * _Ссылка на локацию_: [Google Maps: National Textiles Museum Jalan Sultan Hishamuddin Kuala Lumpur](https://maps.google.com/?q=National+Textiles+Museum+Jalan+Sultan+Hishamuddin+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=National+Textiles+Museum+Jalan+Sultan+Hishamuddin+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 * **11:40 - 12:30** — Обед возле Pasar Seni:

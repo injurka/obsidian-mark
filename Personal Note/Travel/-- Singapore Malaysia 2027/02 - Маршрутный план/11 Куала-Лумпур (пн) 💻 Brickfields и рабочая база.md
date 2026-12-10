@@ -20,7 +20,7 @@ booking_status: planned
 
 ---
 
-## Важная подготовка и городская логистика
+## Важная подготовка и городская / скоростная логистика
 
 > [!IMPORTANT] План и время
 > Время в Куала-Лумпуре опережает Москву на 5 часов. Найти тихую комнату и проверить рабочие приложения до первого созвона. В Deluxe Queen заявлены Wi-Fi, письменный стол и стул. Проверка связи из конкретного номера — по [[Воркейшн в Куала-Лумпуре|гайду воркейшна]].
@@ -38,7 +38,7 @@ booking_status: planned
     * Пешком от отеля к Jalan Tun Sambanthan. В ближайшей кофейне взять roti canai с далом и teh tarik.
 
 * **09:30 - 10:30** — Прогулка по Little India:
-    * Пройти по Jalan Tun Sambanthan мимо арок и магазинов специй и тканей, развернуться в сторону Jalan Scott.
+    * Пройти по Jalan Tun Sambanthan мимо арок и магазинов специй и тканей, развернуться в сторону Jalan Scott. Район сложился вокруг железнодорожных мастерских: тамильские рабочие селились здесь с конца XIX века, а храм Sri Kandasamy Kovil на Jalan Scott — один из старейших тамильских храмов района, освящённый Муругану. [[Куала-Лумпур между прогулкой и работой|Заметки о районе]].
     * _Ссылка на локацию_: [Google Maps: Little India Brickfields Kuala Lumpur](https://maps.google.com/?q=Little+India+Brickfields+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Little+India+Brickfields+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 * **10:30 - 11:25** — Знакомство с NU Sentral и вокзалом:

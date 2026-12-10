@@ -39,13 +39,13 @@ booking_status: planned
     * _Ссылка на локацию_: [Google Maps: Perdana Botanical Garden Kuala Lumpur](https://maps.google.com/?q=Perdana+Botanical+Garden+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Perdana+Botanical+Garden+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 * **08:55 - 10:00** — Прогулка вокруг озера Perdana:
-    * Пройти по основным дорожкам вокруг центральной части, возвращаясь к южному выходу. Завтрак взять заранее возле отеля или поесть после музея.
+    * Пройти по основным дорожкам вокруг центральной части, возвращаясь к южному выходу. Завтрак взять заранее возле отеля или поесть после музея. Perdana Botanical Garden заложен в 1888 году как Lake Gardens и занимает около 91 гектара — это старейший парк города, из которого выросли первые плантации каучука и коллекции тропических растений.
 
 * **10:00 - 10:25** — Пеший переход к Muzium Negara:
     * Вернуться по утреннему пути к выходу B и входу музея. Если проход закрыт или гроза, дождаться открытия прохода либо выбрать музей без парка.
 
 * **10:25 - 11:45** — Исторические залы Muzium Negara:
-    * Выбрать галереи малайских королевств и современной Малайзии. На сайте музея есть отдельная схема подхода со стороны MRT.
+    * Выбрать галереи малайских королевств и современной Малайзии. Muzium Negara открыт в 1963 году; его фасад с резьбой и высокий фронтон повторяют формы традиционного малайского дома, а четыре постоянные галереи ведут от древней истории к независимости. На сайте музея есть отдельная схема подхода со стороны MRT.
     * _Ссылка на локацию_: [Google Maps: Muzium Negara Kuala Lumpur](https://maps.google.com/?q=Muzium+Negara+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Muzium+Negara+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 * **11:45 - 12:15** — Переход из музея к KL Sentral:

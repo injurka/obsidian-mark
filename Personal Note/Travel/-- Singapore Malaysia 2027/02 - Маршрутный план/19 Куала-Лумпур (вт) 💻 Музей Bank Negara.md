@@ -43,7 +43,7 @@ booking_status: planned
     * _Ссылка на локацию_: [Google Maps: Bank Negara Malaysia Museum and Art Gallery](https://maps.google.com/?q=Bank+Negara+Malaysia+Museum+and+Art+Gallery)<iframe src="https://maps.google.com/maps?q=Bank+Negara+Malaysia+Museum+and+Art+Gallery&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 * **10:20 - 11:40** — Нумизматика и галерея Bank Negara:
-    * Начать со второго этажа, где собрана история монет и денежных суррогатов, затем подняться к экспозиции искусства на третьем этаже.
+    * Начать со второго этажа, где собрана история монет и денежных суррогатов, затем подняться к экспозиции искусства на третьем этаже. Музей в комплексе Sasana Kijang занимает четыре этажа; вход бесплатный, а шесть постоянных галерей показывают деньги и нумизматику, исламские финансы и коллекцию искусства Bank Negara.
 
 * **11:40 - 12:40** — KTM Komuter обратно к KL Sentral:
     * Вернуться пешком к станции Bank Negara. Выбрать поезд, который идет через KL Sentral. На участке возможен заметный интервал, сверить табло до выхода из музея.

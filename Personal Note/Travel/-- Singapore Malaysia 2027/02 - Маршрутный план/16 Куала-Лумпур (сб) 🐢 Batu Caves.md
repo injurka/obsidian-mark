@@ -21,10 +21,10 @@ booking_status: planned
 
 ---
 
-## Важная подготовка и городская логистика
+## Важная подготовка и городская / скоростная логистика
 
 > [!IMPORTANT] План и время
-> Выбрать субботний PDF Batu Caves–Pulau Sebang у KTMB и сверить отправления из KL Sentral и обратно. Ноябрьская редакция выходных датирована 14.11.2026. Сам визит за неделю до Thaipusam. Главная пещера бесплатная, режим комплекса и точное расписание проверить перед поездкой.
+> Выбрать субботний PDF Batu Caves–Pulau Sebang у KTMB и сверить отправления из KL Sentral и обратно. Ноябрьская редакция выходных датирована 14.11.2026. Сам визит за шесть дней до Thaipusam. Главная пещера бесплатная, режим комплекса и точное расписание проверить перед поездкой.
 
 > [!CAUTION] Обстановка на маршруте
 > Для храмового комплекса закрыть плечи и колени. На лестнице есть макаки, убрать еду и не кормить животных. При дождевой воде и риске поскользнуться посмотреть комплекс с нижней площадки. При грозе остаться в городе.
@@ -43,7 +43,7 @@ booking_status: planned
     * _Ссылка на локацию_: [Google Maps: Batu Caves KTM Station](https://maps.google.com/?q=Batu+Caves+KTM+Station)<iframe src="https://maps.google.com/maps?q=Batu+Caves+KTM+Station&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 * **09:15 - 11:00** — Главный храм Batu Caves:
-    * Сначала осмотреть площадь и статую Муругана. Подняться по 272 ступеням к основной пещере, если сухо и самочувствие позволяет. В храме уступать дорогу пришедшим на богослужение.
+    * Сначала осмотреть площадь и статую Муругана. Подняться по 272 ступеням к основной пещере, если сухо и самочувствие позволяет. В храме уступать дорогу пришедшим на богослужение. Комплекс вырос вокруг известняковых пещер возрастом около 400 миллионов лет; храм основал К. Тамбусамы Пиллай в 1890-х, а статуя Муругана высотой 42,7 метра встречает паломников у подножия лестницы.
     * _Ссылка на локацию_: [Google Maps: Batu Caves Sri Subramaniar Temple](https://maps.google.com/?q=Batu+Caves+Sri+Subramaniar+Temple)<iframe src="https://maps.google.com/maps?q=Batu+Caves+Sri+Subramaniar+Temple&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 > [!TIP] Узнать обратное отправление до подъёма

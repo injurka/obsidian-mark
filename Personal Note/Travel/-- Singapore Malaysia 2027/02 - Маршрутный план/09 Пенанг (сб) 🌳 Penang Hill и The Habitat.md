@@ -45,7 +45,7 @@ cssclasses: activity-timeline
     * От Penang Adventist Hospital иди по Jalan Gottlieb, затем по Jalan Kebun Bunga. Около 2 км. Иди утром и пользуйся размеченными переходами. При ливне вызови Grab от остановки.
     * _Ссылка на локацию_: [Google Maps: Penang Botanic Gardens](https://maps.google.com/?q=Penang+Botanic+Gardens)<iframe src="https://maps.google.com/maps?q=Penang+Botanic+Gardens&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 * **10:00 - 11:35** — Прогулка по Penang Botanic Gardens:
-    * Вход бесплатный. Пройди по главной петле парка от ворот к зрелым деревьям и посадкам, которые будут открыты. Ботанический сад вырос из коллекции растений с окружающих склонов, а сейчас служит городским парком. Проверь у входа доступные дорожки. [Penang Global Tourism](https://mypenang.gov.my/view_directory.php?id=bDg0Kzh2NEs2UTdJNnpacitRUnlkdz09)
+    * Вход бесплатный. Пройди по главной петле парка от ворот к зрелым деревьям и посадкам, которые будут открыты. Ботанический сад вырос из коллекции растений с окружающих склонов, а сейчас служит городским парком. Сад заложен в 1884 году у водопада и известен как Waterfall Gardens; часть коллекции пришла с холмов Пенанга. Проверь у входа доступные дорожки. [Penang Global Tourism](https://mypenang.gov.my/view_directory.php?id=bDg0Kzh2NEs2UTdJNnpacitRUnlkdz09)
 * **11:35 - 12:10** — Пешком обратно к Jalan Burma:
     * Вернись к остановке через Jalan Kebun Bunga и Jalan Gottlieb. Для дороги в центр выбери сторону в направлении KOMTAR или Weld Quay.
 * **12:10 - 13:00** — Автобус обратно к KOMTAR:
@@ -62,7 +62,7 @@ cssclasses: activity-timeline
 
 ### Если доступны The Habitat и джип
 
-Согласуй подъём со стороны Botanic Gardens примерно на 09:30 и обратную машину к 13:00. На выходе из джипа спроси, какой вход The Habitat открыт. Для тропы оставь около двух часов: на 1,6 км есть остановки на Langur Way Canopy Walk и Curtis Crest Tree Top Walk. При закрытых по погоде настилах пройди доступную часть по указателям персонала. После спуска пообедай в городе, а вечерний Джорджтаун оставь из основного плана. [Описание тропы и билеты](https://book.thehabitat.my/tours/malaysia/penang/standard-entrance-pass) · [Карта вершины](https://www.penanghill.gov.my/images/visitor_guide/En_26102026.pdf#page=3) · [The Habitat на карте](https://www.google.com/maps/search/?api=1&query=The+Habitat+Penang+Hill)
+Согласуй подъём со стороны Botanic Gardens примерно на 09:30 и обратную машину к 13:00. На выходе из джипа спроси, какой вход The Habitat открыт. Для тропы оставь около двух часов: на 1,6 км есть остановки на Langur Way Canopy Walk — настиле длиной около 230 метров — и Curtis Crest Tree Top Walk, самой высокой точке острова. При закрытых по погоде настилах пройди доступную часть по указателям персонала. После спуска пообедай в городе, а вечерний Джорджтаун оставь из основного плана. [Описание тропы и билеты](https://book.thehabitat.my/tours/malaysia/penang/standard-entrance-pass) · [Карта вершины](https://www.penanghill.gov.my/images/visitor_guide/En_26102026.pdf#page=3) · [The Habitat на карте](https://www.google.com/maps/search/?api=1&query=The+Habitat+Penang+Hill)
 
 ---
 

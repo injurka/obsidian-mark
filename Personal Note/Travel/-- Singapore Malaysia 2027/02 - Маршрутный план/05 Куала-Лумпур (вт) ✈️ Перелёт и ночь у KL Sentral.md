@@ -49,7 +49,7 @@ booking_status: planned
     * Сдать ключ, сверить номер терминала в приложении авиакомпании и проверить наличие паспорта и e-Pass в телефоне.
 
 * **10:25 - 12:00** — MRT Jalan Besar ➔ Changi:
-    * На Downtown Line ехать от Jalan Besar (DT22) в сторону Sungei Bedok до Expo (DT35). Перейти на ветку до Changi Airport (CG2). Scoot указан в T1 на сайте аэропорта. От станции MRT пройти через T2 или T3 и продолжить маршрут до T1 по указателям. Терминал подтвердить по билету. [Терминалы авиакомпаний](https://www.changiairport.com/id/en/fly/departure-guide/fast-check-in.html). [Поезд до Changi](https://www.changiairport.com/en/at-changi/transport-and-directions/getting-to-changi-airport.html).
+    * На Downtown Line ехать от Jalan Besar (DT22) в сторону Sungei Bedok до Expo (DT35). Перейти на ветку до Changi Airport (CG2). Scoot вылетает из T1, а в KUL прибывает в T2 — оба терминала сверить по билету. От станции MRT пройти через T2 или T3 и продолжить маршрут до T1 по указателям. [Терминалы авиакомпаний](https://www.changiairport.com/id/en/fly/departure-guide/fast-check-in.html). [Поезд до Changi](https://www.changiairport.com/en/at-changi/transport-and-directions/getting-to-changi-airport.html).
 
     ```transport
     type: metro
@@ -105,7 +105,7 @@ booking_status: planned
     * Показать подтверждение размещения на стойке и убрать багаж в номер. Проверить билет и терминал завтрашнего автобуса до Tanah Rata.
 
 * **20:00 - 21:00** — Ужин в Brickfields Little India:
-    * Дойти пешком до Jalan Tun Sambanthan и перекусить в индийском кафе. Для лёгкого ужина подойдёт thosai (dosa) с sambal или dhal. В случае дождя поесть в NU Sentral.
+    * Дойти пешком до Jalan Tun Sambanthan и перекусить в индийском кафе. Для лёгкого ужина подойдёт thosai (dosa) с sambal или dhal. Brickfields вырос вокруг железнодорожного депо и стал районом индийских железнодорожников; Little India здесь с конца XIX века, отсюда же начинается история местных храмов и лавок специй. В случае дождя поесть в NU Sentral.
     * _Ссылка на локацию_: [Brickfields Little India](https://maps.google.com/?q=Little%20India%20Brickfields%20Kuala%20Lumpur)
 
 * **21:00 - 21:15** — Возвращение в City Central Hotel:

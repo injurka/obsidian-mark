@@ -44,7 +44,7 @@ booking_status: planned
     * Позавтракать рядом с гостиницей и заполнить карту въезда, если номер рейса и первый адрес уже подтверждены. Сохранить письмо для паспортного контроля.
 
 * **09:30 - 10:00** — MRT из Jalan Besar к Downtown:
-    * Сесть на Downtown Line в сторону Bukit Panjang, выйти на Downtown (DT17). Дальше пройти по Marina View в сторону Marina Bay City Gallery и воды.
+    * Сесть на Downtown Line в сторону Expo, выйти на Downtown (DT17). Дальше пройти по Marina View в сторону Marina Bay City Gallery и воды.
 
     ```transport
     type: metro
@@ -54,12 +54,12 @@ booking_status: planned
         to: "Downtown (DT17)"
         line: "Downtown Line"
         code: "DT"
-        direction: "Bukit Panjang"
+        direction: "Expo"
         stops: 5
     ```
 
 * **10:00 - 11:05** — Набережная и Merlion Park:
-    * От Marina Bay Financial Centre идти вдоль воды в сторону Fullerton Bay Hotel и Merlion Park. Позади фигуры Мерлиона — городской центр, через залив — Marina Bay Sands.
+    * От Marina Bay Financial Centre идти вдоль воды в сторону Fullerton Bay Hotel и Merlion Park. Позади фигуры Мерлиона — городской центр, через залив — Marina Bay Sands. Мерлион с львиной головой и рыбьим хвостом — официальный символ Сингапура; нынешняя статуя установлена в 1972 году и смотрит на восток, в сторону восходящего солнца.
     * _Ссылка на локацию_: [Merlion Park](https://maps.google.com/?q=Merlion%20Park%20Singapore)<iframe src="https://maps.google.com/maps?q=Merlion%20Park%20Singapore&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 * **11:05 - 12:35** — Esplanade и Helix Bridge:
@@ -75,7 +75,7 @@ booking_status: planned
 ### Открытые сады и вечернее шоу
 
 * **14:15 - 15:35** — Dragonfly Lake и Heritage Gardens:
-    * Пройти по настилам у Dragonfly Lake и через Heritage Gardens. По пути посмотреть, как в тематических садах показаны китайские, малайские и индийские кулинарные и лекарственные растения.
+    * Пройти по настилам у Dragonfly Lake и через Heritage Gardens. По пути посмотреть, как в тематических садах показаны китайские, малайские и индийские кулинарные и лекарственные растения. Bay South открыт в 2012 году на 101 гектаре осушенной прибрежной территории; 18 Supertrees высотой от 25 до 50 метров работают как вертикальные сады и собирают дождевую воду.
     * _Ссылка на локацию_: [Heritage Gardens](https://maps.google.com/?q=Heritage+Gardens+Gardens+by+the+Bay).
     * Если хочется посетить платные оранжереи, выделить на них этот и следующий слот. После касс The Canopy начать с Cloud Forest, затем перейти в соседнюю Flower Dome.
 

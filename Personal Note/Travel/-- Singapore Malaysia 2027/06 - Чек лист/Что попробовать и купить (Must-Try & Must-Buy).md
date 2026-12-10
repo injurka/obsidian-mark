@@ -16,6 +16,14 @@
   - *Локация:* [Chinatown Complex Food Centre](https://www.google.com/maps/search/?api=1&query=Chinatown+Complex+Food+Centre+Singapore)
 - [ ] **Satay** — шашлычки с арахисовым соусом. Перед заказом сверить минимальное число шпажек. *(💰 12–20 SGD)*.
   - *Локация:* [Satay by the Bay](https://www.google.com/maps/search/?api=1&query=Satay+by+the+Bay+Singapore)
+- [ ] **Chili crab** — краб в густом остром томатно-яичном соусе, культовое блюдо сингапурских морепродуктовых ресторанов. *(💰 25–40 SGD)*.
+  - *Локация:* [Jumbo Seafood, East Coast](https://www.google.com/maps/search/?api=1&query=Jumbo+Seafood+East+Coast+Singapore)
+- [ ] **Bak kut teh** — свиные рёбрышки в перечном бульоне с чесноком, подаются с рисом и youtiao. *(💰 8–12 SGD)*.
+  - *Локация:* [Founder Bak Kut Teh, Balestier](https://www.google.com/maps/search/?api=1&query=Founder+Bak+Kut+Teh+Balestier+Singapore)
+- [ ] **Char kway teow** — плоская рисовая лапша с креветками, яйцом и тёмным соусом. *(💰 5–8 SGD)*.
+  - *Локация:* [Hill Street Fried Kway Teow, Chinatown Complex](https://www.google.com/maps/search/?api=1&query=Hill+Street+Fried+Kway+Teow+Chinatown+Complex)
+- [ ] **Rojak** — фруктово-овощной салат с креветочной пастой, арахисом и тамариндом. *(💰 5–8 SGD)*.
+  - *Локация:* [Toa Payoh Rojak](https://www.google.com/maps/search/?api=1&query=Toa+Payoh+Rojak+Singapore)
 
 [Описание блюд от Singapore Tourism Board](https://www.visitsingapore.com/things-to-do/dining/local-food-and-drinks/) · [Точки по маршруту и хокеры](https://www.visitsingapore.com/travel-tips/travelling-to-singapore/itineraries/24-hours-in-singapore/).
 
@@ -26,6 +34,10 @@
   - [Кафе и выставка BOH](https://bohtea.com/visit-our-tea-gardens/sungei-palas-tea-garden/)
 - [ ] **Teh tarik и roti canai** — горячий молочный чай и слоёная лепёшка с карри. Ориентир RM8–16. *(💰 161–323 ₽)*.
   - *Локация:* [Jalan Besar, Tanah Rata](https://www.google.com/maps/search/?api=1&query=Jalan+Besar+Tanah+Rata)
+- [ ] **Steamboat** — общий котёл с овощами, грибами и мясом, который варят за столом; в прохладном климате Камерона особенно уместен. Ориентир RM25–40 на человека. *(💰 504–806 ₽)*.
+  - *Локация:* [Tanah Rata](https://www.google.com/maps/search/?api=1&query=steamboat+Tanah+Rata+Cameron+Highlands)
+- [ ] **Клубника с холмов** — местная ягода с фермерских лотков Kea Farm; брать по весу и есть в тот же день. Ориентир RM10–20 за коробку. *(💰 202–403 ₽)*.
+  - *Локация:* [Kea Farm Market](https://www.google.com/maps/search/?api=1&query=Kea+Farm+Market+Cameron+Highlands)
 
 ### Пенанг · Джорджтаун
 
@@ -37,6 +49,12 @@
   - *Локация:* [One Corner Cafe, Джорджтаун](https://www.google.com/maps/search/?api=1&query=One+Corner+Cafe+George+Town+Penang)
 - [ ] **Teochew chendul** — ледяной десерт с кокосовым молоком, пальмовым сахаром и рисовой лапшой. Ориентир RM5–10. *(💰 101–202 ₽)*.
   - *Локация:* [Penang Road Famous Teochew Chendul](https://www.google.com/maps/search/?api=1&query=Penang+Road+Famous+Teochew+Chendul)
+- [ ] **Hokkien mee** — креветочная лапша с яйцом, свининой и креветками в густом бульоне. Ориентир RM8–12. *(💰 161–242 ₽)*.
+  - *Локация:* [Presgrave Street Hawker Centre](https://www.google.com/maps/search/?api=1&query=Presgrave+Street+Hawker+Centre+Penang)
+- [ ] **Oh chien** — устричный омлет с рисовой мукой, хрустящий по краям. Ориентир RM10–15. *(💰 202–302 ₽)*.
+  - *Локация:* [Chulia Street Hawker Stalls](https://www.google.com/maps/search/?api=1&query=Chulia+Street+Hawker+Stalls+George+Town)
+- [ ] **Nutmeg juice** — прохладный напиток из мускатного ореха, местная альтернатива газировке. Ориентир RM4–6. *(💰 81–121 ₽)*.
+  - *Локация:* [Lebuh Chulia](https://www.google.com/maps/search/?api=1&query=nutmeg+juice+Chulia+Street+Penang)
 
 [Гастрономический маршрут Penang Global Tourism](https://mypenang.gov.my/uploads/downloads/SFA_Penang-Street-Food_V04Sep24-EN.pdf).
 
@@ -50,6 +68,12 @@
   - *Локация:* [Брикфилдс возле KL Sentral](https://www.google.com/maps/search/?api=1&query=nasi+lemak+Brickfields+Kuala+Lumpur)
 - [ ] **Air Mata Kucing** — сладкий напиток с сушёным лонганом. Ориентир RM4–8. *(💰 81–161 ₽)*.
   - *Локация:* [Petaling Street](https://www.google.com/maps/search/?api=1&query=Petaling+Street+Air+Mata+Kucing+Kuala+Lumpur)
+- [ ] **Bak kut teh по-клангски** — рёбрышки в тёмном травяном бульоне, более насыщенный вариант, чем сингапурский. Ориентир RM15–25. *(💰 302–504 ₽)*.
+  - *Локация:* [Lot 10 Hutong](https://www.google.com/maps/search/?api=1&query=Lot+10+Hutong+Kuala+Lumpur)
+- [ ] **Cendol** — ледяной десерт с зелёной рисовой лапшой, кокосовым молоком и пальмовым сахаром. Ориентир RM5–8. *(💰 101–161 ₽)*.
+  - *Локация:* [Lot 10 Hutong](https://www.google.com/maps/search/?api=1&query=Lot+10+Hutong+Kuala+Lumpur)
+- [ ] **Apam balik** — толстая лепёшка с арахисом, кукурузой и сахаром, которую жарят на уличных лотках. Ориентир RM5–8. *(💰 101–161 ₽)*.
+  - *Локация:* [Jalan Alor](https://www.google.com/maps/search/?api=1&query=Jalan+Alor+Kuala+Lumpur)
 
 [Гастрономические районы Куала-Лумпура от Tourism Malaysia](https://ebrochures.malaysia.travel/en/malaysia-travel-guide/kuala-lumpur/).
 
@@ -81,3 +105,9 @@
 - [ ] **Платок или сумка из батика** — спросить о ткани и технике окраски, сравнить несколько лавок. Ориентир RM40–120. *(💰 806–2 419 ₽)*.
   - *Локация:* [Central Market Kuala Lumpur](https://www.google.com/maps/search/?api=1&query=Central+Market+Kuala+Lumpur)
   - [Central Market](https://centralmarket.com.my/)
+- [ ] **White coffee из Ипоха** — растворимый или молотый кофе с плотной обжаркой, удобный сувенир. Ориентир RM15–25. *(💰 302–504 ₽)*.
+  - *Локация:* [Супермаркет в NU Sentral](https://www.google.com/maps/search/?api=1&query=NU+Sentral+Kuala+Lumpur)
+- [ ] **Pandan layer cake** — нежный слоёный бисквит с кокосом и панданом, который лучше везти в закрытой коробке. Ориентир RM30–50. *(💰 605–1 008 ₽)*.
+  - *Локация:* [Bakery в Brickfields](https://www.google.com/maps/search/?api=1&query=bakery+Brickfields+Kuala+Lumpur)
+- [ ] **Оловянная посуда Royal Selangor** — небольшая ваза или бокал из олова, если хочется вещь с местной историей. Ориентир RM50–150. *(💰 1 008–3 024 ₽)*.
+  - *Локация:* [Royal Selangor Visitor Centre](https://www.google.com/maps/search/?api=1&query=Royal+Selangor+Visitor+Centre+Kuala+Lumpur)

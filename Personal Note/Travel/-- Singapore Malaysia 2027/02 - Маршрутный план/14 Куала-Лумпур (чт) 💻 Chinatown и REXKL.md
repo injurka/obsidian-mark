@@ -21,7 +21,7 @@ booking_status: planned
 
 ---
 
-## Важная подготовка и городская логистика
+## Важная подготовка и городская / скоростная логистика
 
 > [!IMPORTANT] План и время
 > От KL Sentral до Pasar Seni удобна одна остановка LRT Kelana Jaya. Central Market и BookXcess на REXKL можно посещать самостоятельно. Магазин указывает 10:00–22:00 ежедневно.
@@ -51,11 +51,11 @@ routes:
 ```
 
 * **10:00 - 10:45** — Central Market (Pasar Seni):
-    * Посмотреть ремесленные лавки и сравнить ткани нескольких продавцов. От станции идти по Jalan Hang Kasturi.
+    * Посмотреть ремесленные лавки и сравнить ткани нескольких продавцов. От станции идти по Jalan Hang Kasturi. Central Market открылся в 1888 году как мокрый рынок и до сих пор занимает историческое здание у реки; сегодня здесь ремесла, батик и сувениры.
     * _Ссылка на локацию_: [Google Maps: Central Market Kuala Lumpur](https://maps.google.com/?q=Central+Market+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Central+Market+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 * **10:45 - 11:40** — Petaling Street и книжный REXKL:
-    * От рынка пройти пешком через Chinatown к Jalan Sultan. В бывшем кинотеатре подняться на уровень BookXcess, посмотреть местные книги и небольшие издательства.
+    * От рынка пройти пешком через Chinatown к Jalan Sultan. В бывшем кинотеатре подняться на уровень BookXcess, посмотреть местные книги и небольшие издательства. REXKL — бывший кинотеатр Rex, открытый в 1947 году; после пожара и десятилетий забвения здание превратили в культурный кластер с книжным, кофейнями и площадкой для событий. Petaling Street остаётся сердцем китайского квартала с конца XIX века.
     * _Ссылка на локацию_: [Google Maps: REXKL Kuala Lumpur](https://maps.google.com/?q=REXKL+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=REXKL+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 * **11:40 - 12:30** — Обед в Lai Foong Lala Noodles:

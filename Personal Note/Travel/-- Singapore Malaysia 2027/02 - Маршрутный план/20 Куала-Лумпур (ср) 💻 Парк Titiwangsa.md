@@ -61,7 +61,7 @@ routes:
 ```
 
 * **09:55 - 11:20** — Озеро Titiwangsa:
-    * Пройти по общедоступной стороне озера с видом на город. Время оставить на одну прогулочную петлю без ожидания аттракционов.
+    * Пройти по общедоступной стороне озера с видом на город. Время оставить на одну прогулочную петлю без ожидания аттракционов. Taman Tasik Titiwangsa занимает около 46 гектаров на северной окраине центра; с западного берега открывается панорама Petronas Towers и KL Tower, а утренняя вода даёт лучший отражённый свет.
     * _Ссылка на локацию_: [Google Maps: Taman Tasik Titiwangsa Kuala Lumpur](https://maps.google.com/?q=Taman+Tasik+Titiwangsa+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Taman+Tasik+Titiwangsa+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 * **11:20 - 12:30** — Возвращение в KL Sentral по MRT:
