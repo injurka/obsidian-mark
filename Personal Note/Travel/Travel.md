@@ -48,7 +48,7 @@ mindmap
 |   🇰🇷 **Корея**   | **[[Personal Note/Travel/-- South Korea/South Korea\|Южная Корея]]**                                        | **15** | Сеул (дворцы, неон), KTX, Пусан, древний Кёнджу (Силла), Чеджу (Халласан)    |
 | 🇸🇬 **Сингапур**  | **[[Personal Note/Travel/-- Singapore/Singapore\|Город Будущего]]**                                         | **4**  | Marina Bay Sands, Gardens by the Bay, Сентоза, Chinatown, Jewel Changi       |
 | 🇲🇾 **Малайзия** | **[[Personal Note/Travel/-- Malaysia/Malaysia\|Куала-Лумпур и Пенанг]]** | **10** | Куала-Лумпур, ETS и паром, Джорджтаун ЮНЕСКО, Кек-Лок-Си, пещеры Бату |
-| 🇸🇬 🇲🇾 **Сингапур и Малайзия** | **[[Personal Note/Travel/-- Singapore Malaysia 2027/Singapore Malaysia 2027\|Январская поездка и воркейшн]]** | **23** | Сингапур, Камерон-Хайлендс, Пенанг и две рабочие недели в Куала-Лумпуре |
+| 🇸🇬 🇲🇾 **Сингапур и Малайзия** | **[[Singapore-Malaysia\|Январская поездка и воркейшн]]** | **23** | Сингапур, Камерон-Хайлендс, Пенанг и две рабочие недели в Куала-Лумпуре |
 |   🇨🇳 **Китай**   | **[[Personal Note/Travel/-- The Southern Cloud Trail/The Southern Cloud Trail\|The Southern Cloud Trail]]** | **12** | Куньмин, Каменный лес, Дали, Лицзян, Ущелье Прыгающего Тигра, Шангри-Ла      |
 |   🇨🇳 **Китай**   | **[[Personal Note/Travel/01 Shanghai/Shanghai\|Шанхай]]**                                                   | **4**  | Набережная Вайтань, небоскребы Пудуна, сад Юйюань, Французская концессия     |
 |   🇨🇳 **Китай**   | **[[Personal Note/Travel/02 Zhangjiajie/Zhangjiajie\|Чжанцзяцзе]]**                                         | **4**  | Горы Аватара (Тяньцзы, Юаньцзяцзе), Стеклянный мост, гора Тяньмэнь           |
@@ -69,7 +69,7 @@ mindmap
 * 🇰🇷 [**-- South Korea**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20South%20Korea/South%20Korea.md) — 10 дней по Корее
 * 🇸🇬 [**-- Singapore**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20Singapore/Singapore.md) — 4 дня в Сингапуре
 * 🇲🇾 [[Personal Note/Travel/-- Malaysia/Malaysia|-- Malaysia]] — Куала-Лумпур и Пенанг, 1–10 января 2027
-* 🇸🇬 🇲🇾 [[Personal Note/Travel/-- Singapore Malaysia 2027/Singapore Malaysia 2027|Сингапур и Малайзия · январь 2027]] — 1–23 января 2027
+* 🇸🇬 🇲🇾 [[Singapore-Malaysia|Сингапур и Малайзия · январь 2027]] — 1–23 января 2027
 * 🇨🇳 [**-- The Southern Cloud Trail**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20The%20Southern%20Cloud%20Trail/The%20Southern%20Cloud%20Trail.md) — 12 дней по Юньнани
 
 
