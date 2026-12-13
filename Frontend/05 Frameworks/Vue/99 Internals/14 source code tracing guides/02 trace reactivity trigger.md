@@ -1,7 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/tracing
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Трассировка Reactivity Trigger
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
+
 ## 1. Концепция и Архитектура (Mental Model)
-Реактивность Vue построена на паттерне Publisher-Subscriber с использованием `Proxy` для перехвата операций доступа (get) и изменения (set). Когда происходит `get` (чтение свойства в шаблоне или `computed`), текущий активный эффект (`ReactiveEffect`) подписывается на это свойство (track). Когда происходит `set` (изменение данных), система находит всех подписчиков этого свойства и уведомляет их (trigger). В Vue 3.4+ система реактивности была фундаментально переписана: вместо хранения связей в `Set` используются двусвязные списки (doubly-linked lists), что радикально снизило потребление памяти и нагрузку на Garbage Collector, а также ввело версионирование (versioning) для более умного инвалидирования эффектов.
+- `createSetter` сравнивает `hasChanged(value, oldValue)` и только при реальном изменении зовёт `trigger(target, TriggerOpTypes.SET, key, value, oldValue)`.
+- `trigger` разворачивает `targetMap.get(target)` → `depsMap.get(key)`, инкрементит `dep.version++` (для computed) и вызывает `triggerEffects(dep, type)`.
+- 3.4+: подписчики — двусвязный список `Link` (`dep.subs`, `link.nextSub`/`prevSub`), а не `Set`; узлы переиспользуются, нагрузка на GC падает.
+- Эффекты с `scheduler` (компонентные) не исполняются синхронно, а уходят в `queueJob` и флашатся микротаской в `scheduler.ts`.
+- `trackOpBit = 1 << trackDepth` помечает deps, уже собранные в текущем цикле, — защита от повторного track внутри trigger.
+- Глобальный счётчик версий: если версия не изменилась, `computed` не обходит граф зависимостей вообще.
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -19,6 +40,7 @@ stateDiagram-v2
 - Обработчики Proxy: `packages/reactivity/src/baseHandlers.ts`
 - Ядро реактивности (track/trigger): `packages/reactivity/src/reactiveEffect.ts`
 - Планировщик (Scheduler): `packages/runtime-core/src/scheduler.ts`
+- Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Перехватчик мутаций `set` триггерит обновление:

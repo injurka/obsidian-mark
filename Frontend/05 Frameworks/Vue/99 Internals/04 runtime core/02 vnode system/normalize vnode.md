@@ -1,10 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Normalize VNode
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Разработчики пишут компоненты и шаблоны по-разному: кто-то передает строки, кто-то массивы, кто-то примитивы (числа, boolean), кто-то вставляет другой компонент без оберток. Если бы рендерер в `patch` должен был обрабатывать все эти краевые случаи, код превратился бы в лапшу из `if/else`.
-
-Архитектурное решение — **Нормализация (Normalization)**. Перед тем как VNode попадает в пайплайн рендеринга (или когда дочерние элементы парсятся при создании родителя), вызывается функция `normalizeVNode`. Её задача — привести любые входные данные к стандартной и безопасной форме VNode.
+- **`normalizeVNode(child)` — четыре выхода:** `null`/`boolean` → `createVNode(Comment)`, массив → `createVNode(Fragment, null, child.slice())`, готовый VNode (`isVNode`) → `cloneIfMounted(child)`, примитив → `createVNode(Text, null, String(child))`.
+- **`cloneIfMounted` — защита от общего `el`:** возвращает исходный объект, если `child.el === null` и флаг не `PatchFlags.CACHED` (в более ранних сборках — `HOISTED`), либо если задан `child.memo`; иначе делает `cloneVNode` (поверхностную копию).
+- **Comment как anchor:** `v-if="false"` даёт `<!---->` вместо `null`; без узла-заглушки `patch` не знает точку вставки при следующем переключении.
+- **`Fragment` копирует массив через `slice()`** — нормализованный VNode не алиасит пользовательский массив.
+- **Fast-path без аллокаций:** функция вызывается на каждом рендере для динамических детей, поэтому везде, где безопасно, возвращается исходный объект, чтобы не грузить GC.
 
 ## Визуализация (Mermaid)
 
@@ -29,6 +48,7 @@ flowchart TD
 
 ## Ссылки на исходный код (Source Code References)
 - **Нормализация:** `packages/runtime-core/src/vnode.ts` (функции `normalizeVNode` и `cloneIfMounted`)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

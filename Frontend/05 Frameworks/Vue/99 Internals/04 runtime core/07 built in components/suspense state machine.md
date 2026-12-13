@@ -1,13 +1,30 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Suspense State Machine
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Компонент `<Suspense>` позволяет оркестрировать асинхронные зависимости в дереве компонентов. До Vue 3 разработчикам приходилось в каждом компоненте делать стейт `isLoading`, крутить спиннеры и обрабатывать ошибки отдельно. Suspense позволяет дочерним компонентам иметь `async setup()` (или использовать `defineAsyncComponent`). В это время `<Suspense>` перехватывает их Promise и отображает `fallback` (например, Skeleton loader) до тех пор, пока *все* вложенные асинхронные дети не зарезолвятся.
-
-Архитектурно Suspense представляет собой **Конечный Автомат (State Machine)**, управляющий переходами между тремя состояниями:
-1. **PENDING:** Ожидание загрузки (показывает `fallback` слот).
-2. **RESOLVED:** Загрузка завершена (показывает `default` слот).
-3. **FALLBACK:** (Техническое состояние) Ветка `default` скрыта, ветка `fallback` активна.
+- **Состояние выводится из полей boundary:** `pendingBranch` (что грузится), `activeBranch` (что показано), `isInFallback`, `pendingId` (номер текущей попытки) и `deps` (счётчик незакрытых зависимостей).
+- **`SuspenseImpl` — объект-реализация с `__isSuspense`, `process` и `hydrate`** (как `Teleport`), а не обычный компонент: рендерер вызывает его по `shapeFlag & ShapeFlags.SUSPENSE`.
+- **Default-ветка монтируется off-DOM** в `hiddenContainer`: только так реально выполняется `async setup()` и создаются промисы; в настоящий DOM сначала идёт `fallback`.
+- **Учёт зависимостей:** `registerDep` инкрементит `suspense.deps` и вешает на `asyncDep.then` декремент: `--suspense.deps === 0` запускает `resolve()`. `pendingId` — номер попытки: по нему промисы от уже сменённой ветки отбрасываются.
+- **`resolve()`** размонтирует `fallback` и `move`-ит `pendingBranch` в `container`, а буферизованные в `suspense.effects` эффекты ставит в post-flush (`queuePostFlushCb(effects)`).
+- **`timeout`** держит `fallback` скрытым N мс — при быстрой сети пользователь не увидит мигающий лоадер.
 
 ## Визуализация (Mermaid)
 
@@ -34,6 +51,7 @@ stateDiagram-v2
 
 ## Ссылки на исходный код (Source Code References)
 - **Реализация Suspense:** `packages/runtime-core/src/components/Suspense.ts`
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

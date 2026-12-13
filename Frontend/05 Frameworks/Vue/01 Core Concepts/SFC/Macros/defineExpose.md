@@ -1,6 +1,31 @@
-Z**Макрос компилятора** используемые только внутри `<script setup>`. Не нужно импортировать и он будет компилироваться при обработке `<script setup>`.
+---
+type: note
+tags:
+  - vue/core
+  - vue/core/macros
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# defineExpose
+
+**Макрос компилятора**, работающий только внутри `<script setup>`. Импортировать его не нужно: при сборке он превращается в опцию `expose` компонента.
 
 Используется для определения какие свойства или методы компонента должны быть доступны в родительском компоненте или в контексте Vue. Вот пример использования `defineExpose` с `<script setup>`:
+
+Схема: что попадает в родительский `ref` при наличии и при отсутствии `defineExpose`.
+
+```mermaid
+flowchart TD
+    A["script setup ребёнка"] --> B["defineExpose с объектом"]
+    B --> C["exposed proxy на инстансе"]
+    C --> D["template ref у родителя"]
+    D --> E["childRef.value.exposedProperty"]
+    A --> F["вызова defineExpose нет"]
+    F --> G["инстанс закрыт: доступны только встроенные свойства вроде $el"]
+```
 
 ## Примеры
 
@@ -55,3 +80,7 @@ defineExpose({
   <!-- Содержимое дочернего компонента -->
 </template>
 ```
+
+## Связанное
+
+[[Macros]] · [[Component Refs & defineExpose]] · [[Template Refs]] · [[useTemplateRef]]

@@ -1,46 +1,62 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Transition State Hooks
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Компонент `<Transition>` предназначен для анимации элементов при их добавлении, удалении или изменении в DOM. В отличие от остальных компонентов ядра, Transition уникален тем, что **манипулирует временем (Time)**.
-
-Когда рендерер решает удалить узел (`unmount`), он удаляет его из DOM мгновенно. Но если узел обернут в Transition (например, уходит с экрана с анимацией `fade-out`), Transition вмешивается в процесс. Он говорит рендереру: *"Подожди, не удаляй этот элемент. Я навешу на него CSS-классы, дождусь события `transitionend` (или вызову JS-хук), и только потом сам вызову физическое удаление (remove)"*. 
-
-Архитектура построена на паттерне **Хуков Жизненного Цикла VNode (VNode Hooks)** и **Инъекции Состояния (State Injection)**.
+- **`BaseTransition` — компонент-обёртка с `setup()`**, возвращающим render-функцию: своего DOM не рендерит, берёт единственного ребёнка из слота и навешивает на его VNode объект `transition` (`setTransitionHooks`).
+- **`vnode.transition = { beforeEnter, enter, leave, afterLeave, ... }`** — рендерер вызывает эти хуки из `mountElement`/`unmount` через `resolveTransitionHooks` и о CSS не знает ничего.
+- **`mode="out-in"`:** `state.isLeaving = true`, вместо ребёнка возвращается `emptyPlaceholder(child)`, а `afterLeave` уходящего сбрасывает флаг и вызывает `instance.update()` — только тогда монтируется новый ребёнок.
+- **`getTransitionRawChildren`** разворачивает `Fragment`/`Comment` и отбрасывает пустые узлы — у Transition должен остаться ровно один реальный ребёнок.
+- **`leave`/`afterLeave` ставятся в post-flush** (`queuePostRenderEffect`), чтобы анимация начиналась после DOM-обновления; `appear` включает те же хуки на первом монтировании.
 
 ## Визуализация (Mermaid)
 
 ```mermaid
 sequenceDiagram
-    participant Renderer as Renderer
-    participant VNode as Child VNode
-    participant Transition as Transition Component
-    participant DOM as Browser DOM
-
-    Note over Renderer, DOM: Mount Phase (ENTER)
-    Renderer->>Transition: render()
-    Transition->>VNode: Inject onVnodeBeforeMount & onVnodeMounted hooks
-    Renderer->>VNode: mountElement()
-    VNode->>Transition: call onVnodeBeforeMount
-    Transition->>DOM: Add class 'v-enter-from', 'v-enter-active'
-    Renderer->>DOM: appendChild (Element inserted)
-    VNode->>Transition: call onVnodeMounted
-    Transition->>DOM: Remove 'v-enter-from', Add 'v-enter-to' (Starts Animation!)
-    
-    Note over Renderer, DOM: Unmount Phase (LEAVE)
-    Renderer->>VNode: unmount()
-    VNode->>Transition: call onVnodeBeforeUnmount
-    Transition->>DOM: Add class 'v-leave-from', 'v-leave-active'
-    Transition->>Renderer: return / stop default removal
-    Note right of DOM: Animation is playing...
-    DOM-->>Transition: transitionend / animationend event fired!
-    Transition->>DOM: Remove 'v-leave-to', 'v-leave-active'
-    Transition->>Renderer: Call performRemove() (Физическое удаление)
+    participant Rn as Renderer
+    participant VN as VNode
+    participant Tr as Transition
+    participant DM as DOM
+    Note over Rn, DM: ENTER: монтирование
+    Rn->>Tr: render()
+    Tr->>VN: хуки beforeMount, mounted
+    Rn->>VN: mountElement()
+    VN->>Tr: onVnodeBeforeMount
+    Tr->>DM: классы v-enter-from, active
+    Rn->>DM: appendChild
+    VN->>Tr: onVnodeMounted
+    Tr->>DM: снять v-enter-from<br/>включить v-enter-to
+    Note over Rn, DM: LEAVE: размонтирование
+    Rn->>VN: unmount()
+    VN->>Tr: onVnodeBeforeUnmount
+    Tr->>DM: классы v-leave-from, active
+    Tr->>Rn: стоп стандартного удаления
+    Note over Tr, DM: идёт анимация
+    DM-->>Tr: transitionend
+    Tr->>DM: снять v-leave-to, v-leave-active
+    Tr->>Rn: performRemove()
 ```
 
 ## Ссылки на исходный код (Source Code References)
 - **Базовый класс:** `packages/runtime-core/src/components/BaseTransition.ts` (Core логика хуков)
 - **DOM Имплементация:** `packages/runtime-dom/src/components/Transition.ts` (CSS классы и события)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

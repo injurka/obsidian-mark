@@ -1,10 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/research
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Драфты PR (Pull Request Drafts)
 
-## 1. Концепция и Архитектура (Mental Model)
-Черновик PR: **Глубокая оптимизация директивы `v-memo` через Compiler Core.** 
-`v-memo` мемоизирует VNode дерево, пропуская `patch`, если массив зависимостей не изменился. Однако в текущей реализации проверка зависимостей происходит в Runtime (`withMemo`). 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
 
-**Идея для PR**: В некоторых случаях (например, когда зависимости — это статические привязки или константы на уровне блока), компилятор может заранее анализировать `v-memo` и вообще удалять вызов `withMemo`, либо генерировать более агрессивные `Block` структуры (hoisting).
+## 1. Концепция и Архитектура (Mental Model)
+- Черновик: поднять `v-memo` из runtime в compiler — при статичном `dir.exp` (`isStaticExp`) делать `context.hoist(node.codegenNode)` вместо `_withMemo`.
+- Иначе генерируется `createCallExpression(context.helper(WITH_MEMO), [dir.exp, createFunctionExpression(undefined, node.codegenNode), '_cache', String(context.cached++)])`.
+- Трансформеры — middleware: `transformMemo` идёт вниз по дереву и возвращает коллбек, исполняемый на выходе, поэтому обёртка ложится поверх уже сформированного `codegenNode`.
+- `v-for + v-memo`: `_cache` должен быть массивом (слот на итерацию), обязателен `_index`, ключи VNode должны строго совпадать.
+- Слоты внутри `v-memo` кэшировать нельзя — нужен bailout-флаг, т.к. у дочернего компонента собственный контекст.
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -27,6 +44,7 @@ flowchart TD
 - `packages/compiler-core/src/transforms/vMemo.ts`
 - `packages/compiler-core/src/ast.ts`
 - `packages/runtime-core/src/helpers/withMemo.ts`
+- Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Как мы модифицируем AST в процессе трансформации компилятора:

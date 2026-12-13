@@ -1,3 +1,16 @@
+---
+type: note
+tags:
+  - vue/handbook
+  - vue/handbook/snippets
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# TextArea CustomScroll
+
 ```ts
 <script setup lang="ts">
 const text = ref<string>('')
@@ -106,3 +119,24 @@ function onDrag(e: MouseEvent) {
 </style>
 
 ```
+
+Схема: две стороны синхронизации — скролл двигает thumb, а перетаскивание thumb двигает `scrollTop`.
+
+```mermaid
+flowchart TD
+  A["scroll у textarea"] --> B["handleScroll"]
+  B --> C["scrollTop, scrollHeight, clientHeight"]
+  C --> D["thumbHeight: видимая доля текста"]
+  C --> E["thumbPosition по scrollTop"]
+  D --> F["style.height у thumb"]
+  E --> G["translateY у thumb"]
+  H["mousedown на thumb"] --> I["startDrag: слушатели на document"]
+  I --> J["onDrag по mousemove"]
+  J --> K["scrollTop из позиции курсора"]
+```
+
+## Связанное
+
+- [[Template Refs]]
+- [[Form Input Bindings & v-model]]
+- [[Composables (Vue Custom)]]

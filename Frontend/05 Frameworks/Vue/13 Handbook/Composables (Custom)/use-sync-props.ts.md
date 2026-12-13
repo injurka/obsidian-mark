@@ -1,3 +1,16 @@
+---
+type: note
+tags:
+  - vue/handbook
+  - vue/handbook/composables
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# use-sync-props
+
 ## Реализация
 
 ```ts

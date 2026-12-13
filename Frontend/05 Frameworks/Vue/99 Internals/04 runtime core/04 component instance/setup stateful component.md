@@ -1,15 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Setup Stateful Component
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Центральной точкой Composition API является вызов функции `setup()` (или выполнение `<script setup>`). Именно здесь происходит объявление реактивного состояния, computed-свойств, хуков жизненного цикла и локальных методов.
-
-Функция `setupStatefulComponent` отвечает за оркестрацию этого процесса. Её задачи:
-1. Создать `setupContext` (включающий `attrs`, `slots`, `emit`, `expose`).
-2. Установить компонент как **Текущий Активный (currentInstance)**, чтобы Composition API работало.
-3. Вызвать функцию `setup(props, context)`.
-4. Обработать результат (Promise для Suspense, Render-функцию или Реактивный Объект).
-5. Развернуть (Unwrap) возвращенные `ref` для использования в шаблоне.
+- **`setupStatefulComponent` создаёт `instance.proxy = new Proxy(instance.ctx, PublicInstanceProxyHandlers)`** до вызова `setup()` — прокси обязан существовать, как только пользовательский код получит инстанс.
+- **`pauseTracking()` → `setCurrentInstance(instance)` (возвращает `reset`) → `callWithErrorHandling(setup, ...)` → `resetTracking()` → `reset()`.** Все чтения внутри `setup` не становятся зависимостями рендера; `currentInstance` живёт ровно на время вызова.
+- **`setupContext` создаётся лениво** (`setup.length > 1`) через `createSetupContext(instance)`: геттеры `attrs`/`slots`/`emit`/`expose`.
+- **Ветвление результата:** `isPromise` → `instance.asyncDep` (управление забирает Suspense); функция → `instance.render`; объект → `instance.setupState = proxyRefs(setupResult)`; иначе сразу `finishComponentSetup`.
+- **`callWithErrorHandling(..., ErrorCodes.SETUP_FUNCTION)`** — ошибка `setup` уходит в общий error pipeline, а props передаются как `shallowReadonly` только в dev-сборке.
 
 ## Визуализация (Mermaid)
 
@@ -32,6 +46,7 @@ flowchart TD
 
 ## Ссылки на исходный код (Source Code References)
 - **Точка выполнения setup:** `packages/runtime-core/src/component.ts` (функции `setupStatefulComponent`, `handleSetupResult`)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

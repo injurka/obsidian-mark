@@ -1,3 +1,31 @@
+---
+type: note
+tags:
+  - vue/handbook
+  - vue/handbook/interview
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# slots-vs-props
+
+Схема: выбор между слотом и prop по типу того, что передаём, с отдельной веткой проверки наличия слота.
+
+```mermaid
+flowchart TD
+  A{"Что передаём в компонент?"} -->|"разметку"| B{"нужны данные родителя?"}
+  B -->|"нет"| C["обычный слот slot"]
+  B -->|"да"| D["scoped slot с параметрами"]
+  A -->|"данные и состояние"| E{"ребёнок меняет значение?"}
+  E -->|"нет"| F["prop только на чтение"]
+  E -->|"да"| G["prop modelValue и событие update"]
+  G --> H["или defineModel в ребёнке"]
+  C --> I{"слот вообще передан?"}
+  I -->|"нет"| J["div не рендерится через v-if"]
+  I -->|"да"| K["рендерим слот внутри div"]
+```
 
 У меня есть див, а внутри него слот, и он вот у меня именованый. Я хочу чтобы у меня див не рисовался если в слоте ничего нет. Как это сделать?
 
@@ -255,3 +283,11 @@ const value = ref(false)
 >   < Child v-model="value" />
 > </ template>
 > ```
+
+## Связанное
+
+- [[Slots & Scoped Slots]]
+- [[Props & One-Way Data Flow]]
+- [[use-sync-props.ts]]
+- [[defineModel]]
+- [[Interview]]

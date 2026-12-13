@@ -1,10 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Error Handling Boundaries
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Надежность UI-фреймворка зависит от того, как он справляется с исключениями. В Vue 3 есть встроенный механизм обработки ошибок (Error Handling Boundary), аналогичный `componentDidCatch` из React. Он перехватывает ошибки, возникающие во время рендеринга, вызова хуков жизненного цикла, обработчиков событий и watchers.
-
-Архитектура строится на концепции **распространения ошибок (Error Propagation)**: ошибка "всплывает" от дочернего компонента к родительским, ища хук `onErrorCaptured`. Если ни один компонент не обработал ошибку, она доходит до глобального `app.config.errorHandler`. Это предотвращает "падение" всего приложения из-за бага в одном изолированном компоненте.
+- **`callWithErrorHandling(fn, instance, type, args)`** — try/catch вокруг любого пользовательского кода; `handleError(err, instance, type, throwInDev)` — единая воронка для всех ошибок.
+- **`errorCaptured`-хуки собираются по цепочке `instance.parent`** снизу вверх; возврат `false` останавливает всплытие.
+- **Дальше — `appContext.config.errorHandler`**, а если его нет, `logError`: в dev ошибка пробрасывается, в prod уходит в `console.error`.
+- **`ErrorCodes`** (`SETUP_FUNCTION`, `RENDER_FUNCTION`, `WATCH_CALLBACK`, `LIFECYCLE_HOOK`, `APP_ERROR_HANDLER`, …) попадают в третий аргумент и в текст dev-сообщения.
+- **`callWithAsyncErrorHandling`** навешивает `.catch` на возвращённый промис — rejected `async` хуки и обработчики событий не теряются.
 
 ## Визуализация (Mermaid)
 
@@ -30,6 +49,7 @@ flowchart TD
 
 ## Ссылки на исходный код (Source Code References)
 - **Утилиты обработки ошибок:** `packages/runtime-core/src/errorHandling.ts`
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

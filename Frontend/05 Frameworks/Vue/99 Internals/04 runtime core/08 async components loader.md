@@ -1,10 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Async Components Loader
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Асинхронные компоненты (`defineAsyncComponent`) — это механизм ленивой загрузки (Lazy Loading) компонентов. Они жизненно необходимы для разделения кода (Code Splitting) в бандлере (Webpack/Vite), чтобы не отправлять весь код приложения клиенту при первом рендере.
-
-Архитектурно `defineAsyncComponent` создает функцию-обертку (Higher-Order Component). Этот HOC управляет состояниями промиса (загрузка, успех, ошибка), рендерит fallback-контент (индикатор загрузки или компонент ошибки) на время ожидания сети, а после успешного разрешения промиса — монтирует реальный "внутренний" компонент.
+- **`defineAsyncComponent(loaderOrOptions)` возвращает `defineComponent`-обёртку** с `name: 'AsyncComponentWrapper'` и статическим `__asyncLoader` — по нему Suspense находит загрузчик.
+- **Состояние — `ref`'ы внутри `setup()`:** `loaded`, `error`, `delayed` (ещё не истёк `delay`) плюс `pendingRequest` в замыкании; `setup` возвращает render-функцию, а не объект состояния.
+- **`load()` идемпотентен:** при наличии `pendingRequest` возвращается он же; `loader().then().catch()` резолвит модуль, берёт `comp.default` при interop с ESM и вызывает `onLoad`/`onError`; `retry` перезапускает `load()`.
+- **`delay` (200 мс по умолчанию)** — `delayed` стартует как `true` и сбрасывается по `setTimeout`; пока он `true`, render возвращает `null`, после — `loadingComponent`. `timeout` отклоняет `load()` через N мс отдельным таймером.
+- **Внутри `<Suspense>`** `setup` возвращает промис, и показом fallback управляет Suspense, а не локальные `delayed`/`loadingComponent`.
 
 ## Визуализация (Mermaid)
 
@@ -25,6 +44,7 @@ stateDiagram-v2
 
 ## Ссылки на исходный код (Source Code References)
 - **Определение API:** `packages/runtime-core/src/apiAsyncComponent.ts`
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

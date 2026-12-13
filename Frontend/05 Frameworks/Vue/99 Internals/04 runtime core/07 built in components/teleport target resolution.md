@@ -1,10 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Teleport Target Resolution
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Компонент `<Teleport>` решает классическую проблему UI: логически компонент (например, Модальное Окно или Tooltip) принадлежит определенному месту в дереве Vue, где он наследует контекст (Provide/Inject) и реактивное состояние. Но физически (в DOM) он должен быть отрендерен совершенно в другом месте (например, прямо в `<body>`), чтобы избежать проблем с `z-index`, `overflow: hidden` или `position: absolute` у родителей.
-
-Архитектурно `<Teleport>` (как и `<KeepAlive>`) перехватывает фазу монтирования (mount). Вместо того чтобы вставлять дочерние элементы в текущий `container`, Teleport динамически резолвит (ищет) целевой `target` в DOM по селектору и делегирует монтирование детей в этот новый контейнер. При этом логическая связь (parent instance) остается нетронутой.
+- **`TeleportImpl` — объект с методами `process`, `remove`, `move`, `hydrate`**, диспетчеризация в `patch` по `shapeFlag & ShapeFlags.TELEPORT`.
+- **`resolveTarget(props, querySelector)`** вычисляет `target` при mount и при смене `to`: строка → `querySelector`, элемент → как есть; `null` → dev-warning и монтирование в текущий `container`.
+- **Два anchor'а:** `targetAnchor` (в целевом контейнере) и `mainAnchor` (на месте объявления, `vnode.anchor`). `patch` при неизменном `target` патчит детей прямо в `target`; при смене `to` `moveTeleport` переносит детей вместе с `targetAnchor` в новый контейнер.
+- **`disabled`** переключает на инлайн-режим: `currentAnchor = mainAnchor`, и дети монтируются/переносятся к месту объявления, а не в `target`.
+- **SSR:** серверный рендерер складывает содержимое в `ssrContext.teleports[target]`, а на клиенте `hydrate` ищет маркеры `<!--teleport start-->` / `<!--teleport end-->`.
 
 ## Визуализация (Mermaid)
 
@@ -33,6 +52,7 @@ flowchart LR
 
 ## Ссылки на исходный код (Source Code References)
 - **Реализация Teleport:** `packages/runtime-core/src/components/Teleport.ts`
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

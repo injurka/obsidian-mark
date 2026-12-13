@@ -1,0 +1,16 @@
+{
+  "config": {
+    "default": false,
+    "MD001": true,
+    "MD003": { "style": "atx" },
+    "MD012": { "maximum": 2 },
+    "MD025": { "level": 1, "front_matter_title": "" },
+    "MD040": true,
+    "MD047": true
+  },
+  "globs": ["Frontend/05 Frameworks/Vue/**/*.md"],
+  "ignores": [
+    "Frontend/05 Frameworks/Vue/.output/**",
+    "Frontend/05 Frameworks/Vue/node_modules/**"
+  ]
+}

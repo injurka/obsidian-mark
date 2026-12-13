@@ -1,288 +1,242 @@
-=== Project File Structure ===
-├── 01 Core Concepts
-│   ├── Core Concepts.md
-│   ├── Vue Application & createApp.md
-│   ├── Template Syntax & Data Binding.md
-│   ├── Rendering Mechanism.md
-│   ├── Virtual DOM, Compiler & Scheduler.md
-│   ├── Reactivity vs Virtual DOM Lifecycle.md
-│   │
-│   ├── Essentials
-│   │   ├── Essentials.md
-│   │   ├── Conditional Rendering.md
-│   │   ├── List Rendering & key.md
-│   │   ├── Event Handling.md
-│   │   ├── Form Input Bindings & v-model.md
-│   │   ├── Class & Style Bindings.md
-│   │   │
-│   │   ├── API Styles
-│   │   │   ├── API Styles.md
-│   │   │   ├── Composition API (Modern).md
-│   │   │   ├── Options API (Classic).md
-│   │   │   └── setup() function.md
-│   │   │
-│   │   └── Directives
-│   │       ├── Directives.md
-│   │       ├── Built-in Directives.md
-│   │       ├── Custom Directives.md
-│   │       ├── Directive Priority.md
-│   │       └── Arguments & Modifiers.md
-│   │
-│   ├── Components
-│   │   ├── Components.md
-│   │   ├── Props & One-Way Data Flow.md
-│   │   ├── Component Events & Emits.md
-│   │   ├── Component v-model.md
-│   │   ├── Slots & Scoped Slots.md
-│   │   ├── Provide & Inject.md
-│   │   ├── Fallthrough Attributes & $attrs.md
-│   │   ├── Dynamic Components.md
-│   │   ├── KeepAlive.md
-│   │   ├── Teleport.md
-│   │   ├── defineComponent.md
-│   │   └── defineAsyncComponent.md
-│   │
-│   ├── SFC (Single-File Components)
-│   │   ├── SFC.md
-│   │   ├── script setup.md
-│   │   ├── Top-level await.md
-│   │   ├── SFC Style Blocks.md
-│   │   └── Macros
-│   │       ├── Macros.md
-│   │       ├── defineProps (Destructure & Defaults).md
-│   │       ├── defineEmits.md
-│   │       ├── defineExpose.md
-│   │       ├── defineModel.md
-│   │       ├── defineOptions.md
-│   │       └── defineSlots.md
-│   │
-│   ├── Lifecycle Hooks
-│   │   ├── Lifecycle Hooks.md
-│   │   ├── Composition API Hooks.md
-│   │   ├── Options API Hooks.md
-│   │   └── Server-Side Lifecycle (SSR).md
-│   │
-│   ├── Render Function & JSX
-│   │   ├── Render Function.md
-│   │   ├── h() function.md
-│   │   ├── Vue JSX (Babel).md
-│   │   └── VNodes & Template Compilation.md
-│   │
-│   └── Legacy & Migration (Archive)
-│       ├── Mixins & Filters.md
-│       └── Vue 2 to Vue 3 Migration.md
-│
-├── 02 Composition API, Reactivity & Composables
-│   ├── Composition API & Reactivity.md
-│   ├── Reactivity in Depth.md
-│   ├── nextTick().md
-│   │
-│   ├── Reactivity System
-│   │   ├── Reactivity System.md
-│   │   ├── ref & shallowRef.md
-│   │   ├── reactive & shallowReactive.md
-│   │   ├── computed.md
-│   │   ├── readonly & shallowReadonly.md
-│   │   ├── customRef & triggerRef.md
-│   │   ├── toRef, toRefs, toValue & unref.md
-│   │   ├── markRaw.md
-│   │   ├── isRef & isReactive.md
-│   │   └── Effect Scope & onScopeDispose.md
-│   │
-│   ├── Watchers
-│   │   ├── watch.md
-│   │   ├── watchEffect.md
-│   │   ├── watchPostEffect & watchSyncEffect.md
-│   │   ├── Deep & Immediate Watchers.md
-│   │   ├── Cleanup & onWatcherCleanup.md
-│   │   └── Debugging Reactivity.md
-│   │
-│   ├── Refs
-│   │   ├── Template Refs.md
-│   │   ├── useTemplateRef.md
-│   │   └── Component Refs & defineExpose.md
-│   │
-│   └── Composables
-│       ├── Composables.md
-│       ├── Rules for Composables.md
-│       ├── Stateful vs Stateless Composables.md
-│       ├── Async Composables.md
-│       └── Composable Design Patterns.md
-│
-├── 03 Async UI, Suspense, SSR & SSG
-│   ├── Async UI & Hydration.md
-│   ├── Suspense (Stable).md
-│   ├── Client-Side Rendering (CSR).md
-│   ├── Server-Side Rendering (SSR).md
-│   ├── Streaming SSR.md
-│   ├── Hydration Strategies & Lazy Hydration (Vue 3.5+).md
-│   ├── Hydration Mismatches (Debugging).md
-│   ├── Islands Architecture.md
-│   └── Server Components (Vue RSC Experimental).md
-│
-├── 04 State Management
-│   ├── State Management Patterns.md
-│   ├── Local State vs Provide/Inject vs Global.md
-│   ├── Shared State with Composables.md
-│   │
-│   ├── Pinia
-│   │   ├── Pinia.md
-│   │   ├── Option Stores vs Setup Stores.md
-│   │   ├── State, Getters & Actions.md
-│   │   ├── Store Plugins.md
-│   │   ├── pinia-plugin-persistedstate.md
-│   │   ├── SSR with Pinia.md
-│   │   └── Testing Pinia Stores.md
-│   │
-│   └── External State Libraries
-│       ├── XState & State Machines.md
-│       ├── Nanostores.md
-│       └── Vuex (Legacy Archive).md
-│
-├── 05 Routing
-│   ├── Vue Router 4.md
-│   ├── Router Setup & createRouter.md
-│   ├── Route Records, Params & Query.md
-│   ├── Nested & Dynamic Routes.md
-│   ├── Programmatic Navigation.md
-│   ├── Navigation Guards.md
-│   ├── Route Meta Fields & Scroll Behavior.md
-│   ├── Lazy Loading Routes.md
-│   ├── Typed Routes (unplugin-vue-router).md
-│   ├── Data Loaders (Vue Router 4.4+).md
-│   └── Nuxt File-Based Routing.md
-│
-├── 06 Styling & UI
-│   ├── CSS Features (Scoped, Modules, :deep, :slotted).md
-│   ├── v-bind in CSS (Dynamic Styles).md
-│   ├── Tailwind CSS & UnoCSS.md
-│   ├── CSS-in-JS in Vue.md
-│   ├── Transitions & TransitionGroup.md
-│   ├── Animation Libraries (VueUse Motion, GSAP).md
-│   │
-│   └── Component Libraries
-│       ├── Component Libraries.md
-│       ├── shadcn-vue.md
-│       ├── Nuxt UI (Tailwind-based).md
-│       ├── Reka UI (formerly Radix Vue).md
-│       ├── PrimeVue.md
-│       ├── Vuetify.md
-│       └── Element Plus & Naive UI.md
-│
-├── 07 Performance Optimization
-│   ├── Performance Optimization.md
-│   ├── Compiler Optimizations & Static Hoisting.md
-│   ├── v-once & v-memo.md
-│   ├── Vapor Mode (No Virtual DOM).md
-│   ├── Props Stability & Component Updates.md
-│   ├── Optimizing Large Reactive Objects.md
-│   ├── Virtual Scrolling & Large Lists.md
-│   ├── Code Splitting & Chunking.md
-│   └── Vue DevTools Profiler & Web Vitals.md
-│
-├── 08 Testing
-│   ├── Testing Strategy.md
-│   ├── Vitest.md
-│   ├── Vue Test Utils (VTU).md
-│   ├── Vue Testing Library.md
-│   ├── Component Testing.md
-│   ├── Testing Composables.md
-│   ├── Mocking API (MSW).md
-│   ├── E2E Testing (Playwright, Cypress).md
-│   └── Visual & A11y Testing (Storybook).md
-│
-├── 09 Architecture & Patterns
-│   ├── Application Architecture.md
-│   ├── Error Handling (onErrorCaptured & app.config).md
-│   ├── Smart vs Presentational Components.md
-│   ├── Renderless Components.md
-│   ├── Compound Components.md
-│   ├── Dependency Injection (Provide/Inject Pattern).md
-│   ├── Plugin Architecture.md
-│   ├── Feature-Sliced Design (FSD) in Vue.md
-│   └── Micro-frontends with Vue.md
-│
-├── 10 Ecosystem, Tooling & Meta-frameworks
-│   ├── Vite & Rolldown.md
-│   ├── Vite Plugins (unplugin-auto-import, unplugin-vue-components).md
-│   ├── Nuxt 3+.md
-│   ├── Nuxt Server (Nitro) & Modules.md
-│   ├── VueUse (The Standard Library).md
-│   ├── Vue DevTools (Standalone & Vite Plugin).md
-│   │
-│   ├── TypeScript & IDE
-│   │   ├── TypeScript with Vue.md
-│   │   ├── Vue Language Tools (Volar).md
-│   │   ├── vue-tsc (Type Checking).md
-│   │   └── Generic Components.md
-│   │
-│   ├── Code Quality
-│   │   ├── ESLint (eslint-plugin-vue) & Prettier.md
-│   │   ├── Git Hooks (Husky, lint-staged).md
-│   │   └── Monorepo (pnpm workspace, Turborepo).md
-│   │
-│   ├── Documentation
-│   │   ├── VitePress.md
-│   │   ├── Storybook for Vue.md
-│   │   └── Histoire.md
-│   │
-│   └── Cross-Platform
-│       ├── Capacitor & Ionic Vue (Mobile).md
-│       └── Tauri & Electron (Desktop).md
-│
-├── 11 Data Fetching & Caching
-│   ├── Data Fetching Fundamentals.md
-│   ├── Fetch API, Axios & Ofetch.md
-│   ├── TanStack Query (Vue Query).md
-│   ├── Pinia Colada (Official Async State).md
-│   ├── GraphQL (Apollo Client & urql).md
-│   ├── Pagination & Infinite Queries.md
-│   ├── Cache Invalidation & Optimistic Updates.md
-│   └── Nuxt Fetching (useFetch, useAsyncData).md
-│
-├── 12 Advanced Topics
-│   ├── Advanced Topics.md
-│   ├── WebSockets, Socket.IO & SSE.md
-│   ├── Web Workers & Comlink.md
-│   ├── Service Workers & PWA (Vite PWA).md
-│   ├── Accessibility (a11y) & vue-a11y.md
-│   ├── Internationalization (vue-i18n).md
-│   ├── Authentication & Authorization.md
-│   ├── Forms & Validation (VeeValidate, FormKit, Zod).md
-│   ├── Security: XSS, CSRF & CSP.md
-│   ├── Web Components & defineCustomElement.md
-│   └── Custom Renderers & createRenderer.md
-│
-├── 13 Handbook
-│   ├── Handbook.md
-│   ├── Prompt.md
-│   ├── Debugging Recipes.md
-│   │
-│   ├── Components (Snippets)
-│   │   ├── Carousel.md
-│   │   ├── Picture similarity.md
-│   │   └── TextArea CustomScroll.md
-│   │
-│   ├── Composables (Custom)
-│   │   ├── Composables.md
-│   │   ├── use-parallax.ts.md
-│   │   ├── use-render.ts.md
-│   │   └── use-sync-props.ts.md
-│   │
-│   ├── Interview Questions
-│   │   ├── Interview.md
-│   │   ├── reactivity-mechanisms.md
-│   │   ├── custom-directive.md
-│   │   ├── custom-v-model.md
-│   │   ├── slots-vs-props.md
-│   │   └── lifecycle-order.md
-│   │
-│   └── Utils
-│       ├── Utils.md
-│       └── lazy-load-component-if-visible.md
-│
-├── Vue.md
-├── История версий.md
-├── Полезные ссылки.md
-└── Глоссарий.md
-============================
+---
+type: meta
+tags:
+  - vue/meta
+level: meta
+status: meta
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# Vue 3: база знаний (декабрь 2026)
+
+Vue сегодня — это не только рантайм на 30 КБ, а полноценная экосистема: компилятор с оптимизациями, Vapor Mode без виртуального DOM, файловый роутинг в ядре Vue Router, серверный рендеринг через Nuxt и сборка на Rust через Vite + Rolldown. Эта база собрана так, чтобы от основ дойти до исходников фреймворка, не потеряв актуальность: у каждой заметки указано, к какой версии она относится.
+
+Схема: карта всей экосистемы — кто за что отвечает и что с чем связано.
+
+```mermaid
+flowchart LR
+  V["Vue 3.5"]
+  V --> R["Vue Router 5"]
+  V --> P["Pinia 4"]
+  V --> U["VueUse 15"]
+  V --> N["Nuxt 4.7"]
+  V --> VB["Vite 8 + Rolldown"]
+  R --> DL["Data Loaders"]
+  P --> C["Pinia Colada 2"]
+  N --> NI["Nitro / h3"]
+  VB --> VT["Vitest 5"]
+  VB --> LT["Vue Language Tools"]
+```
+
+Схема: разделы базы и их связь — с чего начинать и куда углубляться.
+
+```mermaid
+flowchart TD
+  R["<b>Ядро</b><br/>реактивность · рендеринг · SFC · компоненты"]
+  E["<b>Экосистема</b><br/>Router · Pinia · Nuxt · VueUse"]
+  T["<b>Инструменты</b><br/>Vite · Vitest · TypeScript · DevTools"]
+  P["<b>Продакшен</b><br/>SSR · тесты · производительность · безопасность"]
+  R --> E --> T --> P
+```
+
+> [!info] Снимок версий на 13.12.2026
+> | Компонент | Версия | Статус |
+> |---|---|---|
+> | **Vue** | 3.5.47 | stable (3.6.0-rc.19 — RC) |
+> | **Vue Router** | 5.7.1 | stable (file-based routing в ядре) |
+> | **Pinia** | 4.1.0 | stable (ESM-only) |
+> | **Nuxt** | 4.7.1 | stable (Nuxt 5 — в разработке) |
+> | **Vite** | 8.4.2 | stable (Rolldown как единый бандлер) |
+> | **Vitest** | 5.1.2 | stable |
+> | **TypeScript** | 7.0.2 | stable (нативный Go-порт) |
+> | **VueUse** | 15.1.0 | stable |
+> | **vue-tsc / Language Tools** | 3.4.1 | stable (v4 — alpha) |
+> | **ESLint / eslint-plugin-vue** | 10.17.0 / 10.13.0 | stable |
+
+---
+
+## Что реально изменилось в 2025–2026
+
+### Vue 3.6: Vapor Mode и новое ядро реактивности
+
+Два главных изменения, которые определят Vue на ближайшие годы:
+
+1. **Vapor Mode** — режим компиляции, который превращает SFC в прямой императивный код работы с DOM, без VNode и diff-алгоритма. Включается атрибутом `<script setup vapor>`. К beta (декабрь 2025) режим достиг паритета со стабильными возможностями VDOM-режима; на декабрь 2026 доступен в `3.6.0-rc`. Suspense в чистом Vapor-режиме не поддерживается, но Vapor-компоненты можно рендерить внутри VDOM `<Suspense>`.
+2. **Реактивность на alien-signals** — `@vue/reactivity` переписана на алгоритм из alien-signals: меньше памяти, меньше лишних пересчётов, лучше работа с глубоко вложенными структурами. Это внутреннее изменение, ломать код оно не должно.
+
+Статус 3.6: **не stable**. Официальная рекомендация — использовать Vapor точечно (тяжёлая подстраница в существующем приложении) или в небольших новых приложениях; массовую миграцию компонентов пока не советуют.
+
+См. [[Vapor Mode (No Virtual DOM)]] и [[История версий (Vue)]].
+
+### Экосистема: четыре крупных сдвига
+
+| Что | Когда | Суть |
+|---|---|---|
+| **Vue Router 5** | 5.0.0 — 29.01.2026 | В ядро влит `unplugin-vue-router`: файловый роутинг, `definePage()`, типизированные маршруты. Для проектов на v4 без unplugin — без breaking changes. `next()` в гардах объявлен deprecated. |
+| **Pinia 4** | 4.0.0 — 14.07.2026 | Только технические breaking changes: пакет стал **ESM-only**, `@vue/devtools-api` ставится отдельно. API сторов не менялся. |
+| **Vite 8** | 8.0.0 — 12.03.2026 | Единый Rust-бандлер **Rolldown** + компилятор **Oxc** вместо esbuild+Rollup. Сборка в 10–30 раз быстрее, плагины Rollup совместимы. |
+| **Nuxt 4.5–4.7** | 2026 | Vite 8, Rspack 2, экспериментальный SSR streaming, `nuxt/server`, sessions, Vapor-поддержка, опциональный Nitro v3. Nuxt 5 тестируется через `future.compatibilityVersion: 5`. |
+
+Плюс: Vitest 5 (требует Vite ≥ 6.4 и Node ≥ 22.12), TypeScript 7 (Go-порт, ~10x), ESLint 10 (только flat config), VueUse 15 (удалён `templateRef`), Vue DevTools 9 (RC, интегрирован в Vite Devtools).
+
+---
+
+## Метаданные и карты
+
+| Что | Зачем |
+|---|---|
+| [[00 MOC]] | Карта всей базы: разделы, статусы, что требует внимания. |
+| [[SCHEMA]] | Обязательные поля frontmatter и правила заполнения. |
+| [[TAXONOMY]] | Дерево тегов: первый тег — раздел, второй — подраздел. |
+| [[Canonical Map]] | Концепция → каноническая заметка → разбор исходников. |
+| [[MOC Decisions]] | Решения по стеку и версиям: что выбрано и почему. |
+| [[Practice]] | Практика по разделам: задания и разборы. |
+
+**Зачем frontmatter.** Шесть полей — `type`, `tags`, `level`, `status`, `verified`, `vue_version` — превращают папку заметок в базу, по которой можно спрашивать: «всё экспериментальное», «что не проверялось полгода», «что читать на senior». Без них Dataview видит только имена файлов, а карты разделов приходится поддерживать руками.
+
+**Как пользоваться.** Открыл заметку — сначала смотри `level` и `status`: они говорят, для кого она и можно ли это в прод. Пишешь новую — заполни все шесть полей и возьми теги из [[TAXONOMY]] (правила — в [[SCHEMA]]). Сверил факты с документацией — обнови `verified`: по этой дате [[00 MOC]] показывает просроченное.
+
+---
+
+## 🧭 Навигация по базе
+
+### 🧩 01 Core Concepts — ядро
+Как Vue устроен и как на нём писать.
+* [[Essentials (Vue)]] — директивы, обработка событий, формы, классы и стили.
+* [[Template Syntax & Data Binding]] — интерполяция, `v-bind`, `v-html` и XSS, ограничения шаблонов.
+* [[Vue Application & createApp]] — инстанс приложения, `app.config`, плагины, порядок инициализации.
+* [[Rendering Mechanism]] — что происходит при рендере: VNode, patch, block tree.
+* [[Virtual DOM, Compiler & Scheduler]] — компилятор, patch flags, очередь задач и `nextTick`.
+* [[Reactivity vs Virtual DOM Lifecycle]] — большой разбор связи реактивности и рендера (обновление 3.5/3.6 внутри).
+* [[Components (Vue)]] — props, события, слоты, `v-model`, `KeepAlive`, `Teleport`.
+* [[SFC]] — `<script setup>`, макросы, стили, top-level await.
+* [[Lifecycle Hooks]] — хуки Composition/Options API и SSR-специфика.
+* [[Render Function]] — `h()`, JSX, VNodes.
+* [[Mixins & Filters]] и [[Vue 2 to Vue 3 Migration]] — архив и миграция.
+
+### ⚛️ 02 Composition API, Reactivity & Composables
+* [[Composition API & Reactivity]] — хаб раздела.
+* [[Reactivity in Depth]] — как работает прокси-реактивность и зачем `effect`.
+* [[Reactivity System]] — `ref`, `reactive`, `computed`, `readonly`, `toRef`, `effectScope`.
+* [[watch]] / [[watchEffect]] / [[Deep & Immediate Watchers]] / [[Cleanup & onWatcherCleanup]] — слежение и побочные эффекты.
+* [[Template Refs]] / [[useTemplateRef]] / [[Component Refs & defineExpose]] — доступ к DOM и компонентам.
+* [[Composables (Vue Core)]] — правила, stateful/stateless, async и паттерны проектирования.
+
+### 🌊 03 Async UI, Suspense, SSR & SSG
+* [[Async UI & Hydration]] — карта раздела.
+* [[Suspense (Experimental)]] — **экспериментально** даже в 3.5.
+* [[Server-Side Rendering (SSR)]] и [[Streaming SSR (Vue)]] — рендер на сервере.
+* [[Hydration Strategies & Lazy Hydration (Vue 3.5+)]] и [[Hydration Mismatches (Debugging)]] — гидрация без боли.
+* [[Islands Architecture (Vue)]] и [[Server Components (Vue RSC Experimental)]] — острова и серверные компоненты.
+
+### 🗃 04 State Management
+* [[State Management Patterns]] — дерево решений: `ref` → provide/inject → Pinia → внешний стор.
+* [[Local State vs Provide, Inject vs Global]] и [[Shared State with Composables]].
+* [[Pinia]] — сторы, plugins, SSR, тестирование.
+* [[Vuex (Legacy Archive)]], [[XState & State Machines]], [[Nanostores]].
+
+### 🛣 05 Routing
+* [[Vue Router 5]] — фактически про **v5**: файловый роутинг, типы, data loaders.
+* [[Router Setup & createRouter]], [[Route Records, Params & Query]], [[Nested & Dynamic Routes]].
+* [[Navigation Guards]], [[Programmatic Navigation]], [[Route Meta Fields & Scroll Behavior]].
+* [[Typed Routes (unplugin-vue-router)]], [[Data Loaders (Vue Router 4.4+)]], [[Nuxt File-Based Routing]].
+
+### 🎨 06 Styling & UI
+* [[CSS Features (Scoped, Modules, :deep, :slotted)]] и [[v-bind in CSS (Dynamic Styles)]].
+* [[Tailwind CSS & UnoCSS]], [[Transitions & TransitionGroup]], [[Animation Libraries (VueUse Motion, GSAP)]].
+* [[Component Libraries]] — карта: [[shadcn-vue]], [[Reka UI (formerly Radix Vue)]], [[Nuxt UI (Tailwind-based)]], [[Vuetify]], [[PrimeVue]], [[Element Plus & Naive UI]].
+
+### 🚀 07 Performance Optimization
+* [[Performance Optimization]] — чек-лист и модель стоимости.
+* [[Compiler Optimizations & Static Hoisting]], [[v-once & v-memo]], [[Props Stability & Component Updates]].
+* [[Virtual Scrolling & Large Lists]], [[Code Splitting & Chunking]], [[Optimizing Large Reactive Objects]].
+* [[Vapor Mode (No Virtual DOM)]] — куда движется рендеринг.
+
+### 🧪 08 Testing
+* [[Testing Strategy]] — что и на каком уровне тестировать.
+* [[Vitest]], [[Vue Test Utils (VTU)]], [[Vue Testing Library]].
+* [[Testing Composables]], [[Component Testing]], [[Mocking API (MSW)]].
+* [[E2E Testing (Playwright, Cypress)]], [[Visual & A11y Testing (Storybook)]].
+
+### 🏗 09 Architecture & Patterns
+* [[Application Architecture]] — слои, границы модулей, структура проекта.
+* [[Smart vs Presentational Components]], [[Renderless Components]], [[Compound Components (Vue)]].
+* [[Dependency Injection (Provide, Inject Pattern)]], [[Plugin Architecture (Vue)]], [[Error Handling (onErrorCaptured & app.config)]].
+* [[Feature-Sliced Design (FSD) in Vue]], [[Micro-frontends with Vue]].
+
+### 🧰 10 Ecosystem, Tooling & Meta-frameworks
+* [[Vite & Rolldown]], [[Vite Plugins (unplugin-auto-import, unplugin-vue-components)]].
+* [[Nuxt 4 & 5]] (по сути Nuxt 4/5), [[Nuxt Server (Nitro) & Modules]].
+* [[VueUse (The Standard Library)]], [[Vue DevTools (Standalone & Vite Plugin)]].
+* TypeScript: [[TypeScript with Vue]], [[Vue Language Tools (Volar)]], [[vue-tsc (Type Checking)]], [[Generic Components]].
+* Качество: [[ESLint (eslint-plugin-vue) & Prettier]], [[Git Hooks (Husky, lint-staged)]], [[Monorepo (pnpm workspace, Turborepo)]].
+* Документация: [[VitePress]], [[Storybook for Vue]], [[Histoire]].
+* Кроссплатформа: [[Capacitor & Ionic Vue (Mobile)]], [[Tauri & Electron (Desktop)]].
+
+### 🔄 11 Data Fetching & Caching
+* [[Data Fetching Fundamentals]], [[Fetch API, Axios & Ofetch]].
+* [[TanStack Query (Vue Query)]], [[Pinia Colada (Official Async State)]], [[GraphQL (Apollo Client & urql)]].
+* [[Pagination & Infinite Queries]], [[Cache Invalidation & Optimistic Updates]], [[Nuxt Fetching (useFetch, useAsyncData)]].
+
+### 🧠 12 Advanced Topics
+* [[Advanced Topics]] — обзор продвинутых тем.
+* [[WebSockets, Socket.IO & SSE]], [[Web Workers & Comlink]], [[Service Workers & PWA (Vite PWA)]].
+* [[Accessibility (a11y) & vue-a11y]], [[Internationalization (vue-i18n)]], [[Forms & Validation (VeeValidate, FormKit, Zod)]].
+* [[Authentication & Authorization]], [[Security: XSS, CSRF & CSP]].
+* [[Web Components & defineCustomElement]], [[Custom Renderers & createRenderer]].
+
+### 📚 13 Handbook
+* [[Handbook (Vue)]] — рецепты, вопросы с собеседований, заготовки.
+* [[Interview]] — вопросы и разборы: [[reactivity-mechanisms]], [[custom-directive]], [[custom-v-model]], [[slots-vs-props]], [[lifecycle-order]].
+* [[Debugging Recipes]], [[Composables (Vue Custom)]], [[Utils (Vue)]].
+
+### 🔬 99 Internals
+* [[Vue Internals]] — устройство исходников: реактивность, рендерер, компилятор, Vapor.
+* [[Vue Internals Prompt]] — как вести исследование.
+
+---
+
+## Статусы: что можно в прод
+
+| Возможность | Статус на 13.12.2026 | Комментарий |
+|---|---|---|
+| `<script setup>`, Composition API, `defineModel`, `defineOptions`, `defineSlots` | стабильно | `defineModel` — с 3.4, `defineOptions`/`defineSlots` — с 3.3 |
+| `useTemplateRef`, `useId`, `data-allow-mismatch`, lazy hydration | стабильно (3.5+) | предпочтительный способ шаблонных рефов |
+| Reactive props destructure | стабильно (3.5+) | дефолты через JS-синтаксис, без `withDefaults` |
+| `<Suspense>` | **экспериментально** | API может меняться; в Vapor-режиме отсутствует |
+| Vapor Mode | **3.6 RC** | точечно и в новых приложениях, не для миграции |
+| Vue Router 5 file-based routing | стабильно | `next()` в гардах deprecated |
+| Vue Router data loaders | стабильно | `defineBasicLoader`, `defineColadaLoader` |
+| Nuxt Nitro v3 | опционально в 4.7, по умолчанию в Nuxt 5 | Nuxt 5 — в разработке |
+| Vue RSC / Server Components | экспериментально | не часть стабильного Vue |
+| Reactivity Transform (`$ref`) | удалён | не использовать |
+
+---
+
+## Маршруты обучения
+
+**С нуля до уверенного мидла.** [[Essentials (Vue)]] → [[Components (Vue)]] → [[SFC]] → [[Reactivity System]] → [[watch]] → [[Pinia]] → [[Vue Router 5]] → [[Testing Strategy]] → собрать CRUD-проект на Vite.
+
+**Мидл → сеньор.** [[Rendering Mechanism]] → [[Reactivity in Depth]] → [[Compiler Optimizations & Static Hoisting]] → [[Performance Optimization]] → [[Data Fetching Fundamentals]] → [[TanStack Query (Vue Query)]] → [[Application Architecture]] → [[Server-Side Rendering (SSR)]] и [[Hydration Strategies & Lazy Hydration (Vue 3.5+)]].
+
+**Собеседования.** [[Interview]] → [[reactivity-mechanisms]] → [[lifecycle-order]] → [[slots-vs-props]] → [[custom-directive]] → [[custom-v-model]] → [[Performance Optimization]] → [[Security: XSS, CSRF & CSP]].
+
+**Вглубь фреймворка.** [[Vue Internals]] → [[Vue Internals Prompt]] → разделы `99 Internals`: реактивность → рендерер → компилятор → Vapor → SSR.
+
+---
+
+## Как устроена база
+
+- Нумерация папок (`01`…`13`) задаёт порядок чтения; внутри — тематические подпапки.
+- `99 Internals` — исследование исходников, не учебник по API.
+- Заметки пишутся под конкретную версию; в начале спорных тем стоит врезка «Актуально на…».
+- Экспериментальное всегда помечено явно: Suspense, Vapor, RSC, typed query params.
+- Почти каждая тема сопровождена 1–2 **Mermaid-схемами** (397 диаграмм в 376 заметках): поток данных, состояния, последовательности вызовов. Все схемы прогнаны через Mermaid-парсер и отрендерены — битых нет.
+
+## Связанное
+
+- [[История версий (Vue)]] — таймлайн релизов и что в них появилось.
+- [[Глоссарий (Vue)]] — термины на русском и английском.
+- [[Полезные ссылки (Vue)]] — официальные доки, инструменты, сообщество.
+- [[Frameworks]] — как Vue соотносится с React, Nuxt, Lit и Vike.

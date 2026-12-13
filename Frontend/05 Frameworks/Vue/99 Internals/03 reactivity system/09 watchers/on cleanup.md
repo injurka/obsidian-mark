@@ -1,10 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/reactivity
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Reactivity in Depth]]"
+---
+
 # Watch Cleanup (Очистка сайд-эффектов)
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Reactivity in Depth]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
-Вотчеры часто используются для асинхронных операций (например, загрузка данных при изменении ID). Если ID меняется быстро, могут возникнуть "Состояния гонки" (Race Conditions): старый сетевой запрос завершается позже нового, и в UI отображаются неконсистентные данные.
-
-Для решения этого Vue предоставляет механизм `onCleanup` (а в Vue 3.5+ новый API `onWatcherCleanup`). Это функция, которая регистрирует хук. Этот хук будет вызван ядром Vue **непосредственно перед следующим запуском** этого же вотчера, либо при окончательной остановке/демонтировании вотчера.
+- **`doWatch` держит `let cleanup` в замыкании;** `onCleanup(fn)` записывает `cleanup = effect.onStop = ...` и обнуляет его после вызова.
+- **`job()` вызывает сохранённый `cleanup()` до `effect.run()`** и нового `cb(newValue, oldValue, onCleanup)` — так отменяется предыдущий запрос.
+- **`effect.onStop`** покрывает и финальную остановку вотчера (размонтирование), не только повторный запуск.
+- **Vue 3.5+:** `onWatcherCleanup(fn)` регистрирует колбэк через глобальный стейт (аналог `activeEffect`), без прокидывания аргумента.
+- **Ошибка в cleanup** идёт в `callWithErrorHandling` (`WATCH_CLEANUP`) и не роняет планировщик.
+- **Без cleanup** `window.addEventListener` в вотчере накапливает слушателей на каждом триггере.
 
 ## 2. Визуализация (Mermaid)
 
@@ -32,6 +51,7 @@ sequenceDiagram
 
 ## 3. Ссылки на исходный код
 - `packages/runtime-core/src/apiWatch.ts` (Тип `WatchOnCleanup` и функция вызова)
+- Канон темы: [[Reactivity in Depth]]
 
 ## 4. Разбор реализации (Code Deep Dive)
 

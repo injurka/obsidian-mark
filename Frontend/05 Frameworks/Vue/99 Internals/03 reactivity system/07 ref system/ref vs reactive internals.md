@@ -1,12 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/reactivity
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Reactivity in Depth]]"
+---
+
 # Ref vs Reactive Internals
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Reactivity in Depth]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
-Почему во Vue существуют два примитива для создания состояния: `ref` и `reactive`? 
-**Техническая причина:** В JavaScript примитивные типы (string, number, boolean) передаются по значению, а не по ссылке. Невозможно обернуть число в `Proxy`, так как `Proxy` работает только с объектами (`typeof target === 'object'`).
-
-- `reactive` — прозрачная обёртка-Proxy над объектом.
-- `ref` — класс-контейнер (бокс), который имеет свойство `.value`. Если в `.value` положить примитив, `ref` будет трекать доступ к геттеру/сеттеру этого свойства. Если положить объект, то под капотом он всё равно вызовет `reactive()`.
+- **`Proxy` работает только с объектами,** поэтому примитив нельзя обернуть — для него `RefImpl`, обычный класс с `get/set value`.
+- **`RefImpl` держит `_value`, `_rawValue`, `dep` и флаг `__v_isRef = true`;** `dep` лежит прямо в инстансе — без похода в `targetMap`.
+- **`get value()`** → `trackRefValue(this)`; **`set value()`** → `hasChanged(newVal, _rawValue)` → `triggerRefValue(this, newVal)`.
+- **Объект в `ref` конвертируется `toReactive`** (`isObject(value) ? reactive(value) : value`), а `_rawValue` хранится сырым — для сравнения.
+- **`__v_isShallow`** отключает `toReactive`/`toRaw` — для тяжёлых внешних объектов вроде three.js-сцены.
+- **В шаблонах `.value` снимает `proxyRefs`,** разворачивая свойства с `__v_isRef === true`.
 
 ## 2. Визуализация (Mermaid)
 
@@ -32,6 +49,7 @@ graph TD
 ## 3. Ссылки на исходный код
 - `packages/reactivity/src/ref.ts`
 - `packages/reactivity/src/reactive.ts`
+- Канон темы: [[Reactivity in Depth]]
 
 ## 4. Разбор реализации (Code Deep Dive)
 

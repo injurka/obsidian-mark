@@ -1,15 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/reactivity
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Reactivity in Depth]]"
+---
+
 # Watch API Scheduler (Планировщик вотчеров)
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Reactivity in Depth]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
-По своей сути, `watch` и `watchEffect` создают такой же `ReactiveEffect`, как и рендер компонента. Разница лишь в том, *что* этот эффект делает и *когда* он выполняется.
-
-Главная архитектурная деталь Watcher-а — это его интеграция с **Scheduler (Планировщиком задач)**. Когда зависимость мутирует, она не вызывает callback вотчера мгновенно (синхронно). Иначе при мутации 10 свойств подряд, вотчер отработал бы 10 раз, уничтожив производительность. Вместо этого, триггер кидает вотчер в очередь шедулера.
-
-В Vue есть 3 опции планирования (`flush`):
-- `pre` (По умолчанию) — вызов *до* рендера компонента. Полезно для подготовки данных.
-- `post` — вызов *после* рендера компонента (и обновления DOM). Полезно для работы с `<div ref="myEl">`.
-- `sync` — синхронный вызов *мгновенно* при мутации. Ломает батчинг. Использовать с крайней осторожностью.
+- **`watch`/`watchEffect` создают тот же `ReactiveEffect(getter, scheduler)`,** что и рендер; разница — в `job` и режиме `flush`.
+- **Выбор очереди:** `'sync'` → `scheduler = () => job()`, `'post'` → `queuePostRenderEffect(job, instance)`, `'pre'` (default) → `queueJob(job)`.
+- **`job()`** проверяет `effect.active`, запускает `effect.run()`, сравнивает `hasChanged(newValue, oldValue) || deep` и только тогда вызывает `cb`.
+- **Первый `effect.run()`** выполняется сразу в `doWatch` — это сбор начальных зависимостей; `immediate` влияет на вызов `cb`, не на подписку.
+- **Очереди живут в `runtime-core`** (`scheduler.ts`), `reactivity` о них не знает — поэтому её можно использовать без Vue.
+- **`queueJob`** дедуплицирует задачи (`includes`/`Set`) и считает глубину рекурсии (~100), прерывая «Maximum recursive updates».
 
 ## 2. Визуализация (Mermaid)
 
@@ -31,6 +45,7 @@ flowchart TD
 ## 3. Ссылки на исходный код
 - `packages/runtime-core/src/apiWatch.ts`
 - `packages/runtime-core/src/scheduler.ts`
+- Канон темы: [[Reactivity in Depth]]
 
 ## 4. Разбор реализации (Code Deep Dive)
 

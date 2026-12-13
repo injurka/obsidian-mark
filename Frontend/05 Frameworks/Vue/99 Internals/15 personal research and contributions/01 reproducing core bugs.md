@@ -1,9 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/research
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Воспроизведение багов в ядре (Reproducing Core Bugs)
 
-## 1. Концепция и Архитектура (Mental Model)
-Когда мы дебажим ядро Vue, самые сложные баги обычно связаны с **Computed Properties** и **глобальным кэшем инвалидации**. `computed` во Vue ленивы (lazy): они не пересчитываются при изменении зависимости, а лишь помечаются как `dirty`. 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
 
-Проблема: каскадная инвалидация. Если `computed A` зависит от `computed B`, а `B` от реактивного объекта `C`, мутация `C` должна инвалидировать и `B`, и `A`. В старых версиях Vue (или при сложных ветвлениях) флаг `dirty` мог не дойти до `A` из-за того, что `B` не был прочитан (ленивость прерывала цепочку триггеров).
+## 1. Концепция и Архитектура (Mental Model)
+- `ComputedRefImpl` — стейт-машина `_dirty`/`_value`: `get value` зовёт `trackRefValue(this)` и пересчитывает только при `_dirty`.
+- Инвалидация идёт через scheduler-коллбек `ReactiveEffect`, а не через прямой вызов геттера: `_dirty = true` + `triggerEffects(this.dep)` — так флаг доходит по цепочке A ← B ← C.
+- Классический баг: если `_dirty` ставится только на самом computed и не пробрасывается дальше, ленивый `B` не прочитан и `A` остаётся с устаревшим кэшем.
+- `this.effect.computed = this` — обратная ссылка, нужна для `isComputed` и деоптимизации вложенных computed.
+- `ReactiveEffect.stop()` + флаг `active` отвязывают computed от графа при unmount, иначе утечка.
+- 3.5+ добавляет versioning/двусвязные списки, чтобы `A` при двух изменённых зависимостях за тик считался один раз (glitch prevention).
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -33,6 +52,7 @@ sequenceDiagram
 ## 3. Ссылки на исходный код (Source Code References)
 - `packages/reactivity/src/computed.ts` (`ComputedRefImpl`)
 - `packages/reactivity/src/effect.ts` (`triggerEffects`, `trackEffects`)
+- Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Как устроена стейт-машина в `ComputedRefImpl` для решения этой проблемы:

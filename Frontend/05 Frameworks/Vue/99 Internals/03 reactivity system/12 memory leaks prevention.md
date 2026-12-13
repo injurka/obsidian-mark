@@ -1,13 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/reactivity
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Reactivity in Depth]]"
+---
+
 # Утечки памяти в системе реактивности (Memory Leaks Prevention)
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Reactivity in Depth]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
-Система реактивности Vue спроектирована так, чтобы быть устойчивой к утечкам памяти (Memory Leaks). Основой этого служит использование `WeakMap` в ядре трекинга зависимостей. `WeakMap` позволяет ключам (целевым объектам) быть собранными сборщиком мусора (Garbage Collector), если на них больше не осталось ссылок в пользовательском коде.
-
-Однако, разработчики часто сами создают утечки, ломая жизненный цикл (Lifecycle) реактивности. Три главные причины:
-1. Создание эффектов (`watch`, `computed`) **асинхронно**.
-2. Отсутствие использования `effectScope` вне компонентов.
-3. Сохранение реактивных объектов в глобальных (домашних) объектах (например, в `window`), что предотвращает их удаление из `WeakMap`.
+- **`targetMap` — `WeakMap<any, KeyToDepMap>`** (`reactive.ts`): ключ-объект не удерживается, GC собирает `depsMap` вместе с ним.
+- **Вторая линия — привязка эффектов:** `doWatch` захватывает `currentInstance` и пушит `effect` в `instance.effects`, при unmount они останавливаются.
+- **Работает только при синхронном вызове в `setup()`:** после первого `await` `currentInstance` уже `null`, и эффект ни к чему не привязан.
+- **Вне компонента без `effectScope`** эффект некому остановить — `watch`/`customRef` дают вечные подписки.
+- **`onCleanup`/`onScopeDispose`** — единственный способ снять `addEventListener` и таймеры, созданные внутри эффекта.
+- **Синглтоны** (`export const state = reactive({})`) живут весь процесс: накопленные в них данные GC не собирает.
 
 ## 2. Визуализация (Mermaid)
 
@@ -30,6 +46,7 @@ graph TD
 ## 3. Ссылки на исходный код
 - `packages/reactivity/src/effect.ts` (`WeakMap targetMap`)
 - `packages/runtime-core/src/apiWatch.ts` (привязка к `currentInstance`)
+- Канон темы: [[Reactivity in Depth]]
 
 ## 4. Разбор реализации (Code Deep Dive)
 

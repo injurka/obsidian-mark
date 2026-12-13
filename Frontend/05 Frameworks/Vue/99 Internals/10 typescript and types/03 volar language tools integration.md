@@ -1,10 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/typescript
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[TypeScript with Vue]]"
+---
+
 # Volar (Language Tools) Integration
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[TypeScript with Vue]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
-Файлы `.vue` (Single File Components) — это кастомный формат, который TypeScript "из коробки" не понимает. В эпоху Vue 2 плагин Vetur работал как сложный линтер/парсер, часто отвязанный от реального TS-компилятора, что приводило к рассинхронизации ошибок.
-
-Vue 3 ввел **Volar** (теперь официально `@vue/language-tools`). Архитектурный сдвиг колоссален: вместо того чтобы "учить" редактор понимать `.vue`, Volar на лету транслирует `.vue` в "виртуальные" файлы `.ts` (Virtual TypeScript Code). Затем эти виртуальные файлы скармливаются нативному TypeScript Language Server (TSServer). Результат: идеальная точность типов, автокомплитов и рефакторинга, потому что проверку делает сам TypeScript.
+- **`.vue` не парсится TS напрямую:** Volar транслирует SFC в виртуальные `.ts`/`.tsx` файлы (Virtual TypeScript Code) и отдаёт их нативному TSServer.
+- **Шаблон компилируется в виртуальный TSX-рендер** — только для проверки типов в памяти; в бандл этот код не попадает.
+- **Диагностики маппятся обратно** в `.vue` через bidirectional source maps, поэтому ошибка в `<button>` подсвечивает строку шаблона, а не виртуального файла.
+- **`@vue/language-core`** держит проект виртуальных файлов и версии SFC; редакторский плагин — тонкий клиент к нему (отсюда же поддержка Takeover Mode).
 
 ## 2. Визуализация (Mermaid)
 
@@ -91,3 +108,7 @@ export default __setup
    ```
    Volar берет тип `_ctx` из пересечения инстанса компонента и `ComponentCustomProperties`.
 3. **Takeover Mode (Исторический контекст):** Ранее, чтобы избежать запуска двух экземпляров TS Server (один стандартный от VS Code для `.ts` файлов, другой от Volar для `.vue`), использовался "Takeover Mode" — Volar брал на себя анализ и `.ts`, и `.vue`. В новых версиях Vue 3.4+ / Language Tools 2.0+ используется гибридный плагин (`@vue/typescript-plugin`), который встраивается прямо в нативный TS Server, навсегда избавляя от проблемы дублирования и "Takeover Mode".
+
+## Связанное
+
+- [[TypeScript with Vue]]

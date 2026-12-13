@@ -1,0 +1,94 @@
+name: Vue vault CI
+
+on:
+  push:
+    paths:
+      - "Frontend/05 Frameworks/Vue/**"
+      - "tools/ci/**"
+      - ".github/workflows/vue-vault-ci.yml"
+  pull_request:
+    paths:
+      - "Frontend/05 Frameworks/Vue/**"
+      - "tools/ci/**"
+      - ".github/workflows/vue-vault-ci.yml"
+  schedule:
+    # 1-е число каждого месяца, 06:00 UTC
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  vault-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python deps
+        run: python -m pip install --quiet pyyaml
+
+      - name: Frontmatter, links, structure
+        run: python tools/ci/check_vault.py "Frontend/05 Frameworks/Vue"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Node deps
+        run: npm install --prefix tools/ci --no-audit --no-fund
+
+      - name: Mermaid blocks parse
+        run: node tools/ci/check_mermaid.mjs "Frontend/05 Frameworks/Vue"
+
+      - name: Markdown lint
+        run: npx --yes markdownlint-cli2 --config tools/ci/.markdownlint-cli2.jsonc
+
+  release-drift:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compare pinned versions with npm
+        id: drift
+        continue-on-error: true
+        run: |
+          python tools/ci/check_versions.py --format markdown > drift.md
+          echo "drift=$?" >> "$GITHUB_OUTPUT"
+          cat drift.md
+
+      - name: Open or update drift issue
+        if: steps.drift.outputs.drift != '0'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = [
+              'Monthly check: pinned versions in `tools/ci/versions.json` no longer match npm `latest`.',
+              '',
+              fs.readFileSync('drift.md', 'utf8'),
+              '',
+              'Action: update the affected notes, bump `versions.json` (`python3 tools/ci/check_versions.py --update`), and close this issue.',
+            ].join('\n');
+            const title = 'Vue vault: dependency drift';
+            const issues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'vault-ci',
+            });
+            const existing = issues.data.find((i) => i.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ['vault-ci'],
+              });
+            }

@@ -1,10 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # 00 Runtime Architecture (Runtime Core)
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-`runtime-core` (Платформонезависимое ядро) — это сердце Vue.js 3, которое связывает систему реактивности (`@vue/reactivity`) с компонентной моделью и Virtual DOM. В отличие от Vue 2, где логика работы с DOM была жестко вшита в ядро, в Vue 3 `runtime-core` не знает о существовании браузера. Он оперирует абстрактными узлами (VNodes) и делегирует фактическое создание элементов платформо-зависимым рендерерам (например, `runtime-dom` для браузера, `runtime-test` для тестов, или кастомным рендерерам для Canvas/WebGL).
-
-Главная задача `runtime-core` — управлять жизненным циклом компонентов, обрабатывать пропсы/события, отслеживать зависимости через эффекты (render effects) и запускать алгоритмы согласования (diffing).
+- **Три слоя и одна точка входа.** `createRenderer(options)` → `baseCreateRenderer` → `{ render, hydrate, createApp: createAppAPI(render) }`. `runtime-core` не импортирует DOM: весь доступ к платформе идёт через `RendererOptions` (`insert`, `remove`, `createElement`, `createText`, `createComment`, `setText`, `setElementText`, `parentNode`, `nextSibling`, `patchProp`).
+- **`patch` — единственный маршрутизатор дерева.** Диспетчеризация сначала по `n2.type` (`Text`, `Comment`, `Fragment`, `Static`), затем по `shapeFlag & ShapeFlags.*` (`ELEMENT`, `COMPONENT`, `TELEPORT`, `SUSPENSE`). Инвариант входа: при `!isSameVNodeType(n1, n2)` старый узел сначала уходит в `unmount`, а `n1` обнуляется — дальше работает ветка mount.
+- **Корень живёт на контейнере.** `render(vnode, container)` сравнивает `container._vnode` с новым VNode и в конце всегда пишет `container._vnode = vnode`; при `vnode == null` — `unmount` предыдущего корня.
+- **`baseCreateRenderer` — одно мега-замыкание (~2000 строк).** `host*`-операции деструктурируются один раз и остаются в лексическом окружении `patch`/`mount`/`unmount`, чтобы не протаскивать `options` через каждый вызов (V8 читает замыкание быстрее, чем объект-аргумент).
+- **Связь с реактивностью — только через `setupRenderEffect`.** `component.ts` и `vnode.ts` о Proxy ничего не знают: рендерер — единственное место, где VNode-дерево превращается в отслеживаемый `ReactiveEffect`.
 
 ## Визуализация (Mermaid)
 
@@ -32,6 +51,7 @@ flowchart TD
 - **Точка входа рендерера:** `packages/runtime-core/src/renderer.ts`
 - **Компонентная модель:** `packages/runtime-core/src/component.ts`
 - **VNode API:** `packages/runtime-core/src/vnode.ts`
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

@@ -1,3 +1,16 @@
+---
+type: note
+tags:
+  - vue/reactivity
+  - vue/reactivity/system
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# customRef & triggerRef
+
 Создаёт пользовательский ref-объект с возможностью явно контролировать отслеживание зависимостей и управлять вызовом обновлений.
 
 ## Тип
@@ -63,3 +76,28 @@ const debouncedValue = useDebouncedRef<string>('initial value', 300)
   <input v-model="debouncedValue" />
 </template>
 ```
+
+Схема: debounce-ref обновляет читателей только после паузы, а не на каждый set.
+
+```mermaid
+sequenceDiagram
+  participant U as v-model input
+  participant R as customRef
+  participant T as setTimeout
+  participant E as Эффект-читатель
+  U->>R: set(newValue)
+  R->>T: clearTimeout и новый таймер
+  Note over R: innerValue ещё старое
+  T->>R: по истечении delay
+  R->>R: innerValue = newValue
+  R->>E: trigger()
+  E->>R: get()
+  R->>E: track() и новое значение
+```
+
+## Связанное
+
+- [[Reactivity System]]
+- [[ref & shallowRef]]
+- [[Effect Scope & onScopeDispose]]
+- [[computed]]

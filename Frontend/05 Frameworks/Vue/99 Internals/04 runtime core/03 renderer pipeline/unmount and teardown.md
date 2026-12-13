@@ -1,16 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Unmount & Teardown
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Удаление узла из Virtual DOM — это не просто вызов `parent.removeChild(node)`. В Vue 3 процесс `unmount` (размонтирование) представляет собой рекурсивную очистку (Teardown) всего поддерева. 
-
-Архитектурная задача фазы размонтирования:
-1. Вызвать хуки жизненного цикла (`beforeUnmount`, `unmounted`).
-2. Отменить эффекты реактивности (остановить трекинг зависимостей, чтобы избежать утечек памяти).
-3. Разрушить инстанс компонента (ComponentInstance).
-4. Очистить директивы (вызвать хуки директив).
-5. Размонтировать Teleport и Suspense (если они есть).
-6. И в самом конце — физически удалить элемент из платформы (`nodeOps.remove`).
+- **`unmount(vnode, parentComponent, parentSuspense, doRemove, optimized)`** рекурсивно разбирает `shapeFlag`: `unmountComponent`, `unmountElement` (`unmountChildren` + `hostRemove`), `unmountChildren` для `ARRAY_CHILDREN`, отдельные ветки для `Teleport` и `Suspense`.
+- **`doRemove` — оптимизация DOM-вызовов:** `true` передаётся только корню удаляемого компонента, детям — `false`, потому что `removeChild` родителя уже уносит всё поддерево; рекурсия при этом продолжается ради очистки эффектов, директив и refs.
+- **Порядок `unmountComponent`:** `beforeUnmount` (`instance.bum`) → `scope.stop()` → пометка `instance.job` флагом `DISPOSED` → `unmount(subTree)` → `unmounted` (`instance.um`) через `queuePostRenderEffect`.
+- **`remove` уважает `ShapeFlags.COMPONENT_SHOULD_KEEP_ALIVE`** — вместо `hostRemove` вызывается `instance.ctx.deactivate(vnode)`.
+- **`Fragment` требует `doRemove` для каждого корневого узла:** общего родителя в DOM нет, удалять один anchor недостаточно.
 
 ## Визуализация (Mermaid)
 
@@ -36,6 +49,7 @@ flowchart TD
 
 ## Ссылки на исходный код (Source Code References)
 - **Логика размонтирования:** `packages/runtime-core/src/renderer.ts` (функции `unmount`, `unmountComponent`, `remove`)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

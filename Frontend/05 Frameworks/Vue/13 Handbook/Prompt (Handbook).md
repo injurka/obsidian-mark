@@ -1,3 +1,15 @@
+---
+type: note
+tags:
+  - vue/handbook
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# Prompt (Handbook)
+
 ```md
 ＃＃ 角色 ：
 Vue/Nuxt 前端开发专家
@@ -45,7 +57,7 @@ Vue/Nuxt 前端开发专家
 ## ui-kit
 
 Я занимаюсь переносом комопнентов из проекта в ui-kit и его структура выглядит следующим образом:
-```
+```text
 ...
 ├── index.ts
 └── p-info-banner-picture
@@ -58,7 +70,7 @@ Vue/Nuxt 前端开发专家
 ```
 Описание  кода `p-info-banner-picture`
 > p-info-banner-picture.scss
-```
+```text
 .p-info-banner-picture {
   padding: 0 32px;
   display: flex;
@@ -104,7 +116,7 @@ Vue/Nuxt 前端开发专家
 }
 ```
 >p-info-banner-picture.tsx
-```
+```text
 // Utilities
 import type { CSSProperties, PropType } from 'vue'
 import type { IObjectInfoBannerPicture } from './types'
@@ -152,7 +164,7 @@ export const PInfoBannerPicture = defineComponent({
 export type TPInfoBannerPicture = InstanceType<typeof PInfoBannerPicture>
 ```
 > types/index.ts
-```
+```text
 import type { IMultipageContentObjectInfoBannerPicture } from '@mentalhealth/api/cms'
 import type { PureMultpageObject } from '~/types/utils'
 
@@ -162,7 +174,7 @@ export type { IObjectInfoBannerPicture }
 ```
 Также есть story для примера использования:
 > stories/p-info-banner-picture/p-info-banner-picture.stories.ts
-```
+```text
 import type { Meta, StoryObj } from '@storybook/vue3'
 import { PViewWrapper } from '@mentalhealth/ui-kit'
 import { PInfoBannerPicture } from '~/components/p-info-banner-picture/p-info-banner-picture'
@@ -248,7 +260,7 @@ export const Default: Story = {
 }
 ```
 > stories/p-info-banner-picture/p-info-banner-picture.mdx
-```
+```text
 import { Meta, Title, Canvas, Description } from '@storybook/blocks';
 import * as Stories from './p-info-banner-picture.stories';
 
@@ -256,6 +268,7 @@ import * as Stories from './p-info-banner-picture.stories';
 
 <Title>Info Banner Picture Component</Title>
 <Description of={Stories} />
+```
 
 ```tsx
 <script setup lang="ts">
@@ -277,6 +290,6 @@ import { PInfoBannerPicture } from '@mentalhealth/ui-kit-cms';
 ```
 
 Хочу перенести компоненту `staticprogressbar.vue` по той логике что я описал выше:
-```
+```text
 
 ```

@@ -1,7 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/tracing
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Отладка Vue Core: Экосистема и Инструментарий
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
+
 ## 1. Концепция и Архитектура (Mental Model)
-Отладка ядра Vue требует понимания архитектуры монорепозитория на базе pnpm и системы сборки на Rollup/esbuild. Ядро разделено на независимые пакеты (compiler, reactivity, runtime), каждый из которых имеет свои тесты на Vitest. Эффективная отладка строится на изоляции проблемы в минимальном тест-кейсе и запуске его в режиме отладки с source maps. Это позволяет прокинуть брейкпоинты прямо в `.ts` исходники, минуя бандлы.
+- Монорепо на pnpm: у каждого пакета (`reactivity`, `runtime-core`, `compiler-core`) свои `__tests__` на Vitest — отладка начинается с изолированного `*.spec.ts` в нужном пакете.
+- Брейкпоинты ставятся в `.ts` через source maps: `vitest --ui` либо VSCode debugger; браузерный путь — `pnpm build --sourcemap` и `global` (iife) билд.
+- Форматы бандлов задаются в `scripts/build.js` / `rollup.config.js` (`global` iife, `esm-bundler`, `cjs`); выбранный формат определяет, что увидит отладчик.
+- `__DEV__` — compile-time флаг: в prod-сборке ветки вырезаются rollup-replace, поведение отличается; prod-баг дебажить сборкой с `PROD=true`.
+- В `esm-bundler` бандлер может вырезать часть кода tree-shaking'ом — для чистой трассировки брать `cjs`-тесты или `global`-скрипт.
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -20,6 +40,7 @@ flowchart TD
 - Конфигурация тестов: `vitest.config.ts`
 - Сборка бандлов: `scripts/build.js` / `rollup.config.js`
 - Входные точки для браузера: `packages/vue/src/index.ts`
+- Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 В `scripts/build.js` можно увидеть, как Vue генерирует различные форматы бандлов:

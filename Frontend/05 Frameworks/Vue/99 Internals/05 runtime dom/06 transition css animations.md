@@ -1,11 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime-dom
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # 06. Транзиции и CSS-Анимации (Transition & CSS Animations)
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство `runtime-dom` и ссылки на исходники.
+
 ## Концепция и Архитектура (Mental Model)
-Компонент `<Transition>` (и `<TransitionGroup>`) — это встроенные компоненты Vue, которые предоставляют декларативный API для анимации элементов при их вставке (Enter) или удалении (Leave) из DOM.
 
-На уровне `runtime-core` (ядро), `BaseTransition` управляет исключительно **стейт-машиной** жизненного цикла VNode (хуки beforeEnter, enter, leave, afterLeave) и не знает о CSS. 
-
-На уровне `runtime-dom` (браузер) в `BaseTransition` "впрыскивается" (injects) логика для работы с CSS-классами (`v-enter-active`, `v-leave-to`) и прослушиванием нативных событий окончания анимации (`transitionend` и `animationend`). Это элегантный пример инверсии зависимостей.
+- **Разделение слоёв:** `BaseTransition` в `runtime-core` — только стейт-машина хуков (`onBeforeEnter`, `onEnter`, `onLeave`, …) и о CSS не знает; `runtime-dom` передаёт ему реализации этих хуков пропсами.
+- **Классы:** имена выводятся из `name` (`v` по умолчанию) — `*-enter-from`/`-active`/`-to` и аналогичный набор для `leave`; `css: false` отключает классовую ветку, оставляя только JS-хуки.
+- **Порядок входа:** добавить `from` и `active` → `forceReflow()` (чтение `document.body.offsetHeight`) → двойной `requestAnimationFrame` → снять `from`, навесить `to` → `whenTransitionEnds` (`transitionend`/`animationend` плюс таймаут).
+- **`forceReflow` и двойной rAF** — не косметика: без них браузер батчит добавление стартовых и конечных классов в один кадр, и анимация не запускается.
 
 ## Визуализация (Mermaid)
 
@@ -109,3 +125,7 @@ function nextFrame(cb: () => void) {
 
 3. **Как определяется конец анимации (`whenTransitionEnds`)?**
    Сложность заключается в том, что на элементе могут висеть и CSS Transitions (`transition:`), и CSS Animations (`animation:`), иногда с разной длительностью. Vue содержит сложную эвристику (функция `getTransitionInfo`): он парсит `window.getComputedStyle(el)`, извлекает строки `transitionDuration` и `animationDuration`, находит максимальное время и устанавливает `setTimeout` как фоллбэк (fallback) на случай, если нативное событие `transitionend` не сработает (что часто бывает в старых браузерах или если элемент внезапно скрыли через `display: none`).
+
+## Связанное
+
+- [[Rendering Mechanism]] — канон темы

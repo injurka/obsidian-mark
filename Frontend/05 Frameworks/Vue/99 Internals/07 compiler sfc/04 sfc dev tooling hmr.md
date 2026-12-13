@@ -1,31 +1,49 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/sfc
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[SFC]]"
+---
+
 # SFC Dev Tooling & HMR (Hot Module Replacement)
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[SFC]].
+> Здесь — устройство `@vue/compiler-sfc` и ссылки на исходники.
+
 ## 1. Концепция и Архитектура (Mental Model)
-Hot Module Replacement (HMR) во Vue позволяет обновлять компоненты без перезагрузки страницы, сохраняя локальное состояние приложения (state). `compiler-sfc` генерирует специальный HMR-код, который внедряется в скомпилированный модуль только в режиме разработки (`process.env.NODE_ENV !== 'production'`).
-HMR во Vue основывается на уникальном идентификаторе (ID) каждого компонента. Когда файл изменяется, bundler (Vite) отправляет новый код на клиент. HMR-runtime (встроенный во `vue`) находит инстансы компонента по ID и принудительно вызывает перерендер (rerender) или полное пересоздание (reload).
+
+- **ID компонента:** `hash(filename)`; он же `__hmrId`, по нему рантайм находит инстансы.
+- **Код в модуле:** `__exports__.__hmrId` и `import.meta.hot.accept` с разветвлением: есть новый `render` → `__VUE_HMR_RUNTIME__.rerender(id, render)`, иначе → `reload(id, component)`.
+- **Рантайм:** `hmr.ts` держит `Map<id, Set<ComponentInternalInstance>>`; `rerender` инвалидирует update-эффекты всех инстансов, `reload` пересоздаёт компонент с переносом состояния.
+- **Гранулярность:** сравнение хешей блоков в `SFCDescriptor` — правка `<template>`/`<style>` не трогает `<script>`, состояние сохраняется.
+- **Что всегда идёт через `reload`:** изменение `<script setup>` и функциональные компоненты (у них нет инстанса для `rerender`).
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
 sequenceDiagram
-    participant Editor
-    participant Vite (compiler-sfc)
-    participant Browser (HMR Runtime)
-    participant Vue App
-
-    Editor->>Vite: Сохранение .vue файла
-    Vite->>Vite: parse() -> сравнение блоков (template, script, style)
-    
-    alt Изменился только <template>
-        Vite->>Browser: Передать новую render-функцию
-        Browser->>Vue App: rerender(id, newRender)
-        Vue App->>Vue App: Патч VDOM (стейт сохранен)
-    else Изменился <script>
-        Vite->>Browser: Передать новый компонент целиком
-        Browser->>Vue App: reload(id, newComponent)
-        Vue App->>Vue App: Unmount старого, Mount нового (стейт сброшен)
-    else Изменился <style>
-        Vite->>Browser: Передать новый CSS
-        Browser->>Browser: Заменить тег <style> в <head>
+    participant Ed as Editor
+    participant Vi as Vite SFC
+    participant Br as HMR runtime
+    participant App as Vue app
+    Ed->>Vi: сохранили .vue
+    Vi->>Vi: parse и дифф блоков
+    alt изменился template
+        Vi->>Br: новая render-функция
+        Br->>App: rerender(id)
+        App->>App: патч VDOM, стейт жив
+    else изменился script
+        Vi->>Br: новый компонент
+        Br->>App: reload(id)
+        App->>App: unmount и mount, стейт сброшен
+    else изменился style
+        Vi->>Br: новый CSS
+        Br->>Br: замена тега style в head
     end
 ```
 
@@ -69,3 +87,7 @@ if (import.meta.hot) {
 - **Точечная инвалидация (Granular HMR)**: Компилятор SFC сравнивает хеши блоков старого и нового `SFCDescriptor`. Это позволяет избежать потери стейта при редактировании шаблона или стилей. Стейт сбрасывается только при изменении логики в `<script>`.
 - **HMR в Functional Components**: Функциональные компоненты не имеют инстанса, поэтому для них работает только `reload` (полная перезагрузка дерева начиная с родителя).
 - **Setup Block HMR**: Редактирование `<script setup>` требует `reload`, так как меняются замыкания и структура реактивных графов, обновить которые на лету без утечек памяти и багов невозможно.
+
+## Связанное
+
+- [[SFC]] — канон темы

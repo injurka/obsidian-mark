@@ -1,3 +1,36 @@
+---
+type: note
+tags:
+  - vue/core
+  - vue/core/essentials
+  - vue/core/api-styles
+level: basic
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+aliases:
+  - Options API
+---
+
+# Options API (Classic)
+
+Схема: как объект опций превращается в экземпляр и почему всё сходится на `this`.
+
+```mermaid
+flowchart TD
+  A["объект опций"] --> B["data возвращает состояние"]
+  A --> C["computed и methods"]
+  A --> D["props, emits, components"]
+  B --> E["экземпляр компонента"]
+  C --> E
+  D --> E
+  E --> F["this — прокси на data, props и methods"]
+  F --> G["шаблон читает поля через this"]
+  G --> H["изменение this.message"]
+  H --> I["реактивный trigger"]
+  I --> J["повторный рендер"]
+```
+
 ## Классическая реализация
 
 ```ts
@@ -94,3 +127,7 @@ export default defineComponent({
   </div>
 </template>
 ```
+
+## Связанное
+
+[[Composition API (Modern)]] · [[setup() function]] · [[Options API Hooks]] · [[API Styles]] · [[Vue 2 to Vue 3 Migration]]

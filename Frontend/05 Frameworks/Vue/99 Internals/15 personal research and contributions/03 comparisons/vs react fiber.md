@@ -1,9 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/research
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Vue Virtual DOM vs React Fiber
 
-## 1. Концепция и Архитектура (Mental Model)
-Фундаментальное отличие рендереров: **Vue делает ставку на оптимизированный VDOM (Compiler-Informed Virtual DOM) с Block Trees, а React — на прерываемый (interruptible) Time-Slicing через Fiber-архитектуру.**
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
 
-Vue исходит из гипотезы, что если сам VDOM работает молниеносно, прерывать его не нужно. Компилятор Vue анализирует шаблоны и выделяет динамические части в плоские массивы (`dynamicChildren`). В React нет компилятора шаблонов (по умолчанию, JSX), поэтому он должен рекурсивно обходить полное дерево, что дорого. Для защиты от блокировки Main Thread React превратил дерево в связный список (Fiber), который можно поставить на паузу (yield).
+## 1. Концепция и Архитектура (Mental Model)
+- Vue: `openBlock`/`createBlock` собирают `dynamicChildren` — плоский массив только динамических узлов; `patchBlockChildren` идёт синхронным `for` с `patch` внутри, сложность O(D).
+- React: аналог VNode — Fiber (`child`/`sibling`/`return`), `performUnitOfWork` + `shouldYieldToRenderer` дают прерываемость ценой обхода всего дерева.
+- Причина разницы: шаблоны Vue статически анализируются компилятором (`PatchFlags`), JSX по умолчанию такой информации не даёт, поэтому React сравнивает `oldProps`/`newProps` целиком.
+- PatchFlags: рантайм делает `if (patchFlag & 1) updateText()` вместо диффа всех пропсов узла.
+- Trade-off: синхронный `patch` блокирует поток на больших полностью динамических списках; во Vue это решается виртуализацией, а не Fiber.
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -26,6 +44,7 @@ graph TD
 - Vue: `packages/runtime-core/src/vnode.ts` (Block Trees: `openBlock`, `createBlock`)
 - Vue: `packages/runtime-core/src/renderer.ts` (Синхронный `patch`)
 - React (для сравнения): `react-reconciler/src/ReactFiberWorkLoop.js`
+- Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Во Vue `patch` (reconciliation) линеен для динамических узлов:

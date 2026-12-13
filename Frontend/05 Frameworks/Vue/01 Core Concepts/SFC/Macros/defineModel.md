@@ -1,3 +1,16 @@
+---
+type: note
+tags:
+  - vue/core
+  - vue/core/macros
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# defineModel
+
 ## What is `v-model`
 Может использоваться на компоненте для реализации двустороннего связывания.
 
@@ -43,6 +56,19 @@ const model = defineModel()
 
 - Свойство с именем `modelValue`, с которым синхронизируется значение локальной ссылки;
 - Событие с именем `update:modelValue`, которое генерируется при изменении значения локальной ссылки.
+
+Схема: `defineModel` — это ref, обёрнутый вокруг пары «проп + событие»; запись в `.value` уходит наверх как emit, а значение родителя приходит обратно как проп.
+
+```mermaid
+flowchart TD
+    P["Родитель: v-model=count"] --> PM["проп modelValue"]
+    PM --> DM["defineModel в дочернем компоненте"]
+    DM --> L["локальный writable ref model.value"]
+    L --> E["emit update:modelValue"]
+    E --> PR["ref родителя обновлён"]
+    PR --> PM
+    DM --> OPT["опции: имя модели, required и default, get и set, modifiers"]
+```
 
 Вот как вы можете реализовать тот же дочерний компонент, показанный выше до 3.4:
 
@@ -126,7 +152,7 @@ defineProps({
   }
 })
 defineEmits(['update:title'])
-</script>Z
+</script>
 
 <template>
   <input
@@ -369,3 +395,10 @@ const inputValue = defineModel<string>({ required: true })
   <input v-model="inputValue" type="text">
 </template>
 ```
+
+## Связанное
+
+- [[Component v-model]]
+- [[defineProps (Destructure & Defaults)]]
+- [[defineEmits]]
+- [[SFC]]

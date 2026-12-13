@@ -1,9 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/ecosystem
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vite Plugins (unplugin-auto-import, unplugin-vue-components)]]"
+---
+
 # Архитектура плагинов сборки и Unplugin
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vite Plugins (unplugin-auto-import, unplugin-vue-components)]].
+> Здесь — устройство исходников и ссылки на код.
+
 ## 1. Концепция и Архитектура (Mental Model)
-В экосистеме Vue компиляция Single File Components (SFC — `.vue` файлов) делегируется на уровень сборщика (Vite, Webpack, Rspack). Пакет `@vue/compiler-sfc` предоставляет AST-парсеры, а "плагин сборщика" интегрирует этот парсер в пайплайн (например, `@vitejs/plugin-vue`).
-Исторически для каждого сборщика писался свой плагин. Для унификации экосистемы был создан **Unplugin** (от создателей Vue/Nuxt) — универсальный API для написания плагинов, который компилируется в нативные плагины для Vite, Rollup, Webpack, esbuild и Rspack из единой кодовой базы. 
-Unplugin использует виртуальную файловую систему и хуки (transform, resolveId), абстрагируя специфичные AST-манипуляции сборщиков.
+- `.vue` обрабатывается мульти-запросной схемой: плагин перехватывает файл и порождает виртуальные под-модули (`?vue&type=style` и т.п.), а `SFCDescriptor` кэшируется в `Map` — иначе один файл парсился бы 3–4 раза.
+- Конвейер: `compiler.parse(code)` → `SFCDescriptor` → `compileScript(descriptor, { id })` → `compileTemplate({ source, id })` → склейка JS-модуля + `map` для source maps.
+- Unplugin даёт единый `transform`/`resolveId` и компилируется в нативные плагины Vite/Rollup/Webpack/esbuild/Rspack (`apply: 'webpack'` → loader).
+- HMR: плагин инжектит `import.meta.hot.accept`, перегенерируется только render-функция, `setup()` сохраняет стейт; привязка по `data-v-hash`.
+- Scoped CSS: один и тот же `data-v-xxxx` id должен попасть и в AST шаблона, и в `compileStyle`, иначе селекторы PostCSS не совпадут с разметкой.
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -30,6 +48,7 @@ flowchart TD
 - `packages/compiler-sfc/src/index.ts` (API компилятора SFC: `parse`, `compileScript`, `compileTemplate`)
 - `vitejs/vite-plugin-vue/src/index.ts` (Реализация плагина Vite для Vue)
 - `unjs/unplugin/src/index.ts` (Ядро абстракции Unplugin)
+- Канон: [[Vue Router 5]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Сборка `.vue` файла проходит через мульти-запросную архитектуру. Плагин перехватывает `.vue` файл и генерирует виртуальные под-импорты (Virtual Modules) для скриптов, шаблонов и стилей.

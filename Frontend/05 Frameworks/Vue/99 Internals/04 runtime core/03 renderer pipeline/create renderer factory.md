@@ -1,38 +1,54 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Create Renderer Factory
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Паттерн "Фабрика" лежит в основе всей архитектуры рендерера Vue 3. Чтобы отделить платформо-специфичные операции от платформонезависимой логики (обход дерева, diffing, lifecycle hooks), ядро `runtime-core` не экспортирует готовый рендерер. Оно экспортирует *фабрику* рендереров — `createRenderer`.
-
-Эта фабрика принимает объект конфигурации `nodeOps` (вставлять, удалять, изменять текст, патчить атрибуты) и замыкает эти методы внутри гигантского "ядра" — функции `baseCreateRenderer`. Этот подход позволяет использовать Vue в DOM (`runtime-dom`), в Node.js для SSR (`@vue/server-renderer`), в мобильных фреймворках (NativeScript) и в тестировании (`@vue/runtime-test`).
+- **Два уровня API:** публичная `createRenderer(options)` и внутренняя `baseCreateRenderer(options, createHydrationFns?)`, возвращающая `{ render, hydrate, createApp: createAppAPI(render, hydrate) }`.
+- **~12 `host*`-алиасов из `options`** (`hostInsert`, `hostRemove`, `hostPatchProp`, `hostCreateElement`, `hostCreateText`, `hostCreateComment`, `hostSetText`, `hostSetElementText`, `hostParentNode`, `hostNextSibling`, `hostSetScopeId`, `hostInsertStaticContent`) — единственная точка контакта с платформой.
+- **`runtime-dom` собирает options как `extend({ patchProp }, nodeOps)`** и создаёт рендерер лениво: `ensureRenderer()` (Singleton), поэтому импорт `vue` без `createApp` не запускает фабрику.
+- **`createHydrationRenderer` — та же фабрика** со вторым аргументом `createHydrationFns`; код гидратации остаётся отдельной ветвью и вырезается tree-shaking'ом в SPA-сборке.
+- **Инвариант: `render` — единственный, кто пишет `container._vnode`**; `patch`, `mount*`, `unmount` получают корень через замыкание и никогда не ищут его в DOM.
 
 ## Визуализация (Mermaid)
 
 ```mermaid
 flowchart TD
-    subgraph "@vue/runtime-dom"
-        A[nodeOps: DOM API]
-        A1(insert: appendChild)
-        A2(createElement: document.createElement)
-        A3(patchProp: setAttribute / eventListener)
-        A --- A1 & A2 & A3
+    subgraph RD["@vue/runtime-dom"]
+        A["nodeOps: DOM API"]
+        A1["insert: appendChild<br/>createElement: document.createElement<br/>patchProp: setAttribute и события"]
+        A --> A1
     end
-
-    subgraph "@vue/runtime-core"
-        B(createRenderer)
-        C(baseCreateRenderer)
-        B -->|Передача nodeOps| C
-        C -->|Возвращает| D[render function]
-        C -->|Возвращает| E[createApp function]
+    subgraph RC["@vue/runtime-core"]
+        B["createRenderer"]
+        C["baseCreateRenderer"]
+        B -->|"nodeOps"| C
+        C -->|"возвращает"| D["render"]
+        C -->|"возвращает"| E["createApp"]
     end
-
     A --> B
-    D -->|"Использует в patch()"| A1 & A2 & A3
+    D -->|"из patch()"| A1
 ```
 
 ## Ссылки на исходный код (Source Code References)
 - **Точка создания:** `packages/runtime-core/src/renderer.ts`
 - **Адаптер для DOM:** `packages/runtime-dom/src/index.ts`
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

@@ -1,10 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/tooling
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Package Boundaries & Architecture Layers
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## Концепция и Архитектура (Mental Model)
 
-Архитектура ядра Vue.js строится на принципе строгого разделения зон ответственности (Separation of Concerns). Ядро — это не монолитный блок, а набор слоев (layers), каждый из которых абстрагирован от платформы (браузер, сервер, native-среда).
-
-Ключевой архитектурный паттерн — **инверсия зависимостей** на уровне среды исполнения. Например, `runtime-core` не знает ничего о DOM-операциях (создание `div`, `addEventListener`). Он работает с абстрактным узлом (VNode) и принимает методы для мутации среды извне через внедрение зависимостей (Dependency Injection) на этапе создания рендерера (Custom Renderer API).
+- **Три слоя с односторонними зависимостями:** `vue` (фасад) → `runtime-dom`/`compiler-dom` → `runtime-core`/`compiler-core` → `shared`; обратных импортов нет.
+- **`runtime-core` знает о платформе только через `RendererOptions`** (`insert`, `remove`, `createElement`, `createText`, `setText`, `setElementText`, `parentNode`, `nextSibling`, `patchProp`).
+- **Связь reactivity ↔ runtime — через колбэк:** `runtime-core` создаёт `ReactiveEffect(fn, scheduler)` и передаёт его в `reactivity`; сама `reactivity` про VDOM не знает.
+- **`@vue/shared` не публикуется отдельным пакетом:** Rollup инлайнит его в каждый бандл, иначе — лишние импорты мелких функций в рантайме.
+- **`compiler-*` и `runtime-*` независимы:** компилятор не импортирует рантайм, а только генерирует вызовы хелперов по имени.
 
 ## Визуализация (Mermaid)
 
@@ -43,6 +61,7 @@ flowchart TD
 - `packages/vue/src/index.ts` — фасад (точка сборки).
 - `packages/runtime-core/src/renderer.ts` — платформо-независимый движок VDOM.
 - `packages/runtime-dom/src/index.ts` — имплементация DOM-методов и вызов `createRenderer`.
+- Канон темы: [[Monorepo (pnpm workspace, Turborepo)]]
 
 ## Разбор реализации (Code Deep Dive)
 

@@ -1,12 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/tracing
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Создание своего Mini Vue
 
-## 1. Концепция и Архитектура (Mental Model)
-Чтобы по-настоящему понять архитектуру фреймворка, лучший способ — написать его микро-версию (Mini Vue). Ядро современного Vue 3 базируется на трех независимых, но интегрируемых подсистемах:
-1.  **Reactivity System:** Независимый пакет, предоставляющий примитивы наблюдения (`reactive`, `ref`, `effect`).
-2.  **Virtual DOM & Runtime:** Подсистема рендеринга (`h`, `render`, `patch`), которая берет VNode и транслирует их в вызовы DOM API, используя алгоритмы diffing'а.
-3.  **Compiler:** (Опционально для базового понимания, но важно для экосистемы) преобразует шаблоны в вызовы VDOM.
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
 
-В архитектуре Mini Vue мы соединяем систему реактивности с Virtual DOM: функция `render` оборачивается в `effect`, благодаря чему любое изменение реактивного состояния автоматически вызывает процесс `patch` (diff + DOM update).
+## 1. Концепция и Архитектура (Mental Model)
+- Мини-Vue состоит из трёх подсистем: reactivity (`reactive`/`ref`/`effect`), runtime (`h`/`mount`/`patch`) и опционального compiler — каждая тестируется отдельно.
+- Связка: `mountApp` оборачивает `component.render()` в `effect`, поэтому мутация стейта сама вызывает `patch(oldVnode, newVnode)`.
+- `Dep` — `Set` подписчиков плюс глобальная `activeEffect`; `get` → `depend()`, `set` → `notify()`.
+- Настоящий `patch` сложнее: keyed-children через LIS (O(n log n)) минимизирует вставки и перемещения узлов.
+- Настоящий планировщик батчит: `dep.notify()` кладёт эффекты в `JobQueue` (`Set`), флаш — микротаской `Promise.resolve().then(flushJobs)`; 100 мутаций дают один рендер.
+- Реактивность работает без DOM: пакет `reactivity` не зависит от `runtime-core`.
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -24,6 +40,7 @@ flowchart TD
 ## 3. Ссылки на исходный код (Source Code References)
 - Эталонная структура: Репозиторий [vuejs/core](https://github.com/vuejs/core), в частности `packages/reactivity` и `packages/runtime-core/src/renderer.ts`.
 - Учебный аналог: Репозиторий `mini-vue` от сообщества (упрощенная модель).
+- Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Сборка Mini Vue помещается в несколько десятков строк кода:

@@ -1,12 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/foundations
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Reactivity in Depth]]"
+---
+
 # Dev vs. Prod Builds (Окружения)
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Reactivity in Depth]].
+> Здесь — устройство исходников и ссылки на код.
 
 **Концепция и Архитектура (Mental Model)**
 
-От фреймворка ожидаются две противоположные вещи:
-1. Максимальная дружелюбность к разработчику (Developer Experience — DX): понятные ошибки, предупреждения (warnings), интеграция с Vue Devtools, проверка типов пропсов в рантайме.
-2. Максимальная производительность и минимальный размер в продакшене (UX): нулевой оверхед на проверки, удаление всего отладочного кода.
-
-Vue решает это через систему "умных сборок" (Builds), базирующуюся на флаге среды окружения. В исходном коде щедро разбросаны проверки вроде `if (__DEV__) { ... }`. На этапе компиляции приложения (через Vite или Webpack) плагины-заменители (Replacement plugins) хардкодят эти переменные в `true` или `false` в зависимости от `NODE_ENV`. Затем минификаторы (Terser, esbuild) видят конструкцию `if (false)` и полностью вырезают (Dead Code Elimination) весь блок из Production-бандла.
+- **Флаги-константы:** `__DEV__`, `__TEST__`, `__BROWSER__`, `__COMPAT__` объявлены в `global.d.ts` и подставляются на сборке через `@rollup/plugin-replace` (`define` в Vite).
+- **DCE:** после замены остаётся `if (false) { … }`, который Terser/esbuild вырезает целиком — `warn()`, проверки пропсов и Devtools-хуки в prod-бандл не попадают.
+- **Матрица артефактов** (`scripts/build.js`): `*.global.js` / `*.global.prod.js`, `*.esm-browser.js` / `*.esm-browser.prod.js`, `*.esm-bundler.js`, `*.cjs.js` — с разными значениями флагов.
+- **`esm-browser` без `process.env`:** `__DEV__` подставлен константой, поэтому dev- и prod-версии — отдельные файлы.
+- **В dev-ветках** VNode замораживается (`Object.preventExtensions`) и валидируется; в prod этих вызовов нет — `Object.freeze` даёт рантайм-пенальти.
 
 **Визуализация (Mermaid)**
 
@@ -35,6 +51,7 @@ flowchart TD
 - `packages/runtime-core/src/warning.ts` (Система логирования)
 - `packages/runtime-core/src/componentProps.ts` (Проверка типов пропсов в рантайме)
 - `scripts/build.js` (Настройки Rollup, генерирующие `.global.js`, `.esm-browser.js`, `.prod.js` сборки)
+- Канон темы: [[Reactivity in Depth]]
 
 **Разбор реализации (Code Deep Dive)**
 

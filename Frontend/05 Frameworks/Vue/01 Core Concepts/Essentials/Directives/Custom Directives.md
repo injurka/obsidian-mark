@@ -1,3 +1,17 @@
+---
+type: note
+tags:
+  - vue/core
+  - vue/core/essentials
+  - vue/core/directives
+level: basic
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# Custom Directives
+
 ## Хуки жизненного цикла директивы
 
 Для жизненного цикла директивы можно указать следующие хуки (все они опциональны):
@@ -15,6 +29,21 @@
 - `beforeUnmount`: вызывается перед размонтированием родительского компонента, к элементу которого привязана директива.
     
 - `unmounted`: вызывается только один раз, когда директива отвязывается от элемента и родительский компонент размонтирован.
+
+Схема: порядок хуков директивы за весь срок жизни элемента — от привязки до размонтирования, с циклом обновлений.
+
+```mermaid
+flowchart TD
+    A["Директива привязана к элементу"] --> B["created: до атрибутов и слушателей"]
+    B --> C["beforeMount: первая привязка"]
+    C --> D["mounted: элемент уже в DOM"]
+    D --> E{"Компонент обновился"}
+    E -->|"да"| F["beforeUpdate: vnode ещё старый"]
+    F --> G["updated: vnode и потомки обновлены"]
+    G --> E
+    E -->|"компонент размонтируется"| H["beforeUnmount"]
+    H --> I["unmounted: вызывается один раз"]
+```
 
 ### Пример на коде
 
@@ -223,4 +252,4 @@ const vFocus = focusDirective
 ```
 
 ## Источники
-- #### [example](https://github.com/injurka/directives-vue/tree/master)
+- [example](https://github.com/injurka/directives-vue/tree/master)

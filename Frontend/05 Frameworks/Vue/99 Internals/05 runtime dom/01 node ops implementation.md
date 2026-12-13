@@ -1,10 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime-dom
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # 01. Реализация Node Ops (Node Operations Implementation)
 
-## Концепция и Архитектура (Mental Model)
-`Node Ops` (Node Operations) — это адаптер (по паттерну Adapter/Facade), скрывающий за собой нативные API браузера для управления DOM-деревом. `runtime-core` (ядро фреймворка) манипулирует абстрактными виртуальными узлами (VNodes). Когда VNode должен быть превращен в реальный пиксель на экране или удален, ядро обращается к предоставленному словарю `Node Ops`.
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство `runtime-dom` и ссылки на исходники.
 
-Проблема, которую это решает:
-Прямой вызов `document.createElement` или `parent.removeChild` намертво привязывает ядро к среде браузера (DOM API). Вынося эти вызовы в абстрактный объект, Vue легко поддерживает кастомные рендереры (для мобилок, WebGL) и серверный рендеринг (SSR).
+## Концепция и Архитектура (Mental Model)
+
+- **Форма API:** `nodeOps` — плоский объект функций (`insert`, `remove`, `createElement`, `createText`, `createComment`, `setText`, `setElementText`, `parentNode`, `nextSibling`, `querySelector`), типизированный как `Omit<RendererOptions<Node, Element>, 'patchProp'>`.
+- **Один примитив вставки:** отдельного `append` нет — `insertBefore(child, anchor || null)` покрывает и вставку перед узлом, и `appendChild`.
+- **Namespace-ветвление:** `createElement(tag, namespace, is, props)` выбирает `createElementNS` для `svg` и `mathml`; у `select[multiple]` атрибут выставляется в момент создания ноды, до добавления опций.
+- **Текстовые операции:** `setText` пишет в `nodeValue`, `setElementText` — в `textContent` (никогда не `innerHTML`).
 
 ## Визуализация (Mermaid)
 ```mermaid
@@ -107,3 +124,7 @@ export const nodeOps: Omit<RendererOptions<Node, Element>, 'patchProp'> = {
    Метод `setElementText` использует `el.textContent`. Он безопасен (защита от XSS, так как экранирует HTML) и быстр (не вызывает парсер HTML в браузере, в отличие от `innerHTML`). `innerHTML` обрабатывается отдельной веткой в ядре (для директивы `v-html`).
 3. **`node.nodeValue` для текстовых узлов:**
    Для обновления текстового узла (TextNode) используется прямое изменение `node.nodeValue`. Это самая дешевая и быстрая операция в DOM, не затрагивающая структуру дерева. Ядро (VNode diffing) максимально старается свести изменения текста именно к этой операции.
+
+## Связанное
+
+- [[Rendering Mechanism]] — канон темы

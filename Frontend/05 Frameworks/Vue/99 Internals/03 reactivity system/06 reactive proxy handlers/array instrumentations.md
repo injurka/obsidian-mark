@@ -1,13 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/reactivity
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Reactivity in Depth]]"
+---
+
 # Array Instrumentations (Инструментирование массивов)
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Reactivity in Depth]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
-Массивы в JS — это объекты с магическим свойством `length` и кучей встроенных методов. Простой Proxy неплохо работает с чтением/записью индексов, но ломается на специфичных операциях.
-
-**Проблема 1: Identity.** Метод `indexOf` сравнивает по ссылке (`===`). Если вы положите объект в реактивный массив, он обернётся в Proxy. Поиск `array.indexOf(rawObj)` вернёт `-1`.
-**Проблема 2: Infinite Loops.** Мутирующие методы, такие как `push`, читают `length`, а затем устанавливают новый индекс и обновляют `length`. Если несколько эффектов делают `push` одновременно, они зациклят `track(length)` и `trigger(length)`.
-
-Vue решает это, подменяя (instrumenting) методы массивов.
+- **`arrayInstrumentations` — словарь функций,** подменяющих методы массива; `get`-ловушка `baseHandlers` отдаёт их из словаря раньше, чем `Reflect.get`.
+- **Поиск (`includes`, `indexOf`, `lastIndexOf`):** сначала трекаются все индексы (`track(arr, GET, i)`) до `this.length`, затем поиск по реактивным аргументам, а при `-1`/`false` — повтор по `args.map(toRaw)`.
+- **Мутации (`push`, `pop`, `shift`, `unshift`, `splice`):** `pauseTracking()` → вызов на `toRaw(this)` → `resetTracking()`.
+- **Зачем пауза:** `push` внутри читает `length`, и без паузы эффект подписался бы на `length`, а следующий `push` дал бы повторный вход.
+- **`arr.length = 0`** идёт через обычный `set`-хендлер: ветка `key === 'length'` триггерит все удалённые индексы.
 
 ## 2. Визуализация (Mermaid)
 
@@ -24,6 +39,7 @@ flowchart TD
 
 ## 3. Ссылки на исходный код
 - `packages/reactivity/src/arrayInstrumentations.ts`
+- Канон темы: [[Reactivity in Depth]]
 
 ## 4. Разбор реализации (Code Deep Dive)
 

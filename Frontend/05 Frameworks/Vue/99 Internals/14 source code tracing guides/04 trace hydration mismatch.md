@@ -1,8 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/tracing
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Трассировка Hydration Mismatch
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
+
 ## 1. Концепция и Архитектура (Mental Model)
-Hydration (гидратация) — это процесс, при котором клиентское Vue-приложение "оживляет" статичный HTML, пришедший от сервера (SSR). Вместо того чтобы уничтожать серверный DOM и рендерить его заново, Vue обходит существующий DOM и привязывает к нему event listeners, связывая DOM-узлы с реактивным контекстом (VNode).
-Hydration Mismatch (несовпадение гидратации) происходит, когда структура VNode, сгенерированная на клиенте при первом рендеринге, не совпадает с реальной структурой DOM, пришедшей с сервера. Чтобы обеспечить консистентность, Vue должен уметь быстро детектировать такие несовпадения, логировать их (в dev-моде) и грациозно восстанавливаться (обычно путем полного перерендеринга проблемного участка).
+- `hydrateNode(node, vnode, parentComponent)` идёт по VNode и реальному DOM параллельно и возвращает `node.nextSibling`.
+- Проверки типа: `type === Text` → `node.nodeType !== 3` даёт mismatch; элемент → `nodeType !== 1` либо `tagName.toLowerCase() !== type.toLowerCase()`.
+- Текстовое расхождение узел не рвёт: `warn` + `node.data = vnode.children`, структура сохраняется.
+- `handleMismatch` под `__DEV__` пишет warning и ставит `ShapeFlags.HYDRATION_MISMATCH`; рендерер выбрасывает ветку и патчит её с нуля (fallback).
+- Границы фрагментов и async-компонентов размечены комментариями `<!--[-->` / `<!--]-->`; минификация HTML на сервере/CDN ломает гидратацию целиком.
+- При успехе `vnode.el = node` — VNode привязывается к серверному DOM, слушатели навешиваются без пересоздания узлов.
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -27,6 +47,7 @@ sequenceDiagram
 ## 3. Ссылки на исходный код (Source Code References)
 - Логика гидратации: `packages/runtime-core/src/hydration.ts`
 - Обработка Mismatch: функции `hasMismatch`, `handleMismatch` внутри `hydration.ts`
+- Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Точка входа для гидратации находится в `runtime-core`. Она обходит VNode дерево и параллельно обходит реальный DOM.

@@ -1,3 +1,16 @@
+---
+type: note
+tags:
+  - vue/handbook
+  - vue/handbook/utils
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# lazy-load-component-if-visible
+
 ```ts
 import {
   h,
@@ -92,6 +105,24 @@ export const lazyLoadComponentIfVisible = ({
 };
 ```
 
+Схема: как заглушка ждёт пересечения с вьюпортом и только потом запускает динамический `import()`.
+
+```mermaid
+flowchart TD
+  A["lazyLoadComponentIfVisible"] --> B["defineAsyncComponent с отложенным промисом"]
+  B --> C["сначала рендерится loadingComponent"]
+  C --> D{"IntersectionObserver есть в window?"}
+  D -->|"нет"| E["loadComponent сразу"]
+  D -->|"да"| F["observer.observe на корне заглушки"]
+  F --> G{"isIntersecting?"}
+  G -->|"нет"| F
+  G -->|"да"| H["observer.unobserve"]
+  H --> E
+  E --> I["await componentLoader: dynamic import"]
+  I --> J["resolveComponent(component)"]
+  J --> K["вместо заглушки рендерится компонент"]
+```
+
 ## Usage
 
 ```ts
@@ -109,3 +140,11 @@ const LazyLoaded = lazyLoadComponentIfVisible({
   <LazyLoaded />
 </template>
 ```
+
+## Связанное
+
+- [[defineAsyncComponent]]
+- [[Lazy Loading Routes]]
+- [[Code Splitting & Chunking]]
+- [[Suspense (Experimental)]]
+- [[Utils (Vue)]]

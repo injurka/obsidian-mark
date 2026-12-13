@@ -1,14 +1,22 @@
-- ### [[Frontend/Frameworks/Vue/Core Concepts/SFC/Macros/defineProps/Basic|Basic]]
-- ### [[Generic]]
-- ### [[Defaults]]
-- ### [[Destructure]]
-
-
+---
+type: note
+tags:
+  - vue/core
+  - vue/core/macros
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+aliases:
+  - defineProps
 ---
 
-Z**Макрос компилятора** используемые только внутри `<script setup>`. Не нужно импортировать и он будет компилироваться при обработке `<script setup>`.
+# defineProps: деструктуризация и дефолты
 
-Используется для определения пропсов, которые компонент получает от родительского компонента. Он работает внутри `<script setup>` и позволяет использовать TypeScript для типизации пропсов.
+`defineProps` — макрос компилятора, работающий только внутри `<script setup>`. Импортировать его не нужно: при сборке он превращается в опцию `props` компонента.
+
+Ниже — про типизацию, деструктуризацию и значения по умолчанию. Базовое объявление пропсов — в [[Props & One-Way Data Flow]].
+
 
 Родительская компонента:
 ```ts
@@ -52,7 +60,7 @@ defineProps({
 
 ---
 
-### JS
+## JS
  
 ```js
 <script setup>
@@ -104,7 +112,7 @@ defineProps({
 
 ```
 
-### TS
+## TS
 
 ```ts
 <script setup lang="ts">
@@ -146,10 +154,26 @@ const { count } = defineProps<{ count: number }>()
 </script>
 ```
 
-> [!ERROR]
-> При деструктуризации объекта `props` реактивность теряется.
+> [!warning] Важно различать два случая
+> - **Обычная деструктуризация объекта props** — `const { count } = props` — действительно теряет реактивность: `count` становится снимком значения.
+> - **Деструктуризация прямо в макросе** — `const { count = 0 } = defineProps<Props>()` — с **Vue 3.5+** компилируется в обращения к `props.count` и **остаётся реактивной**. Это и есть reactive props destructure, стабилизированный в 3.5.
 
-Благодаря деструктуризации объекта `props` переменная `count` становится примитивным значением (в нашем случае типа `number`) и больше не является объектом `ref` или `reactive`.
+Схема: три способа читать пропс и что происходит с реактивностью — живое свойство, снимок-примитив или `ref` через `toRefs`.
+
+```mermaid
+flowchart TD
+    A["defineProps внутри script setup"] --> B["объект props, только чтение"]
+    B --> C{"Как берёшь значение"}
+    C -->|"props.count"| D["свойство живого объекта"]
+    C -->|"const count = props.count"| E["примитив: снимок значения"]
+    C -->|"toRefs(props)"| F["ref на свойство props"]
+    D --> G["computed и watch видят изменения"]
+    F --> G
+    E --> H["значение замирает на первом рендере"]
+    B --> I["дефолты: withDefaults или factory в JS-объявлении"]
+```
+
+При обычной деструктуризации объекта `props` (не в макросе `defineProps`) переменная `count` становится примитивным значением (в нашем случае типа `number`) и больше не является объектом `ref` или `reactive`.
 
 Самое простое решение - обращаться к реквизитам как к `props.count`, чтобы сохранить реактивность:
 
@@ -189,7 +213,7 @@ const doubleCount = computed(() => count.value * 2)
 `toRefs(props)` преобразует реактивный объект (в данном примере `props`) в обычный объект, где каждое свойство результирующего объекта является `ref`, указывающим на соответствующее свойство исходного объекта. Нам нужно использовать `count.value` внутри свойства `computed`, так как оно является `ref`.
 
 ## Источники
-- #### [vue tips](https://mokkapps.de/vue-tips/destructure-props-in-composition-api-without-losing-reactivity)
+- [vue tips](https://mokkapps.de/vue-tips/destructure-props-in-composition-api-without-losing-reactivity)
 
 
 ---

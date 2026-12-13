@@ -1,6 +1,52 @@
-- ### [[Frontend/Frameworks/Vue/Handbook/Hooks/Hooks|Hooks]]
-- ### [[Frontend/Frameworks/Vue/Handbook/Utils/Utils|Utils]]
-- ### [[Frontend/Frameworks/Vue/Handbook/Components/Components|Components]]
-- ### [[Debug Watcher]]
-- ### [[Frontend/Frameworks/Vue/Handbook/Promt|Promt]]
-- ### [[Interview]]
+---
+type: hub
+tags:
+  - vue/handbook
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+aliases:
+  - Handbook
+---
+
+# Handbook (Vue)
+
+Практический раздел: готовые рецепты, сниппеты и разборы, которые не влезли в тематические папки. Здесь нет теории ради теории — только код, который можно забрать в проект.
+
+## 🧩 Компоненты и сниппеты
+
+- [[Carousel]] — карусель на Vue без сторонних библиотек.
+- [[Picture similarity]] — сравнение изображений/похожесть.
+- [[TextArea CustomScroll]] — кастомный скролл в textarea.
+- [[lazy-load-component-if-visible]] — ленивая загрузка компонента по видимости (IntersectionObserver).
+
+## 🧠 Композаблы
+
+- [[Composables (Vue Custom)]] — индекс собственных композаблов.
+- [[use-sync-props.ts]] — синхронизация локального состояния с пропсами.
+- [[use-render.ts]] — вспомогательный рендер-хук.
+- [[use-parallax.ts]] — параллакс-эффект.
+
+## 🛠 Утилиты
+
+- [[Utils (Vue)]] — индекс утилит.
+
+## 🎤 Собеседования
+
+- [[Interview]] — вопросы и разборы: реактивность, директивы, `v-model`, слоты, порядок жизненного цикла.
+
+## 🧪 Отладка
+
+- [[Debugging Recipes]] — типовые баги Vue и как их ловить.
+- [[Prompt (Handbook)]] — шаблон запроса для разбора проблемы.
+
+## Карта раздела
+
+[[MOC 13 Handbook]] — все заметки раздела запросами Dataview: уровень, статус, дата проверки.
+
+## Связанное
+
+- [[Vue]] — карта базы знаний.
+- [[Testing Strategy]] — как закрепить рецепт тестом.
+- [[Performance Optimization]] — если рецепт про производительность.

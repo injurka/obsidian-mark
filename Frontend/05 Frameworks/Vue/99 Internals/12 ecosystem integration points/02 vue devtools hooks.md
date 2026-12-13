@@ -1,8 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/ecosystem
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue DevTools (Standalone & Vite Plugin)]]"
+---
+
 # Внутренняя архитектура хуков Vue DevTools
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue DevTools (Standalone & Vite Plugin)]].
+> Здесь — устройство исходников и ссылки на код.
+
 ## 1. Концепция и Архитектура (Mental Model)
-Интеграция Vue DevTools с ядром фреймворка строится вокруг паттерна Event Bus. Ядро Vue (runtime-core) содержит минимальный интерфейс для отправки хуков (Telemetry Hooks) о жизненном цикле компонентов, мутациях состояния, отслеживании производительности и вызове событий (`emit`).
-Сам фреймворк не содержит логики DevTools. Вместо этого он предоставляет глобальный хук (обычно висящий на `window.__VUE_DEVTOOLS_GLOBAL_HOOK__`), через который внешнее расширение (browser extension) инжектит своего слушателя. Если расширение присутствует, Vue отправляет туда сериализованные "снэпшоты" внутреннего состояния.
+- Логики DevTools в ядре нет: `setDevtoolsHook(hook, target)` пишет хук в модульную переменную `devtools`, каждый вызов начинается с `if (!devtools) return`.
+- Контракт хука: `emit('app:init', app, app.version, { Fragment, Text, Comment, Static })`, `devtoolsComponentAdded(app, uid, parentUid, vnode)`, `devtoolsPerformUpdate`, события `emit`/`mount`/`unmount`.
+- Вызовы вшиты в горячие точки жизненного цикла — в `mountComponent` после `setupComponent`, до `setupRenderEffect`.
+- Всё обёрнуто в `__DEV__`; в prod-сборке ветки вырезаются rollup-replace (DCE) — нулевой оверхед.
+- Асинхронный старт расширения: `app:init` уходит в буфер `__VUE_DEVTOOLS_GLOBAL_HOOK__`, DevTools проигрывает буфер и восстанавливает дерево.
+- Источник событий dependency-трейсера — `onTrack`/`onTrigger` из `packages/reactivity/src/effect.ts`.
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -28,6 +48,7 @@ sequenceDiagram
 - `packages/runtime-core/src/devtools.ts` (Обертки для отправки событий в DevTools)
 - `packages/runtime-core/src/component.ts` (Интеграция хуков `emit`, `mount`, `unmount` в жизненный цикл)
 - `packages/reactivity/src/effect.ts` (Трассировка зависимостей, onTrack/onTrigger)
+- Канон: [[Vue Router 5]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 В ядре Vue все вызовы DevTools обернуты в флаг `__DEV__`. На продакшене сборщик (Vite/Rollup) через dead-code elimination (DCE) полностью вырезает этот код, чтобы обеспечить нулевой оверхед (zero-cost abstraction).

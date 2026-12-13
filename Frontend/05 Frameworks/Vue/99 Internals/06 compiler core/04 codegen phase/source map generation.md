@@ -1,29 +1,42 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/compiler
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Compiler Optimizations & Static Hoisting]]"
+---
+
 # Генерация Source Maps (Source Map Generation)
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
+> Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
 
 ## Концепция и Архитектура (Mental Model)
 
-Когда компилятор преобразует декларативный HTML-шаблон (Vue SFC) во вложенные вызовы JS-функций (типа `createVNode`), он кардинально меняет структуру кода. Если в рантайме в браузере (или при рендеринге компонента в тестах) произойдет ошибка, JS-движок выбросит стэк-трейс, указывающий на непонятную строку сгенерированного кода.
-
-Чтобы разработчик мог отлаживать (debug) оригинальный `<template>` прямо в браузере (через Chrome DevTools), компилятор должен сгенерировать **Source Map**. Это карта-связка, которая маппит координаты (строка, колонка) сгенерированного JS-узла обратно к координатам оригинального узла в строке шаблона.
-
-Vue-компилятор использует библиотеку `source-map-js` для формирования этой карты. Чтобы карта была точной, трекинг позиций (Location Tracking) начинается еще на этапе парсинга (`loc` объект в AST) и протаскивается через все этапы трансформации прямо в кодогенератор.
+- **`CodegenContext.push(code, node?)`** — единственная точка записи: дописывает строку, вызывает `map.addMapping({ source: filename, original: node.loc.start, generated: { line, column } })` и двигает счётчики через `advancePositionWithMutation`.
+- **Индексация:** `source-map-js` работает с 0-based колонками, AST `loc` — с 1-based, поэтому из `column` вычитается 1.
+- **Точность:** для `SIMPLE_EXPRESSION` маппинг посимвольный, для составных узлов (`v-if` + `v-for`) — только на открывающий тег, так как структура JS-вызова не соответствует HTML.
+- **Пропуск:** `locStub` и узлы без `loc` не маппятся; при `sourceMap: false` поле `map` не создаётся вовсе.
+- **Цена:** генерация карт замедляет сборку и держит массив маппингов в памяти, поэтому в production её часто отключают.
 
 ## Визуализация (Mermaid)
 
 ```mermaid
-flowchart LR
-    A["Parser"] -->|"Attach 'loc' {start, end, source}"| B(AST Node)
+flowchart TD
+    A["Парсер"] -->|"loc: start, end, source"| B["AST-узел"]
     B --> C["Codegen Context"]
-    C -->|"push(code, node)"| D{Has Node Loc?}
-    
-    D -- "Yes "--> E["Advance Map Generator"]
-    E --> F["Add Mapping: Gen(line, col) -> Original(line, col)"]
-    F --> G["Append Code String"]
-    
-    D -- "No "--> G
-    
-    G --> H["Final JS Code"]
-    F --> I["Final .map.json"]
+    C -->|"push(code, node)"| D{"Есть loc?"}
+    D -->|"да"| E["Map Generator"]
+    E --> F["Маппинг gen -> orig"]
+    F --> G["Дописать код"]
+    D -->|"нет"| G
+    G --> H["Итоговый JS"]
+    F --> I["Итоговый .map"]
 ```
 
 ## Ссылки на исходный код
@@ -81,3 +94,7 @@ export function createCodegenContext(
 1. **Overhead Source Maps:** Генерация карт замедляет сборку (в среднем на 10-20%) и потребляет много памяти, так как `SourceMapGenerator` держит огромный массив маппингов. В production-режиме (когда вы делаете `npm run build`), генерация Source Maps для шаблонов часто отключается (или не заливается на сервер) для ускорения CI/CD.
 2. **Точность маппингов:** Для `SIMPLE_EXPRESSION` (например, выражений интерполяции `{{ a + b }}`) компилятор маппит позицию с точностью до символа. Для сложных узлов (например, компонента с `v-if` и `v-for`) маппинг может указывать только на открывающий тег, так как структура VNode-вызова в JS слишком отличается от HTML.
 3. **Ложные позитивы (Blank spaces):** Если плагин трансформации создает виртуальный узел (которого не было в оригинальном шаблоне, например `Fragment` или `createCommentVNode`), ему не назначается `loc` (или назначается "пустая" локация). `push` проигнорирует такой узел, и отладчик Chrome не попытается "прыгнуть" на несуществующую строчку в шаблоне.
+
+## Связанное
+
+- [[Compiler Optimizations & Static Hoisting]] — канон темы

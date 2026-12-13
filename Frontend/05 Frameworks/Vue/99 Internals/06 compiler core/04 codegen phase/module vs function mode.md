@@ -1,13 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/compiler
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Compiler Optimizations & Static Hoisting]]"
+---
+
 # Module Mode vs Function Mode
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
+> Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
 
 ## Концепция и Архитектура (Mental Model)
 
-Компилятор Vue используется в двух принципиально разных средах выполнения, и кодогенератор (Codegen) должен адаптироваться под обе:
-
-1. **Module Mode (Среда сборки):** Компилятор работает в Node.js (или Deno/Bun) под управлением сборщика (Vite, Rollup, Webpack). Он генерирует полноценный ECMAScript модуль (`export function render() { ... }`). Этот код затем будет бандлиться, минифицироваться и отдаваться в браузер как статический файл.
-2. **Function Mode (Рантайм среда браузера):** Компилятор встроен в клиентский JS-бандл (Vue "Global" build, используемый через CDN). Он компилирует строки шаблонов прямо в браузере (на лету). Он не может использовать `import` / `export` синтаксис (так как это динамическое выполнение строки). Вместо этого он использует `new Function('Vue', '...return function render() { ... }')`.
-
-Разница между этими режимами критически влияет на то, как генерируется Преамбула (Preamble), как обрабатываются импорты хелперов и как резолвятся переменные (scope).
+- **Ветвление в `generate`:** `mode === 'module'` → `genModulePreamble` (`import { createVNode as _createVNode } from "vue"`, `export function render(...)`), иначе `genFunctionPreamble` (`const _Vue = Vue`, `const { ... } = _Vue`, `return function render(...)`).
+- **Сигнатура рендера одинакова:** `render(_ctx, _cache)`; различаются только преамбула и способ экспорта.
+- **Function mode** дополнительно оборачивает тело в `with (this) { ... }` — динамический скоуп вместо `_ctx.`-префиксов.
+- **Цена `with`:** отключает strict mode, мешает оптимизации доступа к переменным в V8 и требует `new Function` — отсюда ограничения CSP (`script-src` без `unsafe-eval`).
+- **Module mode** — основной путь SFC-сборки: статический импорт хелперов, tree-shaking, минификация имён.
 
 ## Визуализация (Mermaid)
 
@@ -74,3 +89,7 @@ export function generate(
 1. **Проблема `with (this)`:** В `Function Mode` использование конструкции `with` отключает строгий режим JS (Strict Mode) и замедляет выполнение (движок V8 не может оптимизировать доступ к переменным, так как не знает, есть ли `msg` внутри `this` (компонента) или это глобальная переменная). Именно поэтому `Module Mode` (сборка через SFC) всегда предпочтительнее и быстрее.
 2. **Глобальный объект Vue:** В `Function Mode` компилятор ожидает, что глобальный объект `Vue` доступен в `window` (через `<script src="...vue.global.js">`), чтобы извлечь из него хелперы (например `Vue.createVNode`). В `Module Mode` он рассчитывает на механизм резолва путей бандлером (Vite/Rollup), поэтому генерирует `from "vue"`.
 3. **Content Security Policy (CSP):** `Function Mode` использует `new Function()`, что трактуется браузерами как `eval()`. Если на сайте настроены строгие заголовки CSP (`script-src 'self'`), `Function Mode` просто упадет с ошибкой безопасности. `Module Mode` полностью CSP-совместим, так как отдает заранее скомпилированный код без динамической генерации функций.
+
+## Связанное
+
+- [[Compiler Optimizations & Static Hoisting]] — канон темы

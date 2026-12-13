@@ -1,3 +1,16 @@
+---
+type: note
+tags:
+  - vue/handbook
+  - vue/handbook/snippets
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# Carousel
+
 ```ts
 <script setup>
 const items = ref([ 1, 2, 3, 4, 5 ]);
@@ -116,3 +129,26 @@ const handleMouseUp = () => {
 }
 </style>
 ```
+
+Схема: карусель как один сдвиг индекса — drag и кнопки меняют `currentIndex`, `computed` переводит его в `translateX`.
+
+```mermaid
+flowchart TD
+  A["mousedown: isDragging и startX"] --> B["mousemove: deltaX в currentTranslate"]
+  B --> C["mouseup: расчёт смещения"]
+  C --> D{"смещение больше половины ширины или на целый слайд?"}
+  D -->|"да"| E["swipeItem сдвигает currentIndex"]
+  D -->|"нет"| F["currentIndex остаётся"]
+  E --> G["computed currentTranslateStyle"]
+  F --> G
+  G --> H["transform translateX у carousel-inner"]
+  I["кнопки prev и next"] --> J["currentIndex меняется на один"]
+  J --> G
+```
+
+## Связанное
+
+- [[Template Refs]]
+- [[computed]]
+- [[List Rendering & key]]
+- [[Transitions & TransitionGroup]]

@@ -1,12 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/foundations
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Reactivity in Depth]]"
+---
+
 # Platform-Agnostic Design (Custom Renderers)
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Reactivity in Depth]].
+> Здесь — устройство исходников и ссылки на код.
 
 **Концепция и Архитектура (Mental Model)**
 
-Исторически UI-фреймворки были жестко привязаны к браузерному DOM. В такой архитектуре ядро напрямую вызывает `document.createElement` или `el.setAttribute`. Это делает невозможным (или крайне болезненным) рендеринг в другие среды: Canvas, WebGL, нативные мобильные UI (iOS/Android) или терминал.
-
-Архитектура Vue 3 спроектирована **Platform-Agnostic** (не зависящей от платформы). Ядро (`@vue/runtime-core`) оперирует исключительно абстрактными узлами (VNode) и управляет жизненным циклом компонентов, состоянием и реактивностью. Оно *вообще не знает* о существовании браузера. 
-
-Взаимодействие с платформой происходит через механизм **Dependency Injection (Внедрение зависимостей)**. Платформа (например, `@vue/runtime-dom`) реализует интерфейс `RendererOptions` (набор CRUD-операций: создать узел, вставить узел, изменить текст, установить атрибут) и передает его в фабрику `createRenderer`. Ядро возвращает готовый инстанс рендерера (с методами `render` и `createApp`), специфичный для этой платформы.
+- **`createRenderer(options)`** — фабрика: `options` деструктурируется в замыкание (`hostInsert`, `hostRemove`, `hostCreateElement`, `hostPatchProp`…), поэтому внутренние `patch`/`processElement` не принимают `options` аргументом — вызовы остаются monomorphic для V8.
+- **Контракт `RendererOptions`:** `insert`, `remove`, `createElement`, `createText`, `setText`, `setElementText`, `parentNode`, `nextSibling`, `patchProp` — всё, что ядру нужно от платформы.
+- **`runtime-dom`** реализует контракт в `nodeOps` + `patchProp` и передаёт его в `createRenderer`; инстанс кэшируется в модульной переменной `renderer` через `ensureRenderer()`.
+- **Результат фабрики:** `{ render, hydrate, createApp: createAppAPI(render, hydrate) }` — `createApp` тоже платформо-независим.
+- **Инвариант:** ни один модуль `runtime-core` не импортирует `runtime-dom`; связь только через объект `options` (иначе цикл в графе пакетов).
+- **Генерики `createRenderer<HostNode, HostElement>`** фиксируют типы платформы: `runtime-dom` подставляет `Node`/`Element`, кастомный рендерер — свои.
 
 **Визуализация (Mermaid)**
 
@@ -50,6 +67,7 @@ classDiagram
 - `packages/runtime-dom/src/nodeOps.ts` (DOM-специфичные операции: `createElement`, `insert`, etc.)
 - `packages/runtime-dom/src/patchProp.ts` (Обработка классов, стилей, атрибутов, событий для DOM)
 - `packages/runtime-dom/src/index.ts` (Точка входа, создающая DOM-рендерер)
+- Канон темы: [[Reactivity in Depth]]
 
 **Разбор реализации (Code Deep Dive)**
 

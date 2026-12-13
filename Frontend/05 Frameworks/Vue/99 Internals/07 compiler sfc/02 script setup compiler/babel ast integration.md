@@ -1,8 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/sfc
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[SFC]]"
+---
+
 # Babel AST Integration in `<script setup>`
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[SFC]].
+> Здесь — устройство `@vue/compiler-sfc` и ссылки на исходники.
+
 ## 1. Концепция и Архитектура (Mental Model)
-`<script setup>` — это синтаксический сахар, который во время компиляции преобразуется в стандартную функцию `setup()`. Чтобы сделать это безопасно и корректно извлечь "биндинги" (переменные, классы, функции, импорты), компилятору необходимо понимать семантику JavaScript/TypeScript кода. Для этого используется `@babel/parser`.
-Babel AST позволяет компилятору находить все декларации на верхнем уровне (Top-Level Declarations) и понимать их тип (реактивная переменная, константа, пропс, импорт). Это критически важно для связывания (bindings) с шаблоном: в зависимости от типа биндинга, генератор кода шаблона знает, как к нему обращаться (`$setup.x`, `$props.x` или `unref(x)`).
+
+- **Парсинг:** `babelParse(scriptSetupSource, { sourceType: 'module', plugins: ['typescript', 'jsx', ...] })`, обход только `program.body` (top-level), без полного traversal.
+- **Реестр биндингов:** `bindings: Record<string, BindingTypes>`; `let` → `SETUP_LET`, `const` → `SETUP_CONST`, импорты и макросы (`ref`, `computed`) дают ref-типы (`SETUP_REF` и родственные).
+- **Выход:** `MagicString` делает точечные `overwrite`/`append`/`prepend` по `start`/`end` узлов, а не регенерацию AST — форматирование пользователя сохраняется, скорость выше.
+- **Хвост функции:** генерируется `export default { setup(__props, { expose }) { ... return { ...bindings } } }`; список возвращаемых имён определяется по `bindings`.
+- **Потребитель:** типы биндингов уходят в `compileTemplate` — от них зависит, дописывать ли `.value` (для `SETUP_REF` — нет).
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -69,3 +89,7 @@ s.append(`\n  return { ...bindings }\n  }\n}`)
 ## 5. Оптимизации и Edge Cases (Подводные камни)
 - **Top-Level Only**: Для ускорения компилятору не нужно обходить все дерево AST (полный AST Traversal). Ему достаточно проверить узлы только первого (верхнего) уровня `program.body`. Это делает компиляцию `<script setup>` невероятно быстрой по сравнению с полноценными сборщиками.
 - **MagicString**: Вместо полной генерации кода из модифицированного AST (через `@babel/generator`), Vue использует `MagicString`. Инструмент позволяет делать срезы и склейки оригинальной строки (substring replacements) на основе `start` и `end` позиций узлов AST. Это сохраняет исходное форматирование пользователя и работает на порядки быстрее.
+
+## Связанное
+
+- [[SFC]] — канон темы

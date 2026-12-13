@@ -1,13 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/tooling
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # PNPM Workspaces & Monorepo Graph
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## Концепция и Архитектура (Mental Model)
 
-Vue 3 изначально проектировался как модульная архитектура (monorepo). В отличие от Vue 2, который представлял собой монолит, ядро Vue 3 разбито на независимые пакеты. Это решает сразу несколько задач:
-1. Ослабление связности: пакет `@vue/reactivity` можно использовать вообще без Vue (например, для реактивного состояния в Node.js или других фреймворках).
-2. Гранулярный контроль размеров: разработчики могут импортировать только нужные части (Tree-Shaking).
-3. Удобство тестирования и версионирования.
-
-Для управления монорепозиторием Vue использует **PNPM Workspaces**. Выбор PNPM продиктован его алгоритмом жесткой изоляции зависимостей (в отличие от плоского `node_modules` в npm/Yarn), что гарантирует отсутствие "фантомных зависимостей", когда пакет случайно использует библиотеку, которую не объявлял в своем `package.json`.
+- **`pnpm-workspace.yaml`**: `packages: ['packages/*']`; внутренние зависимости объявляются протоколом `workspace:*` в `packages/*/package.json`, при publish PNPM подставляет реальные версии.
+- **Жёсткая изоляция:** у каждого пакета свой `node_modules` из симлинков, поэтому «фантомные» зависимости (импорт без объявления) не резолвятся.
+- **Граф ациклический:** `vue → runtime-dom | compiler-dom | compiler-sfc`, `runtime-dom → runtime-core → reactivity`, все → `shared`; `reactivity` не зависит ни от чего, кроме `shared`.
+- **Порядок сборки топологический:** `scripts/build.js` обходит граф, либо `pnpm run build --filter @vue/runtime-dom...` (многоточие тянет зависимости).
+- **Общие `devDependencies`** (Rollup, TypeScript, Vitest) лежат один раз в корне и резолвятся дочерними пакетами вверх по workspace.
 
 ## Визуализация (Mermaid)
 
@@ -42,6 +57,7 @@ graph TD
 - `pnpm-workspace.yaml` — определение рабочих пространств.
 - `package.json` в корне — скрипты сборки и управления.
 - `packages/*/package.json` — конфигурация отдельных пакетов с использованием `workspace:*`.
+- Канон темы: [[Monorepo (pnpm workspace, Turborepo)]]
 
 ## Разбор реализации (Code Deep Dive)
 

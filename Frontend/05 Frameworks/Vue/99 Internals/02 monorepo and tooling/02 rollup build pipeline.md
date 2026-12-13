@@ -1,36 +1,53 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/tooling
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Rollup Build Pipeline
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## Концепция и Архитектура (Mental Model)
 
-Так как Vue — это монорепозиторий, поставляющий код для множества различных сред (браузеры напрямую, сборщики вроде Webpack/Vite, Node.js для SSR), ему нужна мощная и гибкая система сборки.
-
-Vue использует **Rollup** как основной бандлер ядра из-за его превосходной поддержки ECMAScript модулей (ESM) и эффективного алгоритма Tree-Shaking. Однако чистый TypeScript -> Rollup пайплайн может быть медленным. Поэтому для трансформации TypeScript используется **Esbuild** через плагин `rollup-plugin-esbuild`, что ускоряет сборку в десятки раз.
+- **`scripts/build.js`** — координатор: для каждого пакета и формата вызывает Rollup с конфигом из `rollup.config.js`.
+- **`rollup.config.js` — фабрика,** а не объект: `createConfig(format, output)` возвращает массив конфигов по списку `formats`.
+- **Транспиляция TS** — `rollup-plugin-esbuild` (`target: 'es2019'`, `minify: false`); замена констант — `@rollup/plugin-replace` (`__DEV__`, `__VUE_PROD_DEVTOOLS__`, `__BROWSER__`).
+- **Значения флагов зависят от формата:** в `esm-browser` `__DEV__: false`, в `esm-bundler` — `process.env.NODE_ENV !== 'production'` (замену делает сборщик пользователя).
+- **`.d.ts` генерируются отдельно:** `tsc --emitDeclarationOnly` + API Extractor (сворачивание типов в один файл, вырезание `@internal`).
 
 ## Визуализация (Mermaid)
 
 ```mermaid
 sequenceDiagram
-    participant TS as TypeScript Code<br/>(packages/*)
-    participant RB as scripts/build.js
+    participant B as build.js
     participant R as Rollup
-    participant P as Plugins (Esbuild, Replace)
-    participant Out as Output Bundles<br/>(dist/*)
-
-    RB->>R: Initiate build for multiple targets (global, esm, cjs)
-    loop For each package & format
-        R->>TS: Resolve entry (src/index.ts)
-        R->>P: Hook: Transform TS to JS
-        P-->>R: Stripped JS (fast via esbuild)
-        R->>P: Hook: Replace constant flags (__DEV__, etc.)
-        P-->>R: Optimized JS
-        R->>R: Tree-shaking & Chunking
-        R->>Out: Write output files (.js, .mjs, .cjs)
+    participant P as Плагины
+    participant D as dist
+    B->>R: build для global, esm, cjs
+    loop каждый пакет и формат
+        R->>R: resolve src/index.ts
+        R->>P: transform TS в JS
+        P-->>R: JS после esbuild
+        R->>P: замена __DEV__ и флагов
+        P-->>R: оптимизированный JS
+        R->>R: tree-shaking и чанки
+        R->>D: .js, .mjs, .cjs
     end
 ```
 
 ## Ссылки на исходный код
 - `scripts/build.js` — точка входа для сборки всех пакетов (координатор).
 - `rollup.config.js` — динамическая генерация конфигураций Rollup для конкретного пакета.
+- Канон темы: [[Monorepo (pnpm workspace, Turborepo)]]
 
 ## Разбор реализации (Code Deep Dive)
 

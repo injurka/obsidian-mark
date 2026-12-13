@@ -1,10 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Emits & Event Handling
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-В Vue компоненты общаются снизу вверх с помощью событий (`$emit`). В отличие от нативных DOM-событий (которые всплывают через фазы Capture/Bubble), компонентные события во Vue 3 **не всплывают**. Это строго контрактная связь между ребенком и непосредственным родителем.
-
-Архитектурно `$emit` — это просто вызов функции. Когда родитель компилирует шаблон `<Child @custom-event="handler" />`, компилятор преобразует `@custom-event` в пропс с именем `onCustomEvent`. Функция `emit('custom-event')` внутри ребенка просто ищет этот пропс в `instance.vnode.props` и вызывает его.
+- **Компонентное событие — это пропс с префиксом `on`.** `emit(event, ...args)` ищет в `instance.vnode.props` ключ `toHandlerKey(camelize(event))` (и hyphenate-вариант), а для `update:modelValue` — `onUpdate:modelValue`.
+- **EventEmitter'а нет:** только вызов функции или массива функций из props — отсюда нулевой оверхед по сравнению с `$on`/`$off` в Vue 2.
+- **`.once` компилируется в `onClickOnce`**; факт вызова помечается в `instance.emitted`, повторный вызов блокируется.
+- **`emitsOptions` нормализуются один раз** в `appContext.emitsCache` (`WeakMap`); необъявленное событие даёт dev-warning, но вызов не прерывается.
+- **`v-model` на компоненте** разворачивается в пару `modelValue` + `onUpdate:modelValue` — `emit` замыкает круг обновления на родителя.
 
 ## Визуализация (Mermaid)
 
@@ -28,6 +47,7 @@ sequenceDiagram
 
 ## Ссылки на исходный код (Source Code References)
 - **Функция Emit:** `packages/runtime-core/src/componentEmits.ts` (функция `emit`)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

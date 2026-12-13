@@ -1,12 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/compiler
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Compiler Optimizations & Static Hoisting]]"
+---
+
 # Структурные директивы (v-if / v-for)
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
+> Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
 
 ## Концепция и Архитектура (Mental Model)
 
-Структурные директивы (`v-if`, `v-else-if`, `v-else`, `v-for`) концептуально отличаются от обычных атрибутивных директив (типа `v-bind` или кастомных директив). Они **управляют потоком выполнения** (control flow) и физически меняют структуру DOM.
-
-В AST они не могут оставаться просто пропсами на элементе (как в оригинальном HTML-шаблоне). Компилятор должен "вырвать" элемент из его текущего места в дереве и обернуть его в специальный мета-узел (например, `IfNode` или `ForNode`). Это позволяет сгенерировать JS-код, который использует тернарные операторы (`condition ? a : b`) для `v-if` и вызовы `renderList()` для `v-for`.
-
-Важнейшая задача фазы трансформации здесь — связать цепочки `<div v-if>` и `<div v-else>` в единую логическую конструкцию (IfNode с несколькими ветками - branches), даже если в Template AST это соседние независимые (sibling) узлы.
+- **Structural transform:** `createStructuralDirectiveTransform(/^(if|else|else-if)$/)` перехватывает директиву до общего `transformElement`.
+- **`v-if` (Enter):** создаётся `IfBranch`, затем `IfNode` с `branches: [branch]`, и `context.replaceNode(ifNode)` подменяет элемент в родителе.
+- **`v-else-if`/`v-else`:** узел сам не трансформируется — ищется предыдущий сиблинг типа `IF` (скан назад по `context.parent.children`), ветка добавляется в `branches`, текущий узел удаляется через `context.removeNode()`.
+- **Codegen `v-if`:** вложенные тернарники; финальный `else` — `createCommentVNode("v-if", true)` (плейсхолдер для гидратации).
+- **`v-for`:** оборачивается в `ForNode` (`source`, `valueAlias`, `keyAlias`, `value`) и генерирует `renderList(source, (item, index) => ...)`; `Fragment` получает флаг `KEYED_FRAGMENT` или `UNKEYED_FRAGMENT`.
 
 ## Визуализация (Mermaid)
 
@@ -96,3 +112,7 @@ export const transformIf = createStructuralDirectiveTransform(
 1. **Взаимодействие `v-if` и `v-for`:** В Vue 2 `v-for` имел больший приоритет, чем `v-if`, что приводило к неочевидным багам (скрытый цикл, если условие `v-if` ложно). Во Vue 3 **`v-if` имеет высший приоритет**. Если они на одном элементе, `v-if` оборачивает элемент *до* `v-for`, и поэтому `v-if` не имеет доступа к переменным `v-for` (возникнет ошибка компилятора). Для обхода используется `<template v-for>`.
 2. **Фрагменты (Fragments):** Если `v-for` применяется к нескольким элементам (через `<template>`) или если используется `v-if` на корневом уровне, компилятор использует `Fragment` VNode. Это снимает ограничение Vue 2 на "только один корневой элемент". `v-for` всегда генерирует `KEYED_FRAGMENT` или `UNKEYED_FRAGMENT` патч-флаг, чтобы рантайм диффер понимал, как обходить список.
 3. **Комментарии-заглушки (Comment VNodes):** Если у `v-if` нет парного `v-else` и условие ложно (false), компилятор генерирует вызов `createCommentVNode('v-if', true)`. В DOM вставляется `<!---->`. Это критически важно, чтобы рантайм имел "якорь" (anchor) в DOM-дереве, куда можно будет вставить настоящий элемент, когда `v-if` станет `true`.
+
+## Связанное
+
+- [[Compiler Optimizations & Static Hoisting]] — канон темы

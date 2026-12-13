@@ -1,3 +1,34 @@
+---
+type: note
+tags:
+  - vue/handbook
+  - vue/handbook/interview
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# lifecycle-order
+
+Схема: порядок, в котором шаблон проходит проверку `v-if`, сборку `v-for` и навешивание остальных директив.
+
+```mermaid
+sequenceDiagram
+  participant T as Шаблон
+  participant R as Рантайм Vue
+  participant D as DOM
+  T->>R: v-if проверяет условие
+  alt условие ложно
+    R-->>T: ветка не рендерится
+  else условие истинно
+    R->>R: v-for строит список
+    R->>R: v-bind и v-on навешивают атрибуты и события
+    R->>R: v-model раскрывается в value и input
+    R->>D: v-show последним управляет display
+  end
+```
+
 почему в vue нельзя написать одновременно v-if и v-for?
 Почему нельзя использовать v-if и v-for вместе?
 
@@ -34,3 +65,10 @@
 > v-model — это синтаксический сахар для v-bind и v-on. Он выполняется после того, как атрибуты и события уже обработаны.
 > 5. v-show
 > v-show выполняется последним, так как он просто управляет видимостью элемента через CSS (display: none).
+
+## Связанное
+
+- [[Directive Priority]]
+- [[structural directives v if v for]]
+- [[Built-in Directives]]
+- [[Interview]]

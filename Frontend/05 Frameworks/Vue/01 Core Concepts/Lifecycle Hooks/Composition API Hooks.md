@@ -1,3 +1,18 @@
+---
+type: note
+tags:
+  - vue/core
+  - vue/core/lifecycle
+level: basic
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# Composition API Hooks
+
+Хуки Options API переносятся в Composition API как функции `onXxx`, которые регистрируются внутри `setup()`; таблица ниже — соответствие один к одному.
+
 | Options API       | Hook inside `setup` |
 | ----------------- | ------------------- |
 | `beforeCreate`    | Not needed*         |
@@ -20,6 +35,23 @@
 
 ## Общая схема работы
 ![[1.png]]
+
+Схема: та же последовательность стадий, но в терминах функций `onXxx` — что и в каком порядке регистрируется внутри `setup()`.
+
+```mermaid
+sequenceDiagram
+    participant V as Vue
+    participant C as Компонент
+    Note over V,C: setup уже выполнен, beforeCreate и created не нужны
+    V->>C: onBeforeMount
+    V->>C: onMounted
+    Note over V,C: реактивные данные изменились
+    V->>C: onBeforeUpdate
+    V->>C: onUpdated
+    Note over V,C: компонент удаляется из дерева
+    V->>C: onBeforeUnmount
+    V->>C: onUnmounted
+```
 
 ---
 
@@ -50,4 +82,4 @@
 - `onServerPrefetch` - *ssr only* регистрирует асинхронную функцию, которая должна быть разрешена перед отрисовкой экземпляра компонента на сервере.
 
 ## Источники
-- #### [learnvue](https://learnvue.co/articles/vue-lifecycle-hooks-guide)
+- [learnvue](https://learnvue.co/articles/vue-lifecycle-hooks-guide)

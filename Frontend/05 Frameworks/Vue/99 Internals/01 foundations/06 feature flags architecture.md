@@ -1,10 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/foundations
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Reactivity in Depth]]"
+---
+
 # Feature Flags Architecture
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Reactivity in Depth]].
+> Здесь — устройство исходников и ссылки на код.
 
 **Концепция и Архитектура (Mental Model)**
 
-С переходом на Vue 3 появился новый способ написания компонентов — Composition API. Однако для обратной совместимости фреймворк обязан был сохранить поддержку старого Options API (`data`, `methods`, `computed`, `watch`, хуки). Код, обслуживающий Options API, весит несколько килобайт. 
-
-Если вы пишете современное приложение исключительно на Composition API, зачем вам тащить в Production-бандл код парсинга Options API? Vue решает эту проблему через **Build-time Feature Flags (Флаги сборки)**. Это глобальные булевые константы, которые разработчик может переопределить в конфигурации своего бандлера (Vite/Webpack). Если вы явно отключаете фичу (например, `__VUE_OPTIONS_API__ = false`), весь связанный с ней код фреймворка становится "мертвым" (Dead Code) и безвозвратно удаляется из итогового бандла.
+- **Флаги:** `__VUE_OPTIONS_API__`, `__VUE_PROD_DEVTOOLS__`, `__VUE_PROD_HYDRATION_MISMATCH_DETAILS__`, `__COMPAT__` — глобальные константы, подставляемые бандлером (`define` в `vite.config.ts`).
+- **Единственная точка ветвления Options API** — `finishComponentSetup`: `if (__VUE_OPTIONS_API__ && !(__COMPAT__ && …)) applyOptions(instance)`.
+- **Порядок:** `setup()` вызывается раньше `applyOptions`; при выключенном флаге `data`/`methods`/`watch` не инициализируются вовсе — компонент на Options API теряет состояние без ошибки.
+- **`__VUE_PROD_HYDRATION_MISMATCH_DETAILS__`** включает в prod полные тексты hydration-ошибок; по умолчанию остаётся короткое сообщение.
+- **Инвариант:** флаг обязан быть статически известен на этапе сборки (`if (false)`), иначе DCE не сработает и `applyOptions` останется в бандле.
 
 **Визуализация (Mermaid)**
 
@@ -30,6 +48,7 @@ flowchart TD
 - `packages/vue/compat.ts` (Настройки совместимости)
 - `packages/runtime-core/src/componentOptions.ts` (Метод `applyOptions`, где парсятся `data`, `methods` и т.д.)
 - Глобальные декларации типов (`global.d.ts` для `__VUE_OPTIONS_API__`, `__VUE_PROD_DEVTOOLS__`, `__VUE_PROD_HYDRATION_MISMATCH_DETAILS__`)
+- Канон темы: [[Reactivity in Depth]]
 
 **Разбор реализации (Code Deep Dive)**
 

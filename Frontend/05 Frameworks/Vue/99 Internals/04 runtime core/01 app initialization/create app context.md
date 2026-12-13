@@ -1,37 +1,46 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # App Context
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Во Vue 2 глобальная конфигурация (плагины, миксины, директивы) привязывалась к глобальному объекту `Vue.prototype` или `Vue.config`. Это создавало проблему в тестах и микрофронтендах: модификация глобального объекта влияла на все инстансы приложения на странице (Global Mutation Pollution). 
-
-В Vue 3 концепция изменилась: появилось понятие **Application Context (Контекст Приложения)**. Каждый вызов `createApp()` создает изолированный инстанс приложения со своим собственным `AppContext`. Этот контекст шарится между всеми компонентами внутри этого конкретного дерева, обеспечивая инкапсуляцию. Контекст хранит зарегистрированные компоненты, директивы, provides, и опции конфигурации (например, глобальные обработчики ошибок).
+- **`AppContext` — обычный объект из `createAppContext()`**, живёт в замыкании `createAppAPI`. Поля: `app` (обратная ссылка), `config`, `mixins`, `components`, `directives`, `provides`, `optionsCache`, `propsCache`, `emitsCache`.
+- **Передача контекста — по ссылке через VNode.** `mount()` пишет `vnode.appContext = context`, а `createComponentInstance` копирует `parent.appContext` в каждый дочерний инстанс. Глобального мутабельного синглтона нет — изоляция приложений бесплатна.
+- **`provides` создаётся через `Object.create(null)`** — нет унаследованных `toString`/`hasOwnProperty`, поэтому ключ-строка не может столкнуться с прототипом (защита от prototype pollution).
+- **Три `WeakMap`-кэша на приложение** (`optionsCache`, `propsCache`, `emitsCache`): нормализация опций, props и emits выполняется один раз на *тип* компонента и переиспользуется всеми инстансами; `WeakMap` не удерживает тип живым.
+- **`config` читается через геттер `app.config`** (`globalProperties`, `errorHandler`, `warnHandler`, `compilerOptions`, `optionMergeStrategies`, `isNativeTag`), а реестры `components`/`directives`/`mixins`/`provides` наполняются методами `app.component()`, `app.directive()`, `app.mixin()`, `app.provide()` — всё это поля одного и того же `AppContext`.
 
 ## Визуализация (Mermaid)
 
 ```mermaid
-stateDiagram-v2
-    state "createApp()" as create
-    state "AppContext" as ctx {
-        config: app.config
-        mixins: app.mixin()
-        components: app.component()
-        directives: app.directive()
-        provides: app.provide()
-    }
-    state "ComponentInstance (Root)" as root
-    state "ComponentInstance (Child)" as child
-
-    create --> ctx: Создает изолированный инстанс
-    create --> root: mount()
-    root --> child: patch()
-    
-    ctx --> root: appContext (ссылка)
-    ctx --> child: appContext (ссылка копируется при создании)
+flowchart TD
+    C["createApp()"]
+    C --> X["AppContext<br/>config · mixins · components · directives · provides"]
+    C --> R["Корневой ComponentInstance"]
+    R --> K["Дочерний ComponentInstance"]
+    X --> R
+    X --> K
 ```
 
 ## Ссылки на исходный код (Source Code References)
 - **Создание контекста:** `packages/runtime-core/src/apiCreateApp.ts`
 - **Типизация:** `packages/runtime-core/src/apiCreateApp.ts` (interface `AppContext`)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

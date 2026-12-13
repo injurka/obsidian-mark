@@ -1,9 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/research
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Vue Reactivity (Proxies) vs Solid Signals
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
+
 ## 1. Концепция и Архитектура (Mental Model)
-И Vue, и Solid используют **Fine-Grained Reactivity** на основе графов зависимостей (Signals/Observables). Разница кроется в API и механизме перехвата (Interception).
-- **Vue**: Использует `Proxy`. Это позволяет сохранять привычный синтаксис мутации объектов (`state.count++`). Трекинг происходит "магически" на уровне движка JS (геттеры/сеттеры прокси).
-- **Solid**: Использует явные геттеры-кложуры (closures) `count()` и сеттеры `setCount()`. Нет `Proxy` (кроме store), реактивность привязана к вызову функции.
+- Vue: `mutableHandlers.get` → `Reflect.get` + `track(target, TrackOpTypes.GET, key)` в глобальный `targetMap` (WeakMap), глубина — ленивое `reactive(res)`.
+- Solid: `createSignal` держит `{ value, observers }` в замыкании, `read()` регистрирует текущего `Listener`, `write()` нотифицирует подписчиков; прокси нет (кроме store).
+- Цена Vue: `Proxy` медленнее прямого вызова функции плюс аллокация `targetMap`; выигрыш — привычная мутация `state.count++`.
+- `ref()` архитектурно ближе к сигналам: `RefImpl` построен на get/set-аксессорах, без `Proxy`.
+- Деструктуризация реактивного объекта во Vue теряет связь с прокси (нужен `toRefs()`), у Solid кортеж функций деструктурируется безопасно.
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -24,6 +42,7 @@ graph TD
 - Vue: `packages/reactivity/src/reactive.ts` (Proxy Handlers: `mutableHandlers`)
 - Vue: `packages/reactivity/src/ref.ts` (Имплементация, похожая на Signals)
 - Solid: `solid/src/reactive/signal.ts` (`createSignal`, `readSignal`)
+- Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Как отличается трекинг (упрощенно):

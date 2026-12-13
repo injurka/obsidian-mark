@@ -1,0 +1,14 @@
+{
+  "name": "vue-vault-ci",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Mermaid validation for the Vue knowledge vault",
+  "scripts": {
+    "check:mermaid": "node check_mermaid.mjs"
+  },
+  "dependencies": {
+    "jsdom": "^31.3.0",
+    "mermaid": "^11.16.0"
+  }
+}

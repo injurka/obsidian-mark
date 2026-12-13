@@ -1,12 +1,30 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # KeepAlive LRU Cache
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Компонент `<KeepAlive>` — это встроенный (built-in) компонент ядра Vue, предназначенный для кэширования VNode и их инстансов при динамическом переключении (`<component :is="view">` или `vue-router`). 
-
-Архитектурно `<KeepAlive>` не рендерит собственных DOM-узлов (это абстрактный компонент). Его единственная задача — перехватывать процесс размонтирования (`unmount`) дочернего компонента. Вместо физического удаления узла и уничтожения инстанса, он перемещает DOM-элемент в скрытый `DocumentFragment` (Off-DOM storage), а ссылку на инстанс кладет во внутренний кэш. 
-
-Управление памятью кэша работает на основе классического алгоритма **LRU (Least Recently Used — Вытеснение давно неиспользуемых)**.
+- **`KeepAlive` — stateful-компонент с `setup()`**, возвращающий `() => current`; собственного DOM нет, рендерится `subTree` активного ребёнка.
+- **Кэш — `Map<CacheKey, VNode>` (`cache`) плюс `Set<CacheKey>` (`keys`)**; `max` ограничивает размер, `pruneCacheEntry` удаляет VNode и вызывает `unmount` для вытеснённого инстанса.
+- **LRU на порядке вставки `Set`:** `keys.delete(key); keys.add(key)` переносит ключ в конец за O(1), жертва — `keys.values().next().value` (голова), удаляется через `cache.delete`.
+- **Перехват unmount в рендерере:** при `shapeFlag & COMPONENT_SHOULD_KEEP_ALIVE` вместо `unmount` вызывается `instance.ctx.deactivate(vnode)`; при повторном монтировании `COMPONENT_KEPT_ALIVE` → `activate`.
+- **`storageContainer`** — хост-`createElement('div')` вне документа: DOM-узел сохраняет фокус и скролл, но не участвует в layout.
+- **`include`/`exclude`** матчатся по `vnode.type.name` (с учётом `__name` из `defineComponent`).
 
 ## Визуализация (Mermaid)
 
@@ -37,6 +55,7 @@ flowchart TD
 
 ## Ссылки на исходный код (Source Code References)
 - **Реализация KeepAlive:** `packages/runtime-core/src/components/KeepAlive.ts`
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

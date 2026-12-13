@@ -1,42 +1,59 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Keyed Children LIS Algorithm
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Когда список элементов рендерится с помощью `v-for` и каждому узлу присвоен уникальный атрибут `key`, Vue 3 использует **Keyed Diff** алгоритм. Его цель — минимизировать операции вставки, удаления и модификации DOM-узлов, находя те узлы, которые просто поменяли свою позицию, и перемещая их (вместо пересоздания).
-
-В основе реализации Vue 3 лежит концепция, позаимствованная из алгоритма **InfernoJS** (одного из самых быстрых Virtual DOM). Она состоит из 5 фаз. Главная "магия" происходит на 5-й фазе: чтобы определить, какие узлы нужно переставить с минимальными затратами, Vue вычисляет **Наибольшую возрастающую подпоследовательность (Longest Increasing Subsequence, LIS)** индексов.
+- **Пять фаз `patchKeyedChildren`:** 1) sync from start, 2) sync from end, 3) mount-хвост при `i > e1`, 4) unmount-хвост при `i > e2`, 5) unknown sequence.
+- **Фазы 1–2 двигают только указатели** `i`, `e1`, `e2` и работают за O(k) без аллокаций: цикл идёт, пока `isSameVNodeType(c1[i], c2[i])` (или с конца).
+- **Фаза 5 строит два массива:** `keyToNewIndexMap: Map<key, index>` по новому списку и `newIndexToOldIndexMap` длиной `toBePatched`, заполненный нулями. Значение пишется как `i + 1`, чтобы `0` однозначно означало «узла не было в старом списке».
+- **`moved` определяется без LIS:** если очередной `newIndex < maxNewIndexSoFar`, последовательность не возрастает и нужен `getSequence`.
+- **`getSequence` — LIS за O(n log n)** (бинарный поиск + массив `p` обратных ссылок). Обход `newIndexToOldIndexMap` идёт с конца: узлы из LIS не трогаются, остальные получают `hostInsert(child, container, anchor = nextChild.el)`.
+- **Инвариант:** LIS применяется только к записям `newIndexToOldIndexMap[j] !== 0`, иначе `0` попал бы в последовательность как валидный индекс.
 
 ## Визуализация (Mermaid)
 
 ```mermaid
 flowchart TD
-    subgraph "Phase 1 & 2: Sync Ends"
-        A[a b c d e]
-        B[a b f c d e]
-        A -->|Sync from start| S1[Общие a, b]
-        A -->|Sync from end| S2[Общие c, d, e]
+    S["Keyed diff: старый и новый списки"] --> P1
+    subgraph PH12["Фазы 1-2: синхронизация концов"]
+        P1["a b c d e -> a b f c d e"] --> P2["Совпали a b с начала и c d e с конца"]
     end
-
-    subgraph "Phase 3: Mount New"
-        B -->|Остались только новые| M[Монтируем f]
+    P2 --> P3
+    subgraph PH3["Фаза 3: монтирование новых"]
+        P3["Остались только новые"] --> P4["mount f"]
     end
-
-    subgraph "Phase 4: Unmount Old"
-        A -->|Остались только старые| U[Удаляем]
+    P4 --> P5
+    subgraph PH4["Фаза 4: размонтирование старых"]
+        P5["Остались только старые"] --> P6["unmount"]
     end
-
-    subgraph "Phase 5: Unknown Sequence (LIS)"
-        O[a b c d e f g]
-        N[a b e c d i g]
-        O --> LIS[Вычисление LIS массива индексов]
-        LIS -->|Результат: c, d остались по порядку| Res
-        Res -->|Оставляем c, d на месте| Move[Перемещаем e, монтируем i, удаляем f]
+    P6 --> P7
+    subgraph PH5["Фаза 5: LIS по неизвестной середине"]
+        P7["a b c d e f g -> a b e c d i g"] --> P8["LIS индексов"]
+        P8 --> P9["c d по порядку, оставляем"]
+        P9 --> P10["e двигаем, i монтируем, f удаляем"]
     end
 ```
 
 ## Ссылки на исходный код (Source Code References)
 - **Функция Keyed Diff:** `packages/runtime-core/src/renderer.ts` (`patchKeyedChildren`)
 - **Алгоритм LIS:** Функция `getSequence` в конце файла `renderer.ts`.
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

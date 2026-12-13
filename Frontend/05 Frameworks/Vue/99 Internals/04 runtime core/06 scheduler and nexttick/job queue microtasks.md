@@ -1,10 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Job Queue & Microtasks
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Когда реактивное состояние Vue изменяется (`count.value++`), компонент не перерисовывается моментально в ту же миллисекунду. В противном случае, мутация массива в цикле `for` заставила бы Vue отрендерить страницу тысячу раз.
-
-Архитектура Vue опирается на **Планировщик (Scheduler)** и систему **Асинхронного Батчинга (Async Batching)**. Суть: когда реактивный эффект срабатывает, планировщик не выполняет его сразу, а кладет в очередь (Job Queue). Если в очереди уже есть задача с таким же ID (от того же компонента), она дедуплицируется (игнорируется). В конце текущего Event Loop, используя **Microtasks** (Promise), планировщик "флашит" (очищает) очередь, выполняя рендеринг один раз с итоговым состоянием стейта.
+- **Очередь + флаг дедупликации:** `queue: SchedulerJob[]`; `queueJob` ставит job, только если у него не выставлен `SchedulerJobFlags.QUEUED`, и вставляет по `id` (`findInsertionIndex`, быстрый путь — push в хвост), поэтому очередь всё время отсортирована.
+- **`flushJobs` — одна микрозадача:** `currentFlushPromise = resolvedPromise.then(flushJobs)`; внутри — проход по уже отсортированной `queue`, затем `flushPostFlushCbs(seen)`; `finally` снимает флаги `QUEUED`, чистит `queue.length = 0`, обнуляет `currentFlushPromise` и, если очереди непусты, вызывает `flushJobs` снова.
+- **Порядок задаёт `job.id` (= `instance.uid`)**: `findInsertionIndex` держит очередь возрастающей, поэтому родитель обновляется раньше ребёнка и ребёнок, удалённый родителем, не рендерится впустую.
+- **`nextTick(fn)` = `(currentFlushPromise || resolvedPromise).then(fn)`** — колбэк гарантированно после `flushJobs`, то есть после мутаций DOM.
+- **`queueFlush` не плодит микрозадачи:** повторные вызовы в одном тике видят уже установленный `currentFlushPromise` и просто дописывают job в массив.
 
 ## Визуализация (Mermaid)
 
@@ -30,6 +49,7 @@ flowchart TD
 ## Ссылки на исходный код (Source Code References)
 - **Ядро планировщика:** `packages/runtime-core/src/scheduler.ts`
 - **Асинхронная отложенность:** `nextTick()` (`packages/runtime-core/src/scheduler.ts`)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

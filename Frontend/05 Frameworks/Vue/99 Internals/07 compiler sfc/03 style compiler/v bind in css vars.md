@@ -1,22 +1,40 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/sfc
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[SFC]]"
+---
+
 # `v-bind` in CSS Variables
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[SFC]].
+> Здесь — устройство `@vue/compiler-sfc` и ссылки на исходники.
+
 ## 1. Концепция и Архитектура (Mental Model)
-`v-bind` в CSS (State-Driven Dynamic CSS) — это фича SFC, позволяющая использовать реактивные переменные из скрипта напрямую в блоке `<style>`.
-Вместо того чтобы обновлять стили инлайном через JavaScript (что нагружает рендер), Vue компилирует `v-bind()` вызовы в нативные CSS Variables (`--var`).
-На этапе компиляции:
-1. CSS трансформируется: `color: v-bind(themeColor)` -> `color: var(--hash-themeColor)`.
-2. Компонент в рантайме оборачивается в логику, которая инжектит `style="--hash-themeColor: <runtime-value>"` в корневой элемент DOM, реактивно обновляя его.
+
+- **Извлечение:** `parseCssVars` проходит по `style.content` регуляркой `v-bind(...)` — без парсинга CSS AST, ради скорости; имена складываются в `descriptor.cssVars`.
+- **Трансформация CSS:** `v-bind(color)` → `var(--<hash>-color)`; хеш включает id компонента, поэтому переменные разных компонентов не конфликтуют.
+- **Генерация JS:** в `compileScript` добавляется `useCssVars((_ctx) => ({ "<hash>-color": _ctx.color }))`.
+- **Рантайм:** `useCssVars` через `watchPostEffect` читает геттер и пишет значения `el.style.setProperty('--...', value)` на корневой `subTree`.
+- **Ограничения:** у Fragment/Teleport нет единственного корня — нужен обход дерева или обёртка в один элемент; CSS-правила статичны, меняются только значения переменных.
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
-flowchart LR
-    A["style: v-bind(color)"] --> B(compiler-sfc)
-    B -->|Style Compiler| C[Rewrite CSS]
-    B -->|Script Compiler| D[Inject useCssVars helper]
-    C --> E["color: var(--8fa3b2-color)"]
-    D --> F["useCssVars(() => ({ '--8fa3b2-color': color.value }))"]
-    F -->|Runtime reactivity| G[Update DOM inline style]
-    E & G --> H[Browser applies CSS Variable]
+flowchart TD
+    A["style: v-bind(color)"] --> B["compiler-sfc"]
+    B -->|"style compiler"| C["CSS переписан"]
+    C --> D["color: var(--8fa3b2-color)"]
+    B -->|"script compiler"| E["инъекция useCssVars"]
+    E --> F["useCssVars: --8fa3b2-color = color.value"]
+    F -->|"реактивность"| G["inline style на элементе"]
+    D --> H["браузер применяет переменную"]
+    G --> H
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
@@ -83,3 +101,7 @@ export function useCssVars(getter) {
 - **Hash Collisions**: Чтобы избежать конфликтов имен переменных между разными компонентами, имя CSS-переменной хешируется вместе с HMR ID компонента.
 - **Teleport и Fragments**: Если у компонента несколько корневых узлов (Fragment) или используется `<Teleport>`, `useCssVars` не может применить инлайн-стиль к одному корневому элементу. В таких случаях Vue падает на резервный алгоритм и обходит (traverse) дерево DOM, чтобы применить стили к дочерним элементам, или требует обернуть шаблон в единый `<div>`.
 - **CSS Cache**: Сами классы с `var()` компилируются и загружаются браузером один раз (статика), а меняются только значения переменных на корневом узле. Это в сотни раз производительнее CSS-in-JS решений, генерирующих новые классы при каждом рендере.
+
+## Связанное
+
+- [[SFC]] — канон темы

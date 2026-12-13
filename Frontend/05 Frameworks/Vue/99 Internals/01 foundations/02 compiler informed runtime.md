@@ -1,12 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/foundations
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Reactivity in Depth]]"
+---
+
 # Compiler-Informed Runtime
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Reactivity in Depth]].
+> Здесь — устройство исходников и ссылки на код.
 
 **Концепция и Архитектура (Mental Model)**
 
-Классический Virtual DOM (VDOM) "слеп": при каждом обновлении состояния фреймворку приходится рекурсивно обходить два дерева (старое и новое), сравнивая каждый узел, чтобы найти изменения. Это дорогая операция, особенно если 90% шаблона — статика.
-
-В Vue 3 этот подход был переосмыслен через концепцию **Compiler-Informed Runtime**. Компилятор (Compiler Core) парсит шаблон и "понимает" его семантику на этапе сборки (AOT). Он снабжает сгенерированные рендер-функции метаданными — "хинтами" для рантайма (Runtime Core). Благодаря этому рантайм больше не сравнивает узлы вслепую: он знает *где* и *что* именно может измениться, пропуская статические части и совершая точечные (Targeted) обновления. 
-
-Такой симбиоз стирает границу между AOT-оптимизированными фреймворками (Svelte, Solid) и гибкостью VDOM.
+- **Компилятор проставляет `patchFlag`** — битовый enum из `packages/shared/src/patchFlags.ts`: `TEXT = 1`, `CLASS = 1 << 1`, `STYLE = 1 << 2`, `PROPS = 1 << 3`, `FULL_PROPS = 1 << 4`, `HOISTED = -1`, `BAIL = -2`.
+- **Статика выносится из рендера:** узлы без флагов становятся `_hoisted_N` и создаются один раз на модуль, а не на каждый вызов `render`.
+- **Block Tree:** `openBlock()`/`createBlock()` собирают плоский `dynamicChildren`; `patchBlockChildren` обходит только его, без рекурсии по статике.
+- **Fast path в `patchElement`:** `if (patchFlag > 0)`, затем `patchFlag & PatchFlags.X` — проверка одного бита вместо перебора пропсов, классов и стилей.
+- **Флаги складываются битами:** `TEXT | CLASS === 3`, отсюда `3 /* TEXT, CLASS */` в сгенерированном коде.
+- **Инвариант:** `patchFlag` действителен только для узла, созданного внутри того же блока; `BAIL`/`FULL_PROPS` отключают fast path.
 
 **Визуализация (Mermaid)**
 
@@ -33,6 +50,7 @@ flowchart TD
 - `packages/shared/src/patchFlags.ts` (Определение битовых флагов)
 - `packages/runtime-core/src/renderer.ts` (Функция `patchElement` и работа с флагами)
 - `packages/runtime-core/src/vnode.ts` (Создание VNode и Блоков `openBlock`, `createBlock`)
+- Канон темы: [[Reactivity in Depth]]
 
 **Разбор реализации (Code Deep Dive)**
 

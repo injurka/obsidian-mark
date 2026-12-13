@@ -1,39 +1,47 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Diffing Algorithms
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Когда VNode обновляется (фаза `patch`), рендереру нужно обновить его дочерние элементы. Это самая ресурсоемкая операция во фреймворке. Алгоритм сравнения старого списка детей с новым называется **Diffing**.
-
-В Vue 3 функция `patchChildren` реализует маршрутизатор стратегий. Тип детей может быть только трех видов: Текст (`TEXT`), Массив (`ARRAY`), или Пусто (`NULL`). В зависимости от того, какими дети были (old) и какими стали (new), выбирается алгоритм (например, если был текст, а стал массив — нужно очистить текст и смонтировать массив). 
-
-Самый сложный случай — это `ARRAY` -> `ARRAY`. Здесь Vue применяет два разных алгоритма: **Unkeyed Diff** (без атрибута `key`, O(N) наивный перебор) и **Keyed Diff** (с атрибутом `key`, сложный эвристический алгоритм).
+- **`patchChildren` — матрица переходов по `shapeFlag` (после fast-path по `patchFlag`):** старые дети `TEXT_CHILDREN` / `ARRAY_CHILDREN` / `NULL` × новые `TEXT_CHILDREN` / `ARRAY_CHILDREN` / `NULL`, и у каждой ячейки свой быстрый путь (`hostSetElementText(container, '')`, `mountChildren`, `unmountChildren`).
+- **Выбор алгоритма для `ARRAY` → `ARRAY` задаёт компилятор:** `patchFlag & PatchFlags.KEYED_FRAGMENT` → `patchKeyedChildren`, `patchFlag & PatchFlags.UNKEYED_FRAGMENT` → `patchUnkeyedChildren`; если флагов нет (ручные render-функции), работает общая матрица по `shapeFlag` ниже.
+- **`patchUnkeyedChildren` — O(min(n, m)) по индексам:** патч `c1[i]`/`c2[i]` по порядку, затем добивание хвоста — `unmountChildren(c1, ..., commonLength)` или `mountChildren(c2, ..., commonLength)` с `startIndex`.
+- **Инвариант unkeyed: позиция = идентичность.** Перестановка без ключей не двигает узлы, а переписывает их содержимое: `[A, B, C]` → `[B, C, A]` даёт три мутации DOM и теряет состояние `<input>`.
+- **Экономия на тексте:** `hostSetElementText(container, '')` вызывается вместо рекурсивного `unmount` текстового узла — один нативный вызов вместо обхода VNode.
 
 ## Визуализация (Mermaid)
 
 ```mermaid
 flowchart TD
-    A["patchChildren(n1, n2)"] --> B{"Новые дети (n2)?"}
-    
-    B -->|TEXT| C{"Старые дети (n1)?"}
-    C -->|ARRAY| D["unmountChildren(n1) <br/> hostSetElementText(n2)"]
-    C -->|TEXT / NULL| E["hostSetElementText(n2)"]
-    
-    B -->|NULL| F{"Старые дети (n1)?"}
-    F -->|ARRAY| G["unmountChildren(n1)"]
-    F -->|TEXT / NULL| H["hostSetElementText('')"]
-    
-    B -->|ARRAY| I{"Старые дети (n1)?"}
-    I -->|TEXT| J["hostSetElementText('') <br/> mountChildren(n2)"]
-    I -->|NULL| K["mountChildren(n2)"]
-    I -->|"ARRAY (Самый сложный случай)"| L{Есть ли ключи?}
-    
-    L -->|"Нет (Unkeyed)"| M[patchUnkeyedChildren]
-    L -->|"Да (Keyed)"| N[patchKeyedChildren]
+    A["patchChildren(n1, n2)"] --> B{"Тип новых детей n2"}
+    B -->|"TEXT"| C["n1 ARRAY: unmount + setElementText<br/>иначе setElementText"]
+    B -->|"NULL"| D["n1 ARRAY: unmount<br/>иначе текст пустой"]
+    B -->|"ARRAY"| E["n1 TEXT: очистка и mount<br/>n1 NULL: mount"]
+    E --> F{"Есть ключи?"}
+    F -->|"нет"| G["patchUnkeyedChildren"]
+    F -->|"да"| H["patchKeyedChildren"]
 ```
 
 ## Ссылки на исходный код (Source Code References)
 - **Точка входа Diffing:** `packages/runtime-core/src/renderer.ts` (функция `patchChildren`)
 - **Unkeyed Diff:** `packages/runtime-core/src/renderer.ts` (функция `patchUnkeyedChildren`)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

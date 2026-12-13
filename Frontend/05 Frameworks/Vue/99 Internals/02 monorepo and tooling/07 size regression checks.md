@@ -1,30 +1,47 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/tooling
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Size Regression Checks
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## Концепция и Архитектура (Mental Model)
 
-Одной из главных точек гордости Vue 3 (по сравнению с Vue 2) является его размер. Благодаря строгой модульности и ориентации на Tree-Shaking, базовое приложение (Composition API + базовый рендеринг) весит около ~16kb (min + gzip/brotli).
-
-Для контроля над размером бандла фреймворка в монорепозиторий встроен процесс **Size Regression Checks** (проверка на регрессию размера). Он предотвращает случайное раздувание кода (bundle bloat). Если разработчик добавит новую фичу, которая увеличит размер базового бандла на условные 2kb, CI немедленно подсветит это.
+- **`checkSize(file)` в `scripts/build.js`** считает размер каждого артефакта: `content.length` для min и `zlib.brotliCompressSync` для сжатого.
+- **Метрика — brotli-размер прод-сборки** (`vue.global.prod.js`, `vue.runtime.esm-bundler.js`), а не сырой файл.
+- **Baseline — ветка `main`;** бот `size-report` сравнивает размеры и постит в PR дельту в байтах.
+- **Проверяется и минимальный fixture** (`createApp`): прогон через Rollup + Terser меряет реальный «tree-shaken» вес, а не только global-бандл.
+- **Лимит размера объясняет часть кода:** побитовые `ShapeFlags` вместо объектов булевых полей, короткие имена, отказ от классов.
 
 ## Визуализация (Mermaid)
 
 ```mermaid
-flowchart LR
-    Commit[Push / PR] --> Build[Build Prod Bundles]
-    Build --> Minify[Terser Minification]
-    Minify --> Compress[Brotli / Gzip Compression]
-    
-    Compress --> Calc[Calculate File Sizes in KB]
-    Calc --> Compare{Compare with Baseline<br/>main branch}
-    
-    Compare -->|Size increased > threshold| Alert[⚠️ Warning in PR Comment]
-    Compare -->|Size stable/reduced| Pass[✅ CI Passed]
+flowchart TD
+    A["Push / PR"] --> B["Сборка prod-бандлов"]
+    B --> C["Terser"]
+    C --> D["Brotli / gzip"]
+    D --> E["Размеры в KB"]
+    E --> F{"Сравнение с baseline main"}
+    F -->|"рост выше порога"| G["Warning в PR"]
+    F -->|"стабильно или меньше"| H["CI Passed"]
 ```
 
 ## Ссылки на исходный код
 - `scripts/build.js` — секция вывода статистики (checkSize).
 - `scripts/check-size.js` (или аналогичный скрипт в тулинге) — скрипт для расчета размеров.
 - `.github/workflows/size-report.yml` — CI workflow.
+- Канон темы: [[Monorepo (pnpm workspace, Turborepo)]]
 
 ## Разбор реализации (Code Deep Dive)
 

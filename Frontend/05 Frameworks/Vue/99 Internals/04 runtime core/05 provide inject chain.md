@@ -1,10 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Provide / Inject Chain
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Provide/Inject — это механизм Dependency Injection (DI) в Vue, позволяющий пробрасывать данные сквозь дерево компонентов, минуя необходимость передавать пропсы на каждом уровне (решение проблемы "Prop Drilling"). 
-
-Архитектурно этот механизм опирается на **цепочку прототипов JavaScript (Prototype Chain)**. Каждый инстанс компонента имеет свой объект `provides`. По умолчанию, он указывает на объект `provides` своего родителя как на прототип. Это создает графовую структуру, где поиск зависимости (`inject`) работает ровно так же, как поиск свойства в прототипе JS: движок поднимается вверх по цепочке, пока не найдет значение или не достигнет корня (`app.provides`).
+- **`instance.provides` — объект, чей прототип указывает на `provides` родителя**, поэтому `inject` — это `key in provides`: поиск по prototype chain силами движка, без обхода дерева инстансов.
+- **Ленивое копирование:** `provide()` сравнивает `parentProvides === provides` и только при совпадении делает `currentInstance.provides = Object.create(parentProvides)`. Компонент без `provide` не платит памятью и не мутирует родителя.
+- **Корень берёт `vnode.appContext.provides`** (когда `instance.parent == null`), а `currentApp` (например, внутри `app.runWithContext`) перекрывает инстанс — туда же пишет `app.provide`.
+- **`inject` принимает `InjectionKey<T>` (Symbol) и строки**; `defaultValue` при `treatDefaultAsFactory` вызывается как фабрика с `this = instance.proxy`.
+- **Сам DI-контейнер не реактивен:** реактивность приходит только из значения (`ref`/`reactive`), поэтому `provide('x', 1)` не обновится никогда.
 
 ## Визуализация (Mermaid)
 
@@ -42,6 +61,7 @@ flowchart BT
 ## Ссылки на исходный код (Source Code References)
 - **Provide/Inject API:** `packages/runtime-core/src/apiInject.ts`
 - **Инициализация в компоненте:** `packages/runtime-core/src/component.ts` (функция `createComponentInstance`)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

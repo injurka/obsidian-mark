@@ -1,3 +1,16 @@
+---
+type: note
+tags:
+  - vue/handbook
+  - vue/handbook/snippets
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# Picture similarity
+
 ```ts
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
@@ -116,3 +129,26 @@ canvas, img {
 }
 </style>
 ```
+
+Схема: путь сравнения — два canvas превращаются в тензоры, разница сводится к среднему значению.
+
+```mermaid
+flowchart TD
+  A["onMounted"] --> B["белый фон на canvasWrite"]
+  A --> C["createOriginalImage: эталон на canvasOriginal"]
+  B --> D["рисование мышью: lineTo и stroke"]
+  D --> E["compareImages"]
+  C --> E
+  E --> F["fromPixels для двух canvas"]
+  F --> G["resizeBilinear до 500 на 500"]
+  G --> H["sub и abs: разница по пикселям"]
+  H --> I["mean: средняя разница"]
+  I --> J["alert с результатом"]
+  J --> K["dispose тензоров"]
+```
+
+## Связанное
+
+- [[Template Refs]]
+- [[Composables (Vue Custom)]]
+- [[Components (Vue)]]

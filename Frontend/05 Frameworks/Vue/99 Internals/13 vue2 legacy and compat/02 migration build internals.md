@@ -1,9 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/legacy
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue 2 to Vue 3 Migration]]"
+---
+
 # Архитектура Migration Build (@vue/compat)
 
-## 1. Концепция и Архитектура (Mental Model)
-Migration Build (`@vue/compat`) — это специальная сборка Vue 3, в которую интегрированы прослойки (shims) и полифиллы для поведения Vue 2. Главная цель — позволить крупным кодовым базам постепенно мигрировать на Vue 3, обновляя компоненты один за другим, а не переписывая все приложение разом.
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue 2 to Vue 3 Migration]].
+> Здесь — устройство исходников и ссылки на код.
 
-Механизм работает на основе системы флагов (`COMPAT_CONFIG`). На этапе выполнения фреймворк проверяет эти флаги при ключевых операциях (парсинг опций компонента, создание VNode, жизненный цикл) и, если включен режим совместимости для конкретной фичи (или глобально), перехватывает управление, эмулируя поведение Vue 2 и попутно выбрасывая предупреждения (Deprecation Warnings) в консоль.
+## 1. Концепция и Архитектура (Mental Model)
+- `@vue/compat` — обычный Vue 3 плюс ветки под compile-time константой `__COMPAT__`; в релизном билде она ложна и ветки вырезаются tree-shaking'ом.
+- `checkCompatEnabled(key, instance, emitWarning)` читает `instance?.type.compatConfig ?? globalCompatConfig`, по умолчанию в compat-билде `true`, и при включении зовёт `warnDeprecation`.
+- Точки перехвата — ключевые операции: `createVNode` (`convertLegacyVModelProps`, `convertLegacyDirectives` — `.native`, `.sync`), парсинг опций компонента, жизненный цикл.
+- `$set`/`$delete` в Vue 3 стали no-op, поэтому compat навешивает прокси-обёртку поверх реактивных массивов и объектов, чтобы старый код продолжал работать.
+- Цена: отключаются AOT-оптимизации (Block Tree, hoisting) — legacy-синтаксис вроде фильтров требует иной структуры AST; флаг сборщика `__VUE_PROD_COMPAT__` нужен, чтобы вырезать всё из prod.
 
 ## 2. Визуализация (Mermaid)
 Диаграмма перехвата управления при создании VNode.
@@ -24,6 +42,7 @@ flowchart TD
 - **Runtime Compat Core:** `packages/runtime-core/src/compat/`
 - **Compiler Compat:** `packages/compiler-core/src/compat/`
 - **Флаги совместимости:** `packages/runtime-core/src/compat/compatConfig.ts`
+- Канон: [[Vue 2 to Vue 3 Migration]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 

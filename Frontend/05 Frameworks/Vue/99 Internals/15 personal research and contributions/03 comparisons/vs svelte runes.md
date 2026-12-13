@@ -1,9 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/research
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Vue Vapor Mode vs Svelte 5 Runes
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
+
 ## 1. Концепция и Архитектура (Mental Model)
-В 2024 году индустрия движется к полному отказу от Virtual DOM (VDOM overhead). И **Vue Vapor Mode**, и **Svelte 5 Runes** решают эту задачу, компилируя реактивные переменные напрямую в точечные обновления DOM (Fine-Grained DOM Updates).
-- **Svelte 5 Runes**: Отказ от магического переназначения `let count` в пользу явных сигналов `$state()`. Компилятор превращает `$state` во внутренние геттеры/сеттеры, которые напрямую биндятся к DOM узлам.
-- **Vue Vapor Mode**: Альтернативная стратегия компиляции для Vue SFC. Тот же `Composition API` (`ref`, `reactive`), но вместо функции `render`, возвращающей VNode, компилятор генерирует императивный JavaScript для создания DOM элементов и установки точечных `effect`, которые обновляют конкретные `text-nodes` или `attributes`.
+- Обе модели выбрасывают VDOM: компилятор генерирует императивные DOM-операции и точечные эффекты на конкретный узел или атрибут.
+- Vue Vapor: `template()` создаёт `HTMLTemplateElement`, инстанс — `cloneNode(true)` (C++-биндинги быстрее цикла `createElement`), статический HTML поднимается строкой.
+- Обновление — `renderEffect(() => setText(n0, _ctx.count))`: без `patch` и без VNode; события — `on()` + `delegateEvents`.
+- `@click` компилируется в прямой мутатор `_ctx.count++`, а `ref` сохраняет `.value` — семантика JS не меняется, меняется только рендерер.
+- Svelte 5 Runes: `$state()` компилятор разворачивает в `source()`/`get()` и сам снимает обёртку — DX чище, но компиляторной магии больше.
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -22,6 +40,7 @@ graph TD
 ## 3. Ссылки на исходный код (Source Code References)
 - Vue Vapor: `packages/compiler-vapor/src/generate.ts`
 - Vue Vapor: `packages/runtime-vapor/src/dom/template.ts`
+- Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Как выглядит сгенерированный код:

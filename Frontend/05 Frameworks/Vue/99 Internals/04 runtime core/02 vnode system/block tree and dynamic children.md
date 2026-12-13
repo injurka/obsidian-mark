@@ -1,10 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Block Tree & Dynamic Children
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Главный прорыв производительности Vue 3 (по сравнению с Vue 2 и React) заключается в концепции **Block Tree (Дерево Блоков)**. В классическом Virtual DOM алгоритм `patch` рекурсивно обходит всё дерево узлов, даже если 90% шаблона статичны. Это приводит к O(Размер Дерева) времени обновления.
-
-В Vue 3 Compiler DOM анализирует шаблон во время сборки (AOT-компиляция) и извлекает все "динамические" узлы (с переменными, обработчиками событий, реактивными классами) в плоский массив `dynamicChildren`. Родительский элемент (например, корень компонента или узлы с `v-if`/`v-for`) помечается как **Block (Блок)**. Во время обновления рендерер просто итерируется по плоскому массиву `dynamicChildren` и патчит только их. Обновление теперь работает за **O(Количество Динамических Узлов)**.
+- **Block — это VNode с `dynamicChildren`.** Компилятор оборачивает корень шаблона и каждую структурную границу (`v-for`, `v-if`, слоты) в `openBlock()` / `createBlock()`.
+- **Глобальные `currentBlock` + `blockStack`** (`vnode.ts`): `openBlock(disableTracking)` кладёт новый массив в стек и делает его текущим, `closeBlock()` снимает верхний.
+- **Саморегистрация динамиков:** в конце `createBaseVNode` узел делает `currentBlock.push(vnode)`, если `isBlockTreeEnabled > 0`, есть `currentBlock`, узел не сам блок (`!isBlockNode`) и при этом `vnode.patchFlag > 0 || shapeFlag & ShapeFlags.COMPONENT` (компоненты регистрируются всегда — иначе потеряется `instance` для последующего unmount).
+- **`createBlock` → `setupBlock` забирает `currentBlock` в `vnode.dynamicChildren`**, закрывает блок и пушит сам VNode в родительский `currentBlock`; пустой блок получает `EMPTY_ARR`, а не новый массив.
+- **`patchBlockChildren` идёт по индексам** (`oldChildren[i]` vs `newChildren[i]`) и вызывает `patch` напрямую, минуя статичных родителей. Отсюда инвариант: длина и порядок `dynamicChildren` у блока и его предыдущей версии обязаны совпадать, иначе ставится `PatchFlags.BAIL` (-2) и включается полный рекурсивный обход.
 
 ## Визуализация (Mermaid)
 
@@ -30,6 +49,7 @@ flowchart TD
 ## Ссылки на исходный код (Source Code References)
 - **Управление блоками:** `packages/runtime-core/src/vnode.ts` (функции `openBlock`, `setupBlock`, `createBlock`)
 - **Патчинг блоков:** `packages/runtime-core/src/renderer.ts` (функция `patchBlockChildren`)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

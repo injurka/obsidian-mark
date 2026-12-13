@@ -1,9 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/ecosystem
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Pinia]]"
+---
+
 # Внутренняя архитектура Pinia и интеграция с реактивностью Vue
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Pinia]].
+> Здесь — устройство исходников и ссылки на код.
+
 ## 1. Концепция и Архитектура (Mental Model)
-Pinia — это современный стейт-менеджер для Vue, пришедший на замену Vuex. Его архитектурная философия: "Минимум абстракций поверх ядра Vue".
-В отличие от Vuex, который реализовывал свою собственную систему подписок и мутаций, Pinia напрямую использует `@vue/reactivity`. Store в Pinia — это просто `reactive` объект. State — это `ref` или `reactive`, Getters — это `computed`, а Actions — обычные функции. 
-Интеграция с Vue происходит на уровне Dependency Injection (через `app.provide`) и `effectScope`. Pinia создает изолированную область эффектов (`EffectScope`) для всего стора, чтобы безопасно очищать реактивные зависимости при уничтожении приложения (например, в SSR).
+- `createPinia()` собирает: корневой `effectScope(true)` (`_e`), `ref({})` как `state` (важно для SSR-гидратации), `_s: Map` кэша инстансов сторов и `install`, который делает `app.provide(piniaSymbol, pinia)` + `app.config.globalProperties.$pinia`.
+- Каждый стор исполняется внутри `pinia._e.run(...)` и собственного дочернего `effectScope()`; `pinia._e.stop()` снимает все трекеры и сайд-эффекты разом (SSR/HMR).
+- Setup-store: обход возвращённого объекта, условие `isRef(prop) && !isComputed(prop) || isReactive(prop)` → монтирование в `pinia.state.value[$id][key]`, затем `reactive(setupStore)` и запись в `_s`.
+- Инстанс Pinia обёрнут в `markRaw` — inject не затягивает его в реактивный обход.
+- В SSR `createPinia` вызывается на каждый запрос: изоляция через `app.provide` → `inject`, глобальные стор-синглтоны запрещены (cross-request pollution).
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -35,6 +53,7 @@ classDiagram
 - `pinia/src/rootStore.ts` (Создание корневого экземпляра Pinia и плагина)
 - `pinia/src/store.ts` (Функция `defineStore`, создание `setup` и `options` сторов)
 - `packages/reactivity/src/effectScope.ts` (API управления эффектами в Vue Core, на котором строится Pinia)
+- Канон: [[Vue Router 5]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Pinia регистрируется как плагин и создает глобальное хранилище всех состояний в одном корневом `ref`. Это критично для SSR-гидратации.

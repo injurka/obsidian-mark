@@ -1,10 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/typescript
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[TypeScript with Vue]]"
+---
+
 # Props Type Extraction
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[TypeScript with Vue]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
-Исторически во Vue пропсы объявлялись рантайм-конструкторами (например, `type: String` или `type: Array`). С приходом TypeScript возникла сложная архитектурная задача: как из объекта конфигурации JavaScript, использующего рантайм-функции (`String`, `Number`, `Boolean`), математически точно вывести TypeScript-типы (`string`, `number`, `boolean`), сохраняя информацию об обязательности (`required`) и значениях по умолчанию (`default`)?
-
-Решение кроется в паттерне **Type Extraction**. Vue использует сложные условные типы (Conditional Types), чтобы разобрать рантайм-объект по косточкам и собрать из него строгий интерфейс.
+- **`ExtractPropTypes<P>` — оркестратор:** разбирает рантайм-объявление (`String`/`Number`/`Boolean`, `required`, `default`) в TS-тип.
+- **Конструктор маппится условными типами** на примитив (`StringConstructor` → `string`); `Boolean` обрабатывается отдельно из-за семантики присутствия/отсутствия атрибута.
+- **Склейка через пересечение:** `required: true` уходит в обязательный блок, остальное — в блок с `?`; наличие `default` снимает `undefined` из типа.
+- **Вспомогательные извлекатели:** `InferPropTypes` даёт тип значения по конструктору, `ExtractDefaultPropTypes` — тип из `default` для опциональных пропов.
 
 ## 2. Визуализация (Mermaid)
 
@@ -77,3 +94,7 @@ export type ExtractPropTypes<O> = {
 1. **Boolean Edge Case:** Во Vue булевы пропсы имеют особое поведение. Если проп не передан, он по умолчанию `false`, а не `undefined` (если нет `default`). Из-за этого `BooleanConstructor` в типах обрабатывается отдельно, чтобы TS не ругался на отсутствие пропа, даже если у него нет `required: true`.
 2. **Function as Prop:** Когда проп — это функция, синтаксис `type: Function` в рантайме конфликтует с вызовом функции `default()`. Разработчикам приходится писать `type: Function as PropType<() => void>`. Извлечение `InferPropType` должно различать функцию-конструктор и реальную функцию.
 3. **Производительность:** `ExtractPropTypes` — очень "тяжелый" тип. В компонентах с десятками пропсов он вызывает значительную задержку при компиляции. Именно поэтому в Composition API появился `defineProps<{ foo: string }>()` (Type-based declaration) — он работает в обратную сторону: компилятор Vue берет легкий TS-тип и генерирует из него рантайм-объект, избавляя TS от необходимости парсить "тяжелые" условные типы `ExtractPropTypes`.
+
+## Связанное
+
+- [[TypeScript with Vue]]

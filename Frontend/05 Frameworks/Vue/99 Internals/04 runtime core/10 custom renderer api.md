@@ -1,10 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Custom Renderer API
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Vue 3 проектировался с расчетом на то, чтобы быть больше, чем просто фреймворком для браузера. Архитектура ядра строго отделяет платформонезависимую логику (компоненты, реактивность, жизненные циклы) от платформо-зависимой (вставка ноды, удаление, обновление атрибутов).
-
-`createRenderer` API позволяет разработчикам создавать собственные рендереры, передавая объект `nodeOps` (операции с узлами платформы). Это открывает возможность рендерить Vue-компоненты в Canvas (например, `vue-konva`), мобильные нативные элементы (`NativeScript-Vue`), терминал, или даже аппаратные контроллеры.
+- **Контракт `RendererOptions`:** `patchProp`, `insert`, `remove`, `createElement`, `createText`, `createComment`, `setText`, `setElementText`, `parentNode`, `nextSibling`, опциональные `querySelector`, `setScopeId`, `cloneNode`, `insertStaticContent`.
+- **`createRenderer(options)` возвращает `{ render, createApp }`**, где `createApp` — из `createAppAPI(render)`; кастомный рендерер получает полный app-API: плагины, `provide`, `mixins`, `config`.
+- **`runtime-dom` — эталонная реализация:** `nodeOps` (`insertBefore`, `removeChild`, `createElement`, …) плюс `patchProp` (attributes, DOM props, class, style, `innerHTML`, события).
+- **События и `v-model` — целиком ответственность `patchProp`:** ядро передаёт только `key`/`prevValue`/`nextValue`, а `on*`-ключи превращаются в `addEventListener` в платформенном слое.
+- **`insertStaticContent`** позволяет платформе клонировать поднятый статический HTML (`cloneNode`), а не собирать его из VNode заново.
 
 ## Визуализация (Mermaid)
 
@@ -25,6 +44,7 @@ flowchart LR
 ## Ссылки на исходный код (Source Code References)
 - **Интерфейс Custom Renderer:** `packages/runtime-core/src/renderer.ts` (interface `RendererOptions`)
 - **Реализация DOM рендерера (для примера):** `packages/runtime-dom/src/nodeOps.ts` и `packages/runtime-dom/src/patchProp.ts`
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

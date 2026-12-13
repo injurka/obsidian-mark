@@ -1,14 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Props Initialization & Updates
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Пропсы (Props) — это интерфейс передачи данных от родителя к дочернему компоненту (One-way Data Flow). В ядре Vue пропсы реализованы как специальный реактивный объект. 
-
-Когда `runtime-core` монтирует компонент, он разделяет атрибуты, переданные на VNode (`vnode.props`), на две группы:
-1. **Пропсы (Props):** Свойства, которые компонент явно объявил в `defineProps` (или `props: {}`).
-2. **Обычные атрибуты (Fallthrough Attributes / Attrs):** Все остальные переданные свойства (например, `class`, `id`, `@click`), которые не были объявлены как пропсы. Они сохраняются в объект `instance.attrs`.
-
-При обновлении родителя, если переданные пропсы изменились, Vue напрямую мутирует объект `instance.props`. Поскольку этот объект реактивный, это вызывает триггер обновления внутри дочернего компонента.
+- **`initProps` делит `vnode.props` на два объекта:** объявленные ключи → `props`, всё остальное (кроме reserved) → `attrs`. Сам `instance.propsOptions = [options, needCastKeys]` приходит из `normalizePropsOptions(type, appContext)` при создании инстанса и кэшируется в `appContext.propsCache`.
+- **`instance.props = shallowReactive(props)`** у stateful-компонентов. Глубокая реактивность не нужна: если родитель передал `state.user`, это уже Proxy, и мутация `props.user.name` триггерит исходный объект родителя, а не пропс.
+- **`updateProps` мутирует существующий объект `instance.props`**, а не заменяет его: триггер приходит от shallowReactive-сеттера, поэтому render effect ребёнка узнаёт об изменении без сравнения ссылок.
+- **Разделение устойчиво на весь жизненный цикл:** ключ, объявленный в `props`, никогда не попадёт в `attrs` — даже когда значение пропса стало `undefined`; `$attrs` собирается только из оставшихся ключей (`setFullProps`).
+- **Boolean casting выполняется на `initProps` по `needCastKeys`:** `''` и имя-с-дефисом → `true`, отсутствующее значение при `type: Boolean` без default → `false`.
 
 ## Визуализация (Mermaid)
 
@@ -34,6 +49,7 @@ flowchart TD
 
 ## Ссылки на исходный код (Source Code References)
 - **Инициализация и обновление:** `packages/runtime-core/src/componentProps.ts` (функции `initProps`, `updateProps`, `setFullProps`)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

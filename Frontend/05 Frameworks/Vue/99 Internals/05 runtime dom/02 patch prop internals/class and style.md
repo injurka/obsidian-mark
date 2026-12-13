@@ -1,32 +1,46 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime-dom
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Классы и Стили (Class and Style Binding)
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство `runtime-dom` и ссылки на исходники.
+
 ## Концепция и Архитектура (Mental Model)
-Динамический биндинг классов (`:class`) и стилей (`:style`) — одни из самых частых операций в любом UI. Vue реализует для них так называемые **Fast Paths (Быстрые пути)**. 
 
-Вместо того чтобы пропускать классы и стили через общий медленный механизм нормализации атрибутов, компилятор (`runtime-core`) и рендерер (`runtime-dom`) выделяют их в специальные высокоприоритетные операции. 
-
-Для классов это сводится к поиску самого быстрого способа записи строки в DOM. Для стилей — к грамотной манипуляции объектом `CSSStyleDeclaration` (`el.style`) и поддержке CSS-переменных (`--var`).
+- **Два независимых модуля:** `patchClass` и `patchStyle` вызываются из `patchProp` до общей логики пропсов — это fast path для самых частых обновлений.
+- **Классы:** значение приходит уже нормализованной строкой; запись идёт через `el.className`, `setAttribute` остаётся только для SVG (`className` там — `SVGAnimatedString`); `null` → `removeAttribute('class')`; `_vtc` подмешивает классы активной транзиции.
+- **Стили:** для объектного значения `patchStyle` сетит новые ключи и обнуляет исчезнувшие (`prev[key]` без пары в `next`); массивы трактуются как фоллбеки; `--custom-props` идут через `style.setProperty`, `!important` снимается регуляркой и передаётся третьим аргументом `setProperty`.
+- **Автопрефикс:** `autoPrefix` кэширует результат проверки на пустом `div`, поэтому повторные патчи не трогают `CSS.supports`.
 
 ## Визуализация (Mermaid)
 ```mermaid
 sequenceDiagram
-    participant C as Compiler
-    participant P as patchProp (runtime-dom)
-    participant CD as patchClass
-    participant SD as patchStyle
-    participant DOM as HTMLElement
-
-    C->>P: Передает нормализованную строку класса / объект стиля
-    alt key === 'class'
-        P->>CD: patchClass(el, nextValue, isSVG)
-        CD->>DOM: el.className = nextValue (Fastest!)
-    else key === 'style'
-        P->>SD: patchStyle(el, prevValue, nextValue)
-        loop Для каждого ключа в nextValue
-            SD->>DOM: el.style[key] = value
+    participant P as patchProp
+    participant K as patchClass
+    participant S as patchStyle
+    participant D as DOM
+    Note over P: class-строка или объект стиля
+    alt key = class
+        P->>K: patchClass(el, next)
+        K->>D: el.className = next
+    else key = style
+        P->>S: patchStyle(el, next)
+        loop каждый ключ next
+            S->>D: el.style[key] = value
         end
-        loop Для старых ключей, которых нет в nextValue
-            SD->>DOM: el.style[key] = ''
+        loop лишние ключи
+            S->>D: el.style[key] = пусто
         end
     end
 ```
@@ -132,3 +146,7 @@ function setStyle(style: CSSStyleDeclaration, name: string, val: string | string
 3. **Поддержка массивов (Fallbacks)**:
    Специальная обработка массивов значений `display: ['-webkit-box', '-ms-flexbox', 'flex']`. Vue будет применять их последовательно; браузер проигнорирует неизвестные ему значения, оставив последнее валидное (например, `flex` для современных браузеров).
 4. **Интеграция с Transition**: Объект `_vtc` (Vue Transition Classes) хранит классы анимации, накладываемые компонентом `<transition>`. `patchClass` знает об этом внутреннем контракте и объединяет классы пользователя с классами анимации ядра, чтобы они не затерли друг друга в момент патчинга.
+
+## Связанное
+
+- [[Rendering Mechanism]] — канон темы

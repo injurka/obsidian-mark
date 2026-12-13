@@ -1,13 +1,33 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime-dom
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # 04. DOM Директивы: v-show и v-model
 
-## Концепция и Архитектура (Mental Model)
-В экосистеме Vue есть директивы, встроенные в ядро (`v-if`, `v-for`, `v-bind`, `v-on`). Они настолько важны, что компилятор преобразует их прямо в JS-код рендеринга (VDOM-ноды и пропсы). Их логика находится в `compiler-core` / `runtime-core`.
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство `runtime-dom` и ссылки на исходники.
 
-Однако существуют специфичные директивы, которые имеют смысл только в браузере. Главные из них — `v-show` (манипуляция стилем `display`) и `v-model` (двустороннее связывание с полями ввода). Архитектурно они реализованы как **пользовательские директивы** (с хуками жизненного цикла `mounted`, `updated`, и т.д.), но их код "вшит" в `runtime-dom` и экспортируется для автоимпорта компилятором.
+## Концепция и Архитектура (Mental Model)
+
+- **Обе — `ObjectDirective` в `runtime-dom`:** хуки `beforeMount`/`mounted`/`updated`, экспорт для автоимпорта компилятором; в `runtime-core` их нет.
+- **`v-show`:** состояние — инлайн `display`; исходное значение кэшируется в `el._vod`, `setDisplay` пишет `'none'` или восстанавливает `_vod`; в `updated` есть ранний выход при `!value === !oldValue`, а при наличии `transition` вызываются `beforeEnter`/`enter`/`leave`.
+- **`v-model`:** набор отдельных директив (`vModelText`, `vModelCheckbox`, `vModelRadio`, `vModelSelect`, `vModelDynamic`), выбор делает компилятор по тегу.
+- **`vModelText`:** в `created` определяется событие (`input`, с `.lazy` — `change`), сохраняется сеттер `el._assign`; на входе проверяется флаг `composing` (IME), затем применяются `.trim`/`.number` и вызывается `_assign`.
+- **Чекбоксы:** `true-value`/`false-value` живут в `change`-обработчике директивы, а не в `patchProp`.
 
 ## Визуализация (Mermaid)
 
-`v-show` State Machine:
+Схема: состояния `v-show`.
+
 ```mermaid
 stateDiagram-v2
     [*] --> Bind: Хук beforeMount
@@ -24,7 +44,8 @@ stateDiagram-v2
     SetNone --> Update
 ```
 
-`v-model` на `<input type="text">` Flow:
+Схема: поток `v-model` для текстового input.
+
 ```mermaid
 sequenceDiagram
     participant User
@@ -177,3 +198,7 @@ export const vModelText: ObjectDirective<
 
 3. **Борьба с прыгающей кареткой**: 
    В `v-model` огромный блок логики в хуке `updated` посвящен тому, чтобы не перезаписать `el.value`, если пользователь сейчас находится в фокусе (`document.activeElement === el`) и вводит данные (например, `2.0` для поля `.number` — строка в стейте будет `2`, но в DOM должно остаться `2.0`, пока фокус не уйдет). Любое безусловное присвоение `el.value = ...` немедленно отбросит курсор пользователя в конец строки.
+
+## Связанное
+
+- [[Rendering Mechanism]] — канон темы

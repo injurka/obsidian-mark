@@ -1,3 +1,35 @@
+---
+type: note
+tags:
+  - vue/handbook
+  - vue/handbook/interview
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# custom-directive
+
+Схема: жизненный цикл директивы и место, где `mounted` разбирает `binding` и вешает слушатель.
+
+```mermaid
+flowchart TD
+  A["v-on-custom:click.log в шаблоне"] --> B["created и beforeMount: el ещё вне DOM"]
+  B --> C["mounted: el в DOM"]
+  C --> D["binding: arg, value, modifiers"]
+  D --> E["addEventListener по binding.arg"]
+  E --> F["listener события"]
+  F --> G{"модификатор log?"}
+  G -->|"да"| H["console.log event.type"]
+  G -->|"нет"| I["без лога"]
+  H --> J["handler из binding.value"]
+  I --> J
+  C --> K["beforeUpdate и updated при смене binding"]
+  K --> L["beforeUnmount: место для removeEventListener"]
+  L --> M["unmounted"]
+```
+
 ## Composition API
 
 ```ts
@@ -146,3 +178,10 @@ export default {
 >   <.input v-model="value" type="text">
 > </.template>
 > ```
+
+## Связанное
+
+- [[Custom Directives]]
+- [[Directives]]
+- [[Arguments & Modifiers]]
+- [[Interview]]

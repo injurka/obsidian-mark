@@ -1,7 +1,32 @@
+---
+type: note
+tags:
+  - vue/core
+  - vue/core/render
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# Vue JSX (Babel)
 
 **JSX (JavaScript XML)** — это синтаксическое расширение для JavaScript, позволяющее писать HTML-подобную разметку прямо внутри JS-кода. 
 
 В контексте Vue, JSX — это не самостоятельная технология, а **синтаксический сахар над Render-функцией `h()`**. При сборке проекта (через Vite или Webpack) специальный плагин компилирует JSX-теги в вызовы `h()`, возвращающие Virtual DOM узлы.
+
+Схема: путь JSX-тега через плагин Babel до VNode и реального DOM.
+
+```mermaid
+flowchart TD
+    A["JSX или TSX в коде"] --> B["плагин Babel для Vue JSX"]
+    A --> C["v-model, v-show, onClick_prevent"]
+    C --> B
+    B --> D["вызовы h() и createVNode()"]
+    D --> E["VNode"]
+    E --> F["Virtual DOM"]
+    F --> G["patch реального DOM"]
+```
 
 ---
 
@@ -147,3 +172,7 @@ export default defineComponent({
 3. **Директивы:** `v-if` и `v-for` заменяются на `? :` и `.map()`.
 4. **Магия плагина:** Официальный инструмент сборки Vue JSX сохраняет поддержку `v-model`, `v-show` и модификаторов событий (`onClick_prevent`).
 5. **Слоты:** Это просто функции. В компоненте они вызываются (`slots.default()`), а извне передаются как объект с функциями между тегами компонента.
+
+## Связанное
+
+[[h() function]] · [[Render Function]] · [[VNodes & Template Compilation]] · [[TypeScript with Vue]] · [[SFC]]

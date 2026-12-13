@@ -1,30 +1,50 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Shape Flags & Bitwise Ops
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-В любом Virtual DOM рендерере (включая Vue и React) критическим местом является фаза `patch`. Рендерер должен определить тип узла (элемент, компонент, текст, фрагмент) и тип его детей (строка, массив, слоты), чтобы направить логику по нужному пути.
-
-Вместо медленных проверок через `typeof`, `Array.isArray()` или множественных `if-else` на строках, Vue 3 использует **Битовые маски (Bitwise Flags)**. Это техника из системного программирования (C/C++). Каждый тип узла и детей представляется уникальным битом (степенью двойки: 1, 2, 4, 8...). Это позволяет проверять состояния за одну сверхбыструю побитовую операцию "И" (`&`).
+- **`enum ShapeFlags` в `packages/shared/src/shapeFlags.ts`:** `ELEMENT = 1`, `FUNCTIONAL_COMPONENT = 1 << 1`, `STATEFUL_COMPONENT = 1 << 2`, `TEXT_CHILDREN = 1 << 3`, `ARRAY_CHILDREN = 1 << 4`, `SLOTS_CHILDREN = 1 << 5`, `TELEPORT = 1 << 6`, `SUSPENSE = 1 << 7`, `COMPONENT_SHOULD_KEEP_ALIVE = 1 << 8`, `COMPONENT_KEPT_ALIVE = 1 << 9`.
+- **`COMPONENT` — не бит, а маска** `STATEFUL_COMPONENT | FUNCTIONAL_COMPONENT` (= 6): одна проверка `shapeFlag & 6` покрывает оба вида компонентов.
+- **Флаг собирается при создании VNode** побитовым `|=`: тип узла (`isString` → `ELEMENT`, объект → `STATEFUL_COMPONENT`, функция → `FUNCTIONAL_COMPONENT`) плюс тип детей (`TEXT_CHILDREN` / `ARRAY_CHILDREN` / `SLOTS_CHILDREN`).
+- **Инвариант: один `number` кодирует две независимые оси** — вид узла (младшие биты) и вид детей (старшие), поэтому проверки не пересекаются и не требуют ветвления.
+- **Проверка не требует ветвления по строкам:** `shapeFlag & 1`, `& 6`, `& 64` — одна ALU-операция и переход, тогда как `typeof`/`Array.isArray`/`instanceof` пришлось бы вызывать на каждом узле в `patch`.
 
 ## Визуализация (Mermaid)
 
 ```mermaid
-flowchart LR
-    A[VNode] -->|"shapeFlag: 9 <br/>(1001)"| B{Bitwise Check}
-    B -->|"& 1 (ELEMENT)"| C[Is Element? YES]
-    B -->|"& 2 (FUNCTIONAL_COMPONENT)"| D[Is Functional? NO]
-    B -->|"& 4 (STATEFUL_COMPONENT)"| E[Is Stateful? NO]
-    B -->|"& 8 (TEXT_CHILDREN)"| F[Has Text Children? YES]
-    B -->|"& 16 (ARRAY_CHILDREN)"| G[Has Array Children? NO]
-    
-    C --> H[processElement]
-    F --> I[HostSetElementText]
-    H --> I
+flowchart TD
+    A["VNode shapeFlag = 9 (1001)"] --> T{"Проверка битов типа"}
+    T -->|"1 ELEMENT"| T1["элемент: да"]
+    T -->|"2 FUNCTIONAL"| T2["functional: нет"]
+    T -->|"4 STATEFUL"| T3["stateful: нет"]
+    A --> CH{"Проверка битов детей"}
+    CH -->|"8 TEXT_CHILDREN"| K1["текст. дети: да"]
+    CH -->|"16 ARRAY_CHILDREN"| K2["массив: нет"]
+    T1 --> P["processElement"]
+    K1 --> Q["hostSetElementText"]
+    P --> Q
 ```
 
 ## Ссылки на исходный код (Source Code References)
 - **Определение флагов:** `packages/shared/src/shapeFlags.ts`
 - **Использование в рендерере:** `packages/runtime-core/src/renderer.ts` (функции `patch`, `mountElement`)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

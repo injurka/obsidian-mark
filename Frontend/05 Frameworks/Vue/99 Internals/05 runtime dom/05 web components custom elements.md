@@ -1,10 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime-dom
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # 05. Web Components и Кастомные Элементы (Custom Elements API)
 
-## Концепция и Архитектура (Mental Model)
-Vue 3 обеспечивает первоклассную поддержку стандарта Web Components (Custom Elements API). Эта поддержка делится на два вектора:
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство `runtime-dom` и ссылки на исходники.
 
-1. **Использование Web Components внутри Vue:** Фреймворк должен понимать, что тег `<my-web-comp>` — это не отсутствующий Vue-компонент, а нативный элемент браузера. Vue должен прокидывать данные как свойства (properties) или атрибуты (attributes) в зависимости от внутреннего устройства этого Custom Element'а.
-2. **Создание Web Components на базе Vue (`defineCustomElement`):** Vue позволяет скомпилировать любой SFC (Single-File Component) в нативный Web Component, который можно использовать вообще без Vue на странице. Vue оборачивает свой реактивный цикл и VDOM внутрь нативного класса `HTMLElement` и использует Shadow DOM.
+## Концепция и Архитектура (Mental Model)
+
+- **Два направления:** распознавание нативных тегов при рендере (`isCustomElement` отключает резолв компонента) и `defineCustomElement`, возвращающий класс-наследник `HTMLElement`.
+- **Класс-обёртка:** `VueElement` в конструкторе вызывает `attachShadow({ mode: 'open' })`; `connectedCallback` лениво создаёт приложение, инжектит `styles` в ShadowRoot и монтирует туда.
+- **`disconnectedCallback` отложен на `nextTick`:** перемещение узла в DOM даёт пару disconnect→connect, немедленный `unmount` разрушил бы инстанс.
+- **`attributeChangedCallback`** синхронизирует HTML-атрибут с реактивными пропсами (`_resolveProps`), а `observedAttributes` строится из объявленных пропсов.
 
 ## Визуализация (Mermaid)
 
@@ -125,3 +142,7 @@ export class VueElement extends HTMLElement {
 
 3. **Проброс Слотов (Slot Bridging)**:
    Нативные слоты Web Components (`<slot>`) и слоты Vue (`<slot>`) — это разные вещи. `VueElement` содержит сложную логику, которая перехватывает нативные дочерние узлы `HTMLElement` (light DOM) и "оборачивает" их в рендер-функции, чтобы передать внутрь Vue-приложения как обычные VNode слоты, сохраняя семантику Vue.
+
+## Связанное
+
+- [[Rendering Mechanism]] — канон темы

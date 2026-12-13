@@ -1,3 +1,15 @@
+---
+type: internal
+tags:
+  - vue/internals
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# Vue Internals Prompt
+
 Напиши содержимое последовательно для файлов в директории: @05-runtime-dom/ и вставь в них текст (текст выписывать в терминал не нужно, только заполни файлы).
 
 Действуй как Core-контрибьютор фреймворка Vue.js и Senior Software Engineer, глубоко понимающий архитектуру современных UI-фреймворков. 

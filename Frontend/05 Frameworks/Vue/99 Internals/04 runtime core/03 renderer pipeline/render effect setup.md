@@ -1,39 +1,52 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Render Effect Setup
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Суть реактивности Vue заключается в том, что рендеринг компонента — это **Побочный Эффект (Side Effect)** изменения состояния (стейта). 
-
-Архитектурно мост между `runtime-core` (Жизненный цикл, VNode) и `@vue/reactivity` (Proxy, Dependency Tracking) строится в момент монтирования компонента в функции `setupRenderEffect`. Vue оборачивает функцию отрисовки (генерации VNode дерева) в класс `ReactiveEffect`. Когда эта функция выполняется, реактивная система отслеживает (track) геттеры. Когда стейт меняется (setter), реактивная система уведомляет (trigger) эффект рендера, и он ставится в очередь (Scheduler) на повторное выполнение (update).
+- **Мост в реактивность:** `setupRenderEffect` создаёт `instance.effect = new ReactiveEffect(componentUpdateFn)` внутри `instance.scope.on()/off()`, затем `instance.update = effect.run.bind(effect)`, `instance.job = effect.runIfDirty.bind(effect)`, `job.id = instance.uid` и `effect.scheduler = () => queueJob(job)`.
+- **`componentUpdateFn` — две ветки по `instance.isMounted`.** Mount: `bm` → `renderComponentRoot` → `patch(null, subTree)` → `initialVNode.el = subTree.el` → `m` в post-queue. Update: `bu` → новый `subTree` → `patch(prevTree, nextTree, hostParentNode(prevTree.el), getNextHostNode(prevTree))` → `u` в post-queue.
+- **`instance.subTree` — инвариант:** всегда нормализованное дерево (минимум `Comment`), поэтому `prevTree.el` всегда даёт валидный anchor для следующего патча.
+- **`instance.scope` — detached `EffectScope`:** эффект рендера создаётся между `scope.on()` и `scope.off()`, поэтому вместе с computed/watch компонента гасится одним `scope.stop()` при unmount.
+- **Scheduler вместо прямого `run`:** N мутаций в одном тике дают один `queueJob(job)` (`runIfDirty`) и один рендер в микрозадаче.
 
 ## Визуализация (Mermaid)
 
 ```mermaid
 sequenceDiagram
-    participant Mount as mountComponent
-    participant RE as setupRenderEffect
-    participant Effect as ReactiveEffect (Reactivity)
-    participant Scheduler as Job Queue (Scheduler)
-    participant Render as componentUpdateFn
-    
-    Mount->>RE: Инициализация
-    RE->>Render: Создание функции обновления
-    RE->>Effect: new ReactiveEffect(componentUpdateFn, scheduler)
-    Effect->>Render: Первичный вызов (run)
-    
-    Note over Render: (Render Phase) <br/> Чтение стейта <br/> proxy.count
-    Render->>Effect: Track (proxy.count зависимость)
-    
-    Note over Mount, Render: ... спустя время ...
-    
-    Mount->>Effect: User mutates proxy.count = 2 (Trigger)
-    Effect->>Scheduler: Вызов effect.scheduler() <br/> Помещение в очередь
-    Scheduler->>Effect: nextTick (Microtask)
-    Effect->>Render: run() -> Обновление VNode (Patch)
+    participant R as setupRenderEffect
+    participant U as componentUpdateFn
+    participant E as ReactiveEffect
+    participant Q as Scheduler
+    R->>U: функция обновления
+    R->>E: new ReactiveEffect(U, scheduler)
+    E->>U: первый run()
+    Note over U: render читает proxy.count
+    U->>E: track(proxy.count)
+    Note over E: позже пользователь меняет proxy.count
+    E->>Q: effect.scheduler()
+    Q->>E: nextTick, микрозадача
+    E->>U: run(), патч VNode
 ```
 
 ## Ссылки на исходный код (Source Code References)
 - **Создание эффекта:** `packages/runtime-core/src/renderer.ts` (функция `setupRenderEffect`)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

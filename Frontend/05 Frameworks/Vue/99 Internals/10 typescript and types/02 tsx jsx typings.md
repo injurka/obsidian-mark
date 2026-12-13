@@ -1,35 +1,39 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/typescript
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[TypeScript with Vue]]"
+---
+
 # JSX and TSX Typings
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[TypeScript with Vue]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
-Хотя Vue исторически опирается на собственные шаблоны (Templates), он предоставляет полноценную поддержку JSX/TSX. Проблема в том, что стандартная спецификация JSX (которая де-факто контролируется React-экосистемой через TypeScript) имеет жесткие ожидания от того, как элементы и их пропсы должны типизироваться (например, глобальные пространства имен `JSX.IntrinsicElements`).
-
-Архитектурная задача Vue: интегрировать свою специфику (реактивность, директивы `v-model`, `v-slots`, кастомные модификаторы событий) в стандартный TSX так, чтобы разработчик получал строгую проверку типов, автокомплит и вывод типов для слотов без коллизий с React.
+- **Vue переопределяет namespace `JSX`** (`Element`, `IntrinsicElements`, `ElementChildrenAttribute`, `IntrinsicAttributes`), а не использует React-овский — иначе конфликт при совместной установке.
+- **`IntrinsicElements`** описывает пропсы нативных тегов; `ComponentCustomProps` — точка расширения для плагинов/директив.
+- **`v-model` в TSX — конвенция событий:** `modelValue` + `onUpdate:modelValue`; модификаторы дают суффикс в имени пропа/события (`onUpdate:modelValue`, `modelModifiers`).
+- **Слоты в TSX** — объект `v-slots` из функций, тип которого выводится из `defineSlots`; `SlotsType` фиксирует форму slot props.
 
 ## 2. Визуализация (Mermaid)
 
 ```mermaid
-graph TD
-    A["TSX Code: <Component prop={refVal} />"] --> B{TypeScript Compiler}
-    B --> C["Lookup JSX Namespace"]
-    
-    subgraph VueJSXTypings ["Vue JSX/TSX Typings Ecosystem"]
-        C --> D["JSX.Element extends VNode"]
-        C --> E["JSX.IntrinsicElements"]
-        E --> F["HTML/SVG tags mappings"]
-        
-        C --> G["JSX.ElementAttributesProperty"]
-        G --> H["Defines that '$props' specifies component props"]
-    end
-    
-    subgraph RuntimeReactivity ["Reactivity System"]
-        I["refVal"] -. Unwrapped by .-> J(VNode creation)
-    end
-    
-    B --> K["Emits h/createVNode calls"]
-    K --> J
-    
-    style VueJSXTypings fill:#2c3e50,stroke:#42b983,stroke-width:2px,color:#fff
+flowchart TD
+    A["TSX: Component prop = refVal"] --> B{"TS Compiler"}
+    B --> C["JSX Namespace: Element = VNode"]
+    C --> D["IntrinsicElements: теги HTML и SVG"]
+    C --> F["ElementAttributesProperty<br/>props из $props"]
+    H["refVal"] -.->|"разворачивается"| I["создание VNode"]
+    B --> J["h / createVNode"]
+    J --> I
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
@@ -82,3 +86,7 @@ export interface ReservedProps {
 1. **Reactivity Unwrapping в TSX:** В отличие от Vue-шаблонов, где компилятор автоматически знает, где стоит `ref` и разворачивает его (`.value`), внутри JSX/TSX вы пишете чистый JavaScript. TypeScript не позволит передать `Ref<string>` в проп, который ожидает `string`, если нет специальных типов-оберток. Из-за этого типы пропсов компонентов пропускаются через `UnwrapRef`, чтобы TSX понимал: передавая реактивный объект, компонент получит его значение.
 2. **Конфликты глобальных типов:** Если в проекте одновременно установлены React и Vue (например, в микрофронтендах), их глобальные пространства имен `JSX` сталкиваются лбами. Во Vue 3.3+ были введены локальные JSX-фабрики (JSX pragma), чтобы можно было изолировать Vue-специфичные типы (через `"jsxImportSource": "vue"` в `tsconfig.json`).
 3. **Строгость обработчиков событий:** TSX во Vue строго проверяет типы емитов. Если компонент объявлен с `emits: ['change']`, TypeScript в TSX потребует, чтобы `onChange` принимал правильные аргументы, что делает рефакторинг безопаснее по сравнению со строковыми шаблонами.
+
+## Связанное
+
+- [[TypeScript with Vue]]

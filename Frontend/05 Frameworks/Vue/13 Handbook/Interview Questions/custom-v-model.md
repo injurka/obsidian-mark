@@ -1,3 +1,29 @@
+---
+type: note
+tags:
+  - vue/handbook
+  - vue/handbook/interview
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# custom-v-model
+
+Схема: двусторонняя связка — значение идёт вниз через prop или атрибут, событие возвращается наверх и пишется в `ref`.
+
+```mermaid
+flowchart TD
+  S["ref value у родителя"] -->|"значение вниз"| P["prop modelValue или атрибут value"]
+  P --> W{"что принимает значение?"}
+  W -->|"дочерний компонент"| M["defineModel или пара prop и emit"]
+  W -->|"input в DOM"| I["value у поля ввода"]
+  M -->|"update:modelValue"| U["обработчик события"]
+  I -->|"событие input"| U
+  U -->|"запись в ref"| S
+```
+
 ## Composition API
 
 ```ts
@@ -89,3 +115,11 @@ const value = ref('')
 >   </ div>
 > </.template>
 > ```
+
+## Связанное
+
+- [[Component v-model]]
+- [[Form Input Bindings & v-model]]
+- [[defineModel]]
+- [[Template Refs]]
+- [[Interview]]

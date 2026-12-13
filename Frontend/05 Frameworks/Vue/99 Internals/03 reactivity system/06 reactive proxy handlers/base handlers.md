@@ -1,8 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/reactivity
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Reactivity in Depth]]"
+---
+
 # Base Handlers (Объекты)
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Reactivity in Depth]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
-Когда вы вызываете `reactive(obj)` на обычном объекте, создается Proxy с "базовыми перехватчиками" (`baseHandlers`). Эти перехватчики ответственны за то, чтобы сделать реактивными не только прямое чтение (`obj.foo`), но и другие операции: оператор `in` (`'foo' in obj`), итерацию ключей (`Object.keys(obj)`) и удаление свойств (`delete obj.foo`).
+- **`mutableHandlers`** — набор трапов: `get`/`set` (track/trigger), `has` (`in`), `ownKeys` (`Object.keys` и `for...in`), `deleteProperty`.
+- **`has`** трекает `TrackOpTypes.HAS` по ключу, пропуская встроенные символы (`Symbol.iterator`, `Symbol.toStringTag`).
+- **`ownKeys`** трекает не ключ, а `ITERATE_KEY` — специальный символ «итерация по объекту».
+- **Добавление свойства (`ADD`)** триггерит и сам ключ, и `ITERATE_KEY` — иначе `v-for` не увидит новый ключ.
+- **`deleteProperty`** триггерит `DELETE` только если ключ существовал (`hasOwn` до `Reflect.deleteProperty`).
 
 ## 2. Визуализация (Mermaid)
 
@@ -26,6 +46,7 @@ flowchart LR
 
 ## 3. Ссылки на исходный код
 - `packages/reactivity/src/baseHandlers.ts`
+- Канон темы: [[Reactivity in Depth]]
 
 ## 4. Разбор реализации (Code Deep Dive)
 

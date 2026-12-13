@@ -1,4 +1,17 @@
-chinese## Passing Slots
+---
+type: note
+tags:
+  - vue/core
+  - vue/core/components
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# Slots & Scoped Slots
+
+## Passing Slots
 
 В некоторых случаях вы хотите передать дочернему компоненту все слоты из родительского компонента. Это особенно полезно при создании компонента-обертки, который добавляет некоторую функциональность в дочерний компонент.
 
@@ -71,6 +84,21 @@ chinese## Passing Slots
 </MyComponent>
 ```
 
+Схема: один и тот же слот работает в двух режимах — обычный слот вставляет разметку родителя, а scoped-слот отдаёт данные дочернего компонента наружу, в область видимости родителя.
+
+```mermaid
+flowchart TD
+    A["Родитель: разметка внутри компонента"] --> B["Компилятор: слот превращается в функцию"]
+    B --> C["Дочерний компонент: тег slot name=top"]
+    C --> D{"Нужны данные из дочернего"}
+    D -->|"нет"| E["Обычный слот: children родителя"]
+    D -->|"да"| F["slot с v-bind=item: данные наружу"]
+    F --> G["v-slot=slotProps или именованный шаблон"]
+    G --> H["Родитель рендерит данными дочернего"]
+    E --> I["DOM: разметка из родителя"]
+    H --> I
+```
+
 ![[scoped-slots.png]]
 
 ### Пример необычного списка
@@ -98,6 +126,31 @@ chinese## Passing Slots
 </ul>
 ```
 
+## Практика
+
+**Упражнение.** Собрать `PanelShell.vue`, которая пробрасывает все слоты в `ChildPanel`, и `DataList.vue` со scoped-слотом элемента и fallback. 30–40 минут.
+
+- **Шаги:**
+    1. Сделай `ChildPanel.vue` с тремя слотами: `top`, `bottom` и default.
+    2. Собери `PanelShell.vue` как обёртку: внутри `ChildPanel` перебери `$slots` через `v-for="(_, slotName) in $slots"` и поставь `#[slotName]` с `<slot :name="slotName" />`. Прокинь через обёртку разметку из `App.vue` и проверь все три слота.
+    3. Сделай `DataList.vue`: `<li v-for="item in items" :key="item.id">` с `<slot name="item" v-bind="item" />` и fallback `<slot name="empty">Нет данных</slot>`.
+    4. В родителе опиши `<template #item="{ title, done }">` со своей разметкой и классами — данные приходят из ребёнка, разметка из родителя.
+    5. Убери `v-bind="item"` и посмотри, что станет с `title` в родителе; верни обратно и зафиксируй разницу.
+
+- **Критерий готовности:**
+    - Через `PanelShell` проходят все три слота, включая default (видно в DevTools у `ChildPanel`).
+    - В родителе `DataList` props слота деструктурируются, обращений к внутренним данным ребёнка нет.
+    - При пустом списке рендерится fallback из `#empty`.
+
+**Вопросы для самопроверки.**
+
+1. Чем scoped-слот отличается от обычного?
+   <details><summary>Ответ</summary>Обычный слот просто вставляет разметку родителя в место слота. Scoped-слот дополнительно отдаёт наружу данные ребёнка через v-bind на теге slot, и родитель рендерит свою разметку этими данными.</details>
+2. Зачем перебирать `$slots` в обёртке, если можно перечислить слоты руками?
+   <details><summary>Ответ</summary>Обёртка не знает набор слотов заранее и не должна меняться при добавлении нового. Перебор $slots пробрасывает всё, что передал родитель, включая default, без правок обёртки.</details>
+3. Почему `v-slot="props"` на теге компонента работает только для слота по умолчанию?
+   <details><summary>Ответ</summary>Этот синтаксис сокращает запись для default-слота, имя брать неоткуда. Для именованных слотов нужен отдельный template с директивой #name, где имя задано явно.</details>
+
 ## Источники
-- #### [ALL HERE](https://vuejs.org/guide/components/slots.html)
-- #### [vue tips](https://mokkapps.de/vue-tips/passing-slots-to-child-components)
+- [ALL HERE](https://vuejs.org/guide/components/slots.html)
+- [vue tips](https://mokkapps.de/vue-tips/passing-slots-to-child-components)

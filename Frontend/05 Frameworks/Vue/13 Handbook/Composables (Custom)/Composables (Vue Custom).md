@@ -1,3 +1,35 @@
-- ### [[Frontend/Frameworks/Vue/Handbook/Hooks/use-sync-props|use-sync-props]]
-- ### [[use-render]]
-- ### [[use-parallax]]
+---
+type: hub
+tags:
+  - vue/handbook
+  - vue/handbook/composables
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+aliases:
+  - Composables (Custom)
+---
+
+# Composables (свои)
+
+Собственные композаблы, написанные для реальных задач. Каждый — с типизацией и разбором подводных камней.
+
+| Композабл | Зачем |
+|---|---|
+| [[use-sync-props.ts]] | Держать локальное состояние в синхронизации с пропсами (без потери реактивности) |
+| [[use-render.ts]] | Рендер-хук: отложенный/условный рендер |
+| [[use-parallax.ts]] | Параллакс по скроллу с `requestAnimationFrame` |
+
+## Правила, которым они следуют
+
+- Имя начинается с `use`, возвращается объект с `ref`/`computed`/методами.
+- Внутри — `onScopeDispose` или `onUnmounted` для очистки слушателей и таймеров.
+- Входные «возможно реактивные» значения принимаются как `MaybeRefOrGetter<T>` и нормализуются через `toValue()` (3.3+).
+- Композабл не знает о конкретном компоненте и не обращается к глобальным синглтонам без необходимости.
+
+## Связанное
+
+- [[Composables (Vue Core)]] — правила и паттерны.
+- [[Effect Scope & onScopeDispose]] — почему без scope композаблы текут.
+- [[Utils (Vue)]] — утилиты без состояния.

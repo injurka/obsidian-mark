@@ -1,13 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Pre-flush vs Post-flush
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Очередь задач (Job Queue) в Vue 3 не монолитна. Планировщик разделяет задачи на три "ведра" (buckets), основываясь на времени их выполнения (Таймингах):
-1. **Pre-flush Queue:** Выполняется *до* рендеринга компонентов. Здесь лежат Watchers с `flush: 'pre'` (по умолчанию). Они позволяют реагировать на изменения стейта до того, как они попадут в DOM.
-2. **Sync / Render Queue:** Синхронная очередь рендеринга (основная). Здесь вызываются `patch()` и обновляется DOM.
-3. **Post-flush Queue:** Выполняется *после* того, как весь DOM был обновлен. Здесь живут хуки `onMounted`, `onUpdated`, Watchers с `flush: 'post'` и директивные хуки (`mounted`, `updated`).
-
-Архитектурная цель этого разделения — дать разработчикам возможность безопасно обращаться к актуальному (отрисованному) DOM только в Post-flush фазе, а мутации стейта, не требующие DOM, держать в Pre-flush, чтобы не вызывать повторный цикл рендеринга.
+- **Порядок `flushJobs`:** проход по render-queue (pre-задачи снимаются `flushPreFlushCbs` по ходу) → `flushPostFlushCbs()`. Pre-колбэк может добавить в основную очередь новые job'ы, поэтому очередь дочитывается до конца, а `flushIndex` при снятии pre-задачи откатывается.
+- **Pre-задачи лежат в основной `queue` с флагом `PRE`** и снимаются оттуда через `splice` в `flushPreFlushCbs`; `findInsertionIndex` ставит pre-watcher непосредственно перед update-job'ом своего компонента (одинаковый `id`), поэтому watcher отменяется вместе с компонентом.
+- **Post-очередь — два массива** (`pendingPostFlushCbs` → `activePostFlushCbs`) плюс дедупликация через `Set` и `activePostFlushCbs` как признак вложенного флаша; хуки попадают туда только после того, как DOM обновлён.
+- **`queuePostRenderEffect(fn, suspense)`** — единственный путь для `mounted`, `updated`, `activated` и `watchPostEffect`.
+- **`flush: 'pre'` — дефолт для `watch`/`watchEffect`:** мутация стейта в pre-колбэке ещё успевает попасть в тот же рендер-тик и не вызывает лишнего цикла.
 
 ## Визуализация (Mermaid)
 
@@ -31,6 +47,7 @@ flowchart TD
 
 ## Ссылки на исходный код (Source Code References)
 - **Планировщик:** `packages/runtime-core/src/scheduler.ts` (`flushPreFlushCbs`, `flushPostFlushCbs`, `queuePostRenderEffect`)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

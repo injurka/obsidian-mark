@@ -1,10 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # VNode Shape and Types
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-VNode (Virtual Node) — это легковесный JavaScript-объект, описывающий то, как должен выглядеть реальный узел на платформе (в DOM браузере, в Canvas и т.д.). Использование VNode позволяет абстрагироваться от тяжелых нативных API.
-
-Vue 3 спроектировал форму (shape) VNode таким образом, чтобы она была максимально плоской (flat) и предсказуемой для JIT-компилятора JavaScript. Чем меньше изменений в структуре объекта происходит во время его жизни (отсутствие добавления/удаления ключей, так называемых скрытых классов или "Hidden Classes"), тем быстрее движок (V8) будет обрабатывать массивы VNode во время Diffing-а.
+- **Плоский `interface VNode` с фиксированным набором полей:** `type`, `props`, `key`, `ref`, `el`, `children`, `component`, `appContext`, `shapeFlag`, `patchFlag`, `dynamicProps`, `dynamicChildren`, `dirs`, `suspense`.
+- **Моноформность ради V8:** `createBaseVNode` инициализирует все ключи сразу (в том числе `null`), объект никогда не меняет форму — один Hidden Class на все VNode.
+- **`type` — три пространства значений:** строка (элемент), объект/функция (компонент), внутренний `Symbol` (`Text`, `Comment`, `Fragment`, `Static`) — Symbol исключает коллизию с реальным тегом.
+- **Компилятор зовёт не `createVNode`, а `createBaseVNode` / `createElementBlock`** — обходит пользовательскую нормализацию и сразу проставляет `patchFlag`/`dynamicProps`.
+- **`el` и `component` заполняет рендерер при mount** (до этого `null`); `appContext` проставляется только корневому VNode при `app.mount()`.
 
 ## Визуализация (Mermaid)
 
@@ -44,6 +63,7 @@ classDiagram
 
 ## Ссылки на исходный код (Source Code References)
 - **Определение VNode:** `packages/runtime-core/src/vnode.ts` (интерфейс `VNode` и фабрика `createVNode`)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

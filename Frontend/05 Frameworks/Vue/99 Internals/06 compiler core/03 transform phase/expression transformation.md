@@ -1,38 +1,45 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/compiler
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Compiler Optimizations & Static Hoisting]]"
+---
+
 # Трансформация выражений (Expression Transformation)
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
+> Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
 
 ## Концепция и Архитектура (Mental Model)
 
-Все JS-выражения внутри Vue-шаблонов (например, `{{ count + 1 }}` или `v-bind:class="{ active: isActive }"`) изначально парсятся просто как строки (тип `SIMPLE_EXPRESSION`). 
-
-На этапе трансформации компилятор должен решить важнейшую задачу: **префиксовать глобальные переменные**. В рантайме рендер-функция получает объект контекста (`_ctx` — это прокси к данным компонента). Если в шаблоне написано `count`, в сгенерированном JS-коде должно быть `_ctx.count`.
-
-Однако мы не можем просто приставлять `_ctx.` к каждому слову.
-- Что если это локальная переменная `v-for` (например, `item`)?
-- Что если это глобальный объект JavaScript (например, `Math.PI` или `Date.now`)?
-- Что если это ключ объекта (`{ active: true }`), который не нужно префиксовать?
-
-Для решения этой задачи в Node.js (при сборке с помощью Vite/Rollup) Vue использует полноценный JavaScript-парсер (**Babel**), чтобы разобрать строку выражения в AST, найти идентификаторы (Identifiers) и безопасно добавить префикс `_ctx.`.
-
-*Примечание:* В in-browser компиляторе Babel не используется ради экономии веса (Babel весит мегабайты). Вместо этого используется глобальная обертка `with(this) { return count + 1 }`, которая решает проблему динамического скоупинга, но ценой производительности и строгости (strict mode).
+- **Вход:** содержимое выражения — `SimpleExpressionNode` со строкой; на выходе — узел с префиксами (`CompoundExpression`/`SimpleExpression`).
+- **Алгоритм (`processExpression`):** строка оборачивается в скобки и парсится `@babel/parser` (плагины `bigInt`, `optionalChaining`, `nullishCoalescingOperator`), обход — `estree-walker`.
+- **Правила пропуска идентификатора:** статический ключ свойства (`obj.foo`, `{ foo: 1 }`), имя из `context.identifiers` (локальные `v-for`/`v-slot`/`script setup`), имя из белого списка глобалок (`isGloballyAllowed`: `Math`, `Date`, `parseInt`, …). Всё остальное переписывается в `_ctx.<name>`.
+- **Обратная сборка:** модифицированный Babel AST конвертируется в узлы Vue, а не в строку через Babel generator.
+- **Два режима:** `prefixIdentifiers: true` (сборка) — Babel; in-browser компилятор идёт через `with(this) { ... }`, что дешевле по размеру, но запрещено в strict mode и медленнее.
 
 ## Визуализация (Mermaid)
 
 ```mermaid
-flowchart LR
-    A[Expression String: 'count + item.id'] --> B{Environment?}
-    
-    B -- "Browser Build" --> C["Emit 'count + item.id' (Uses `with(_ctx)` in runtime)"]
-    
-    B -- "Node.js Build (Module Mode)" --> D[Parse with @babel/parser]
-    D --> E[Babel AST Traversal]
-    E --> F{Is Identifier?}
-    
-    F -- Local v-for (item) --> G["Emit 'item.id'"]
-    F -- Global JS (Math) --> H["Emit 'Math'"]
-    F -- Component Data (count) --> I["Emit '_ctx.count'"]
-    
-    G & H & I --> J[Regenerate Expression String]
-    J --> K[Update Node to COMPOUND_EXPRESSION]
+flowchart TD
+    A["Выражение: count + item.id"] --> B{"Окружение?"}
+    B -->|"браузерный билд"| C["Строка как есть, with(_ctx) в рантайме"]
+    B -->|"Node, module mode"| D["@babel/parser"]
+    D --> E["Обход AST"]
+    E --> F{"Какой Identifier?"}
+    F -->|"локальный v-for"| G["item.id"]
+    F -->|"глобальный JS"| H["Math"]
+    F -->|"данные компонента"| I["_ctx.count"]
+    G --> J["Пересборка строки"]
+    H --> J
+    I --> J
+    J --> K["Узел COMPOUND_EXPRESSION"]
 ```
 
 ## Ссылки на исходный код
@@ -96,3 +103,7 @@ export function processExpression(
 1. **Кеширование (Caching):** Парсинг через Babel стоит процессорного времени. Vue применяет кеширование результатов `processExpression` для часто повторяющихся простых выражений в рамках одной сборки (через механизм LRU кеша на уровне сборщика).
 2. **Whitelist глобальных переменных (`isGloballyAllowed`):** В Vue жестко зашит список разрешенных JS-глобалок (около 40 штук: `Infinity`, `undefined`, `NaN`, `isFinite`, `isNaN`, `parseFloat`, `parseInt`, `decodeURI`, `Math`, `Date` и т.д.). Попытка использовать `window` или кастомный глобальный объект напрямую в шаблоне не сработает (сгенерируется `_ctx.window`), поэтому их нужно маппить в `setup()` или добавлять в `app.config.globalProperties`.
 3. **`prefixIdentifiers: true`:** Вся эта сложная логика активируется флагом `prefixIdentifiers`. В режиме Node.js/Vite он всегда `true`. В браузере (CDN-билд) он `false`, так как втягивать Babel в браузер безумие. Там работает старый-добрый (и ругаемый) `with(this)`, который автоматически ищет переменные в объекте компонента на уровне JS-движка.
+
+## Связанное
+
+- [[Compiler Optimizations & Static Hoisting]] — канон темы

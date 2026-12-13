@@ -1,26 +1,42 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/ecosystem
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Router 5]]"
+---
+
 # Внутренняя архитектура интеграции Vue Router
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Router 5]].
+> Здесь — устройство исходников и ссылки на код.
+
 ## 1. Концепция и Архитектура (Mental Model)
-Vue Router — это не просто библиотека, а глубоко интегрированный плагин, который внедряется в жизненный цикл (lifecycle) и систему реактивности Vue.
-Основная проблема, которую решает роутер на уровне архитектуры — это синхронизация URL-адреса браузера с графом компонентов (Component Tree) и реактивным состоянием приложения.
-Роутер работает как стейт-машина (State Machine). При изменении URL (`history.pushState` или событие `popstate`) роутер вычисляет (resolve) новый маршрут (Route Record), извлекает необходимые компоненты (включая ленивые (async/lazy) чанки) и реактивно обновляет объект `currentRoute`. Глобальные компоненты `<RouterView>` реагируют на изменение этого стейт-объекта и запускают ререндер.
+- `createRouter` отдаёт объект `Router` с `install(app)`: `app.provide(routerKey, router)`, `app.provide(routeLocationKey, reactive(computed(() => currentRoute.value)))` и регистрация `RouterView`/`RouterLink` глобальными компонентами.
+- Состояние маршрута — `shallowRef<RouteLocationNormalizedLoaded>` (`START_LOCATION_NORMALIZED`); глубокое проксирование намеренно не применяется, в объекте живут компоненты и инстансы.
+- Матчинг — radix tree (`vue-router/src/matcher`): поиск O(K) по сегментам URL вместо O(N) по списку маршрутов.
+- `<RouterView>` — render-only компонент: `inject(routeLocationKey)` + `inject(viewDepthKey, 0)`, `provide(viewDepthKey, depth + 1)` для вложенности, рендер `h(matchedRoute.components[props.name])`.
+- Инвариант с `KeepAlive`: роутер общается с ним через слоты, чтобы не конфликтовали `activated`/`deactivated`.
+- В `install` при `isBrowser` вызывается `setupDevtools(app, router)`.
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
 sequenceDiagram
-    participant B as Browser (History API)
-    participant R as Vue Router
-    participant S as Reactivity System (currentRoute)
-    participant V as <RouterView> Component
-    participant C as Target Component
-
-    B->>R: `popstate` event / push()
-    R->>R: Route Matching (Trie-based matcher)
-    R->>R: Run Navigation Guards (beforeEach, etc.)
-    R->>S: Update reactive `currentRoute` state
-    S->>V: trigger() -> Reactivity update
-    V->>V: unmount() old component
-    V->>C: resolve & mount() new component
+    participant B as Browser
+    participant R as Router
+    participant S as currentRoute
+    participant V as RouterView
+    B->>R: popstate или push()
+    R->>R: матчинг по trie
+    R->>R: guard-хуки beforeEach
+    R->>S: обновляет currentRoute
+    S->>V: trigger, перерисовка
+    V->>V: unmount старого, mount нового
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
@@ -28,6 +44,7 @@ sequenceDiagram
 - `vue-router/src/matcher/index.ts` (Система матчинга маршрутов, основанная на Radix Tree / Prefix Tree)
 - `vue-router/src/components/View.ts` (Реализация `<RouterView>`)
 - `packages/runtime-core/src/apiInject.ts` (Механизмы Provide/Inject в ядре Vue)
+- Канон: [[Vue Router 5]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Установка роутера использует стандартный API плагинов Vue `app.use()`. Роутер инжектит свои инстансы через `provide`, делая их доступными в любом компоненте без проп-дриллинга.

@@ -1,7 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/tracing
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Трассировка компиляции SFC в JS
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
+
 ## 1. Концепция и Архитектура (Mental Model)
-Процесс компиляции Single File Components (SFC, `.vue` файлы) — это многоступенчатый пайплайн, превращающий декларативный синтаксис в оптимизированный JavaScript-код рендер-функции. Компилятор ядром Vue не исполняется в браузере (в production), а работает на этапе сборки (через Vite/Rollup-плагины). Он берет строку `.vue` файла, парсит её в AST (Abstract Syntax Tree), применяет трансформации (например, подъем статики (hoisting), генерацию блоков (block tree)) и генерирует JS-код. Ключевая концепция — агрессивная статическая аналитика (AOT оптимизации), которая позволяет "запечь" максимум информации в код, чтобы `runtime` делал минимум работы во время обновления VDOM.
+- `parse()` возвращает `SFCDescriptor` (`source`, `filename`, `template`, `script`, `scriptSetup`, `styles`, `customBlocks`) — блоки извлекаются без компиляции.
+- `compileScript` парсит `<script setup>` через Babel, строит `bindingMetadata` (что `ref`, что `props`, что setup-константа) и разворачивает макросы: `defineProps<{msg: string}>()` → runtime-объект props.
+- `compile(template)` = `baseParse` → `transform(ast, { nodeTransforms: [transformElement, transformText] })` → `generate`; трансформации ставят `PatchFlags` динамическим узлам и `hoist` статике.
+- Block Tree: рендер-функция возвращает плоский `dynamicChildren`; повторный patch идёт O(D) по динамическим узлам, статика не обходится.
+- Порядок критичен: `bindingMetadata` из скрипта передаётся в компиляцию шаблона — от него зависит генерация доступа (`.value`, `$setup`, `_ctx`).
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -22,6 +42,7 @@ flowchart TD
 - Компиляция `script setup`: `packages/compiler-sfc/src/compileScript.ts`
 - Компиляция шаблона (Core): `packages/compiler-core/src/compile.ts`
 - Генерация кода: `packages/compiler-core/src/codegen.ts`
+- Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Когда сборщик (например, `vite-plugin-vue`) встречает файл `.vue`, он сначала вызывает `parse`:

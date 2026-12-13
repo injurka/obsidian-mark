@@ -1,12 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Mount vs Patch
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-В жизненном цикле любого узла (VNode) в Virtual DOM есть две критические фазы:
-1. **Mount (Монтирование):** Первичное создание физического узла (DOM-элемента, компонента) "с нуля". VNode появляется в дереве впервые (`oldVNode` равен `null`).
-2. **Patch (Обновление/Диффинг):** Обновление существующего физического узла. Vue сравнивает старый VNode (`n1`) и новый VNode (`n2`) и применяет минимально необходимые изменения (patch) к реальной платформе.
-
-Архитектура рендерера построена как гигантский маршрутизатор (Router). Функция `patch()` всегда является входной точкой. Если она видит, что старого узла (`n1`) нет, она делегирует работу функциям семейства `mount*` (`mountElement`, `mountComponent`). Если `n1` есть, она вызывает функции `patch*` (`patchElement`, `updateComponent`).
+- **`patch` — три выхода:** `n1 === n2` → немедленный return (static hoisting); `!isSameVNodeType(n1, n2)` → `unmount(n1)`, `n1 = null`; иначе маршрутизация по `type`/`shapeFlag`.
+- **`isSameVNodeType` = `n1.type === n2.type && n1.key === n2.key`** — единственный критерий переиспользования DOM-узла.
+- **`process*` — тонкие гейты mount/patch:** `processElement` вызывает `mountElement` при `n1 == null` и `patchElement` иначе; так же `processComponent` → `mountComponent`/`updateComponent`.
+- **`patchElement` переносит ссылку `n2.el = n1.el`** и не ищет узел в DOM; при наличии `n2.dynamicProps` патчит только перечисленные ключи через `hostPatchProp`, иначе вызывает `patchProps` для всего объекта.
+- **`anchor` вычисляется до unmount** (`getNextHostNode(n1)`): после удаления старого узла точку вставки уже не найти.
 
 ## Визуализация (Mermaid)
 
@@ -34,6 +51,7 @@ flowchart TD
 - **Точка маршрутизации:** `packages/runtime-core/src/renderer.ts` (функция `patch`)
 - **Монтирование:** `mountElement`, `mountComponent`
 - **Обновление:** `patchElement`, `updateComponent`
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

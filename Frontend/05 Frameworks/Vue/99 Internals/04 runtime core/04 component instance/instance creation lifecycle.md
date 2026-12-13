@@ -1,10 +1,30 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/runtime
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Rendering Mechanism]]"
+---
+
 # Instance Creation Lifecycle
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Rendering Mechanism]].
+> Здесь — устройство исходников и ссылки на код.
+
 
 ## Концепция и Архитектура (Mental Model)
 
-Компонент во Vue 3 — это не просто объект с методами. В рантайме он представлен двумя сущностями: **VNode** (легковесное описание того, что должно быть отрендерено) и **ComponentInternalInstance** (состояние, жизненный цикл, пропсы, слоты и контекст компонента).
-
-Жизненный цикл инстанса начинается в тот момент, когда рендерер решает смонтировать `ComponentVNode`. Инстанс создается (выделение памяти), затем настраивается (разрешение пропсов/слотов, вызов `setup()`), и наконец, запускается (компиляция шаблона, если нужно, и запуск `ReactiveEffect` рендера).
+- **`createComponentInstance(vnode, parent, suspense)` — фабрика плоского объекта**, не класс: `uid`, `vnode`, `type`, `parent`, `appContext`, `root`, `subTree`, `effect`, `update`, `job`, `scope`, `props`, `attrs`, `slots`, `refs`, `setupState`, `ctx`, `provides`, `proxy`, `exposed`, `exposeProxy`.
+- **Наследование от родителя при создании:** `appContext: parent ? parent.appContext : vnode.appContext`, `provides: parent ? parent.provides : Object.create(appContext.provides)`, `root: parent ? parent.root : instance`.
+- **`scope = new EffectScope(true)`** (detached) — контейнер, в который попадают все эффекты компонента.
+- **Хуки — массивы в коротких полях** (`bm`, `m`, `bu`, `u`, `bum`, `um`, `a`, `da`, `act`): `onMounted` можно вызвать несколько раз, порядок регистрации сохраняется.
+- **`setupComponent` = `initProps` → `initSlots` → `setupStatefulComponent`**, строго в этом порядке; `instance.ctx = { _: instance }` (в dev — `createDevRenderContext(instance)`) — база для `PublicInstanceProxyHandlers`.
+- **Инвариант двусторонней связи:** `vnode.component === instance`, а `instance.vnode` — тот самый VNode, из которого инстанс создан.
 
 ## Визуализация (Mermaid)
 
@@ -31,6 +51,7 @@ flowchart TD
 
 ## Ссылки на исходный код (Source Code References)
 - **Создание инстанса:** `packages/runtime-core/src/component.ts` (функции `createComponentInstance`, `setupComponent`)
+- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
 

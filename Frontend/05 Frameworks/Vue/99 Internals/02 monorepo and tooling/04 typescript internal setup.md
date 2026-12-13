@@ -1,12 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/tooling
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # TypeScript Internal Setup
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## Концепция и Архитектура (Mental Model)
 
-Vue 3 изначально написан на TypeScript (в отличие от Vue 2, где использовался Flow). Это решение не только улучшило DX (Developer Experience) для конечных пользователей за счет точных типов, но и упростило разработку самого фреймворка.
-
-В архитектуре монорепозитория Vue TypeScript решает две задачи:
-1. **Type Checking (Проверка типов):** Осуществляется через нативный `tsc` в режиме `--noEmit` (или через среды разработки).
-2. **Type Declarations Generation (Генерация `.d.ts`):** Исходный код компилируется в бандлы через `esbuild`, который *удаляет* все типы, так как он не умеет их проверять и объединять. Поэтому для генерации чистых и плоских файлов `.d.ts` (поставляемых пользователю в npm) используется связка из `tsc --emitDeclarationOnly` и утилиты **API Extractor** от Microsoft.
+- **Корневой `tsconfig.json`:** `strict: true` и `paths` (`"@vue/*": ["packages/*/src"]`) — резолв исходников монорепы без предварительной сборки.
+- **Пакеты подключены через Project References,** проверка типов — `tsc --noEmit`.
+- **Типы не эмитятся esbuild'ом:** `.d.ts` получают `tsc --emitDeclarationOnly`, затем API Extractor сворачивает их в один плоский файл.
+- **`@internal` в JSDoc** вырезается API Extractor'ом — внутренние интерфейсы не попадают в публичный `.d.ts`.
+- **Классы почти не используются** (`class VNode` отсутствует): методы классов плохо манглятся Terser'ом, обычные объекты и замыкания — хорошо.
 
 ## Визуализация (Mermaid)
 
@@ -28,6 +44,7 @@ graph TD
 - `tsconfig.json` (корень) — базовые настройки компилятора (`strict`, `target`, `moduleResolution`).
 - `packages/*/tsconfig.json` — конфигурация пакетов с использованием Project References.
 - `api-extractor.json` в корне или пакетах — конфиг для сворачивания типов.
+- Канон темы: [[Monorepo (pnpm workspace, Turborepo)]]
 
 ## Разбор реализации (Code Deep Dive)
 

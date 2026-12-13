@@ -1,10 +1,29 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/reactivity
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Reactivity in Depth]]"
+---
+
 # Collection Handlers (Set, Map)
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Reactivity in Depth]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
-Встроенные коллекции JavaScript (`Map`, `Set`, `WeakMap`, `WeakSet`) устроены не как обычные объекты. Они хранят данные во внутренних слотах движка (internal slots, например `[[MapData]]`). Нативный Proxy, попытавшись вызвать методы `map.get()` или `set.add()`, выбросит ошибку "Method called on incompatible receiver", так как `this` внутри этих методов указывает на Proxy, а не на оригинальный объект с нужными слотами.
-
-Поэтому для коллекций Vue использует паттерн **"Monkey Patching"** (или Instrumentations). Proxy просто возвращает подменённые методы (instrumented methods), внутри которых Vue вручную вызывает `track` и `trigger`, а затем делегирует работу оригинальному `target`.
+- **`get`-трап отдаёт методы из `mutableInstrumentations`,** а не из прототипа: нативный `map.get` на Proxy бросает "incompatible receiver" (внутренний слот `[[MapData]]`).
+- **Каждый инструментированный метод берёт `toRaw(this)`** и вручную вызывает `track(target, GET, key)` / `trigger(...)` на сыром объекте.
+- **`set`/`add` различают `ADD` и `SET`** по `target.has(key)` и триггерят только при `hasChanged`; в коллекцию кладётся `toRaw(value)` — без «реактивной матрёшки».
+- **`has`/`delete` ищут и по реактивному ключу, и по `toRaw(key)`** — иначе `set.delete(rawObj)` не находил бы обёрнутый объект.
+- **Итераторы (`entries`, `keys`, `values`, `forEach`)** — кастомные генераторы с ленивой обёрткой значений в `reactive`.
+- **`WeakMap`/`WeakSet`** не итерируются и не имеют `clear` — их инструментация сводится к `get`/`set`/`has`/`delete`.
 
 ## 2. Визуализация (Mermaid)
 
@@ -24,6 +43,7 @@ sequenceDiagram
 
 ## 3. Ссылки на исходный код
 - `packages/reactivity/src/collectionHandlers.ts`
+- Канон темы: [[Reactivity in Depth]]
 
 ## 4. Разбор реализации (Code Deep Dive)
 

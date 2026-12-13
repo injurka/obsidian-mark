@@ -1,15 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/compiler
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Compiler Optimizations & Static Hoisting]]"
+---
+
 # Пайплайн Компилятора (Compiler Pipeline)
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
+> Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
 
 ## Концепция и Архитектура (Mental Model)
 
-Компилятор Vue — это AOT (Ahead-of-Time) и JIT (Just-in-Time) инструмент для преобразования декларативных Vue-шаблонов в высокооптимизированные JavaScript-рендер-функции. Его главная цель — вынести максимум работы из рантайма (runtime) на этап сборки (build time), чтобы минимизировать нагрузку на VDOM-диффинг.
-
-В основе лежит трехэтапный конвейер (pipeline):
-1. **Parse (Парсинг):** Шаблон читается посимвольно (tokenizer) и преобразуется в базовое абстрактное синтаксическое дерево (Template AST).
-2. **Transform (Трансформация):** Template AST обходится (traverse) и мутируется. Здесь применяются директивы (`v-if`, `v-for`), вычисляется статика для хоистинга (static hoisting) и генерируются подсказки для рантайма (Patch Flags).
-3. **Generate (Кодогенерация):** Обогащенное JavaScript AST (или трансформированное Template AST) конвертируется в финальную строку JavaScript-кода (render-функцию) вместе с Source Maps.
-
-Такое разделение позволяет создавать специализированные компиляторы (например, `compiler-sfc`, `compiler-dom`, `compiler-ssr`) путем инжектирования специфичных плагинов (transforms) на этапе трансформации, не трогая базовый парсер.
+- **Три фазы в одной функции:** `baseCompile` = `baseParse` → `transform` → `generate`; каждая фаза получает расширенную копию `options`.
+- **Точки расширения:** `getBaseTransformPreset(prefixIdentifiers)` возвращает `[nodeTransforms, directiveTransforms]`, к которым дописываются `options.nodeTransforms`/`options.directiveTransforms` — так `compiler-dom` и `compiler-ssr` собирают свои компиляторы, не трогая парсер.
+- **Мутабельность:** `transform` правит AST in-place, `generate` читает `codegenNode`, а не исходное дерево шаблона.
+- **Возврат:** `CodegenResult` = строка кода + `ast` (+ `map` при включённом `sourceMap`); AST остаётся доступен инструментам (Volar, линтерам).
+- **Инвариант изоляции:** `compiler-core` не обращается к DOM API, поэтому работает в Node, в браузере и в воркерах.
 
 ## Визуализация (Mermaid)
 
@@ -90,3 +103,7 @@ export function baseCompile(
 1. **Мономорфные AST Узлы:** Объекты AST создаются с предсказуемой "формой" (shape). Используются фабричные функции (например, `createVNodeCall`), чтобы движки V8/SpiderMonkey могли эффективно оптимизировать доступ к свойствам классов через Hidden Classes.
 2. **Память и GC:** Вместо создания множества промежуточных копий AST, фаза `transform` использует паттерн Visitor (визитор), мутируя существующие узлы. Это снижает давление на сборщик мусора (Garbage Collector) во время сборки больших проектов.
 3. **Разделение среды:** Компилятор спроектирован так, чтобы работать в браузере (через `new Function`), в Node.js и даже в воркерах (например, Vite/Rollup плагины). Это накладывает ограничения: компилятор не должен зависеть от DOM API, поэтому `compiler-core` абстрактен и чист от платформенных зависимостей.
+
+## Связанное
+
+- [[Compiler Optimizations & Static Hoisting]] — канон темы

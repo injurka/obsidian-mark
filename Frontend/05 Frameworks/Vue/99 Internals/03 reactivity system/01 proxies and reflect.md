@@ -1,37 +1,53 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/reactivity
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Reactivity in Depth]]"
+---
+
 # Proxy и Reflect (Under the Hood)
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Reactivity in Depth]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
-До Vue 3 реактивность работала через перехват геттеров/сеттеров с помощью `Object.defineProperty()`. Это имело фатальные ограничения: невозможность отследить добавление новых свойств, удаление свойств (`delete`) или индексы массивов. 
-
-Vue 3 перешёл на **ES6 Proxy**. `Proxy` позволяет перехватывать *вообще любые* операции с объектом на уровне виртуальной машины (движка JS). Однако сам по себе `Proxy` лишь перехватывает операцию. Чтобы корректно выполнить оригинальное действие и, самое главное, сохранить правильный контекст (`this`), в паре с ним всегда используется **`Reflect`**.
-
-`Reflect` гарантирует, что геттеры внутри объекта, обращающиеся к другим свойствам этого же объекта через `this`, будут читать их через Proxy, а не через сырой объект, тем самым инициируя `track`.
+- **Ловушки `get`/`set`** в `baseHandlers.ts`: `track(target, GET, key)` → `Reflect.get(target, key, receiver)` → если `isObject(res)`, вернуть `reactive(res)`.
+- **`receiver` — это Proxy:** без его проброса геттер, читающий `this.bar`, обращался бы к сырому объекту, и вложенное свойство не трекалось бы.
+- **`set`:** сначала `Reflect.set(target, key, value, receiver)`, затем `target === toRaw(receiver) && hasChanged(value, oldValue)` → `trigger(...)`.
+- **Проверка `toRaw(receiver)`** глушит двойной `trigger` при прототипном наследовании одного реактивного объекта от другого.
+- **Ленивая реактивность:** вложенные объекты оборачиваются только при чтении, поэтому `reactive(huge)` стоит O(1), а не рекурсивный обход.
+- **Флаги `ReactiveFlags`** (`__v_isReactive` и др.) отдаются из `get` до `track`, без подписки; коллекции (`Map`/`Set`) идут мимо `baseHandlers` — в `collectionHandlers`.
 
 ## 2. Визуализация (Mermaid)
 
 ```mermaid
 sequenceDiagram
-    participant User as Consumer (Effect)
     participant P as Proxy
-    participant H as Handler (BaseHandlers)
+    participant H as Handler
     participant R as Reflect
-    participant T as Target (Raw Object)
-
-    User->>P: proxy.fullName (reads getter)
-    P->>H: get(target, "fullName", receiver)
-    H->>H: track(target, "fullName")
-    H->>R: Reflect.get(target, "fullName", receiver)
-    R->>T: Executes getter `get fullName()`
-    Note over R, T: receiver = Proxy.<br/>this in getter points to Proxy.
-    T-->>R: reads this.firstName
-    R-->>P: internal trap trigger for firstName
-    Note over P, H: Recursively tracks firstName!
+    participant T as Target
+    Note over P: эффект читает proxy.fullName
+    P->>H: get(target, fullName)
+    H->>H: track(target, fullName)
+    H->>R: Reflect.get(...)
+    R->>T: вызывает getter fullName
+    Note over R, T: this указывает на Proxy
+    T-->>R: читает this.firstName
+    R-->>P: trap на firstName
+    Note over P, H: firstName тоже в track
 ```
 
 ## 3. Ссылки на исходный код
 - `packages/reactivity/src/reactive.ts` — Создание `Proxy`.
 - `packages/reactivity/src/baseHandlers.ts` — Перехватчики (traps) для `Proxy`.
+- Канон темы: [[Reactivity in Depth]]
 
 ## 4. Разбор реализации (Code Deep Dive)
 

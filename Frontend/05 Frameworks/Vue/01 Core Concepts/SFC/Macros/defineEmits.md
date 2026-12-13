@@ -1,6 +1,36 @@
+---
+type: note
+tags:
+  - vue/core
+  - vue/core/macros
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# defineEmits
+
 **Макрос компилятора** используемые только внутри `<script setup>`. Не нужно импортировать и он будет компилироваться при обработке `<script setup>`.
 
 Используется для определения событий, которые компонент может вызывать. Это особенно полезно при использовании `script setup` синтаксиса, который позволяет вам определить компонент без использования `props`, `emits` и других объявлений.
+
+Схема: путь события от `emit()` в ребёнке до обновлённого prop у родителя.
+
+```mermaid
+sequenceDiagram
+  participant P as Родитель
+  participant C as Ребёнок
+  participant R as Рантайм Vue
+  P->>C: :count и слушатель @increment
+  Note over C: клик по кнопке внутри ребёнка
+  C->>R: emit increment с payload 1
+  R->>R: ищет onIncrement в props
+  R->>P: вызов обработчика родителя
+  P->>P: обновление состояния
+  P-->>C: новый :count через v-bind
+  Note over P,C: без слушателя событие попадает в $attrs
+```
 
 ## Пример
 
@@ -115,35 +145,6 @@ const emit = defineEmits<{
 
 ---
 
-## Types in script setup
+## Связанное
 
-```ts
-<script setup lang="ts">
-// runtime
-const emit = defineEmits(['change', 'update'])
-
-// options based
-const emit = defineEmits({
-  change: (id: number) => {
-    // return `true` or `false` to indicate
-    // validation pass / fail
-  },
-  update: (value: string) => {
-    // return `true` or `false` to indicate
-    // validation pass / fail
-  }
-})
-
-// type-based
-const emit = defineEmits<{
-  (e: 'change', id: number): void
-  (e: 'update', value: string): void
-}>()
-
-// 3.3+: alternative, more succinct syntax
-const emit = defineEmits<{
-  change: [id: number]
-  update: [value: string]
-}>()
-</script>
-```
+[[Macros]] · [[Component Events & Emits]] · [[defineModel]] · [[Props & One-Way Data Flow]]

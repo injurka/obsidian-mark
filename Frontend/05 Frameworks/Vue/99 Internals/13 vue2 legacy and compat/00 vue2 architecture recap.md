@@ -1,9 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/legacy
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue 2 to Vue 3 Migration]]"
+---
+
 # Vue 2 Architecture Recap & Legacy
 
-## 1. Концепция и Архитектура (Mental Model)
-Архитектура Vue 2 строилась вокруг монолитного класса (или функции-конструктора) `Vue`. Приложения и компоненты инициализировались через `new Vue(options)`. Вся функциональность (директивы, миксины, плагины) регистрировалась глобально через мутацию самого конструктора `Vue`. 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue 2 to Vue 3 Migration]].
+> Здесь — устройство исходников и ссылки на код.
 
-Основная проблема такого подхода — отсутствие изоляции (в одном приложении нельзя было иметь две версии плагина) и плохая поддержка Tree-Shaking'а, так как все возможности фреймворка (рендеринг, реактивность, анимации) были жестко привязаны к глобальному объекту. Переход к Vue 3 обусловлен необходимостью отвязки API от глобального состояния (появление `createApp`) и разделения монолита на независимые пакеты (reactivity, runtime-core, compiler-core).
+## 1. Концепция и Архитектура (Mental Model)
+- Vue 2 — монолитный конструктор `Vue`: регистрация мутирует сам объект (`Vue.mixin` → `this.options = mergeOptions(this.options, mixin)`), а `new Vue()` мержит глобальные опции в каждый инстанс.
+- Изоляции нет: `Vue.use()`/`Vue.mixin()` глобальны, два приложения делят один `window.Vue` (проблема микрофронтендов и разных версий плагинов).
+- Tree-shaking невозможен: `Vue.nextTick`, `Vue.observable` — свойства объекта, бандлер их не вырежет.
+- Vue 3: `createApp` создаёт изолированный `createAppContext()`, `vnode.appContext = context` пробрасывает его в дерево, `mixin` пишет только в `context.mixins`.
+- `mergeOptions` — самая дорогая операция инстанцирования во Vue 2; с `setup()` этот этап фактически исчезает.
+- Монолит разделён на пакеты (`reactivity`, `runtime-core`, `compiler-core`), глобальные API стали именованными экспортами.
 
 ## 2. Визуализация (Mermaid)
 Сравнение архитектуры глобального состояния Vue 2 и изолированных контекстов Vue 3.
@@ -32,6 +51,7 @@ graph TD
 - **Vue 2 (Global API):** `src/core/global-api/index.ts`
 - **Vue 2 (Instance Init):** `src/core/instance/init.ts`
 - **Vue 3 (App Context):** `packages/runtime-core/src/apiCreateApp.ts`
+- Канон: [[Vue 2 to Vue 3 Migration]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 

@@ -1,10 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/tooling
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Bundle Formats: ESM, CJS, IIFE
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
 
 ## Концепция и Архитектура (Mental Model)
 
-Исторически экосистема JavaScript страдала от зоопарка форматов модулей: глобальные переменные (через `<script src>`), CommonJS (Node.js), AMD, UMD, и, наконец, нативный ES Modules (ESM).
-
-Фреймворк уровня Vue не может диктовать пользователям, как им работать. Поэтому Vue генерирует **множество различных сборок (bundles)** из одного и того же исходного кода. Это обеспечивает совместимость с любой средой исполнения: от старой HTML-страницы без сборщика до современных SSR-приложений на базе Vite и Node.js.
+- **`package.json` пакета `vue`** разводит форматы полями `main` / `module` / `exports` (условия `import` / `require`, отдельный подпуть `./server-renderer`).
+- **`esm-bundler`** — сырые `process.env.NODE_ENV` и `__VUE_*__`-флаги: замену и DCE выполняет сборщик пользователя.
+- **`esm-browser`** — `process.env` уже подставлен константой, поэтому нужны два файла (`development` и `production`): в браузере заменять нечем.
+- **`global` (IIFE)** кладёт API в `window.Vue`, **`cjs`** работает через `require` / `module.exports` для Node (SSR).
+- **Dual Package Hazard:** `exports` построен так, чтобы `import` и `require` не создавали два независимых инстанса `@vue/reactivity` — иначе ломаются `provide`/`inject`.
 
 ## Визуализация (Mermaid)
 
@@ -24,6 +42,7 @@ graph LR
 ## Ссылки на исходный код
 - `packages/vue/package.json` — поля `main`, `module`, `exports`, определяющие резолв модулей.
 - `packages/vue/dist/` — директория со сгенерированными файлами (после запуска build).
+- Канон темы: [[Monorepo (pnpm workspace, Turborepo)]]
 
 ## Разбор реализации (Code Deep Dive)
 

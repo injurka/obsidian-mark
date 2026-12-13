@@ -1,8 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/research
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Бенчмарки ядра (Benchmarking Vue Internals)
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
+
 ## 1. Концепция и Архитектура (Mental Model)
-При контрибьютинге в ядро Vue (особенно в `reactivity` или `runtime-core`) любой PR, затрагивающий горячие пути (hot paths), должен сопровождаться микро-бенчмарками. 
-Основная цель — не только измерить **ops/sec** (операции в секунду), но и отследить **Memory Allocations** (аллокации памяти) и **GC Pauses** (сборщик мусора). В V8 (движке Chrome/Node.js) даже небольшое изменение формы объекта (Hidden Classes) может привести к деоптимизации мономорфного кэша и просадке производительности.
+- Горячие пути (`reactivity`, `runtime-core`) требуют микро-бенчмарков: кроме `ops/sec` меряются аллокации и GC-паузы.
+- Инструменты: `mitata`/Benchmark.js для throughput, Memory Profiler в DevTools, `v8-profiler` для JIT-деоптимизаций.
+- Изоляция: setup эффекта — вне цикла замера, в возвращаемую функцию попадает только мутация (`counter.value++`).
+- DCE-ловушка: TurboFan вырежет вычисления, если результат (`dummy`) не используется — бенчмарк покажет «бесконечную» скорость.
+- Megamorphic IC: нельзя мешать в одном бенче `patch` для Text/Element/Component — V8 уйдёт в megamorphic, группы нужно разделять.
+- Только prod-сборка (`__DEV__ = false`, `pnpm build vue -f global-runtime`): dev-флаги дают замедление в 10–20 раз.
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -21,6 +41,7 @@ flowchart TD
 ## 3. Ссылки на исходный код (Source Code References)
 - `packages/reactivity/__tests__` (Юнит тесты с замером времени)
 - `scripts/build.js` (Сборка с флагом `__DEV__ = false`)
+- Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Как мы пишем микро-бенчмарк для проверки скорости отслеживания зависимостей (track/trigger):

@@ -1,7 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/tracing
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Vue Internals]]"
+---
+
 # Трассировка createApp().mount()
 
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Vue Internals]].
+> Здесь — устройство исходников и ссылки на код.
+
 ## 1. Концепция и Архитектура (Mental Model)
-`createApp` — это фасад, скрывающий сложную инициализацию приложения. Процесс разделен на две фазы: создание контекста приложения (app context, где хранятся глобальные компоненты, директивы, плагины) и процесс монтирования (`mount`), который запускает создание VNode корневого компонента и его рендеринг через `render` функцию. Архитектура намеренно разделяет платформо-независимый код (`runtime-core`) и платформо-специфичный (`runtime-dom`), что позволяет использовать один и тот же паттерн для браузера, SSR или кастомных рендереров (например, для Canvas или мобильных платформ).
+- `createApp` в `runtime-dom` — тонкая обёртка: `ensureRenderer().createApp(...)`, рендерер создаётся лениво (singleton) при первом вызове.
+- `mount` переопределяется в `runtime-dom`: `normalizeContainer`, `container.innerHTML = ''`, затем вызов core-`mount`; core не знает про `document.querySelector`.
+- В `runtime-core` `mount` при `!isMounted`: `createVNode(rootComponent, rootProps)`, `vnode.appContext = context`, ветка `hydrate(...)` для SSR либо `render(vnode, container, isSVG)`.
+- `render` → `patch(null, vnode, container)`; `patch` по `shapeFlag` уходит в `processComponent`/`processElement` и заканчивается `nodeOps.insert`.
+- Разделение `runtime-core`/`runtime-dom` держится на двух точках: `nodeOps` (абстрактные операции с деревом) и `patchProp`.
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -26,6 +46,7 @@ sequenceDiagram
 - Фасад для браузера: `packages/runtime-dom/src/index.ts`
 - Фабрика приложения: `packages/runtime-core/src/apiCreateApp.ts`
 - Рендерер: `packages/runtime-core/src/renderer.ts`
+- Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Когда мы вызываем `createApp` в браузере, мы фактически обращаемся к обертке из `runtime-dom`:

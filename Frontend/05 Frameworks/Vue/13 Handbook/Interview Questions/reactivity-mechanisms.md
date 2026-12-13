@@ -1,3 +1,33 @@
+---
+type: note
+tags:
+  - vue/handbook
+  - vue/handbook/interview
+level: middle
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+---
+
+# reactivity-mechanisms
+
+Схема: путь одного свойства — от перехвата в Proxy до перерисовки компонента: `track` на чтении, `trigger` на записи.
+
+```mermaid
+flowchart TD
+  A["reactive(obj) или ref(value)"] --> B["Proxy с ловушками get и set"]
+  B -->|"чтение свойства"| C["track(target, key)"]
+  C --> D{"активный effect есть?"}
+  D -->|"нет"| E["значение отдаётся без подписки"]
+  D -->|"да"| F["effect пишется в depsMap"]
+  B -->|"запись свойства"| G["trigger(target, key)"]
+  G --> H{"значение изменилось?"}
+  H -->|"нет"| I["обновление пропускается"]
+  H -->|"да"| J["эффекты ключа в очереди"]
+  J --> K["очередь выполняется в nextTick"]
+  K --> L["компонент перерисовывается"]
+```
+
 ## Composition API
 
 ```ts
@@ -213,3 +243,11 @@ export const useCounterStore = defineStore('counter', {
 >   }
 > })
 > ```
+
+## Связанное
+
+- [[Reactivity in Depth]]
+- [[Reactivity System]]
+- [[nextTick()]]
+- [[Reactivity vs Virtual DOM Lifecycle]]
+- [[Interview]]

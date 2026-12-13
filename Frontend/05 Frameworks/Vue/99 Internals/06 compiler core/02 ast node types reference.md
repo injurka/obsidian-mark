@@ -1,10 +1,27 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/compiler
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[Compiler Optimizations & Static Hoisting]]"
+---
+
 # Справочник типов AST-узлов (AST Node Types Reference)
+
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
+> Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
 
 ## Концепция и Архитектура (Mental Model)
 
-Абстрактное синтаксическое дерево (AST) компилятора Vue служит единым языком общения между фазами `Parse`, `Transform` и `Codegen`. В отличие от Babel или TypeScript AST, которые описывают чистый JavaScript, AST Vue содержит как HTML/Template семантику (теги, атрибуты, директивы), так и JS-семантику (выражения, JS-вызовы), которая инжектируется на этапе трансформации.
-
-Каждый узел (Node) имеет свойство `type`, являющееся числовым перечислением (`enum`). Использование числового enum (`const enum`) вместо строк критически важно для производительности — движкам JS (V8) гораздо быстрее сравнивать числа (integer comparison), чем строки.
+- **Числовой `const enum NodeTypes`:** `ROOT=0`, `ELEMENT=1`, `TEXT=2`, `COMMENT=3`, `SIMPLE_EXPRESSION=4`, `INTERPOLATION=5`, `ATTRIBUTE=6`, `DIRECTIVE=7`, далее codegen-типы (`COMPOUND_EXPRESSION=8`, `IF=9`, `IF_BRANCH=10`, `FOR=11`, `TEXT_CALL=12`, `VNODE_CALL=13`, `JS_CALL_EXPRESSION=14`); значения инлайнятся при сборке, сравнение целочисленное.
+- **Общий контракт:** у каждого узла есть `type` и `loc: SourceLocation`; `ElementNode` дополнительно несёт `ns` (`HTML|SVG|MATHML`), `tag`, `tagType` (`ELEMENT|COMPONENT|SLOT|TEMPLATE`), `props`, `children`.
+- **`codegenNode` — мост между деревьями:** на парсинге `undefined`, на фазе transform заполняется JS-узлом (`VNodeCall`, `CacheExpression`, …); `generate` обходит только его.
+- **Мутация вместо второго дерева:** отдельный JS AST не строится — узлы шаблона получают `codegenNode`, что экономит память и один полный обход.
 
 ## Визуализация (Mermaid)
 
@@ -97,3 +114,7 @@ export interface ElementNode extends Node {
 1. **`codegenNode` вместо двух разных деревьев:** Вместо того чтобы строить совершенно новое JS AST дерево на основе Template AST, Vue мутирует Template AST, добавляя к узлам свойство `codegenNode`. Это радикально экономит память и время на обход (traversal), так как нет необходимости держать два массивных дерева в памяти сборщика.
 2. **`COMPOUND_EXPRESSION`:** Для оптимизации конкатенации строк и выражений в шаблоне (например, `id="foo-{{ id }}"`) используется тип `COMPOUND_EXPRESSION`. Он позволяет сгенерировать единую JS-строку с конкатенацией (`"foo-" + _ctx.id`), избегая создания лишних VNode для текста.
 3. **Location Tracking (Трекинг позиций):** Поле `loc` есть у каждого узла. Оно хранит координаты `(start, end, source)` из оригинальной строки шаблона. Это критически важно для Source Maps и для отображения понятных сообщений об ошибках парсинга прямо в терминале с указанием строки и колонки (через функцию `generateCodeFrame`). В production сборках рантайм-компилятора `loc` часто опускается для экономии памяти.
+
+## Связанное
+
+- [[Compiler Optimizations & Static Hoisting]] — канон темы

@@ -1,9 +1,28 @@
+---
+type: internal
+tags:
+  - vue/internals
+  - vue/internals/sfc
+level: internals
+status: stable
+verified: 2026-12-13
+vue_version: "3.5.47"
+canonical: "[[SFC]]"
+---
+
 # SFC Compiler Architecture
 
-## 1. Концепция и Архитектура (Mental Model)
-Single-File Component (SFC) во Vue — это абстракция времени сборки. В рантайме браузер не знает о `.vue` файлах. Компилятор SFC (`@vue/compiler-sfc`) — это оркестратор, который берет сырой текст файла и разбивает его на независимые блоки (script, template, style), а затем пропускает их через цепочку специализированных подкомпиляторов.
+> [!info] Канон темы
+> Пользовательская семантика и примеры — в [[SFC]].
+> Здесь — устройство `@vue/compiler-sfc` и ссылки на исходники.
 
-Его главная цель — превратить монолитный `.vue` файл в один JavaScript-модуль. При этом решается проблема замыканий (scoping) и связывания блоков. Например, `compiler-sfc` гарантирует, что переменные из `<script setup>` будут доступны в `<template>`, а CSS-классы из `<style scoped>` получат уникальные хеши в шаблоне.
+## 1. Концепция и Архитектура (Mental Model)
+
+- **`parse` → `SFCDescriptor`:** поля `filename`, `source`, `template`, `script`, `scriptSetup`, `styles[]`, `customBlocks[]`, `cssVars[]`, `slotted`, `shouldForceReload`.
+- **Три подкомпилятора:** `compileScript` (Babel → биндинги + трансформация макросов), `compileTemplate` (получает `bindings`), `compileStyle` (PostCSS: scoped, modules, v-bind).
+- **Связывание блоков:** `bindings` из `compileScript` определяют, как шаблон обращается к переменным — напрямую через замыкание (inline-режим) или через `__props`/`__ctx`.
+- **Inline-режим:** в production `compileScript` и `compileTemplate` объединяются, рендер-функция кладётся внутрь `setup()` — Proxy-обёртка `setupState` уходит с горячего пути.
+- **Кэш AST:** при HMR перекомпилируется только изменённый блок, дескриптор предыдущей сборки используется для сравнения.
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -79,3 +98,7 @@ export function compileScript(
 - **Inline Rendering (Vite/Rollup)**: В production-сборке `compileScript` и `compileTemplate` объединяются. Рендер-функция инлайнится прямо в scope `<script setup>`, что позволяет избегать накладных расходов на создание объекта `setup()` и использование `Proxy` для доступа к переменным. Компонент обращается к реактивным переменным напрямую через замыкание.
 - **Кэширование AST**: Чтобы не парсить один и тот же файл много раз (например, при HMR), `compiler-sfc` кэширует AST блоков. Если изменился только `<template>`, скрипт не перекомпилируется.
 - **Babel vs SWC/Esbuild**: Vue исторически использует `@babel/parser` для `<script setup>`, так как он написан на JS, легко интегрируется в браузер (для In-browser компиляции, например в REPL) и позволяет гибко манипулировать AST при обработке макросов вроде `defineProps`.
+
+## Связанное
+
+- [[SFC]] — канон темы
