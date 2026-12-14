@@ -37,6 +37,8 @@ booking_status: planned
 
 * **08:45 - 09:30** — LRT из KL Sentral в KLCC:
     * Внутри KL Sentral идти по указателям LRT Kelana Jaya Line, направление Gombak. На KLCC выйти по указателям Suria KLCC и пройти к парку.
+    * _Маршрут на карте (пешком)_: [Google Maps: City Central Hotel KL Sentral ➔ KL Sentral LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=City+Central+Hotel+KL+Sentral&destination=KL+Sentral+LRT+Station+Kuala+Lumpur&travelmode=walking)
+    * _Маршрут на карте (транспорт)_: [Google Maps: KL Sentral LRT Station Kuala Lumpur ➔ KLCC LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+LRT+Station+Kuala+Lumpur&destination=KLCC+LRT+Station+Kuala+Lumpur&travelmode=transit)
     * _Ссылка на локацию_: [Google Maps: KLCC LRT Station](https://maps.google.com/?q=KLCC+LRT+Station)<iframe src="https://maps.google.com/maps?q=KLCC+LRT+Station&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```transport
@@ -50,25 +52,37 @@ routes:
     direction: "Gombak"
     stops: 5
 ```
-    * _Маршрут на карте (пешком)_: [Google Maps: City Central Hotel KL Sentral ➔ KL Sentral LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=City+Central+Hotel+KL+Sentral&destination=KL+Sentral+LRT+Station+Kuala+Lumpur&travelmode=walking)
-    * _Маршрут на карте (транспорт)_: [Google Maps: KL Sentral LRT Station Kuala Lumpur ➔ KLCC LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+LRT+Station+Kuala+Lumpur&destination=KLCC+LRT+Station+Kuala+Lumpur&travelmode=transit)
 
 * **09:30 - 10:40** — Озеро и башни Petronas из KLCC Park:
     * От выхода Suria со стороны озера пройти по дорожкам подальше от фасада, откуда обе башни помещаются в кадр. Прогулка по открытым аллеям. Башни Petronas высотой 451,9 метра и 88 этажей построены в 1998 году по проекту Сезара Пелли; Skybridge на 41–42 этажах соединяет корпуса на высоте около 170 метров. Парк KLCC разбит на 50 акрах вокруг озера и фонтана.
-    * _Ссылка на локацию_: [Google Maps: KLCC Park Kuala Lumpur](https://maps.google.com/?q=KLCC+Park+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=KLCC+Park+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
     * _Маршрут на карте (пешком)_: [Google Maps: KLCC LRT Station Kuala Lumpur ➔ KLCC Park Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KLCC+LRT+Station+Kuala+Lumpur&destination=KLCC+Park+Kuala+Lumpur&travelmode=walking)
+    * _Ссылка на локацию_: [Google Maps: KLCC Park Kuala Lumpur](https://maps.google.com/?q=KLCC+Park+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=KLCC+Park+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 > [!TIP] Укрытие рядом
 > Уличную часть легко сократить до короткого захода к озеру. При дожде остаётся крытая часть комплекса.
 
+> [!INFO] Восьмиконечная звезда в плане башен
+> План каждого этажа построен на двух наложенных квадратах, а полукруглые выступы увеличивают площадь. С дорожки вдоль озера попробуй проследить, как эти округлые и угловатые части чередуются на фасаде. [Архитектура Petronas Twin Towers](https://www.petronastwintowers.com.my/the-towers/design-structure/).
+
+```gallery
+title: "Озеро и башни Petronas из KLCC Park"
+images: [
+"sgmy-13-petronas-klcc.jpg"
+]
+```
+
+> [!NOTE]- Источники фотографий
+> - *Башни Петронас со стороны KLCC Park.* Azreey · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towera_from_KLCC_Park.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+
 * **10:40 - 12:00** — Обед в Suria KLCC:
     * Подняться в Signatures Food Court на втором уровне. Попробовать nasi kerabu у стойки с малайской кухней или взять рис с курицей.
-    * _Ссылка на локацию_: [Google Maps: Suria KLCC](https://maps.google.com/?q=Suria+KLCC)<iframe src="https://maps.google.com/maps?q=Suria+KLCC&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
     * _Маршрут на карте (пешком)_: [Google Maps: KLCC Park Kuala Lumpur ➔ Suria KLCC Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KLCC+Park+Kuala+Lumpur&destination=Suria+KLCC+Kuala+Lumpur&travelmode=walking)
+    * _Ссылка на локацию_: [Google Maps: Suria KLCC](https://maps.google.com/?q=Suria+KLCC)<iframe src="https://maps.google.com/maps?q=Suria+KLCC&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 * **12:00 - 12:50** — LRT обратно к KL Sentral:
     * Со станции KLCC ехать по Kelana Jaya Line в сторону Putra Heights до KL Sentral. Затем пешком в отель.
-
+    * _Маршрут на карте (пешком)_: [Google Maps: Suria KLCC Kuala Lumpur ➔ KLCC LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Suria+KLCC+Kuala+Lumpur&destination=KLCC+LRT+Station+Kuala+Lumpur&travelmode=walking)
+    * _Маршрут на карте (транспорт)_: [Google Maps: KLCC LRT Station Kuala Lumpur ➔ KL Sentral LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KLCC+LRT+Station+Kuala+Lumpur&destination=KL+Sentral+LRT+Station+Kuala+Lumpur&travelmode=transit)
 ```transport
 type: metro
 title: "Rapid KL"
@@ -80,8 +94,6 @@ routes:
     direction: "Putra Heights"
     stops: 5
 ```
-    * _Маршрут на карте (пешком)_: [Google Maps: Suria KLCC Kuala Lumpur ➔ KLCC LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Suria+KLCC+Kuala+Lumpur&destination=KLCC+LRT+Station+Kuala+Lumpur&travelmode=walking)
-    * _Маршрут на карте (транспорт)_: [Google Maps: KLCC LRT Station Kuala Lumpur ➔ KL Sentral LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KLCC+LRT+Station+Kuala+Lumpur&destination=KL+Sentral+LRT+Station+Kuala+Lumpur&travelmode=transit)
 
 ### Работа из номера
 

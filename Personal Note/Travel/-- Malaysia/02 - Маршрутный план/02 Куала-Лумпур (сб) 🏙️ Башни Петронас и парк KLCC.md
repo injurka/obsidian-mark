@@ -39,25 +39,18 @@ is_ready: false
 > [!TIP] Лучшие ракурсы на смотровой и ограничения по багажу
 > На Skybridge сначала пройдите к северному окну (вид на озеро Symphony и парк KLCC), а затем к южному (вид на шпили Merdeka 118 и TRX). Крупные рюкзаки и штативы перед подъёмом бесплатно сдаются в камеру хранения у зоны безопасности на уровне Concourse.
 
-```gallery
-title: "Башни Петронас (PETRONAS Twin Towers)"
-images: [
-  "02_petronas_twin_towers.jpg"
-]
-```
+> [!INFO]- Картинки
+> ![[02_petronas_twin_towers.jpg]]
 
 * **11:30 - 13:45** — Прогулка по парку KLCC и обед в Suria KLCC:
+    * _Пеший маршрут_: [Pavilion → Convention Centre → парк KLCC](https://www.google.com/maps/dir/?api=1&origin=Pavilion+Kuala+Lumpur&destination=KLCC+Park&waypoints=Kuala+Lumpur+Convention+Centre&travelmode=walking). У прохладного крытого перехода вход со стороны Pavilion KL, дальше следуйте указателям к Convention Centre и KLCC.
     * *Контекст*: Тропический парк площадью 20 га у подножия башен стал последней крупной работой знаменитого бразильского ландшафтного архитектора Роберто Бурле Маркса: здесь высажено около 1 900 деревьев местной флоры для привлечения перелётных птиц.
     * *Маршрут и навигация*: Выйдите из Suria KLCC к чаше озера **Lake Symphony** и пройдите по круговой прогулочной дорожке через арочный мостик (лучшая точка для широкоугольного кадра обеих башен целиком от основания до шпилей) и мимо мечети **Asy-Syakirin**. На обед вернитесь в прохладу фуд-корта **Signatures Food Court** (2-й этаж Suria KLCC), где удобно взять *nasi campur*, *curry laksa* и свежевыжатый сок.
     * _Ссылка на локацию_: [KLCC Park](https://www.google.com/maps/search/?api=1&query=3.1544,101.7130)
     * _Хайкинг-трек_: [Google Maps: Круговой маршрут по парку KLCC](https://www.google.com/maps/dir/Suria+KLCC/KLCC+Park+Bridge+Viewpoint/Masjid+Asy-Syakirin+KLCC/Suria+KLCC/?travelmode=walking)
 
-```gallery
-title: "Парк KLCC и озеро Lake Symphony"
-images: [
-  "02_klcc_park_symphony_lake.jpg"
-]
-```
+> [!INFO]- Картинки
+> ![[02_klcc_park_symphony_lake.jpg]]
 
 ### Свободный день, Jalan Alor и вечерние фонтаны
 
@@ -73,15 +66,11 @@ images: [
 > [!TIP] Выбор стола и оплата на Jalan Alor
 > На многих уличных лотках Jalan Alor принимают только наличные ринггиты (RM). Сверяйте цены в ламинированном меню перед заказом морепродуктов на вес.
 
-```gallery
-title: "Гастрономическая улица Jalan Alor"
-images: [
-  "02_jalan_alor.jpg"
-]
-```
+> [!INFO]- Картинки
+> ![[02_jalan_alor.jpg]]
 
 * **19:30 - 21:00** — Вечерняя прогулка или шоу фонтанов Lake Symphony и возвращение в отель:
-    * *Маршрут и навигация*: По желанию прогуляйтесь по вечернему кварталу **Pavilion KL / Fahrenheit 88** (5 минут от Jalan Alor) либо подойдите к 19:50 к эспланаде Suria KLCC на светомузыкальное шоу фонтанов **Lake Symphony** (основной показ в **20:00**). После прогулки вернитесь пешком за 6 минут в **Sleeping Lion Suites**.
+    * После ужина можно погулять у Pavilion KL / Fahrenheit 88. Для Lake Symphony выделите 20–25 минут пешком от Jalan Alor до эспланады Suria KLCC и выбирайте показ в 20:00. На путь от фонтанов до Sleeping Lion Suites заложите ещё 15–20 минут. При ливне оставьте шоу для другого вечера.
     * [Расписание Lake Symphony](https://www.suriaklcc.com.my/attractions/esplanade-lake-symphony/)
     * _Ссылка на локацию_: [Lake Symphony](https://www.google.com/maps/search/?api=1&query=3.1568,101.7129) · [Sleeping Lion Suites](https://maps.google.com/?q=3.146200,101.712600)
 

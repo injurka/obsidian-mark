@@ -1,6 +1,6 @@
 # 📝 Образец Дневного Файла, Совместимого с Obsidian-Importer
 
-```markdown
+````markdown
 # 🗓️ День 01: Суббота (🌴 Отпуск)
 
 > **Локация:** Тайбэй.
@@ -42,8 +42,12 @@
         2. 🎁 **Попутный ритуал:** Попробовать свежезаваренный холодный улун в лавке Wang Tea.
     * _Ссылка на локацию_: [Google Maps: Dihua Street](https://maps.google.com/?q=Dihua+Street+Taipei)<iframe src="https://maps.google.com/maps?q=Dihua+Street+Taipei&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
-> [!INFO]- Картинки
-> ![[01_dihua_street.jpg]]
+```gallery
+title: "Улица Дихуа"
+images: [
+"01_dihua_street.jpg"
+]
+```
 
 ---
 
@@ -52,4 +56,4 @@
 * Входные билеты и активности: `~0 ₽` (улицы и набережная бесплатны).
 * Стритфуд и ужин на рынке: `~1 100 ₽`.
 * **Итого за день:** около `~1 650 ₽`.
-```
+````

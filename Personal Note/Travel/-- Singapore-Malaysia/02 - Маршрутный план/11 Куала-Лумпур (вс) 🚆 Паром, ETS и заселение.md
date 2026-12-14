@@ -42,20 +42,46 @@ cssclasses: activity-timeline
 
 * **09:35 - 10:10** — Пешком до пристани Raja Tun Uda:
     * Из B Street Hotel пройди по Lebuh Pantai к Gat Lebuh China, выйди к Pengkalan Weld и иди по береговой стороне к Penang Ferry Terminal. Оставь время на жару и дождь. На карте ищи Pangkalan Raja Tun Uda, Pengkalan Weld. При тяжёлом багаже или ливне вызови Grab.
-    * _Ссылка на локацию_: [Google Maps: Raja Tun Uda Ferry Terminal](https://maps.google.com/?q=Pangkalan+Raja+Tun+Uda+George+Town)<iframe src="https://maps.google.com/maps?q=Pangkalan+Raja+Tun+Uda+George+Town&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
     * _Маршрут на карте (пешком)_: [Google Maps: B Street Hotel George Town Penang ➔ Raja Tun Uda Ferry Terminal Penang](https://www.google.com/maps/dir/?api=1&origin=B+Street+Hotel+George+Town+Penang&destination=Raja+Tun+Uda+Ferry+Terminal+Penang&travelmode=walking)
+    * _Ссылка на локацию_: [Google Maps: Raja Tun Uda Ferry Terminal](https://maps.google.com/?q=Pangkalan+Raja+Tun+Uda+George+Town)<iframe src="https://maps.google.com/maps?q=Pangkalan+Raja+Tun+Uda+George+Town&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+
+```gallery
+title: "Пешком до пристани Raja Tun Uda"
+images: [
+"sgmy-11-raja-tun-uda.jpg"
+]
+```
+
+> [!NOTE]- Источники фотографий
+> - *Здание паромного терминала Raja Tun Uda.* HundenvonPenang · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raja_Tun_Uda_Ferry_Terminal_in_George_Town,_Penang_2025.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
 
 * **10:10 - 11:10** — Паром до Баттерворта:
     * Купи пассажирский билет в терминале или онлайн. Интервал позволяет пропустить одну отправку. При подходе к материковому берегу держи багаж рядом и следуй за потоком к Penang Sentral. [Переход через пролив и терминалы](https://penangsentral.com.my/connectivity/ferry/)
     * _Маршрут на карте (транспорт)_: [Google Maps: Raja Tun Uda Ferry Terminal Penang ➔ Butterworth Penang](https://www.google.com/maps/dir/?api=1&origin=Raja+Tun+Uda+Ferry+Terminal+Penang&destination=Butterworth+Penang&travelmode=transit)
 
+> [!TIP] Два способа пройти турникет
+> Подготовь билет или физическую Touch ’n Go с балансом. У комиссии порта указаны билет на стойке и онлайн-продажа. Если у причала очередь, держи в телефоне и QR на ETS, чтобы открыть его без сети на вокзале. [Penang Port Commission](https://penangport.gov.my/en/services/service/ferry-services).
+
+```gallery
+title: "Паром до Баттерворта"
+images: [
+"sgmy-11-penang-ferry.jpg"
+]
+```
+
+> [!NOTE]- Источники фотографий
+> - *Вид на Джорджтаун с парома через пролив.* \*angys\* · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:View_of_George_Town_from_ferry_%28230812%29_06.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+
 * **11:10 - 11:40** — Пешком до Butterworth Railway Station:
     * От терминала Sultan Abdul Halim иди к Penang Sentral по крытому переходу, дальше по указателям KTMB/ETS. Заранее посмотри номер выхода и где начинается посадка.
-    * _Ссылка на локацию_: [Google Maps: Butterworth Railway Station](https://www.google.com/maps/search/?api=1&query=Butterworth+Railway+Station)
     * _Маршрут на карте (пешком)_: [Google Maps: Butterworth Penang ➔ Butterworth Railway Station](https://www.google.com/maps/dir/?api=1&origin=Butterworth+Penang&destination=Butterworth+Railway+Station&travelmode=walking)
+    * _Ссылка на локацию_: [Google Maps: Butterworth Railway Station](https://www.google.com/maps/search/?api=1&query=Butterworth+Railway+Station)
 
 * **11:40 - 12:20** — Ранний обед у вокзала:
     * Возьми обед или упакованный рис с собой в торговой зоне комплекса, сохраняя время на возвращение к посадочному входу.
+
+> [!IMPORTANT] Когда свернуть обед
+> Если до 12:20 осталось меньше 20 минут, бери еду навынос и иди к посадке. Обед — первое, что можно сократить после задержки парома.
 
 * **12:20 - 13:00** — Посадка на EP 9127:
     * Сверь поезд на табло и номер вагона с билетом. Держи QR-билет офлайн и запоминай, где оставил чемодан.
@@ -68,8 +94,8 @@ cssclasses: activity-timeline
 
 * **17:05 - 17:35** — Пешком до City Central Hotel:
     * От KL Sentral пройди через NU Sentral на сторону Brickfields и дальше к 80–82 Jalan Tun Sambanthan. [Адрес City Central Hotel](https://citycentralhotel.com.my/contact-us/)
-    * _Ссылка на локацию_: [Google Maps: City Central Hotel](https://www.google.com/maps/search/?api=1&query=3.133462,101.688222)
     * _Маршрут на карте (пешком)_: [Google Maps: KL Sentral Kuala Lumpur ➔ City Central Hotel KL Sentral](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+Kuala+Lumpur&destination=City+Central+Hotel+KL+Sentral&travelmode=walking)
+    * _Ссылка на локацию_: [Google Maps: City Central Hotel](https://www.google.com/maps/search/?api=1&query=3.133462,101.688222)
 
 * **17:35 - 18:20** — Заселение в City Central Hotel:
     * Уточни время уборки и договорись об удобных часах. Проверь, где находятся розетки у стола и хватает ли света на видеовстречах.

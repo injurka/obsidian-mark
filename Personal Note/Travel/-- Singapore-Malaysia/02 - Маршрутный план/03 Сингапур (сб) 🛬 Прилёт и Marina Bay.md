@@ -63,7 +63,8 @@ booking_status: planned
 
 * **11:00 - 11:30** — MRT из Jalan Besar к Downtown:
     * Сесть на Downtown Line в сторону Expo, выйти на Downtown (DT17). Дальше пройти по Marina View в сторону Marina Bay City Gallery и воды.
-
+    * _Маршрут на карте (пешком)_: [Google Maps: Hotel 81 Dickson Singapore ➔ Jalan Besar MRT Station Singapore](https://www.google.com/maps/dir/?api=1&origin=Hotel+81+Dickson+Singapore&destination=Jalan+Besar+MRT+Station+Singapore&travelmode=walking)
+    * _Маршрут на карте (транспорт)_: [Google Maps: Jalan Besar MRT Station Singapore ➔ Downtown MRT Station Singapore](https://www.google.com/maps/dir/?api=1&origin=Jalan+Besar+MRT+Station+Singapore&destination=Downtown+MRT+Station+Singapore&travelmode=transit)
     ```transport
     type: metro
     title: "MRT Jalan Besar ➔ Downtown"
@@ -75,18 +76,36 @@ booking_status: planned
         direction: "Expo"
         stops: 5
     ```
-    * _Маршрут на карте (пешком)_: [Google Maps: Hotel 81 Dickson Singapore ➔ Jalan Besar MRT Station Singapore](https://www.google.com/maps/dir/?api=1&origin=Hotel+81+Dickson+Singapore&destination=Jalan+Besar+MRT+Station+Singapore&travelmode=walking)
-    * _Маршрут на карте (транспорт)_: [Google Maps: Jalan Besar MRT Station Singapore ➔ Downtown MRT Station Singapore](https://www.google.com/maps/dir/?api=1&origin=Jalan+Besar+MRT+Station+Singapore&destination=Downtown+MRT+Station+Singapore&travelmode=transit)
 
 * **11:30 - 12:35** — Набережная и Merlion Park:
     * От Marina Bay Financial Centre идти вдоль воды в сторону Fullerton Bay Hotel и Merlion Park. Позади фигуры Мерлиона — городской центр, через залив — Marina Bay Sands. Мерлион с львиной головой и рыбьим хвостом — официальный символ Сингапура; нынешняя статуя установлена в 1972 году и смотрит на восток, в сторону восходящего солнца.
-    * _Ссылка на локацию_: [Merlion Park](https://maps.google.com/?q=Merlion%20Park%20Singapore)<iframe src="https://maps.google.com/maps?q=Merlion%20Park%20Singapore&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
     * _Маршрут на карте (пешком)_: [Google Maps: Downtown MRT Station Singapore ➔ Merlion Park Singapore](https://www.google.com/maps/dir/?api=1&origin=Downtown+MRT+Station+Singapore&destination=Merlion+Park+Singapore&travelmode=walking)
+    * _Ссылка на локацию_: [Merlion Park](https://maps.google.com/?q=Merlion%20Park%20Singapore)<iframe src="https://maps.google.com/maps?q=Merlion%20Park%20Singapore&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+
+```gallery
+title: "Набережная и Merlion Park"
+images: [
+"sgmy-03-merlion.jpg"
+]
+```
+
+> [!NOTE]- Источники фотографий
+> - *Мерлайон и Marina Bay в вечерней подсветке.* Diego Delso · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Merli%C3%B3n,_Marina_Bay,_Singapur,_2023-08-18,_DD_45-47_HDR.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
 
 * **12:35 - 13:35** — Esplanade и Helix Bridge:
     * От Merlion пройти по Jubilee Bridge к Esplanade, затем вдоль воды к Helix Bridge. Через мост выйти к ArtScience Museum, который хорошо виден с разных точек набережной. Если сил мало, вернуться к Bayfront по теневой стороне и пропустить мост.
-    * _Ссылка на локацию_: [Helix Bridge](https://maps.google.com/?q=Helix%20Bridge%20Singapore)
     * _Маршрут на карте (пешком)_: [Google Maps: Merlion Park Singapore ➔ Helix Bridge Singapore](https://www.google.com/maps/dir/?api=1&origin=Merlion+Park+Singapore&destination=Helix+Bridge+Singapore&travelmode=walking)
+    * _Ссылка на локацию_: [Helix Bridge](https://maps.google.com/?q=Helix%20Bridge%20Singapore)
+
+```gallery
+title: "Esplanade и Helix Bridge"
+images: [
+"sgmy-03-helix-bridge.jpg"
+]
+```
+
+> [!NOTE]- Источники фотографий
+> - *Пешеходный мост Helix Bridge.* CEphoto, Uwe Aranas · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Singapore_Helix-Bridge-01.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
 
 * **13:35 - 14:30** — Обед у Marina Bay:
     * Выбрать простое блюдо в фуд-корте. Для еды с собой воспользоваться разрешённой зоной пикника в открытой части Gardens by the Bay уже после перехода. [Правила пикника](https://www.gardensbythebay.com.sg/en/plan-your-visit/visiting-guidelines.html).
@@ -94,8 +113,8 @@ booking_status: planned
 
 * **14:30 - 15:00** — Пеший переход в Gardens by the Bay:
     * Вернуться к берегу и пройти под East Coast Parkway к Bay South Garden или пройти через Bayfront MRT, выход B. Начать осмотр у Dragonfly Lake. [Подходы к Gardens by the Bay](https://www.gardensbythebay.com.sg/en/plan-your-visit/getting-here.html).
-    * _Ссылка на локацию_: [Google Maps: Gardens by the Bay](https://maps.google.com/?q=Gardens+by+the+Bay)
     * _Хайкинг-трек_: [Google Maps: Marina Bay Sands → Gardens by the Bay](https://www.google.com/maps/dir/Marina+Bay+Sands/Gardens+by+the+Bay/?travelmode=walking)
+    * _Ссылка на локацию_: [Google Maps: Gardens by the Bay](https://maps.google.com/?q=Gardens+by+the+Bay)
 
 ### Открытые сады и вечернее шоу
 
@@ -104,13 +123,26 @@ booking_status: planned
     * Если хочется посетить платные оранжереи, выделить на них следующий слот. После касс The Canopy начать с Cloud Forest, затем перейти в соседнюю Flower Dome.
     * _Ссылка на локацию_: [Heritage Gardens](https://maps.google.com/?q=Heritage+Gardens+Gardens+by+the+Bay).
 
+> [!INFO] Четыре сада и один вопрос
+> У индийского сада посмотри на баньян, а в малайском найди растения, которые выращивают для кухни. Колониальный сад знакомит с пряностями и товарными культурами. За одну прогулку можно сравнить, зачем разные общины выращивали растения. [Схема и растения Heritage Gardens](https://www.gardensbythebay.com.sg/en/things-to-do/attractions/heritage-gardens.html).
+
+```gallery
+title: "Dragonfly Lake и Heritage Gardens"
+images: [
+"sgmy-03-heritage-gardens.jpg"
+]
+```
+
+> [!NOTE]- Источники фотографий
+> - *Колониальный сад в Heritage Gardens.* Ong Chi Hang · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Colonial_Garden_@_Gardens_by_the_Bay_-_panoramio.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+
 * **16:15 - 17:55** — Active Garden, пауза и свободное время:
     * По дорожке вдоль воды пройти от Bayfront Plaza к Active Garden. Для свободной части дня выбрать тенистые дорожки и скамейки у водохранилища. Если придёт гроза, переждать под крышей. [Планировщик Gardens by the Bay](https://www.gardensbythebay.com.sg/en/things-to-do/attractions/active-garden-propnex-family-zone.html).
 
 * **17:55 - 19:10** — Недорогой ужин в Satay by the Bay:
     * Продолжить пешком до фуд-корта у воды. Выбрать одно блюдо с рисом или лапшой. Satay можно взять дополнительно, если устраивает минимальный заказ. Перед выходом уточнить на карте положение World of Plants, чтобы успеть к шоу.
-    * _Ссылка на локацию_: [Satay by the Bay](https://maps.google.com/?q=Satay%20by%20the%20Bay%20Singapore)
     * _Маршрут на карте (пешком)_: [Google Maps: Gardens by the Bay Singapore ➔ Satay by the Bay Singapore](https://www.google.com/maps/dir/?api=1&origin=Gardens+by+the+Bay+Singapore&destination=Satay+by+the+Bay+Singapore&travelmode=walking)
+    * _Ссылка на локацию_: [Satay by the Bay](https://maps.google.com/?q=Satay%20by%20the%20Bay%20Singapore)
 
 * **19:10 - 19:30** — Пеший переход к World of Plants:
     * Следовать через центральную часть сада по открытым указателям. Если вход через Supertree Grove закрыт, обойти ограждение по маршруту для посетителей, который покажут сотрудники.
@@ -119,9 +151,22 @@ booking_status: planned
     * Занять свободное место заранее. Бесплатная точка просмотра расположена у World of Plants согласно инструкции для дат Christmas Wonderland. Плановый сеанс 19:45. При плотной толпе можно остаться на следующий только при наличии сил.
     * _Ссылка на локацию_: [World of Plants](https://maps.google.com/?q=World%20of%20Plants%20Gardens%20by%20the%20Bay)<iframe src="https://maps.google.com/maps?q=World%20of%20Plants%20Gardens%20by%20the%20Bay&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
+> [!TIP] Запасной сеанс 2 января
+> Если задержишься на ужине, у шоу есть сеанс в 20:45, а на праздничные даты, включая 2 января, заявлен дополнительный в 21:35. Для бесплатного просмотра ориентируйся на World of Plants. [Расписание Gardens by the Bay](https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html).
+
+```gallery
+title: "Garden Rhapsody из World of Plants"
+images: [
+"sgmy-03-supertrees.jpg"
+]
+```
+
+> [!NOTE]- Источники фотографий
+> - *Supertree Grove во время Garden Rhapsody. Снимок из рощи, ракурс со стороны World of Plants будет другим.* Budiman Salleh · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore_-_20120708-02.jpg) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0).
+
 * **20:05 - 20:45** — Возвращение в гостиницу:
     * Выйти к Bayfront MRT (DT16) через подземный переход. На Downtown Line в сторону Sungei Bedok проехать до Jalan Besar (DT22), затем дойти до гостиницы.
-
+    * _Маршрут на карте (транспорт)_: [Google Maps: Gardens by the Bay Singapore ➔ Hotel 81 Dickson Singapore](https://www.google.com/maps/dir/?api=1&origin=Gardens+by+the+Bay+Singapore&destination=Hotel+81+Dickson+Singapore&travelmode=transit)
     ```transport
     type: metro
     title: "MRT Bayfront ➔ Jalan Besar"
@@ -133,7 +178,6 @@ booking_status: planned
         direction: "Sungei Bedok"
         stops: 6
     ```
-    * _Маршрут на карте (транспорт)_: [Google Maps: Gardens by the Bay Singapore ➔ Hotel 81 Dickson Singapore](https://www.google.com/maps/dir/?api=1&origin=Gardens+by+the+Bay+Singapore&destination=Hotel+81+Dickson+Singapore&travelmode=transit)
 
 * **20:45+** — Свободный вечер и отдых:
     * Проверить прогноз на утро и лечь спать пораньше: завтра Ботанический сад и Chinatown.

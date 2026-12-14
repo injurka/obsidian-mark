@@ -5,7 +5,7 @@ weekday: "Суббота"
 title: "Ботанический сад и Penang Hill"
 location: "Джорджтаун ➔ Penang Botanic Gardens ➔ Джорджтаун. Penang Hill и The Habitat при подтверждённом доступе."
 phase: "Полный день на Пенанге, природа и исторические кварталы."
-accommodation: "B Street Hotel, Джорджтаун, ночь 2 из 2. Смотри [[Отели|бронирование]]."
+accommodation: "B Street Hotel, Джорджтаун, ночь 3 из 3. Смотри [[Отели|бронирование]]."
 highlight: "Утро среди тропических растений у подножия Penang Hill. При подтверждении места в джипе и работы парка можно провести его на лесной тропе The Habitat."
 is_ready: false
 mode: "vacation"
@@ -19,7 +19,7 @@ cssclasses: activity-timeline
 
 > **Локация:** Джорджтаун ➔ Penang Botanic Gardens ➔ Джорджтаун. Penang Hill и The Habitat при подтверждённом доступе.
 > **Фаза тура:** Полный день на Пенанге, природа и исторические кварталы.
-> **Проживание:** B Street Hotel, Джорджтаун, ночь 2 из 2. Смотри [[Personal Note/Travel/-- Singapore-Malaysia/03 - Бронирования/Отели|бронирование]].
+> **Проживание:** B Street Hotel, Джорджтаун, ночь 3 из 3. Смотри [[Personal Note/Travel/-- Singapore-Malaysia/03 - Бронирования/Отели|бронирование]].
 > **Ключевой хайлайт:** Утро среди тропических растений у подножия Penang Hill. При подтверждении места в джипе и работы парка можно провести его на лесной тропе The Habitat.
 
 ## Важная подготовка и городская / скоростная логистика
@@ -43,8 +43,8 @@ cssclasses: activity-timeline
 
 * **08:50 - 09:25** — Автобус до Penang Adventist Hospital:
     * На KOMTAR садись на Rapid Penang 101 в сторону Teluk Bahang и выходи на Jalan Burma у Penang Adventist Hospital. Проверь дорожную обстановку в myRapid PULSE накануне. До самого сада автобус не заезжает. [Penang Hill Corporation, схема доступа](https://corporate.penanghill.gov.my/images/images/Press_Release/2024/BM_PROJEK_KERETA_KABEL_BUKIT_BENDERA_-KEMASKINI_PENGURUSAN_TRAFIK_DAN_PEMBINAAN.pdf#page=3)
-    * _Ссылка на локацию_: [Google Maps: Penang Adventist Hospital](https://www.google.com/maps/search/?api=1&query=Penang+Adventist+Hospital)
     * _Маршрут на карте (транспорт)_: [Google Maps: KOMTAR Penang ➔ Penang Adventist Hospital](https://www.google.com/maps/dir/?api=1&origin=KOMTAR+Penang&destination=Penang+Adventist+Hospital&travelmode=transit)
+    * _Ссылка на локацию_: [Google Maps: Penang Adventist Hospital](https://www.google.com/maps/search/?api=1&query=Penang+Adventist+Hospital)
 
 * **09:25 - 10:00** — Пешком к воротам ботанического сада:
     * От Penang Adventist Hospital иди по Jalan Gottlieb, затем по Jalan Kebun Bunga. Около 2 км. Иди утром и пользуйся размеченными переходами. При ливне вызови Grab от остановки.
@@ -52,8 +52,21 @@ cssclasses: activity-timeline
 
 * **10:00 - 11:35** — Прогулка по Penang Botanic Gardens:
     * Вход бесплатный. Пройди по главной петле парка от ворот к зрелым деревьям и посадкам, которые будут открыты. Ботанический сад вырос из коллекции растений с окружающих склонов, а сейчас служит городским парком. Сад заложен в 1884 году у водопада и известен как Waterfall Gardens; часть коллекции пришла с холмов Пенанга. Проверь у входа доступные дорожки. [Penang Global Tourism](https://mypenang.gov.my/view_directory.php?id=bDg0Kzh2NEs2UTdJNnpacitRUnlkdz09)
-    * _Ссылка на локацию_: [Google Maps: Penang Botanic Gardens](https://maps.google.com/?q=Penang+Botanic+Gardens)<iframe src="https://maps.google.com/maps?q=Penang+Botanic+Gardens&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
     * _Хайкинг-трек_: [AllTrails: Penang Botanical Gardens Loop](https://www.alltrails.com/trail/malaysia/penang/penang-botanical-gardens-loop)
+    * _Ссылка на локацию_: [Google Maps: Penang Botanic Gardens](https://maps.google.com/?q=Penang+Botanic+Gardens)<iframe src="https://maps.google.com/maps?q=Penang+Botanic+Gardens&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+
+> [!INFO] Сад у подножия Penang Hill
+> Сад основали в 1884 году, первым куратором был Чарльз Кёртис. Во время короткой петли посмотри, как ухоженные газоны и посадки сменяются лесом у подножия холма. [Penang Global Tourism](https://mypenang.gov.my/all/my-stories/77/?lg=en).
+
+```gallery
+title: "Прогулка по Penang Botanic Gardens"
+images: [
+"sgmy-10-penang-botanic-gardens.jpg"
+]
+```
+
+> [!NOTE]- Источники фотографий
+> - *Нижняя часть Ботанического сада Пенанга.* Dr htgoon · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pg_botanic_gardens_trees.JPG) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en).
 
 * **11:35 - 12:10** — Пешком обратно к Jalan Burma:
     * Вернись к остановке через Jalan Kebun Bunga и Jalan Gottlieb. Для дороги в центр выбери сторону в направлении KOMTAR или Weld Quay.
@@ -67,8 +80,18 @@ cssclasses: activity-timeline
 
 * **15:30 - 17:20** — Пешком через Little India к Esplanade:
     * Пройди по Lebuh Queen и Lebuh King, затем по Lebuh Farquhar к Padang Kota Lama. На набережной посмотри на пролив и фасады административного квартала. Во время ливня оставь круг по крытым аркадам ближе к отелю. [Исторический центр](https://gtwhi.com.my/about-us/george-town-unesco-world-heritage-site/)
-    * _Ссылка на локацию_: [Google Maps: Esplanade](https://www.google.com/maps/search/?api=1&query=Esplanade+Padang+Kota+Lama+Penang)
     * _Маршрут на карте (пешком)_: [Google Maps: KOMTAR Penang ➔ Esplanade George Town Penang](https://www.google.com/maps/dir/?api=1&origin=KOMTAR+Penang&destination=Esplanade+George+Town+Penang&travelmode=walking)
+    * _Ссылка на локацию_: [Google Maps: Esplanade](https://www.google.com/maps/search/?api=1&query=Esplanade+Padang+Kota+Lama+Penang)
+
+```gallery
+title: "Пешком через Little India к Esplanade"
+images: [
+"sgmy-10-esplanade.jpg"
+]
+```
+
+> [!NOTE]- Источники фотографий
+> - *Padang Kota Lama у набережной Джорджтауна.* HundenvonPenang · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:George_Town_Padang_Kota_2023.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
 
 * **17:20 - 18:30** — Пешком к ужину на Lebuh Chulia:
     * Вернись через Lebuh Light и Lebuh Pantai. Ужин у открытых рядов Lebuh Chulia: curry mee или char koay teow. [Гид Penang Global Tourism](https://mypenang.gov.my/experience-2020/my-stories/47/?lg=en)
