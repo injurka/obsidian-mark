@@ -63,9 +63,6 @@ images: [
 ]
 ```
 
-> [!NOTE]- Источники фотографий
-> - *Фасад Central Market со стороны Jalan Hang Kasturi.* Wiki Farazi · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pasar_Seni_%28Central_Market%29_exterior,_Kuala_Lumpur_20231114_102911.jpg) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en).
-
 * **10:45 - 11:40** — Petaling Street и книжный REXKL:
     * От рынка пройти пешком через Chinatown к Jalan Sultan. В бывшем кинотеатре подняться на уровень BookXcess, посмотреть местные книги и небольшие издательства. REXKL — бывший кинотеатр Rex, открытый в 1947 году; после пожара и десятилетий забвения здание превратили в культурный кластер с книжным, кофейнями и площадкой для событий. Petaling Street остаётся сердцем китайского квартала с конца XIX века.
     * _Маршрут на карте (пешком)_: [Google Maps: Central Market Kuala Lumpur ➔ REXKL Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Central+Market+Kuala+Lumpur&destination=REXKL+Kuala+Lumpur&travelmode=walking)
@@ -80,9 +77,6 @@ images: [
 "sgmy-15-petaling-street.jpg"
 ]
 ```
-
-> [!NOTE]- Источники фотографий
-> - *Улица Petaling Street на подходе через Чайнатаун.* Shesmax · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kuala_Lumpur._Jalan_Petaling._2019-12-07_15-24-49.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
 
 * **11:40 - 12:30** — Обед в Lai Foong Lala Noodles:
     * Короткий пеший переход до 99 Jalan Sultan. Фирменное блюдо — лапша с моллюсками. При аллергии на моллюсков выбрать одно из заведений REXKL.

@@ -29,11 +29,15 @@ booking_status: "planned"
 
 * **08:45 - 09:45** — Такси до Kepong Botanic Gardens:
     * Заказать машину у отеля. Для высадки указывать вход Kepong Botanic Gardens и Forest Skywalk, сверить точку по билету.
-    * _Ссылка на локацию_: [Kepong Botanic Gardens Forest Skywalk](https://maps.google.com/?q=Kepong+Botanic+Gardens+Forest+Skywalk)
+    * _Ссылка на локацию_: [Google Maps: Вход Kepong Botanic Gardens](https://maps.google.com/?q=Kepong+Botanic+Gardens+Entrance+FRIM)<iframe src="https://maps.google.com/maps?q=Kepong+Botanic+Gardens+Entrance+FRIM&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * [Метка для водителя от FRIM](http://tinyurl.com/GoogleMaps-KBG-FRIM).
+    * _Маршрут на карте (машина)_: [Google Maps: City Central Hotel → вход Kepong Botanic Gardens](https://www.google.com/maps/dir/?api=1&origin=City+Central+Hotel+KL+Sentral&destination=Kepong+Botanic+Gardens+Entrance+FRIM&travelmode=driving)
 
 * **09:45 - 11:35** — FRIM Forest Skywalk и ботанический сад:
-    * Цель — утренний слот около 10:00 при наличии. От стойки до входа короткая лесная дорожка, на сам маршрут закладывай 30–40 минут. После него пройти один короткий участок у озера.
+    * Цель — утренний слот около 10:00 при наличии. От кассы до входа пройти около 100 м по лесной дорожке. На мостках заложить 30–40 минут. Если доступен только поздний слот или мостки закрыты по погоде, оставить прогулку у озера и вернуться к работе по плану.
     * [Режим работы FRIM](https://www.frim.gov.my/attractions/nature-activities/forest-skywalk/) · [Билеты и тарифы](https://skywalk.frim.gov.my/ticket.cfm).
+    * _Ссылка на локацию_: [Google Maps: FRIM Forest Skywalk](https://maps.google.com/?q=FRIM+Forest+Skywalk+Kepong+Botanic+Gardens)
+    * [Схема от входа сада к кассе и мосткам (FRIM)](https://skywalk.frim.gov.my/FRIMBROCHURESHARE.pdf#page=3).
 
 > [!INFO] Как появился лес
 > В FRIM с 1920-х восстанавливали тропический лес на месте бывших оловянных разработок. В 2025 году лесной парк включили в список ЮНЕСКО. С мостков удобно рассмотреть, как над более низкими кронами поднимаются высокие деревья. [ЮНЕСКО](https://whc.unesco.org/en/list/1734).
@@ -41,12 +45,16 @@ booking_status: "planned"
 > [!TIP] Если закрыли мостки
 > При отмене из-за погоды перейти на разрешённый наземный круг в Kepong Botanic Gardens либо ехать в отель. До 11:45 заказать обратную машину.
 
-> [!INFO]- Картинки
-> ![[sgmy-21-frim-canopy.jpg]]
-> *Кроны деревьев FRIM в Кепонге, архивный вид снизу.* Chi Hang Ong · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Forest_Canopy_%2857249680%29.jpeg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+```gallery
+title: "FRIM Forest Skywalk и ботанический сад"
+images: [
+"sgmy-21-frim-canopy.jpg"
+]
+```
 
 * **11:35 - 13:30** — Возвращение в Brickfields и обед:
     * Доехать до KL Sentral или отеля, пообедать рядом. До 14:30 вернуться к рабочему месту.
+    * _Маршрут на карте (машина)_: [Google Maps: Вход Kepong Botanic Gardens → City Central Hotel](https://www.google.com/maps/dir/?api=1&origin=Kepong+Botanic+Gardens+Entrance+FRIM&destination=City+Central+Hotel+KL+Sentral&travelmode=driving)
 
 ### Работа из номера
 

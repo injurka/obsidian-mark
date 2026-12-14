@@ -71,9 +71,6 @@ images: [
 ]
 ```
 
-> [!NOTE]- Источники фотографий
-> - *Башни Петронас со стороны KLCC Park.* Azreey · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towera_from_KLCC_Park.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
-
 * **10:40 - 12:00** — Обед в Suria KLCC:
     * Подняться в Signatures Food Court на втором уровне. Попробовать nasi kerabu у стойки с малайской кухней или взять рис с курицей.
     * _Маршрут на карте (пешком)_: [Google Maps: KLCC Park Kuala Lumpur ➔ Suria KLCC Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KLCC+Park+Kuala+Lumpur&destination=Suria+KLCC+Kuala+Lumpur&travelmode=walking)

@@ -66,8 +66,12 @@ routes:
     * _Ссылка на локацию_: [KLIA Terminal 1](https://maps.google.com/?q=2.755000,101.704900)<iframe src="https://maps.google.com/maps?q=2.755000,101.704900&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
     * [KLIA Terminal 2](https://maps.google.com/?q=2.743060,101.689170)
 
-> [!INFO]- Картинки
-> ![[10_klia_terminal_interior.jpg]]
+```gallery
+title: "Регистрация на рейс, сдача багажа и паспортный контроль"
+images: [
+"10_klia_terminal_interior.jpg"
+]
+```
 
 * **17:25 - 18:25** — Предполётный досмотр у гейта, посадка и вылет из Малайзии:
     * Проверьте гейт и время посадки на посадочном талоне. В KLIA T1 закладывайте время на путь к выходу и возможный повторный досмотр ручной клади. Держите пустую бутылку до последнего досмотра. Плановый вылет EK347 в Дубай — в 18:25.

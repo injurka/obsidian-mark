@@ -56,9 +56,6 @@ images: [
 ]
 ```
 
-> [!NOTE]- Источники фотографий
-> - *Чайные склоны BOH Sungei Palas.* Pro QueeNia · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Breathtaking_view_at_BOH_Sungei_Palas_Tea_Plantation,_Cameron_Highlands.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
-
 * **10:45 - 11:25** — Переезд к Kea Farm:
     * Продолжи со сборной группой до согласованной остановки. Если Kea Farm отсутствует в программе, оставайся с группой на её открытой остановке и вернись в Танах-Рату.
     * _Маршрут на карте (авто)_: [Google Maps: Kea Farm Market Cameron Highlands ➔ Jalan Besar Tanah Rata](https://www.google.com/maps/dir/?api=1&origin=Kea+Farm+Market+Cameron+Highlands&destination=Jalan+Besar+Tanah+Rata&travelmode=driving)
@@ -74,9 +71,6 @@ images: [
 "sgmy-08-kea-farm.jpg"
 ]
 ```
-
-> [!NOTE]- Источники фотографий
-> - *Торговые ряды рынка Kea Farm.* AyyanD · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kea_Farm_marketplace.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
 
 * **12:45 - 13:45** — Переезд обратно в Танах-Рату:
     * Возвращайся в место посадки со сборной группой. Если договорились о высадке без возврата, заранее закажи машину от Kea Farm через Танах-Рату к Cameron Valley.
@@ -106,9 +100,6 @@ images: [
 "sgmy-08-cameron-valley.jpg"
 ]
 ```
-
-> [!NOTE]- Источники фотографий
-> - *Чайные ряды Cameron Valley рядом с Танах-Ратой.* Adam Jones from Kelowna, BC, Canada · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cameron_Valley_Tea_Estate_-_Near_Tanah_Rata_-_Cameron_Highlands_-_Malaysia_-_01_%2834733984213%29.jpg) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0).
 
 * **16:15 - 16:45** — Возвращение в Heritage Hotel:
     * Вернись на согласованной машине. При задержке оставь вечернюю прогулку короткой.

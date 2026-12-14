@@ -78,9 +78,6 @@ images: [
 ]
 ```
 
-> [!NOTE]- Источники фотографий
-> - *Городской силуэт с берега озера Титивангса.* Firdaus Samsuri · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:View_from_Titiwangsa_Lake_Garden_%288%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
-
 * **11:20 - 12:30** — Возвращение в KL Sentral по MRT:
     * От озера пешком до Titiwangsa. По Putrajaya Line в сторону Putrajaya Sentral ехать до TRX, далее по Kajang Line в сторону Kwasa Damansara до Muzium Negara и переход к KL Sentral.
     * _Маршрут на карте (пешком)_: [Google Maps: Taman Tasik Titiwangsa Kuala Lumpur ➔ Titiwangsa MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Taman+Tasik+Titiwangsa+Kuala+Lumpur&destination=Titiwangsa+MRT+Station+Kuala+Lumpur&travelmode=walking)

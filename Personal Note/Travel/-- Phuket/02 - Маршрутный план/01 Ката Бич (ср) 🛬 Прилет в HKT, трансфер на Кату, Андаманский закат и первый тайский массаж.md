@@ -20,8 +20,12 @@
     * *Отель*: **Sugar Marina Hotel - POP - Kata Beach 4\*** (или *Kata Palm Resort*).
     * _Ссылка на локацию_: [Google Maps: Sugar Marina Pop Kata](https://maps.google.com/?q=Sugar+Marina+Hotel+POP+Kata+Beach)<iframe src="https://maps.google.com/maps?q=Sugar+Marina+Hotel+POP+Kata+Beach&output=embed" style="width: 100%; min-width: 100%; height: 250px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
-> [!INFO]- Картинки
-> ![[20250827162505.png]]
+```gallery
+title: "Поездка на такси Bolt вдоль западного побережья острова в район пляжа Ката."
+images: [
+"20250827162505.png"
+]
+```
 
 * **17:30 - 18:00** — Заселение в отель, душ, распаковка вещей и переодевание в легкую летнюю одежду.
 
@@ -34,11 +38,15 @@
     * *Впечатления*: Теплый морской бриз, шум прибоя Андаманского моря, пылающие оранжево-розовые краски неба над островом Пу.
     * _Ссылка на локацию_: [Google Maps: Kata Beach](https://maps.google.com/?q=Kata+Beach+Phuket)<iframe src="https://maps.google.com/maps?q=Kata+Beach+Phuket&output=embed" style="width: 100%; min-width: 100%; height: 250px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
-> [!INFO]- Картинки
-> ![[20250827163035.png]]
-> ![[20251219130310.png]]
-> ![[20251219130326.png]]
-> ![[20251219131006.png]]
+```gallery
+title: "Неспешная прогулка на пляж Ката Яй и встреча заката."
+images: [
+"20250827163035.png",
+"20251219130310.png",
+"20251219130326.png",
+"20251219131006.png"
+]
+```
 
 ---
 

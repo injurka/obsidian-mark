@@ -37,10 +37,12 @@ booking_status: planned
 * **09:30 - 12:00** — Свободное утро в Brickfields:
     * Выспаться после рабочей смены. Завтрак у отеля, короткие покупки в NU Sentral или сборы в номере по настроению. Взять обед и перекус на перерыв.
     * При желании посмотреть Thaipusam только после проверки маршрута процессии и транспорта. Закончить выход к обеду и оставить запас на работу и сборы.
+    * _Ссылка на локацию_: [Google Maps: NU Sentral](https://maps.google.com/?q=NU+Sentral+Kuala+Lumpur)
 
 * **12:00 - 13:15** — Вернуться в отель и собрать чемодан:
     * Пешком вернуться из NU Sentral. В номере оставить вне чемодана рабочий комплект, документы и лекарства на рейс. Уточнить выезд и хранение багажа у стойки.
     * _Маршрут на карте (пешком)_: [Google Maps: NU Sentral Kuala Lumpur ➔ City Central Hotel KL Sentral](https://www.google.com/maps/dir/?api=1&origin=NU+Sentral+Kuala+Lumpur&destination=City+Central+Hotel+KL+Sentral&travelmode=walking)
+    * _Ссылка на локацию_: [Google Maps: City Central Hotel](https://maps.google.com/?q=City+Central+Hotel+KL+Sentral)
 
 ### Работа из номера
 

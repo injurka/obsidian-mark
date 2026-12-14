@@ -18,15 +18,23 @@ booking_status: "planned"
 
 ---
 
+## Важная подготовка и городская / скоростная логистика
+
+> [!IMPORTANT] KTM Komuter и запас на возврат
+> Перед выездом сверить будничный график в обе стороны и сохранить обратные отправления офлайн. Если следующая отправка оставляет мало времени у пещер, сократить прогулку и сохранить возврат к 14:30. [Расписания KTMB](https://www.ktmb.com.my/traintime.html)
+
 ## Маршрут
 
 * **08:10 - 09:30** — KTM Komuter до Batu Caves:
     * Прийти в зал KTM Komuter на KL Sentral к 08:25. В будничном графике ориентир 08:47 → 09:16. Держать запас на следующую отправку. Время сверить накануне.
     * [Будничное расписание KTMB](https://www.ktmb.com.my/assets/pdf/2026/BC-PS-BC%20WEEKDAY%20%281%29%2010112026.pdf).
+    * _Ссылка на локацию_: [Google Maps: KL Sentral, вход на KTM Komuter](https://maps.google.com/?q=KL+Sentral+Kuala+Lumpur)
+    * _Ссылка на локацию_: [Google Maps: Станция Batu Caves](https://maps.google.com/?q=Batu+Caves+KTM+Komuter+Station)
+    * _Маршрут на карте (транспорт)_: [Google Maps: KL Sentral → станция Batu Caves](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+Kuala+Lumpur&destination=Batu+Caves+KTM+Komuter+Station&travelmode=transit)
 
 * **09:30 - 11:10** — Храмовая пещера и лестница:
     * От станции дойти к площади у статуи Муругана. Подняться к главному залу в сухую погоду, оставить время на спуск. Если лестница скользкая, выбрать нижнюю площадь.
-    * _Ссылка на локацию_: [Batu Caves](https://maps.google.com/?q=Batu+Caves)
+    * _Ссылка на локацию_: [Batu Caves](https://maps.google.com/?q=Batu+Caves)<iframe src="https://maps.google.com/maps?q=Batu+Caves&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
     * [Tourism Malaysia](https://www.malaysia.travel/index.php/explore/batu-caves).
 
 ```gallery
@@ -37,15 +45,12 @@ images: [
 ]
 ```
 
-> [!NOTE]- Источники фотографий
-> - *Статуя Муругана и лестница к Храмовой пещере.* Chainwit. · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Batu_Caves_stairs_2022-05.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
-> - *Свод главной пещеры Batu Caves.* MithunAhamed · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sunshine_on_the_Rocks.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
-
 > [!IMPORTANT] Визит до праздника
 > Основной визит 19 января, до Thaipusam 22 января. Проверить объявления KTMB и ограничения комплекса. На входе следовать местным указателям по одежде.
 
 * **11:10 - 13:15** — Возвращение в KL Sentral и обед:
     * Ориентир обратного поезда 11:45 → 12:16 по опубликованному будничному графику. При изменениях пересчитать возврат к 14:30. Обед рядом с отелем.
+    * _Маршрут на карте (транспорт)_: [Google Maps: Станция Batu Caves → KL Sentral](https://www.google.com/maps/dir/?api=1&origin=Batu+Caves+KTM+Komuter+Station&destination=KL+Sentral+Kuala+Lumpur&travelmode=transit)
 
 ### Работа из номера
 

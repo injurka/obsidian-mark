@@ -39,8 +39,12 @@ is_ready: false
 > [!TIP] Лучшие ракурсы на смотровой и ограничения по багажу
 > На Skybridge сначала пройдите к северному окну (вид на озеро Symphony и парк KLCC), а затем к южному (вид на шпили Merdeka 118 и TRX). Крупные рюкзаки и штативы перед подъёмом бесплатно сдаются в камеру хранения у зоны безопасности на уровне Concourse.
 
-> [!INFO]- Картинки
-> ![[02_petronas_twin_towers.jpg]]
+```gallery
+title: "Башни Петронас: Skybridge и смотровая 86-го этажа"
+images: [
+"02_petronas_twin_towers.jpg"
+]
+```
 
 * **11:30 - 13:45** — Прогулка по парку KLCC и обед в Suria KLCC:
     * _Пеший маршрут_: [Pavilion → Convention Centre → парк KLCC](https://www.google.com/maps/dir/?api=1&origin=Pavilion+Kuala+Lumpur&destination=KLCC+Park&waypoints=Kuala+Lumpur+Convention+Centre&travelmode=walking). У прохладного крытого перехода вход со стороны Pavilion KL, дальше следуйте указателям к Convention Centre и KLCC.
@@ -49,8 +53,12 @@ is_ready: false
     * _Ссылка на локацию_: [KLCC Park](https://www.google.com/maps/search/?api=1&query=3.1544,101.7130)
     * _Хайкинг-трек_: [Google Maps: Круговой маршрут по парку KLCC](https://www.google.com/maps/dir/Suria+KLCC/KLCC+Park+Bridge+Viewpoint/Masjid+Asy-Syakirin+KLCC/Suria+KLCC/?travelmode=walking)
 
-> [!INFO]- Картинки
-> ![[02_klcc_park_symphony_lake.jpg]]
+```gallery
+title: "Прогулка по парку KLCC и обед в Suria KLCC"
+images: [
+"02_klcc_park_symphony_lake.jpg"
+]
+```
 
 ### Свободный день, Jalan Alor и вечерние фонтаны
 
@@ -66,8 +74,12 @@ is_ready: false
 > [!TIP] Выбор стола и оплата на Jalan Alor
 > На многих уличных лотках Jalan Alor принимают только наличные ринггиты (RM). Сверяйте цены в ламинированном меню перед заказом морепродуктов на вес.
 
-> [!INFO]- Картинки
-> ![[02_jalan_alor.jpg]]
+```gallery
+title: "Ужин на ночной гастрономической улице Jalan Alor"
+images: [
+"02_jalan_alor.jpg"
+]
+```
 
 * **19:30 - 21:00** — Вечерняя прогулка или шоу фонтанов Lake Symphony и возвращение в отель:
     * После ужина можно погулять у Pavilion KL / Fahrenheit 88. Для Lake Symphony выделите 20–25 минут пешком от Jalan Alor до эспланады Suria KLCC и выбирайте показ в 20:00. На путь от фонтанов до Sleeping Lion Suites заложите ещё 15–20 минут. При ливне оставьте шоу для другого вечера.

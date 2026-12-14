@@ -52,12 +52,10 @@ images: [
 ]
 ```
 
-> [!NOTE]- Источники фотографий
-> - *Здание паромного терминала Raja Tun Uda.* HundenvonPenang · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raja_Tun_Uda_Ferry_Terminal_in_George_Town,_Penang_2025.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
-
 * **10:10 - 11:10** — Паром до Баттерворта:
     * Купи пассажирский билет в терминале или онлайн. Интервал позволяет пропустить одну отправку. При подходе к материковому берегу держи багаж рядом и следуй за потоком к Penang Sentral. [Переход через пролив и терминалы](https://penangsentral.com.my/connectivity/ferry/)
-    * _Маршрут на карте (транспорт)_: [Google Maps: Raja Tun Uda Ferry Terminal Penang ➔ Butterworth Penang](https://www.google.com/maps/dir/?api=1&origin=Raja+Tun+Uda+Ferry+Terminal+Penang&destination=Butterworth+Penang&travelmode=transit)
+    * _Ссылка на локацию_: [Google Maps: Sultan Abdul Halim, причал в Баттерворте](https://maps.google.com/?q=Pangkalan+Sultan+Abdul+Halim+Butterworth+Penang)<iframe src="https://maps.google.com/maps?q=Pangkalan+Sultan+Abdul+Halim+Butterworth+Penang&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте (транспорт)_: [Google Maps: Raja Tun Uda → Sultan Abdul Halim](https://www.google.com/maps/dir/?api=1&origin=Pangkalan+Raja+Tun+Uda+George+Town+Penang&destination=Pangkalan+Sultan+Abdul+Halim+Butterworth+Penang&travelmode=transit)
 
 > [!TIP] Два способа пройти турникет
 > Подготовь билет или физическую Touch ’n Go с балансом. У комиссии порта указаны билет на стойке и онлайн-продажа. Если у причала очередь, держи в телефоне и QR на ETS, чтобы открыть его без сети на вокзале. [Penang Port Commission](https://penangport.gov.my/en/services/service/ferry-services).
@@ -69,12 +67,9 @@ images: [
 ]
 ```
 
-> [!NOTE]- Источники фотографий
-> - *Вид на Джорджтаун с парома через пролив.* \*angys\* · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:View_of_George_Town_from_ferry_%28230812%29_06.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
-
 * **11:10 - 11:40** — Пешком до Butterworth Railway Station:
     * От терминала Sultan Abdul Halim иди к Penang Sentral по крытому переходу, дальше по указателям KTMB/ETS. Заранее посмотри номер выхода и где начинается посадка.
-    * _Маршрут на карте (пешком)_: [Google Maps: Butterworth Penang ➔ Butterworth Railway Station](https://www.google.com/maps/dir/?api=1&origin=Butterworth+Penang&destination=Butterworth+Railway+Station&travelmode=walking)
+    * _Маршрут на карте (пешком)_: [Google Maps: Причал Sultan Abdul Halim → Butterworth Railway Station](https://www.google.com/maps/dir/?api=1&origin=Pangkalan+Sultan+Abdul+Halim+Butterworth+Penang&destination=Butterworth+Railway+Station+Penang&travelmode=walking&waypoints=Penang+Sentral+Butterworth)
     * _Ссылка на локацию_: [Google Maps: Butterworth Railway Station](https://www.google.com/maps/search/?api=1&query=Butterworth+Railway+Station)
 
 * **11:40 - 12:20** — Ранний обед у вокзала:
@@ -89,6 +84,7 @@ images: [
 * **13:00 - 17:05** — Поезд ETS до KL Sentral:
     * Станция Kuala Lumpur в расписании идёт раньше. Выходи на KL Sentral, рядом с отелем. Время дано по публикации KTMB. Поезд идёт по западной стороне полуострова через Taiping, Kuala Kangsar и Ipoh; места в Platinum лучше забронировать заранее, у окна — вид на рисовые поля и известняковые холмы.
     * _Маршрут на карте (транспорт)_: [Google Maps: Butterworth Railway Station ➔ KL Sentral Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Butterworth+Railway+Station&destination=KL+Sentral+Kuala+Lumpur&travelmode=transit)
+    * _Ссылка на локацию_: [Google Maps: KL Sentral, станция прибытия ETS](https://maps.google.com/?q=KL+Sentral+Kuala+Lumpur)
 
 ### База на две рабочие недели
 

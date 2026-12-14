@@ -23,6 +23,7 @@ booking_status: "planned"
 * **09:30 - 13:00** — Свободное утро в Brickfields:
     * Выспаться после переезда. По желанию завтрак с roti canai и чай, либо короткая прогулка по Jalan Tun Sambanthan. Обед в Brickfields или NU Sentral, возврат к 14:30.
     * _Ссылка на локацию_: [Brickfields Little India Kuala Lumpur](https://maps.google.com/?q=Brickfields+Little+India+Kuala+Lumpur)
+    * _Ссылка на локацию_: [Google Maps: City Central Hotel](https://maps.google.com/?q=City+Central+Hotel+KL+Sentral)
 
 ### Работа из номера
 

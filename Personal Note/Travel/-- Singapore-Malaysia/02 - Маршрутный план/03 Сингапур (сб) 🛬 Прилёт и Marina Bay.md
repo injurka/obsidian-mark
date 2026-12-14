@@ -58,8 +58,8 @@ booking_status: planned
 
 ### Утро и набережные Marina Bay
 
-* **10:00 - 11:00** — Завтрак, eSIM и MDAC:
-    * Позавтракать рядом с гостиницей: kaya toast и kopi подойдут после перелёта. Подключить туристическую eSIM и заполнить MDAC, если номер рейса и первый адрес уже подтверждены. Сохранить письмо для паспортного контроля.
+* **10:00 - 11:00** — Завтрак и MDAC:
+    * Позавтракать рядом с гостиницей: kaya toast и kopi подойдут после перелёта. Заполнить MDAC, если номер рейса и первый адрес уже подтверждены. Сохранить письмо для паспортного контроля.
 
 * **11:00 - 11:30** — MRT из Jalan Besar к Downtown:
     * Сесть на Downtown Line в сторону Expo, выйти на Downtown (DT17). Дальше пройти по Marina View в сторону Marina Bay City Gallery и воды.
@@ -89,9 +89,6 @@ images: [
 ]
 ```
 
-> [!NOTE]- Источники фотографий
-> - *Мерлайон и Marina Bay в вечерней подсветке.* Diego Delso · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Merli%C3%B3n,_Marina_Bay,_Singapur,_2023-08-18,_DD_45-47_HDR.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
-
 * **12:35 - 13:35** — Esplanade и Helix Bridge:
     * От Merlion пройти по Jubilee Bridge к Esplanade, затем вдоль воды к Helix Bridge. Через мост выйти к ArtScience Museum, который хорошо виден с разных точек набережной. Если сил мало, вернуться к Bayfront по теневой стороне и пропустить мост.
     * _Маршрут на карте (пешком)_: [Google Maps: Merlion Park Singapore ➔ Helix Bridge Singapore](https://www.google.com/maps/dir/?api=1&origin=Merlion+Park+Singapore&destination=Helix+Bridge+Singapore&travelmode=walking)
@@ -103,9 +100,6 @@ images: [
 "sgmy-03-helix-bridge.jpg"
 ]
 ```
-
-> [!NOTE]- Источники фотографий
-> - *Пешеходный мост Helix Bridge.* CEphoto, Uwe Aranas · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Singapore_Helix-Bridge-01.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
 
 * **13:35 - 14:30** — Обед у Marina Bay:
     * Выбрать простое блюдо в фуд-корте. Для еды с собой воспользоваться разрешённой зоной пикника в открытой части Gardens by the Bay уже после перехода. [Правила пикника](https://www.gardensbythebay.com.sg/en/plan-your-visit/visiting-guidelines.html).
@@ -133,9 +127,6 @@ images: [
 ]
 ```
 
-> [!NOTE]- Источники фотографий
-> - *Колониальный сад в Heritage Gardens.* Ong Chi Hang · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Colonial_Garden_@_Gardens_by_the_Bay_-_panoramio.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
-
 * **16:15 - 17:55** — Active Garden, пауза и свободное время:
     * По дорожке вдоль воды пройти от Bayfront Plaza к Active Garden. Для свободной части дня выбрать тенистые дорожки и скамейки у водохранилища. Если придёт гроза, переждать под крышей. [Планировщик Gardens by the Bay](https://www.gardensbythebay.com.sg/en/things-to-do/attractions/active-garden-propnex-family-zone.html).
 
@@ -161,8 +152,6 @@ images: [
 ]
 ```
 
-> [!NOTE]- Источники фотографий
-> - *Supertree Grove во время Garden Rhapsody. Снимок из рощи, ракурс со стороны World of Plants будет другим.* Budiman Salleh · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore_-_20120708-02.jpg) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0).
 
 * **20:05 - 20:45** — Возвращение в гостиницу:
     * Выйти к Bayfront MRT (DT16) через подземный переход. На Downtown Line в сторону Sungei Bedok проехать до Jalan Besar (DT22), затем дойти до гостиницы.
@@ -196,7 +185,7 @@ images: [
 * Транспорт: `2 591 ₽` (ночное такси S$35 + MRT S$5).
 * Питание: `1 619 ₽` (S$25).
 * Входные билеты и активности: `0 ₽`.
-* Связь: `777 ₽` (S$12).
-* **Итого за день:** `4 987 ₽`.
+* Связь: `0 ₽`.
+* **Итого за день:** `4 210 ₽`.
 * Проживание, перелёты и страховой полис учтены отдельно в [[Финансы]].
 * Две оранжереи по желанию: S$46, +2 979 ₽.

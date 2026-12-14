@@ -31,14 +31,31 @@ booking_status: "planned"
     * Купить воду и обед навынос. Зарядить телефон, положить паспорт, дождевик и обувь с цепкой подошвой.
 
 * **08:45 - 10:15** — Rapid Penang до Teluk Bahang:
-    * От района Weld Quay либо KOMTAR взять автобус 101 в сторону Teluk Bahang до конечной у входа парка. Сверить остановку и интервал в день поездки.
-    * _Ссылка на локацию_: [Penang National Park Entrance Teluk Bahang](https://maps.google.com/?q=Penang+National+Park+Entrance+Teluk+Bahang)
+    * От B Street Hotel дойти до автостанции Weld Quay (Jeti). Сесть на 101 в сторону Teluk Bahang и у водителя уточнить остановку для Penang National Park. От Hub Teluk Bahang дойти до пункта регистрации по указателям.
+    * _Ссылка на локацию_: [Penang National Park Entrance Teluk Bahang](https://maps.google.com/?q=Penang+National+Park+Entrance+Teluk+Bahang)<iframe src="https://maps.google.com/maps?q=Penang+National+Park+Entrance+Teluk+Bahang&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Weld Quay / Jeti](https://maps.google.com/?q=Weld+Quay+Bus+Terminal+George+Town+Penang)
+    * _Ссылка на локацию_: [Google Maps: Hub Teluk Bahang](https://maps.google.com/?q=Hub+Teluk+Bahang+Penang)
+    * _Маршрут на карте (пешком)_: [Google Maps: B Street Hotel → Weld Quay](https://www.google.com/maps/dir/?api=1&origin=B+Street+Hotel+George+Town+Penang&destination=Weld+Quay+Bus+Terminal+George+Town+Penang&travelmode=walking)
+    * _Маршрут на карте (пешком)_: [Google Maps: Hub Teluk Bahang → вход Penang National Park](https://www.google.com/maps/dir/?api=1&origin=Hub+Teluk+Bahang+Penang&destination=Penang+National+Park+Entrance+Teluk+Bahang&travelmode=walking)
+
+```transport
+type: bus
+title: "Rapid Penang 101 · к нацпарку"
+
+routes:
+  - from: "Weld Quay (Jeti)"
+    to: "Hub Teluk Bahang"
+    route: "Jeti → Teluk Bahang"
+    code: "101"
+    operator: "Rapid Penang"
+    direction: "Teluk Bahang"
+```
 
 * **10:15 - 10:45** — Регистрация в Penang National Park:
     * У стойки показать паспорт, уточнить цену и спросить, открыта ли тропа к Pantai Kerachut в обе стороны. Проверить время выхода и сохранить схему со стойки.
 
 * **10:45 - 12:45** — Лесная тропа до Pantai Kerachut:
-    * Следовать указателям к Pantai Kerachut через лес. Закладывать до двух часов в одну сторону и запас на влажные ступени и корни. По пути сверяться с картой парка.
+    * Со стороны входа идти к развилке на Pantai Kerachut и сверять направление по указателям и выданной на стойке схеме. Если тропа закрыта, спросить у сотрудника, какой участок доступен. На путь в одну сторону заложить до двух часов и запас на влажные ступени и корни. [Описание тропы PERHILITAN](https://www.wildlife.gov.my/en/taman-negara-pulau-pinang/)
     * _Ссылка на локацию_: [Pantai Kerachut Penang National Park](https://maps.google.com/?q=Pantai+Kerachut+Penang+National+Park)
     * _Карта тропы_: [Penang Global Tourism, Teluk Bahang](https://www.mypenang.gov.my/uploads/downloads/The-Other-Side-of-The-Island-Teluk-Bahang-English.pdf).
 
@@ -48,15 +65,31 @@ booking_status: "planned"
 * **12:45 - 13:30** — Берег Pantai Kerachut и обед:
     * Пообедать из запаса, посмотреть на берег и лагуну с разрешённого прохода. Купание не входит в план.
 
-> [!INFO]- Картинки
-> ![[sgmy-09-pantai-kerachut.jpg]]
-> *Пляж Pantai Kerachut в национальном парке Пенанга.* Alexey Komarov · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pantai_Kerachut_Beach_-_panoramio.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0).
+```gallery
+title: "Берег Pantai Kerachut и обед"
+images: [
+"sgmy-09-pantai-kerachut.jpg"
+]
+```
 
 * **13:30 - 15:45** — Возвращение по лесной тропе:
     * Выйти с пляжа до 13:30 и вернуться по тому же маршруту к регистрации. Не добавлять Teluk Kampi или Monkey Beach.
 
 * **15:45 - 18:00** — Автобус обратно в Джорджтаун:
     * От Teluk Bahang вернуться на 101. После возвращения оставить свободный вечер. На ужин рядом с отелем можно взять assam laksa с кислым рыбным бульоном или char koay teow.
+
+```transport
+type: bus
+title: "Rapid Penang 101 · обратно в Джорджтаун"
+
+routes:
+  - from: "Hub Teluk Bahang"
+    to: "Weld Quay (Jeti)"
+    route: "Teluk Bahang → Jeti"
+    code: "101"
+    operator: "Rapid Penang"
+    direction: "Jeti"
+```
 
 ---
 
