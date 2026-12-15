@@ -6,7 +6,7 @@ weekday: "Вторник"
 title: "💻 Petronas и парк KLCC"
 location: "Куала-Лумпур ➔ KLCC ➔ Riveria City KL Sentral"
 phase: "💻 Воркейшн · работа 16:00–23:00 MYT"
-accommodation: "Riveria City KL Sentral by Archos, ночь 3 из 6 (3 353 ₽/ночь, 10–16 янв)."
+accommodation: "Riveria City KL Sentral by Archos, ночь 3 из 6 (оплачено № 1539370051414790, ≈3 384 ₽/ночь)."
 highlight: >-
   Петронас с уровня озера, дорожки между деревьями и несколько часов в центре без сдвига рабочего вечера.
 is_ready: false

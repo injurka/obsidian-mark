@@ -6,7 +6,7 @@ weekday: "Воскресенье"
 title: "Пещерный храм, поезд и заселение у KL Sentral"
 location: "Ипох ➔ Sam Poh Tong ➔ Tasik Cermin ➔ Ipoh Station ➔ KL Sentral ➔ Brickfields"
 phase: "🌴 Отпуск"
-accommodation: "Riveria City KL Sentral by Archos (Делюкс 25–26 м², 10–16 января, часть 1 из 2 в КЛ)"
+accommodation: "Riveria City KL Sentral by Archos (студия 27 м², 10–16 января, оплачено № 1539370051414790)"
 highlight: >-
   Утром связка известнякового храма Sam Poh Tong и Зеркального озера Tasik Cermin, после обеда поезд и спокойное заселение на рабочей базе в Brickfields.
 is_ready: false
@@ -23,7 +23,7 @@ booking_status: planned
 > [!IMPORTANT] Поезд, утренняя связка и рабочая база
 > * Целевой ETS №9127 **14:41–17:05, Ipoh → KL Sentral**. Проверить места на 10 января. При отсутствии мест искать другой прямой ETS. Билет укажет вагон и платформу. [Январское расписание KTMB](https://www.ktmb.com.my/wp-content/uploads/2026/11/Jadual-Tren-ETS-1-Jan-2027-Southbound.pdf#page=1)
 > * **Утро в Gunung Rapat (08:30–11:30):** **Sam Poh Tong** (открыт с ~08:00, вход бесплатный) и **Tasik Cermin («Зеркальное озеро»)** (открыт с **09:00**, вход для нерезидента через скальный тоннель — **RM12**) находятся в 5–10 минутах езды друг от друга на Grab. Бесплатная альтернатива Tasik Cermin в том же районе — гигантская сквозная пещера с парком **Kek Lok Tong** (с 08:00). [Tourism Perak](https://www.tourismperakmalaysia.com/wp-content/uploads/2022/12/IPOH-MAP_BM-17-10-2022.pdf#page=2)
-> * К вечеру протестировать интернет в студии **Riveria City KL Sentral by Archos** (Jalan Tebing, Brickfields; длинный рабочий стол у окна + розетки) и раздачу с телефона. Первая рабочая смена 11 января в 16:00 MYT. Заранее получить у хоста инструкцию самозаселения и уточнить часы работы rooftop-бассейна на 53A этаже.
+> * К вечеру протестировать интернет в студии **Riveria City KL Sentral by Archos** (6, Riveria City, Jalan Tun Sambanthan; бронь `№ 1539370051414790`, студия 27 м² со столом у окна) и раздачу с телефона. Первая рабочая смена 11 января в 16:00 MYT. Заранее получить у хоста (`+60-102727084`) инструкцию самозаселения и уточнить часы работы rooftop-бассейна на 53A этаже.
 
 ---
 
@@ -62,8 +62,8 @@ booking_status: planned
 
 ### Вечер · заселение и подготовка к работе
 
-* **17:05 - 18:15** — Пешком от KL Sentral до Riveria City:
-    * От зоны ETS пройти через NU Sentral и выход на Brickfields к комплексу **Riveria City (Jalan Tebing, ~6–7 мин пешком от KL Sentral, рядом с монорельсом Tun Sambanthan)**. Заселиться в номер Делюкс 25–26 м² по инструкции хоста Archos, проверить ключ-карту доступа к лифту и этажу 53A (rooftop-бассейн).
+* **17:05 - 18:15** — От KL Sentral до Riveria City:
+    * От зоны ETS пройти ~10–12 мин пешком (1,1 км) через NU Sentral и Brickfields к комплексу **Riveria City (6, Jalan Tun Sambanthan; с тяжёлым чемоданом или в дождь проще взять Grab на 5 мин или 1 остановку монорельса до Tun Sambanthan, 460 м до входа)**. Заселиться в студию 27 м² (бронь `№ 1539370051414790`) по инструкции хоста Archos, проверить ключ-карту доступа к лифту и этажу 53A (rooftop-бассейн).
     * _Маршрут на карте_: [KL Sentral Kuala Lumpur → Riveria City KL Sentral Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+Kuala+Lumpur&destination=Riveria+City+KL+Sentral+Kuala+Lumpur&travelmode=walking)
     * _Ссылка на локацию_: [Riveria City KL Sentral](https://maps.google.com/?q=3.130300,101.689900)
 
