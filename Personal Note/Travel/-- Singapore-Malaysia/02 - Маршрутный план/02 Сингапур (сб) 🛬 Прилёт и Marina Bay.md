@@ -4,9 +4,9 @@ cssclasses: activity-timeline
 date: "2027-01-02"
 weekday: "Суббота"
 title: "Прилёт и Marina Bay"
-location: "Singapore Changi ➔ Jalan Besar ➔ Downtown ➔ Marina Bay ➔ Gardens by the Bay ➔ Jalan Besar"
+location: "Singapore Changi ➔ Kampong Glam (Beach Rd) ➔ Downtown ➔ Marina Bay ➔ Gardens by the Bay ➔ Beach Rd"
 phase: "🌴 Отпуск. Ночной прилёт, сон и первый день: набережные вокруг залива, открытые сады и вечерние супердеревья."
-accommodation: "Hotel 81 Dickson, бронь с 1 по 5 января · ночной заезд 2 января, см. [[Отели]]"
+accommodation: "The Pod @ Beach Road Boutique Capsule Hotel (оплачено 1–5 янв, № 1539370051408974) · ночной заезд 2 января, см. [[Отели]]"
 highlight: >-
   Прилететь после полуночи, выспаться и обойти залив: набережные, Helix Bridge, открытые сады и вечерние огни Supertrees.
 is_ready: false
@@ -28,8 +28,8 @@ booking_status: planned
 
 > [!IMPORTANT] Документы и маршрут
 > * Прилёт Sichuan Airlines в Changi T2 в 00:10 2 января. Терминал и время сверить в билете. После паспортного контроля найти письмо ICA с e-Pass и проверить последний разрешённый день пребывания. Паспорт, билет на Пенанг, подтверждение SGAC и адрес гостиницы держать под рукой. [Порядок получения e-Pass](https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/short-term-visit-pass/electronic-visit-pass-%28e-pass%29-retrieval-for-short-term-visitors).
-> * Ночью MRT уже не ходит: первый поезд из Changi ориентировочно около 05:30, точное время сверить в приложении или на станции. Основной вариант — такси или Grab от стоянки T2 до Hotel 81 Dickson. В смете заложены S$35 с ночной надбавкой, это оценка; цену проверить в приложении до поездки. [Транспорт Changi](https://www.changiairport.com/au/en/experience/travel-inspiration/how-to-choose-the-right-airport-transfer.html).
-> * Забронировать Hotel 81 Dickson с 1 января, стойка круглосуточная. Предупредить отель о заезде около 01:45–02:15 и сохранить подтверждение. Адрес: 3 Dickson Road, Singapore 209530. [Условия размещения отеля](https://www.booking.com/hotel/sg/81-dickson.en-gb.html).
+> * Ночью MRT уже не ходит: первый поезд из Changi ориентировочно около 05:30, точное время сверить в приложении или на станции. Основной вариант — такси или Grab от стоянки T2 до **The Pod @ Beach Road** (289 Beach Rd, Level 3). В смете заложены S$35 с ночной надбавкой, это оценка; цену проверить в приложении до поездки. [Транспорт Changi](https://www.changiairport.com/au/en/experience/travel-inspiration/how-to-choose-the-right-airport-transfer.html).
+> * Подтверждён и оплачен **The Pod @ Beach Road** на 1–5 января (4 ночи, бронь `№ 1539370051408974`, `Single Pod Side Entry Mixed`). Стойка круглосуточная 24/7; заранее предупредить о заезде около 01:45–02:15. Адрес: **289 Beach Rd, Level 3, Singapore 199552**, тел. `+65-62988505`. [[Отели]]
 > * Основной маршрут проходит по бесплатным открытым садам. Оранжереи Flower Dome и Cloud Forest — дополнительный вариант на тот же дневной слот. Обе обычно открыты 09:00–21:00, последний вход в 20:00. На 2 января уточнить технические закрытия перед прогулкой. [Тарифы и покупка](https://www.gardensbythebay.com.sg/en/frequently-asked-questions/general.html). [Календарь закрытий](https://www.gardensbythebay.com.sg/en/plan-your-visit/opening-hours.html).
 > * 2 января Garden Rhapsody запланирован на 19:45, 20:45 и 21:35. У Supertree Grove действует билетный доступ Christmas Wonderland. Для бесплатного просмотра организатор указывает World of Plants. [Расписание и условия Garden Rhapsody](https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html).
 > * На следующий день, с 3 января, можно подать MDAC на въезд 5 января. Указать рейс SIN → PEN, дату выезда 23 января и фактический первый адрес в Малайзии. [Официальная форма MDAC](https://imigresen-online.imi.gov.my/mdac/register).
@@ -48,34 +48,34 @@ booking_status: planned
     * В подобранном варианте рейс прибывает в 00:10 по местному времени. Пройти иммиграцию с документами VFTF: паспорт, билет SIN ➔ PEN на 5 января, адрес отеля и подтверждение SGAC. Получить багаж и проверить e-Pass в почте. По дороге в зал купить воду. [Терминалы и багаж Changi](https://www.changiairport.com/en/help/changi-app/baggage-tracker.html).
     * _Ссылка на локацию_: [Singapore Changi Airport](https://maps.google.com/?q=Singapore%20Changi%20Airport)<iframe src="https://maps.google.com/maps?q=Singapore%20Changi%20Airport&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
-* **01:30 - 02:15** — Ночной трансфер Changi ➔ Jalan Besar:
-    * Взять такси на официальной стоянке T2 или заказать Grab. Дорога около 25–30 минут. Адрес для водителя: Hotel 81 Dickson, 3 Dickson Road. Сверить цену в приложении до поездки. Запасной вариант — дождаться первого MRT около 05:30 в зале ожидания, но тогда ночь в отеле почти пропадает.
-    * _Маршрут на карте (авто)_: [Google Maps: Singapore Changi Airport ➔ Hotel 81 Dickson Singapore](https://www.google.com/maps/dir/?api=1&origin=Singapore+Changi+Airport&destination=Hotel+81+Dickson+Singapore&travelmode=driving)
+* **01:30 - 02:15** — Ночной трансфер Changi ➔ Beach Rd (Kampong Glam):
+    * Взять такси на официальной стоянке T2 или заказать Grab. Дорога около 20–25 минут. Адрес для водителя: **The Pod @ Beach Road, 289 Beach Rd, Level 3, Singapore 199552**. Сверить цену в приложении до поездки. Запасной вариант — дождаться первого MRT около 05:30 в зале ожидания, но тогда ночь в отеле почти пропадает.
+    * _Маршрут на карте (авто)_: [Google Maps: Singapore Changi Airport ➔ The Pod @ Beach Road Singapore](https://www.google.com/maps/dir/?api=1&origin=Singapore+Changi+Airport&destination=The+Pod+%40+Beach+Road+Boutique+Capsule+Hotel+Singapore&travelmode=driving)
 
 * **02:15 - 10:00** — Заселение и сон:
-    * Получить ключ на круглосуточной стойке, оставить чемодан и лечь спать: при подтверждённой брони с 1 января номер будет доступен этой ночью. Зарядить телефон, поставить будильник и не выставлять ранний подъём.
-    * _Ссылка на локацию_: [Hotel 81 Dickson](https://maps.google.com/?q=1.305018%2C103.854505)<iframe src="https://maps.google.com/maps?q=1.305018%2C103.854505&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * Зарегистрироваться на круглосуточной стойке 24/7 (бронь `№ 1539370051408974`), убрать чемодан в локер/хранение и лечь спать: при подтверждённой брони с 1 января капсула будет доступна этой ночью. Зарядить телефон, поставить будильник и не выставлять ранний подъём.
+    * _Ссылка на локацию_: [The Pod @ Beach Road](https://maps.google.com/?q=1.300817%2C103.860678)<iframe src="https://maps.google.com/maps?q=1.300817%2C103.860678&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ### Утро и набережные Marina Bay
 
 * **10:00 - 11:00** — Завтрак и сверка e-Pass:
     * Позавтракать рядом с гостиницей: kaya toast и kopi подойдут после перелёта. Сверить письмо ICA с e-Pass и последний разрешённый день пребывания; поставить напоминание на завтра (3 января) подать MDAC на прилёт в Пенанг 5 января.
 
-* **11:00 - 11:30** — MRT из Jalan Besar к Downtown:
-    * Сесть на Downtown Line в сторону Bukit Panjang (на запад), выйти на Downtown (DT17). Дальше пройти по Marina View в сторону Marina Bay City Gallery и воды.
-    * _Маршрут на карте (пешком)_: [Google Maps: Hotel 81 Dickson Singapore ➔ Jalan Besar MRT Station Singapore](https://www.google.com/maps/dir/?api=1&origin=Hotel+81+Dickson+Singapore&destination=Jalan+Besar+MRT+Station+Singapore&travelmode=walking)
-    * _Маршрут на карте (транспорт)_: [Google Maps: Jalan Besar MRT Station Singapore ➔ Downtown MRT Station Singapore](https://www.google.com/maps/dir/?api=1&origin=Jalan+Besar+MRT+Station+Singapore&destination=Downtown+MRT+Station+Singapore&travelmode=transit)
+* **11:00 - 11:30** — MRT от Bugis к Downtown:
+    * Пройти ~6–7 мин (510 м) до **Bugis MRT (DT14)**, сесть на Downtown Line в сторону Expo и выйти через 3 остановки на **Downtown (DT17)**. Дальше пройти по Marina View в сторону Marina Bay City Gallery и воды.
+    * _Маршрут на карте (пешком)_: [Google Maps: The Pod @ Beach Road ➔ Bugis MRT Station Singapore](https://www.google.com/maps/dir/?api=1&origin=The+Pod+%40+Beach+Road+Boutique+Capsule+Hotel+Singapore&destination=Bugis+MRT+Station+Singapore&travelmode=walking)
+    * _Маршрут на карте (транспорт)_: [Google Maps: Bugis MRT Station Singapore ➔ Downtown MRT Station Singapore](https://www.google.com/maps/dir/?api=1&origin=Bugis+MRT+Station+Singapore&destination=Downtown+MRT+Station+Singapore&travelmode=transit)
     ```transport
     type: metro
-    title: "MRT Jalan Besar ➔ Downtown"
+    title: "MRT Bugis ➔ Downtown"
     routes:
-      - from: "Jalan Besar (DT22)"
+      - from: "Bugis (DT14)"
         to: "Downtown (DT17)"
         line: "Downtown Line"
         code: "DT"
         color: "#005EC4"
-        direction: "Bukit Panjang"
-        stops: 5
+        direction: "Expo"
+        stops: 3
     ```
 
 * **11:30 - 12:35** — Набережная и Merlion Park:
@@ -154,19 +154,20 @@ images: [
 ```
 
 
-* **20:05 - 20:45** — Возвращение в гостиницу:
-    * Выйти к Bayfront MRT (DT16) через подземный переход. На Downtown Line в сторону Sungei Bedok проехать до Jalan Besar (DT22), затем дойти до гостиницы.
-    * _Маршрут на карте (транспорт)_: [Google Maps: Gardens by the Bay Singapore ➔ Hotel 81 Dickson Singapore](https://www.google.com/maps/dir/?api=1&origin=Gardens+by+the+Bay+Singapore&destination=Hotel+81+Dickson+Singapore&travelmode=transit)
+* **20:05 - 20:45** — Возвращение в отель:
+    * Выйти к Bayfront MRT (DT16) через подземный переход. На Downtown Line в сторону Bukit Panjang проехать 2 остановки до **Bugis (DT14)**, затем ~6–7 мин пешком до 289 Beach Rd (альтернатива: Circle Line от Bayfront через Promenade до Nicoll Highway CC5, 480 м до отеля).
+    * _Маршрут на карте (транспорт)_: [Google Maps: Gardens by the Bay Singapore ➔ The Pod @ Beach Road Singapore](https://www.google.com/maps/dir/?api=1&origin=Gardens+by+the+Bay+Singapore&destination=The+Pod+%40+Beach+Road+Boutique+Capsule+Hotel+Singapore&travelmode=transit)
     ```transport
     type: metro
-    title: "MRT Bayfront ➔ Jalan Besar"
+    title: "MRT Bayfront ➔ Bugis"
     routes:
       - from: "Bayfront (DT16)"
-        to: "Jalan Besar (DT22)"
+        to: "Bugis (DT14)"
         line: "Downtown Line"
         code: "DT"
-        direction: "Sungei Bedok"
-        stops: 6
+        color: "#005EC4"
+        direction: "Bukit Panjang"
+        stops: 2
     ```
 
 * **20:45+** — Свободный вечер и отдых:
@@ -175,7 +176,7 @@ images: [
 ---
 
 > [!SUMMARY] ⚡ Оперативный фокус дня (HUD)
-> * 🛬 **Прилёт 00:10:** контроль с документами VFTF, MRT закрыт, такси или Grab до Hotel 81 Dickson; предупредить отель о ночном заезде.
+> * 🛬 **Прилёт 00:10:** контроль с документами VFTF, MRT закрыт, такси или Grab до The Pod @ Beach Road (289 Beach Rd, бронь `№ 1539370051408974`); предупредить отель о ночном заезде.
 > * ⚠️ **Вечерний доступ:** в 17:30 Supertree Grove закрывается для посетителей без билета Christmas Wonderland.
 > * ⏰ **Шоу:** к 19:30 выйти в World of Plants. Начало 19:45, дополнительные сеансы 20:45 и 21:35.
 

@@ -86,12 +86,12 @@
   - *Локация:* [Henderson Waves](https://www.google.com/maps/search/?api=1&query=Henderson+Waves+Singapore)
 - [ ] **Колониальные фасады, Khoo Kongsi и Chew Jetty в Джорджтауне** — пройти по Armenian Street, Улице Гармонии и деревянным причалам на сваях (6 января). *(💰 15–17 MYR)*.
   - *Локация:* [Lebuh Armenian](https://www.google.com/maps/search/?api=1&query=Lebuh+Armenian+George+Town)
-- [ ] **Kek Lok Si и Пагода десяти тысяч будд** — подняться к 7-ярусной пагоде и статуе Гуаньинь в Air Itam (7 января, наличные MYR). *(💰 18–20 MYR)*.
+- [ ] **Kek Lok Si и Pinang Peranakan Mansion (или Blue Mansion)** — утром 7-ярусная пагода и статуя Гуаньинь в Air Itam (наличные MYR), днём — исторический особняк Джорджтауна и вечерний стритфуд на New Lane / в Red Garden (7 января). *(💰 48–50 MYR)*.
   - *Локация:* [Kek Lok Si Temple](https://www.google.com/maps/search/?api=1&query=Kek+Lok+Si+Temple+Penang)
 - [ ] **Penang National Park и берег Pantai Kerachut** — лесная тропа (3,8 км в одну сторону), меромиктическое озеро и черепаший центр (8 января; паспорт обязателен). *(💰 50 MYR)*.
   - *Локация:* [Penang National Park Entrance](https://www.google.com/maps/search/?api=1&query=Penang+National+Park+Entrance+Teluk+Bahang)
-- [ ] **Старый Ипох, Han Chin Pet Soo и пещерный храм Sam Poh Tong** — история оловянного бума и карстовые пещерные святилища (9–10 января). *(💰 10–20 MYR)*.
-  - *Локация:* [Han Chin Pet Soo](https://www.google.com/maps/search/?api=1&query=Han+Chin+Pet+Soo+Ipoh)
+- [ ] **Старый Ипох, Han Chin Pet Soo, Sam Poh Tong и Tasik Cermin** — история оловянного бума, пещерный храм и скрытое Зеркальное озеро в карстовом карьере (9–10 января). *(💰 22–32 MYR)*.
+  - *Локация:* [Tasik Cermin Ipoh](https://www.google.com/maps/search/?api=1&query=Tasik+Cermin+Ipoh)
 - [ ] **Мангры Куала-Селангора и светлячки Kampung Kuantan** — дневные настилы в KSNP и тихая вёсельная лодка после сумерек (16 января). *(💰 110 MYR)*.
   - *Локация:* [Kampung Kuantan Fireflies Park](https://www.google.com/maps/search/?api=1&query=Kampung+Kuantan+Fireflies+Park+Kuala+Selangor)
 - [ ] **FRIM Forest Skywalk** — прогулка над кронами восстановленного тропического леса ЮНЕСКО (20 января, онлайн-слот заранее). *(💰 45 MYR)*.

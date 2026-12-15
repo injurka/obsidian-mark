@@ -4,9 +4,9 @@ cssclasses: activity-timeline
 date: "2027-01-14"
 weekday: "Четверг"
 title: "💻 Chinatown и REXKL"
-location: "Куала-Лумпур ➔ Pasar Seni ➔ Petaling Street ➔ City Central Hotel KL Sentral"
+location: "Куала-Лумпур ➔ Pasar Seni ➔ Petaling Street ➔ Riveria City KL Sentral"
 phase: "💻 Воркейшн · работа 16:00–23:00 MYT"
-accommodation: "City Central Hotel KL Sentral, ночь 5 из 13, около 2 287 ₽ за ночь по тарифу от 10 декабря."
+accommodation: "Riveria City KL Sentral by Archos, ночь 5 из 6 (10–16 янв)."
 highlight: >-
   Лавки Pasar Seni, книжный лабиринт в бывшем кинотеатре Rex и обед с лапшой и моллюсками.
 is_ready: false
@@ -37,7 +37,7 @@ booking_status: planned
 
 * **09:15 - 09:55** — LRT в Pasar Seni:
     * Пешком к KL Sentral, LRT Kelana Jaya Line в сторону Gombak. На Pasar Seni выйти по указателям Central Market.
-    * _Маршрут на карте (пешком)_: [Google Maps: City Central Hotel KL Sentral ➔ KL Sentral LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=City+Central+Hotel+KL+Sentral&destination=KL+Sentral+LRT+Station+Kuala+Lumpur&travelmode=walking)
+    * _Маршрут на карте (пешком)_: [Google Maps: Riveria City KL Sentral ➔ KL Sentral LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Riveria+City+KL+Sentral+Kuala+Lumpur&destination=KL+Sentral+LRT+Station+Kuala+Lumpur&travelmode=walking)
     * _Маршрут на карте (транспорт)_: [Google Maps: KL Sentral LRT Station Kuala Lumpur ➔ Pasar Seni MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+LRT+Station+Kuala+Lumpur&destination=Pasar+Seni+MRT+Station+Kuala+Lumpur&travelmode=transit)
 ```transport
 type: metro
@@ -85,7 +85,7 @@ images: [
 
 * **12:30 - 13:15** — Обратно в отель через Pasar Seni:
     * Пешком к Pasar Seni, затем LRT Kelana Jaya Line в сторону Putra Heights до KL Sentral. Вернуться в номер.
-    * _Маршрут на карте (транспорт)_: [Google Maps: Lai Foong Lala Noodles Kuala Lumpur ➔ City Central Hotel KL Sentral](https://www.google.com/maps/dir/?api=1&origin=Lai+Foong+Lala+Noodles+Kuala+Lumpur&destination=City+Central+Hotel+KL+Sentral&travelmode=transit)
+    * _Маршрут на карте (транспорт)_: [Google Maps: Lai Foong Lala Noodles Kuala Lumpur ➔ Riveria City KL Sentral](https://www.google.com/maps/dir/?api=1&origin=Lai+Foong+Lala+Noodles+Kuala+Lumpur&destination=Riveria+City+KL+Sentral+Kuala+Lumpur&travelmode=transit)
 ```transport
 type: metro
 title: "Rapid KL"
@@ -100,13 +100,13 @@ routes:
 
 ### Работа из номера
 
-* **13:30 - 15:15** — Пауза в номере:
-    * Оставить время на отдых и разобрать покупки. В книгу или блокнот можно записать названия еды, которую хочется повторить.
+* **13:30 - 15:15** — Пауза в номере / rooftop-бассейн:
+    * Оставить время на отдых, разобрать покупки и по желанию поплавать на 53A этаже перед рабочей сменой.
 
 * **15:15 - 16:00** — Подготовка рабочего места:
     * Проверить следующее окно созвонов и убрать уведомления, связанные с поездкой.
 
-* **16:00 - 23:00** — Рабочий блок из City Central Hotel KL Sentral:
+* **16:00 - 23:00** — Рабочий блок из Riveria City KL Sentral by Archos:
     * Рабочие часы по Москве — 11:00–18:00. Ужин запланировать на паузу между созвонами.
     * При обрыве связи переключиться на уже проверенную мобильную точку доступа из номера.
 

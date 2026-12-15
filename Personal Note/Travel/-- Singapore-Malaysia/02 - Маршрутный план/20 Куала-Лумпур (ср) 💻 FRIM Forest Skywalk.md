@@ -30,15 +30,16 @@ booking_status: "planned"
 ## Маршрут
 
 * **08:45 - 09:45** — Такси до Kepong Botanic Gardens:
-    * Заказать машину у отеля. Для высадки указывать вход Kepong Botanic Gardens и Forest Skywalk, сверить точку по билету.
-    * _Ссылка на локацию_: [Google Maps: Вход Kepong Botanic Gardens](https://maps.google.com/?q=Kepong+Botanic+Gardens+Entrance+FRIM)<iframe src="https://maps.google.com/maps?q=Kepong+Botanic+Gardens+Entrance+FRIM&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
-    * [Метка для водителя от FRIM](http://tinyurl.com/GoogleMaps-KBG-FRIM).
-    * _Маршрут на карте (машина)_: [Google Maps: City Central Hotel → вход Kepong Botanic Gardens](https://www.google.com/maps/dir/?api=1&origin=City+Central+Hotel+KL+Sentral&destination=Kepong+Botanic+Gardens+Entrance+FRIM&travelmode=driving)
+    * Заказать Grab от отеля (~30–45 мин с учётом утреннего трафика). **Критично:** водители часто везут к главному входу **FRIM Main Gate**, откуда до Skywalk ещё 1,5–2 км — указывать пин строго на **Kepong Botanic Gardens (FRIM)** (`3.235339, 101.634269`).
+    * _Ссылка на локацию_: [Google Maps: Вход Kepong Botanic Gardens (FRIM)](https://maps.google.com/?q=3.235339,101.634269)<iframe src="https://maps.google.com/maps?q=3.235339,101.634269&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * [Официальная метка для водителя от FRIM](http://tinyurl.com/GoogleMaps-KBG-FRIM).
+    * _Маршрут на карте (машина)_: [Google Maps: City Central Hotel → Kepong Botanic Gardens](https://www.google.com/maps/dir/?api=1&origin=City+Central+Hotel+KL+Sentral&destination=3.235339,101.634269&travelmode=driving)
 
-* **09:45 - 11:35** — FRIM Forest Skywalk и ботанический сад:
-    * Подтвердить на стойке оплаченный утренний слот (цель ~10:00) и пройти ~100 м по лесной дорожке ко входу на металлические мостки (высота 18–50 м над пологом восстановленного тропического леса, 30–40 мин прогулки; опционально 50-метровая башня за доплату RM10). Если мостки закрыли из-за погоды, сделать спокойный наземный круг у озера в Kepong Botanic Gardens и вернуться к работе по плану. [Режим работы FRIM](https://www.frim.gov.my/attractions/nature-activities/forest-skywalk/) · [Билеты и тарифы](https://skywalk.frim.gov.my/ticket.cfm) · [Схема от входа сада к кассе и мосткам (FRIM)](https://skywalk.frim.gov.my/FRIMBROCHURESHARE.pdf#page=3).
+* **09:45 - 11:35** — FRIM Forest Skywalk и круг по ботаническому саду:
+    * Показать на стойке оплаченный онлайн-слот (~10:00) и пройти ~100 м по лесной дорожке ко входу на **FRIM Forest Skywalk** (**длина 250 м, 11 башен и 8 мостов** на высоте **18–50 м** над кронами, ~30–40 мин спокойного прохода; опциональный подъём на верхнюю 50-метровую башню — доплата RM10).
+    * После спуска пройти спокойный плоский круг вокруг озера **Kepong Botanic Gardens** (~1,5 км, 30 мин; в грозу мостки закрывают — тогда оставить только наземную прогулку или сразу уехать в отель). [Режим работы FRIM](https://www.frim.gov.my/attractions/nature-activities/forest-skywalk/) · [Билеты и тарифы](https://skywalk.frim.gov.my/ticket.cfm) · [Схема от входа сада к кассе и мосткам (FRIM)](https://skywalk.frim.gov.my/FRIMBROCHURESHARE.pdf#page=3).
     * _Ссылка на локацию_: [Google Maps: FRIM Forest Skywalk](https://maps.google.com/?q=FRIM+Forest+Skywalk+Kepong+Botanic+Gardens)
-    * _Хайкинг-трек_: [Google Maps: Kepong Botanic Gardens → FRIM Forest Skywalk](https://www.google.com/maps/dir/Kepong+Botanic+Gardens+Entrance+FRIM/FRIM+Forest+Skywalk+Kepong+Botanic+Gardens/?travelmode=walking)
+    * _Хайкинг-трек_: [Google Maps: Вход Kepong Botanic Gardens → Forest Skywalk](https://www.google.com/maps/dir/3.235339,101.634269/FRIM+Forest+Skywalk+Kepong+Botanic+Gardens/?travelmode=walking)
 
 > [!INFO] Как появился лес
 > В FRIM с 1920-х восстанавливали тропический лес на месте бывших оловянных разработок. В 2025 году лесной парк включили в список ЮНЕСКО. С мостков удобно рассмотреть, как над более низкими кронами поднимаются высокие деревья. [ЮНЕСКО](https://whc.unesco.org/en/list/1734).

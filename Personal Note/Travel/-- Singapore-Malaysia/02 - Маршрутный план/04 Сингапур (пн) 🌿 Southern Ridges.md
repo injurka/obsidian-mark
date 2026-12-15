@@ -6,7 +6,7 @@ weekday: "Понедельник"
 title: "🌿 Southern Ridges"
 location: "Сингапур ➔ HarbourFront ➔ Mount Faber ➔ Henderson Waves ➔ Telok Blangah"
 phase: "🌴 Отпуск"
-accommodation: "Hotel 81 Dickson, ночь 4/4"
+accommodation: "The Pod @ Beach Road Boutique Capsule Hotel, ночь 4/4 (оплачено № 1539370051408974, выезд утром 5 янв)"
 highlight: "Холмы, тропический лес и вид на гавань с Henderson Waves. Вечер свободен для отдыха перед перелётом."
 is_ready: false
 mode: "vacation"
@@ -21,37 +21,38 @@ booking_status: "planned"
 
 ## Важная подготовка и городская / скоростная логистика
 
-> [!IMPORTANT] Короткий маршрут перед вылетом
-> Основной участок займёт около 3 часов от HarbourFront до выхода из Telok Blangah Hill Park с остановками. Западные участки Southern Ridges оставь на случай хорошей погоды и сил.
+> [!IMPORTANT] Параметры трека и обходы NParks
+> * **Дистанция и рельеф:** ~**3,5–4 км** от HarbourFront MRT (выход D) до Telok Blangah MRT (CC28), суммарный набор высоты ~**105 м** (2,5–3 часа с остановками). Западные участки (Forest Walk ➔ HortPark, ещё +2–3 км) — только по желанию и при сухой погоде.
+> * **Проверено 14.12.2026:** на Mount Faber Loop и в Telok Blangah Hill Park действуют временные закрытия троп NParks — идти строго по размеченным обходам. В грозу немедленно сойти с открытого моста к ближайшему спуску.
 
 ---
 
 ## Маршрут
 
 * **08:45 - 09:45** — MRT до HarbourFront:
-    * От Jalan Besar (DT22) по Downtown Line до Chinatown (DT19/NE4). Перейти на North East Line до HarbourFront (NE1). В HarbourFront выйти через D к Marang Road и началу Marang Trail. Воду и перекус взять в городе. [Схема и выход D (NParks)](https://www.nparks.gov.sg/docs/default-source/parks-docs/shared/hortpark-southern-ridges-diy-walk.pdf#page=3)
-    * _Ссылка на локацию_: [Google Maps: Jalan Besar MRT](https://maps.google.com/?q=Jalan+Besar+MRT+Singapore)
+    * Пройти ~6–7 мин от The Pod @ Beach Road до **Bugis (EW12)**, ехать по East–West Line в сторону Tuas Link до **Outram Park (EW16)** (4 остановки), затем пересесть на North East Line до **HarbourFront (NE1)** (1 остановка). В HarbourFront выйти через **выход D** к Marang Road и началу Marang Trail. Воду и перекус взять в городе. [Схема и выход D (NParks)](https://www.nparks.gov.sg/docs/default-source/parks-docs/shared/hortpark-southern-ridges-diy-walk.pdf#page=3)
+    * _Ссылка на локацию_: [Google Maps: Bugis MRT](https://maps.google.com/?q=Bugis+MRT+Singapore)
     * _Ссылка на локацию_: [Google Maps: HarbourFront MRT, выход D](https://maps.google.com/?q=HarbourFront+MRT+Exit+D+Marang+Road+Singapore)<iframe src="https://maps.google.com/maps?q=HarbourFront+MRT+Exit+D+Marang+Road+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```transport
 type: metro
-title: "Jalan Besar → Chinatown → HarbourFront"
+title: "Bugis → Outram Park → HarbourFront"
 
 routes:
-  - from: "Jalan Besar (DT22)"
-    to: "Chinatown (DT19)"
-    line: "Downtown Line"
-    code: "DT"
-    color: "#005EC4"
-    direction: "Bukit Panjang"
-    stops: 3
-  - from: "Chinatown (NE4)"
+  - from: "Bugis (EW12)"
+    to: "Outram Park (EW16)"
+    line: "East–West Line"
+    code: "EW"
+    color: "#009645"
+    direction: "Tuas Link"
+    stops: 4
+  - from: "Outram Park (NE3)"
     to: "HarbourFront (NE1)"
     line: "North East Line"
     code: "NE"
     color: "#9900AA"
     direction: "HarbourFront"
-    stops: 2
+    stops: 1
 ```
 
 * **09:45 - 11:30** — Marang Trail, Mount Faber и Henderson Waves:
@@ -70,19 +71,18 @@ images: [
 ]
 ```
 
-* **11:30 - 12:45** — Telok Blangah Hill Park:
-    * По открытым дорожкам пройти к Telok Blangah Green и закончить у Henderson Road. Если сухо и есть силы, можно продлить путь до HortPark через открытые участки Forest Walk, сверив таблички на месте.
-    * _Ссылка на локацию_: [Telok Blangah Hill Park Singapore](https://maps.google.com/?q=Telok+Blangah+Hill+Park+Singapore)
-    * _Маршрут на карте (пешком)_: [Google Maps: Henderson Waves → Telok Blangah Green](https://www.google.com/maps/dir/?api=1&origin=Henderson+Waves+Singapore&destination=Telok+Blangah+Green+Singapore&travelmode=walking)
+* **11:30 - 12:45** — Telok Blangah Hill Park и спуск к метро:
+    * После моста Henderson Waves идти по открытым дорожкам **Telok Blangah Hill Park** (следуя указателям обхода NParks мимо Terrace Garden и Alkaff Mansion) в сторону **Telok Blangah Green** и спуститься на юго-запад к станции **Telok Blangah MRT (CC28)** (~15 мин спуска). *Важно:* если решишь завершить прогулку сразу после Henderson Waves, спуск вниз ведёт на **Henderson Road** (там автобусы до HarbourFront, до метро пешком далеко). Если сухо и есть силы — можно продлить маршрут по Forest Walk до HortPark.
+    * _Ссылка на локацию_: [Google Maps: Telok Blangah Hill Park](https://maps.google.com/?q=Telok+Blangah+Hill+Park+Singapore)
+    * _Хайкинг-трек_: [Google Maps: Henderson Waves → Telok Blangah Green → Telok Blangah MRT](https://www.google.com/maps/dir/Henderson+Waves+Singapore/Telok+Blangah+Hill+Park+Singapore/Telok+Blangah+MRT+Singapore/?travelmode=walking)
 
 * **12:45 - 14:30** — Обед и возвращение в отель:
-    * Спуститься к Telok Blangah MRT (CC28). Если обедать в VivoCity у HarbourFront, проехать 1 остановку по Circle Line и вернуться через Chinatown; для обеда рядом с отелем ехать до Jalan Besar (DT22). После обеда — свободное время и отдых в отеле.
+    * От **Telok Blangah MRT (CC28)** проехать 1 остановку по Circle Line до HarbourFront (если обедать в VivoCity), затем через Outram Park вернуться до **Bugis (EW12)** (6–7 мин пешком до The Pod @ Beach Road); для обеда у отеля ехать сразу к Bugis / Golden Mile Food Centre на Beach Rd. Вторая половина дня свободна для отдыха.
     * _Ссылка на локацию_: [Google Maps: Telok Blangah MRT](https://maps.google.com/?q=Telok+Blangah+MRT+Singapore)
-    * _Маршрут на карте (пешком)_: [Google Maps: Telok Blangah Green → Telok Blangah MRT](https://www.google.com/maps/dir/?api=1&origin=Telok+Blangah+Green+Singapore&destination=Telok+Blangah+MRT+Singapore&travelmode=walking)
 
 ```transport
 type: metro
-title: "Telok Blangah → HarbourFront → Chinatown → Jalan Besar"
+title: "Telok Blangah → HarbourFront → Outram Park → Bugis"
 routes:
   - from: "Telok Blangah (CC28)"
     to: "HarbourFront (CC29)"
@@ -92,23 +92,31 @@ routes:
     direction: "HarbourFront"
     stops: 1
   - from: "HarbourFront (NE1)"
-    to: "Chinatown (NE4)"
+    to: "Outram Park (NE3)"
     line: "North East Line"
     code: "NE"
     color: "#9900AA"
     direction: "Punggol Coast"
-    stops: 2
-  - from: "Chinatown (DT19)"
-    to: "Jalan Besar (DT22)"
-    line: "Downtown Line"
-    code: "DT"
-    color: "#005EC4"
-    direction: "Sungei Bedok"
-    stops: 3
+    stops: 1
+  - from: "Outram Park (EW16)"
+    to: "Bugis (EW12)"
+    line: "East–West Line"
+    code: "EW"
+    color: "#009645"
+    direction: "Pasir Ris"
+    stops: 4
 ```
 
 * **18:00 - 20:30** — Ужин и сборы перед вылетом на Пенанг:
-    * Поужинать в Tekka Centre или рядом с отелем. Проверить, что MDAC на 5 января подан и подтверждение сохранено офлайн, вместе с билетом SQ134 (Changi T2, вылет 09:40) и адресом B Street Hotel (263 Lebuh Pantai, George Town). Собрать чемодан, чтобы утром 5 января выйти в 06:20 без спешки.
+    * Поужинать в Golden Mile Food Centre (на Beach Rd, 5 мин пешком) или на Arab Street / Bugis. Проверить, что MDAC на 5 января подан и подтверждение сохранено офлайн, вместе с билетом SQ134 (Changi T2, вылет 09:40) и адресом Chulia Heritage Hotel (380 Lebuh Chulia, 10200 George Town). Собрать чемодан, чтобы утром 5 января выйти в 06:20 без спешки.
+
+---
+
+> [!SUMMARY] ⚡ Оперативный фокус дня (HUD)
+> * 🚇 **Старт:** HarbourFront MRT — **выход D** сразу к Marang Road / Marang Trail.
+> * ⚠️ **Закрытия NParks:** На Mount Faber Loop и в Telok Blangah Hill Park держаться официальных обходов по табличкам.
+> * 🧭 **Точка выхода:** К метро **Telok Blangah (CC28)** спускаться через Telok Blangah Green (выход на Henderson Road — только к автобусам, не к MRT).
+> * 🛂 **Вечером:** Проверить готовность MDAC и билета SQ134 перед ранним выездом 06:20 5 января.
 
 ---
 

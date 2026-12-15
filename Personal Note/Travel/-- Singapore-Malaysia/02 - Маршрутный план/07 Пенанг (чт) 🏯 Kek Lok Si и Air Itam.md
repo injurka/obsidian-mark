@@ -6,9 +6,9 @@ weekday: "Четверг"
 title: "Kek Lok Si и рынок Air Itam"
 location: "Джорджтаун ➔ Air Itam ➔ Kek Lok Si ➔ Джорджтаун"
 phase: "🌴 Отпуск"
-accommodation: "B Street Hotel"
+accommodation: "Chulia Heritage Hotel"
 highlight: >-
-  Утром рынок у подножия холма, затем террасы и пагода Kek Lok Si, после обеда свободное время в городе.
+  Утром рынок и многоярусная пагода Kek Lok Si в Air Itam, днём особняк перанаканов в Джорджтауне, вечером стритфуд на New Lane или в Red Garden.
 is_ready: false
 mode: vacation
 base_city: Джорджтаун
@@ -20,9 +20,10 @@ booking_status: planned
 
 ## Важная подготовка и городская / скоростная логистика
 
-> [!IMPORTANT] Главная точка дня — храм и наличные
+> [!IMPORTANT] Храм, особняк и наличные
 > * До Air Itam едем на Rapid Penang 204 (нужна карта Touch ’n Go или наличные без сдачи). Фуникулёр Penang Hill закрыт 4–10 января на техобслуживание.
-> * **Kek Lok Si** открыт ежедневно **08:30–17:30**. Основная территория бесплатна; вход в Пагоду десяти тысяч будд — **RM2**, наклонный лифт-подъёмник (inclined lift) к статуе Гуаньинь — **RM8 в одну сторону / RM16 туда-обратно** (кассы принимают **только наличные MYR**, укладывается в дневной лимит RM20). [Kek Lok Si](https://mypenang.gov.my/view_directory.php?id=c2pkMG9tMEw2UUwzUk1hVTNWV3ZXZz09) · [Penang Hill](https://corporate.penanghill.gov.my/images/images/Press_Release/2026/ENG_-_PENYELENGARAAN_BERJADUAL_TAHUNAN_KALI_PERTAMA_2027.pdf#page=1)
+> * **Kek Lok Si** открыт ежедневно **08:30–17:30**. Основная территория бесплатна; вход в Пагоду десяти тысяч будд — **RM2**, наклонный лифт-подъёмник (inclined lift) к статуе Гуаньинь — **RM8 в одну сторону / RM16 туда-обратно** (кассы принимают **только наличные MYR**, укладывается в лимит RM20). [Kek Lok Si](https://mypenang.gov.my/view_directory.php?id=c2pkMG9tMEw2UUwzUk1hVTNWV3ZXZz09) · [Penang Hill](https://corporate.penanghill.gov.my/images/images/Press_Release/2026/ENG_-_PENYELENGARAAN_BERJADUAL_TAHUNAN_KALI_PERTAMA_2027.pdf#page=1)
+> * **Вторая половина дня под крышей:** **Pinang Peranakan Mansion** открыт ежедневно **09:30–17:00** (вход **RM30**, предварительная бронь не требуется). Альтернатива — **Blue Mansion (Cheong Fatt Tze)** с экскурсией строго в **15:30** (**RM25**, места ограничены — бронировать онлайн заранее и прийти за 15 минут). [Pinang Peranakan Mansion](https://www.pinangperanakanmansion.com.my/) · [Blue Mansion](https://www.cheongfatttzemansion.com/)
 
 ---
 
@@ -32,7 +33,7 @@ booking_status: planned
 
 * **08:00 - 08:45** — Завтрак и дорога до KOMTAR:
     * Взять воду и одежду, закрывающую плечи и колени. До KOMTAR дойти пешком, маршрут и обратную остановку сохранить офлайн.
-    * _Маршрут на карте_: [B Street Hotel George Town → KOMTAR Bus Terminal Penang](https://www.google.com/maps/dir/?api=1&origin=B+Street+Hotel+George+Town&destination=KOMTAR+Bus+Terminal+Penang&travelmode=walking)
+    * _Маршрут на карте_: [Chulia Heritage Hotel → KOMTAR Bus Terminal Penang](https://www.google.com/maps/dir/?api=1&origin=Chulia+Heritage+Hotel+George+Town+Penang&destination=KOMTAR+Bus+Terminal+Penang&travelmode=walking)
 
 * **08:45 - 10:00** — Автобус 204 до Air Itam:
     * У водителя уточнить остановку для Kek Lok Si. Выйти в Air Itam и сначала отметить обратную остановку в сторону KOMTAR. [Схема Rapid Penang](https://myrapid.com.my/bus-train/rapid-penang/)
@@ -53,8 +54,8 @@ routes:
 
 * **10:00 - 12:30** — Террасы и пагода Kek Lok Si:
     * Подняться от рынка через торговую лестницу к крупнейшему буддийскому комплексу Малайзии (основан в 1891 году). Осмотреть черепаший пруд, главные молельные залы и подняться на 7-ярусную **Пагоду десяти тысяч будд (Ban Po Thar, RM2)**, сочетающую китайское основание, тайский средний ярус и бирманский шпиль. Затем на наклонном лифте (**RM16 туда-обратно**, наличные) подняться к 36,5-метровой бронзовой статуе богини Гуаньинь под гранитным павильоном с панорамой острова. В ливень ограничиться нижними дворами и пагодой.
-    * _Ссылка на локацию_: [Google Maps: Kek Lok Si Temple Penang](https://maps.google.com/?q=Kek+Lok+Si+Temple+Penang)<iframe src="https://maps.google.com/maps?q=Kek+Lok+Si+Temple+Penang&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
     * _Маршрут на карте_: [Air Itam Market Penang → Kek Lok Si Temple Penang](https://www.google.com/maps/dir/?api=1&origin=Air+Itam+Market+Penang&destination=Kek+Lok+Si+Temple+Penang&travelmode=walking)
+    * _Ссылка на локацию_: [Google Maps: Kek Lok Si Temple Penang](https://maps.google.com/?q=Kek+Lok+Si+Temple+Penang)<iframe src="https://maps.google.com/maps?q=Kek+Lok+Si+Temple+Penang&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ### День · рынок и свободный остаток
 
@@ -62,7 +63,7 @@ routes:
     * Спуститься к рынку тем же путём. Здесь работают культовые точки Пенанга: **Pasar Air Itam Laksa** (насыщенный кисло-острый рыбный бульон с тамариндом и мятой, обычно до ~17:00) и **Sister’s Curry Mee** (работает утром до ~13:00). Если рынок сворачивается, выбрать kopitiam на Jalan Pasar. Оплата преимущественно наличными.
 
 * **13:40 - 15:00** — Автобус обратно в Джорджтаун:
-    * Сесть на 204 в обратном направлении. Выйти у KOMTAR и вернуться в отель пешком. При ливне можно подождать под крышей в районе рынка перед посадкой.
+    * Сесть на 204 в обратном направлении до KOMTAR (или до конечной Weld Quay), пройти мимо отеля, при необходимости оставить вещи и освежиться.
 
 ```transport
 type: bus
@@ -77,8 +78,21 @@ routes:
     direction: "Weld Quay / Jeti"
 ```
 
-* **16:30 - 19:45** — Свободный вечер и ужин:
-    * Оставить время на отдых, докупить воду и обед навынос на завтра. Если хочется выйти, пройти короткий круг через Campbell Street и поужинать в районе отеля. После ужина пешком вернуться в B Street Hotel.
+### День и вечер · особняк перанаканов и новый стритфуд
+
+* **15:15 - 16:45** — Pinang Peranakan Mansion (или Blue Mansion 15:30):
+    * **Pinang Peranakan Mansion** (29 Church Street, ~10 мин пешком от Chulia Heritage Hotel) — бывшая резиденция XIX века богатого китайского магната Чунг Кенг Куи с антикварной мебелью, резными перегородками, фарфором и коллекцией украшений культуры перанаканов (баба-ньонья). Открыт до **17:00** (вход **RM30**), идеальное укрытие от полуденной жары или ливня.
+    * *Альтернатива по записи:* **Blue Mansion (Cheong Fatt Tze)** на 14 Leith Street (~5 мин пешком от отеля!) — знаменитый индиго-особняк ЮНЕСКО с 45-минутной экскурсией в **15:30** (**RM25**, билет брать заранее онлайн).
+    * _Ссылка на локацию_: [Google Maps: Pinang Peranakan Mansion George Town](https://maps.google.com/?q=Pinang+Peranakan+Mansion+George+Town)
+    * _Ссылка на локацию_: [Google Maps: Cheong Fatt Tze Blue Mansion George Town](https://maps.google.com/?q=Cheong+Fatt+Tze+Blue+Mansion+George+Town)
+
+* **17:00 - 18:15** — Пауза в отеле и сборы в нацпарк:
+    * Короткий отдых в Chulia Heritage Hotel, докупить воду и перекус на завтрашний трек в Penang National Park, проверить прогноз погоды на 8 января и подготовить паспорт + RM50 наличными.
+
+* **18:30 - 20:30** — Ужин на New Lane или в Red Garden:
+    * Чтобы не повторять ужин на Chulia/Kimberley Street, выбрать одну из двух главных вечерних площадок: **New Lane Hawker Centre (Lorong Baru)** — легендарная уличная линия тележек (~16:00–22:00, в четверг открыта; char koay teow, char koay kak, chee cheong fun) либо **Red Garden Food Paradise** на Lebuh Leith (17:30–00:00, огромный открытый фудкорт всего в ~5 мин пешком от Chulia Heritage Hotel и рядом с Blue Mansion). Также вариант на такси — набережная **Gurney Drive**. После ужина вернуться пешком (или короткий Grab) в Chulia Heritage Hotel.
+    * _Ссылка на локацию_: [Google Maps: New Lane Street Foodstalls George Town](https://maps.google.com/?q=New+Lane+Street+Foodstalls+George+Town)
+    * _Ссылка на локацию_: [Google Maps: Red Garden Food Paradise George Town](https://maps.google.com/?q=Red+Garden+Food+Paradise+George+Town)
 
 ---
 
@@ -86,7 +100,8 @@ routes:
 
 * Транспорт: `202 ₽`.
 * Питание: `907 ₽`.
-* Входные билеты и активности (подъём и пагода, лимит): `403 ₽`.
+* Входные билеты и активности (Kek Lok Si RM20 + Pinang Peranakan Mansion RM30): `1 008 ₽`.
 * Связь: `0 ₽`.
-* **Итого за день:** `1 512 ₽`.
+* **Итого за день:** `2 117 ₽`.
 * Проживание, авиабилеты и полис учтены отдельно в [[Финансы]].
+* При выборе Blue Mansion (RM25) вместо Pinang Peranakan Mansion (RM30): экономия ~101 ₽.

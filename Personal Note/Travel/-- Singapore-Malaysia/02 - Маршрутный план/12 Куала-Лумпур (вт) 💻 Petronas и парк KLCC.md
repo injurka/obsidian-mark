@@ -4,9 +4,9 @@ cssclasses: activity-timeline
 date: "2027-01-12"
 weekday: "Вторник"
 title: "💻 Petronas и парк KLCC"
-location: "Куала-Лумпур ➔ KLCC ➔ City Central Hotel KL Sentral"
+location: "Куала-Лумпур ➔ KLCC ➔ Riveria City KL Sentral"
 phase: "💻 Воркейшн · работа 16:00–23:00 MYT"
-accommodation: "City Central Hotel KL Sentral, ночь 3 из 13, около 2 287 ₽ за ночь по тарифу от 10 декабря."
+accommodation: "Riveria City KL Sentral by Archos, ночь 3 из 6 (3 353 ₽/ночь, 10–16 янв)."
 highlight: >-
   Петронас с уровня озера, дорожки между деревьями и несколько часов в центре без сдвига рабочего вечера.
 is_ready: false
@@ -37,7 +37,7 @@ booking_status: planned
 
 * **08:45 - 09:30** — LRT из KL Sentral в KLCC:
     * Внутри KL Sentral идти по указателям LRT Kelana Jaya Line, направление Gombak. На KLCC выйти по указателям Suria KLCC и пройти к парку.
-    * _Маршрут на карте (пешком)_: [Google Maps: City Central Hotel KL Sentral ➔ KL Sentral LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=City+Central+Hotel+KL+Sentral&destination=KL+Sentral+LRT+Station+Kuala+Lumpur&travelmode=walking)
+    * _Маршрут на карте (пешком)_: [Google Maps: Riveria City KL Sentral ➔ KL Sentral LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Riveria+City+KL+Sentral+Kuala+Lumpur&destination=KL+Sentral+LRT+Station+Kuala+Lumpur&travelmode=walking)
     * _Маршрут на карте (транспорт)_: [Google Maps: KL Sentral LRT Station Kuala Lumpur ➔ KLCC LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+LRT+Station+Kuala+Lumpur&destination=KLCC+LRT+Station+Kuala+Lumpur&travelmode=transit)
     * _Ссылка на локацию_: [Google Maps: KLCC LRT Station](https://maps.google.com/?q=KLCC+LRT+Station)<iframe src="https://maps.google.com/maps?q=KLCC+LRT+Station&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
@@ -94,14 +94,14 @@ routes:
 
 ### Работа из номера
 
-* **13:30 - 15:15** — Пауза в номере:
-    * Время на отдых. При необходимости доставку на ужин удобнее заказать на заранее выбранный перерыв.
-    * _Маршрут на карте (пешком)_: [Google Maps: KL Sentral LRT Station Kuala Lumpur ➔ City Central Hotel KL Sentral](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+LRT+Station+Kuala+Lumpur&destination=City+Central+Hotel+KL+Sentral&travelmode=walking)
+* **13:30 - 15:15** — Пауза в студии / rooftop-бассейн:
+    * Время на отдых (по желанию — короткий заплыв на 53A этаже). При необходимости доставку на ужин удобнее заказать на заранее выбранный перерыв.
+    * _Маршрут на карте (пешком)_: [Google Maps: KL Sentral LRT Station Kuala Lumpur ➔ Riveria City KL Sentral](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+LRT+Station+Kuala+Lumpur&destination=Riveria+City+KL+Sentral+Kuala+Lumpur&travelmode=walking)
 
 * **15:15 - 16:00** — Подготовка рабочего места:
     * Поставить воду у рабочего места и открыть ссылки на вечерние созвоны. Если поезд задержался, остаток утреннего плана можно пропустить.
 
-* **16:00 - 23:00** — Рабочий блок из City Central Hotel KL Sentral:
+* **16:00 - 23:00** — Рабочий блок из Riveria City KL Sentral by Archos:
     * Рабочие часы по Москве — 11:00–18:00. Ужин запланировать на паузу между созвонами.
     * При обрыве связи переключиться на уже проверенную мобильную точку доступа из номера.
 
