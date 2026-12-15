@@ -108,7 +108,7 @@ routes:
 ```
 
 * **18:00 - 20:30** — Ужин и сборы перед вылетом на Пенанг:
-    * Поужинать в Golden Mile Food Centre (на Beach Rd, 5 мин пешком) или на Arab Street / Bugis. Проверить, что MDAC на 5 января подан и подтверждение сохранено офлайн, вместе с билетом SQ134 (Changi T2, вылет 09:40) и адресом Chulia Heritage Hotel (380 Lebuh Chulia, 10200 George Town). Собрать чемодан, чтобы утром 5 января выйти в 06:20 без спешки.
+    * Поужинать в Golden Mile Food Centre (на Beach Rd, 5 мин пешком) или на Arab Street / Bugis. Проверить, что MDAC на 5 января подан и подтверждение сохранено офлайн, вместе с билетом SQ134 (Changi T2, вылет 09:40) и адресом Armenian Street Heritage Hotel (139 Lebuh Carnarvon, 10200 George Town). Собрать чемодан, чтобы утром 5 января выйти в 06:20 без спешки.
 
 ---
 

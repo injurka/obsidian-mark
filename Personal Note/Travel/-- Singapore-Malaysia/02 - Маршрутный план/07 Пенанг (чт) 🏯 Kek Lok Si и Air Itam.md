@@ -6,7 +6,7 @@ weekday: "Четверг"
 title: "Kek Lok Si и рынок Air Itam"
 location: "Джорджтаун ➔ Air Itam ➔ Kek Lok Si ➔ Джорджтаун"
 phase: "🌴 Отпуск"
-accommodation: "Chulia Heritage Hotel"
+accommodation: "Armenian Street Heritage Hotel"
 highlight: >-
   Утром рынок и многоярусная пагода Kek Lok Si в Air Itam, днём особняк перанаканов в Джорджтауне, вечером стритфуд на New Lane или в Red Garden.
 is_ready: false
@@ -33,7 +33,7 @@ booking_status: planned
 
 * **08:00 - 08:45** — Завтрак и дорога до KOMTAR:
     * Взять воду и одежду, закрывающую плечи и колени. До KOMTAR дойти пешком, маршрут и обратную остановку сохранить офлайн.
-    * _Маршрут на карте_: [Chulia Heritage Hotel → KOMTAR Bus Terminal Penang](https://www.google.com/maps/dir/?api=1&origin=Chulia+Heritage+Hotel+George+Town+Penang&destination=KOMTAR+Bus+Terminal+Penang&travelmode=walking)
+    * _Маршрут на карте_: [Armenian Street Heritage Hotel → KOMTAR Bus Terminal Penang](https://www.google.com/maps/dir/?api=1&origin=Armenian+Street+Heritage+Hotel+George+Town+Penang&destination=KOMTAR+Bus+Terminal+Penang&travelmode=walking)
 
 * **08:45 - 10:00** — Автобус 204 до Air Itam:
     * У водителя уточнить остановку для Kek Lok Si. Выйти в Air Itam и сначала отметить обратную остановку в сторону KOMTAR. [Схема Rapid Penang](https://myrapid.com.my/bus-train/rapid-penang/)
@@ -81,16 +81,16 @@ routes:
 ### День и вечер · особняк перанаканов и новый стритфуд
 
 * **15:15 - 16:45** — Pinang Peranakan Mansion (или Blue Mansion 15:30):
-    * **Pinang Peranakan Mansion** (29 Church Street, ~10 мин пешком от Chulia Heritage Hotel) — бывшая резиденция XIX века богатого китайского магната Чунг Кенг Куи с антикварной мебелью, резными перегородками, фарфором и коллекцией украшений культуры перанаканов (баба-ньонья). Открыт до **17:00** (вход **RM30**), идеальное укрытие от полуденной жары или ливня.
-    * *Альтернатива по записи:* **Blue Mansion (Cheong Fatt Tze)** на 14 Leith Street (~5 мин пешком от отеля!) — знаменитый индиго-особняк ЮНЕСКО с 45-минутной экскурсией в **15:30** (**RM25**, билет брать заранее онлайн).
+    * **Pinang Peranakan Mansion** (29 Church Street, пешком от Armenian Street Heritage Hotel) — бывшая резиденция XIX века богатого китайского магната Чунг Кенг Куи с антикварной мебелью, резными перегородками, фарфором и коллекцией украшений культуры перанаканов (баба-ньонья). Открыт до **17:00** (вход **RM30**), идеальное укрытие от полуденной жары или ливня.
+    * *Альтернатива по записи:* **Blue Mansion (Cheong Fatt Tze)** на 14 Leith Street (пешком от отеля) — знаменитый индиго-особняк ЮНЕСКО с 45-минутной экскурсией в **15:30** (**RM25**, билет брать заранее онлайн).
     * _Ссылка на локацию_: [Google Maps: Pinang Peranakan Mansion George Town](https://maps.google.com/?q=Pinang+Peranakan+Mansion+George+Town)
     * _Ссылка на локацию_: [Google Maps: Cheong Fatt Tze Blue Mansion George Town](https://maps.google.com/?q=Cheong+Fatt+Tze+Blue+Mansion+George+Town)
 
 * **17:00 - 18:15** — Пауза в отеле и сборы в нацпарк:
-    * Короткий отдых в Chulia Heritage Hotel, докупить воду и перекус на завтрашний трек в Penang National Park, проверить прогноз погоды на 8 января и подготовить паспорт + RM50 наличными.
+    * Короткий отдых в Armenian Street Heritage Hotel, докупить воду и перекус на завтрашний трек в Penang National Park, проверить прогноз погоды на 8 января и подготовить паспорт + RM50 наличными.
 
 * **18:30 - 20:30** — Ужин на New Lane или в Red Garden:
-    * Чтобы не повторять ужин на Chulia/Kimberley Street, выбрать одну из двух главных вечерних площадок: **New Lane Hawker Centre (Lorong Baru)** — легендарная уличная линия тележек (~16:00–22:00, в четверг открыта; char koay teow, char koay kak, chee cheong fun) либо **Red Garden Food Paradise** на Lebuh Leith (17:30–00:00, огромный открытый фудкорт всего в ~5 мин пешком от Chulia Heritage Hotel и рядом с Blue Mansion). Также вариант на такси — набережная **Gurney Drive**. После ужина вернуться пешком (или короткий Grab) в Chulia Heritage Hotel.
+    * Чтобы не повторять ужин на Chulia/Kimberley Street, выбрать одну из двух главных вечерних площадок: **New Lane Hawker Centre (Lorong Baru)** — легендарная уличная линия тележек (~16:00–22:00, в четверг открыта; char koay teow, char koay kak, chee cheong fun) либо **Red Garden Food Paradise** на Lebuh Leith (17:30–00:00, огромный открытый фудкорт рядом с Blue Mansion, пешком от отеля). Также вариант на такси — набережная **Gurney Drive**. После ужина вернуться пешком (или короткий Grab) в Armenian Street Heritage Hotel.
     * _Ссылка на локацию_: [Google Maps: New Lane Street Foodstalls George Town](https://maps.google.com/?q=New+Lane+Street+Foodstalls+George+Town)
     * _Ссылка на локацию_: [Google Maps: Red Garden Food Paradise George Town](https://maps.google.com/?q=Red+Garden+Food+Paradise+George+Town)
 

@@ -6,7 +6,7 @@ weekday: "Пятница"
 title: "🌿 Penang National Park"
 location: "Джорджтаун ➔ Teluk Bahang ➔ Pantai Kerachut ➔ Джорджтаун"
 phase: "🌴 Отпуск"
-accommodation: "Chulia Heritage Hotel, ночь 4 из 4"
+accommodation: "Armenian Street Heritage Hotel, ночь 4 из 4"
 highlight: "Тропический лес и берег Pantai Kerachut, весь день для одного маршрута."
 is_ready: false
 mode: "vacation"
@@ -33,11 +33,11 @@ booking_status: "planned"
     * Позавтракать рядом с отелем, купить **минимум 1,5–2 л воды** и еду на обед — **на пляже Pantai Kerachut нет магазинов и питьевой воды**. Взять паспорт, наличные RM50 (+ резерв на случай лодки), дождевик, репеллент и обувь с цепкой подошвой. Заранее скачать офлайн-карту (Organic Maps / Maps.me: в джунглях мобильная связь пропадает, а Google Maps плохо знает лесную тропу). Основной багаж остаётся в отеле.
 
 * **08:45 - 10:15** — Rapid Penang до Teluk Bahang:
-    * От Chulia Heritage Hotel дойти ~7–8 мин до автостанции **KOMTAR** (остановка 101 на пути от Weld Quay в Teluk Bahang). Сесть на **Rapid Penang 101** в сторону Teluk Bahang и у водителя уточнить остановку для Penang National Park. От Hub Teluk Bahang дойти ~5–7 мин до пункта регистрации по указателям.
+    * От Armenian Street Heritage Hotel дойти пешком до автостанции **KOMTAR** (остановка 101 на пути от Weld Quay в Teluk Bahang). Сесть на **Rapid Penang 101** в сторону Teluk Bahang и у водителя уточнить остановку для Penang National Park. От Hub Teluk Bahang дойти ~5–7 мин до пункта регистрации по указателям.
     * _Ссылка на локацию_: [Penang National Park Entrance Teluk Bahang](https://maps.google.com/?q=Penang+National+Park+Entrance+Teluk+Bahang)<iframe src="https://maps.google.com/maps?q=Penang+National+Park+Entrance+Teluk+Bahang&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
     * _Ссылка на локацию_: [Google Maps: KOMTAR Bus Terminal](https://maps.google.com/?q=KOMTAR+Bus+Terminal+Penang)
     * _Ссылка на локацию_: [Google Maps: Hub Teluk Bahang](https://maps.google.com/?q=Hub+Teluk+Bahang+Penang)
-    * _Маршрут на карте (пешком)_: [Google Maps: Chulia Heritage Hotel → KOMTAR](https://www.google.com/maps/dir/?api=1&origin=Chulia+Heritage+Hotel+George+Town+Penang&destination=KOMTAR+Bus+Terminal+Penang&travelmode=walking)
+    * _Маршрут на карте (пешком)_: [Google Maps: Armenian Street Heritage Hotel → KOMTAR](https://www.google.com/maps/dir/?api=1&origin=Armenian+Street+Heritage+Hotel+George+Town+Penang&destination=KOMTAR+Bus+Terminal+Penang&travelmode=walking)
     * _Маршрут на карте (пешком)_: [Google Maps: Hub Teluk Bahang → вход Penang National Park](https://www.google.com/maps/dir/?api=1&origin=Hub+Teluk+Bahang+Penang&destination=Penang+National+Park+Entrance+Teluk+Bahang&travelmode=walking)
 
 ```transport
