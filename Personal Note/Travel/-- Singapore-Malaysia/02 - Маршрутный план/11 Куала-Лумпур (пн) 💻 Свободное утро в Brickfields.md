@@ -1,5 +1,6 @@
 ---
 day: 12
+cssclasses: activity-timeline
 date: "2027-01-11"
 weekday: "Понедельник"
 title: "💻 Свободное утро в Brickfields"
@@ -14,14 +15,14 @@ transport_types: ["walk"]
 booking_status: "planned"
 ---
 
-# 🗓️ День 12 — 💻 Свободное утро в Brickfields
+# 🗓️ День 11 — 💻 Свободное утро в Brickfields
 
 ---
 
 ## Маршрут
 
 * **09:30 - 13:00** — Свободное утро в Brickfields:
-    * Выспаться после переезда. По желанию завтрак с roti canai и чай, либо короткая прогулка по Jalan Tun Sambanthan. Обед в Brickfields или NU Sentral, возврат к 14:30.
+    * Выспаться после дороги и спокойно обжить базу перед первой рабочей неделей. Сделать короткий круг по Jalan Tun Sambanthan (Little India): позавтракать roti canai с далом и teh tarik, зайти в супермаркет в NU Sentral за водой и снеками на смену, при необходимости купить/пополнить карту Touch ’n Go в зале KL Sentral и посмотреть банкоматы/прачечную поблизости. Обед в Brickfields (например, Vishal Food & Catering на Jalan Scott) или NU Sentral, возврат в номер к 14:30.
     * _Ссылка на локацию_: [Brickfields Little India Kuala Lumpur](https://maps.google.com/?q=Brickfields+Little+India+Kuala+Lumpur)
     * _Ссылка на локацию_: [Google Maps: City Central Hotel](https://maps.google.com/?q=City+Central+Hotel+KL+Sentral)
 

@@ -17,7 +17,7 @@ transport_types:
 booking_status: planned
 ---
 
-# 🗓️ День 15: Четверг (14 января) — Chinatown и REXKL
+# 🗓️ День 14: Четверг (14 января) — Chinatown и REXKL
 
 ---
 
@@ -64,7 +64,7 @@ images: [
 ```
 
 * **10:45 - 11:40** — Petaling Street и книжный REXKL:
-    * От рынка пройти пешком через Chinatown к Jalan Sultan. В бывшем кинотеатре подняться на уровень BookXcess, посмотреть местные книги и небольшие издательства. REXKL — бывший кинотеатр Rex, открытый в 1947 году; после пожара и десятилетий забвения здание превратили в культурный кластер с книжным, кофейнями и площадкой для событий. Petaling Street остаётся сердцем китайского квартала с конца XIX века.
+    * От Central Market пройти через Chinatown к Jalan Sultan (по пути буквально в 2 минутах — старейший индуистский храм Куала-Лумпура **Sri Mahamariamman**, 1873, и восстановленный переулок с муралами **Kwai Chai Hong**). **REXKL** — бывший кинотеатр Rex 1947 года, перестроенный после пожара в культурный кластер: выделить полчаса на многоуровневый книжный лабиринт **BookXcess** (10:00–22:00). Если внутри идёт закрытое мероприятие, ограничиться прогулкой по Чайнатауну и обедом.
     * _Маршрут на карте (пешком)_: [Google Maps: Central Market Kuala Lumpur ➔ REXKL Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Central+Market+Kuala+Lumpur&destination=REXKL+Kuala+Lumpur&travelmode=walking)
     * _Ссылка на локацию_: [Google Maps: REXKL Kuala Lumpur](https://maps.google.com/?q=REXKL+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=REXKL+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 

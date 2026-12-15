@@ -17,7 +17,7 @@ transport_types:
 booking_status: planned
 ---
 
-# 🗓️ День 22 — 💻 Парк Titiwangsa
+# 🗓️ День 21 — 💻 Парк Titiwangsa
 
 ---
 
@@ -40,7 +40,7 @@ booking_status: planned
     * _Маршрут на карте (пешком)_: [Google Maps: City Central Hotel KL Sentral ➔ KL Sentral MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=City+Central+Hotel+KL+Sentral&destination=KL+Sentral+MRT+Station+Kuala+Lumpur&travelmode=walking)
 
 * **08:45 - 09:55** — MRT и пеший подход к Titiwangsa:
-    * Через KL Sentral выйти к MRT Muzium Negara. По Kajang Line в сторону Kajang ехать до TRX, перейти на Putrajaya Line в сторону Kwasa Damansara и выйти на Titiwangsa. От станции идти по маршруту к западному краю парка. Воду удобнее взять заранее.
+    * Через KL Sentral выйти к MRT Muzium Negara. По Kajang Line в сторону Kajang ехать до TRX, перейти на Putrajaya Line в сторону Kwasa Damansara и выйти на Titiwangsa (либо на одну остановку раньше — Hospital Kuala Lumpur PY18, откуда пешком к южному берегу ~10–12 мин; от Titiwangsa идти ~15–20 мин по Jalan Pahang и Jalan Kuantan). Воду взять заранее.
     * _Маршрут на карте (транспорт)_: [Google Maps: KL Sentral MRT Station Kuala Lumpur ➔ Titiwangsa MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+MRT+Station+Kuala+Lumpur&destination=Titiwangsa+MRT+Station+Kuala+Lumpur&travelmode=transit)
     * _Маршрут на карте (пешком)_: [Google Maps: Titiwangsa MRT Station Kuala Lumpur ➔ Taman Tasik Titiwangsa Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Titiwangsa+MRT+Station+Kuala+Lumpur&destination=Taman+Tasik+Titiwangsa+Kuala+Lumpur&travelmode=walking)
     * _Ссылка на локацию_: [Google Maps: Titiwangsa MRT Station Kuala Lumpur](https://maps.google.com/?q=Titiwangsa+MRT+Station+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Titiwangsa+MRT+Station+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
@@ -64,9 +64,9 @@ routes:
 ```
 
 * **09:55 - 11:20** — Озеро Titiwangsa:
-    * Пройти по общедоступной стороне озера с видом на город. Время оставить на одну прогулочную петлю без ожидания аттракционов. Taman Tasik Titiwangsa занимает около 46 гектаров на северной окраине центра; с западного берега открывается панорама Petronas Towers и KL Tower, а утренняя вода даёт лучший отражённый свет.
-    * _Хайкинг-трек_: [AllTrails: Titiwangsa Lake Garden](https://www.alltrails.com/trail/malaysia/taman-tasik-titiwangsa-titiwangsa-lake-garden)
+    * **Taman Tasik Titiwangsa** (~46 га) — лучшее место для открытой панорамы Petronas Towers, KL Tower и Merdeka 118 над водой при мягком утреннем свете. Пройти один береговой круг с западной стороны и вернуться по тенистой аллее без ожидания аттракционов; при жаре развернуться у первой затенённой площадки с видом на небоскрёбы.
     * _Ссылка на локацию_: [Google Maps: Taman Tasik Titiwangsa Kuala Lumpur](https://maps.google.com/?q=Taman+Tasik+Titiwangsa+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Taman+Tasik+Titiwangsa+Kuala+Lumpur&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Хайкинг-трек_: [AllTrails: Titiwangsa Lake Garden](https://www.alltrails.com/trail/malaysia/taman-tasik-titiwangsa-titiwangsa-lake-garden)
 
 > [!TIP] Разворот у первого вида на центр
 > Если жарко или надвигается ливень, можно дойти до первого открытого вида на городской силуэт и вернуться тем же берегом. Сохрани на карте точку входа, чтобы обратный путь к станции не зависел от полного круга.

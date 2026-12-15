@@ -1,5 +1,6 @@
 ---
 day: 14
+cssclasses: activity-timeline
 date: "2027-01-13"
 weekday: "Среда"
 title: "💻 Тропы Taman Tugu"
@@ -14,14 +15,17 @@ transport_types: ["taxi", "walk"]
 booking_status: "planned"
 ---
 
-# 🗓️ День 14 — 💻 Тропы Taman Tugu
+# 🗓️ День 13 — 💻 Тропы Taman Tugu
 
 ---
 
 ## Важная подготовка и городская / скоростная логистика
 
 > [!IMPORTANT] Вход в лес и время возвращения
-> Для такси использовать Nursery Parking (E1) на Persiaran Sultan Salahuddin. На входе сверить открытые петли и сохранить схему. К 14:30 вернуться в номер. [Входы и карта Taman Tugu](https://tamantugu.my/visitor-information/)
+> * Парк **Taman Tugu** открыт ежедневно **07:00–18:30** (последний вход 17:45), вход **бесплатный**. Для Grab указывать **Taman Tugu Nursery Parking (E1)** на Persiaran Sultan Salahuddin.
+> * Взять репеллент, воду и закрытую обувь с цепкой подошвой. Жёсткий ориентир возвращения в номер перед рабочей сменой — **до 14:30**. [Входы и карта Taman Tugu](https://tamantugu.my/visitor-information/)
+
+---
 
 ## Маршрут
 
@@ -31,8 +35,9 @@ booking_status: "planned"
     * _Маршрут на карте (машина)_: [Google Maps: City Central Hotel → Taman Tugu Nursery](https://www.google.com/maps/dir/?api=1&origin=City+Central+Hotel+KL+Sentral&destination=Taman+Tugu+Nursery+Kuala+Lumpur&travelmode=driving)
 
 * **09:30 - 11:20** — Тропы Taman Tugu:
-    * На схеме у входа выбрать Green и Yellow, вместе около 3 км, и идти по цветным меткам. При сырой тропе или сильной усталости ограничиться отдельным Blue Trail около 1 км с его входа.
-    * [Маршруты и длина петель](https://tamantugu.my/things-to-do/) · [Входы и карта](https://tamantugu.my/visitor-information/).
+    * **Taman Tugu** — сохранённый участок вторичного тропического леса (66 акров) прямо в центре Куала-Лумпура с маркированными деревьями и тенистыми грунтовыми тропами. У входа сфотографировать схему, выбрать связку **Green + Yellow** (~3 км, 1–1,5 ч) и держаться цветных меток. После сильного дождя или при усталости сократить прогулку до короткого **Blue Trail** (~1 км) и вернуться к Nursery до обеда. [Маршруты и длина петель](https://tamantugu.my/things-to-do/) · [Входы и карта](https://tamantugu.my/visitor-information/).
+    * _Ссылка на локацию_: [Google Maps: Taman Tugu Trailhead Kuala Lumpur](https://maps.google.com/?q=Taman+Tugu+Trailhead+Kuala+Lumpur)
+    * _Хайкинг-трек_: [Google Maps: Taman Tugu Nursery Loop](https://www.google.com/maps/dir/Taman+Tugu+Nursery+Kuala+Lumpur/Taman+Tugu+Trailhead+Kuala+Lumpur/Taman+Tugu+Nursery+Kuala+Lumpur/?travelmode=walking)
 
 > [!TIP] Возвращение к работе
 > Сфотографировать схему у входа. Пропустить дальние ответвления, если к 11:00 ещё не на обратном участке.
@@ -58,6 +63,13 @@ images: [
 
 * **23:00 - 23:30** — Завершение работы и отдых:
     * Сохранить работу и отдохнуть.
+
+---
+
+> [!SUMMARY] ⚡ Оперативный фокус дня (HUD)
+> * 🚕 **Посадка Grab:** Указывать **Taman Tugu Nursery (E1)** (Persiaran Sultan Salahuddin) для высадки и обратного вызова.
+> * ⏰ **Отсечка тропы:** Если к 11:00 ещё не на обратном участке, срезать дальние петли; возврат в отель строго до 14:30.
+> * 🌦️ **Погода:** При утренней грозе отменить лес и оставить спокойное утро у KL Sentral.
 
 ---
 

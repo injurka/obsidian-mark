@@ -27,17 +27,14 @@
 
 [Описание блюд от Singapore Tourism Board](https://www.visitsingapore.com/things-to-do/dining/local-food-and-drinks/) · [Точки по маршруту и хокеры](https://www.visitsingapore.com/travel-tips/travelling-to-singapore/itineraries/24-hours-in-singapore/).
 
-### Камерон-Хайлендс · чай и Тана-Рата
+### Ипох · Old Town
 
-- [ ] **Чёрный чай с булочкой scone** — заказать в кафе при плантации после прогулки, если есть время и укладывается в лимит. Ориентир RM15–30. *(💰 302–605 ₽)*.
-  - *Локация:* [BOH Sungei Palas Tea Centre](https://www.google.com/maps?q=4.519577,101.416070)
-  - [Кафе и выставка BOH](https://bohtea.com/visit-our-tea-gardens/sungei-palas-tea-garden/)
-- [ ] **Teh tarik и roti canai** — горячий молочный чай и слоёная лепёшка с карри. Ориентир RM8–16. *(💰 161–323 ₽)*.
-  - *Локация:* [Jalan Besar, Tanah Rata](https://www.google.com/maps/search/?api=1&query=Jalan+Besar+Tanah+Rata)
-- [ ] **Steamboat** — общий котёл с овощами, грибами и мясом, который варят за столом; в прохладном климате Камерона особенно уместен. Ориентир RM25–40 на человека. *(💰 504–806 ₽)*.
-  - *Локация:* [Tanah Rata](https://www.google.com/maps/search/?api=1&query=steamboat+Tanah+Rata+Cameron+Highlands)
-- [ ] **Клубника с холмов** — местная ягода с фермерских лотков Kea Farm; брать по весу и есть в тот же день. Ориентир RM10–20 за коробку. *(💰 202–403 ₽)*.
-  - *Локация:* [Kea Farm Market](https://www.google.com/maps/search/?api=1&query=Kea+Farm+Market+Cameron+Highlands)
+- [ ] **Ipoh white coffee** — попросить kopi putih; для менее сладкого варианта уточнить количество сгущённого молока. *(💰 RM5–10, ориентир)*.
+  - *Локация:* [Кофейни Jalan Bandar Timah](https://maps.google.com/?q=Jalan+Bandar+Timah+Ipoh+white+coffee).
+- [ ] **Nga choy gai** — курица с ростками фасоли и рисом или рисовой лапшой. *(💰 RM12–25, ориентир)*.
+  - *Локация:* [Район Jalan Yau Tet Shin](https://maps.google.com/?q=Jalan+Yau+Tet+Shin+Ipoh).
+- [ ] **Kai si hor fun** — рисовая лапша в бульоне с курицей. Уточнить состав бульона, если важны морепродукты. *(💰 RM8–15, ориентир)*.
+  - *Локация:* [Kong Heng Square](https://maps.google.com/?q=Kong+Heng+Square+Ipoh).
 
 ### Пенанг · Джорджтаун
 
@@ -79,26 +76,33 @@
 
 ## 🌿 Must-Do · Впечатления
 
-- [ ] **Набережные Marina Bay и Garden Rhapsody** — посмотреть подсвеченные супердеревья из World of Plants 3 января. *(💰 0 SGD)*.
+- [ ] **Набережные Marina Bay и Garden Rhapsody** — посмотреть подсвеченные супердеревья из World of Plants 2 января. *(💰 0 SGD)*.
   - *Локация:* [World of Plants](https://www.google.com/maps/search/?api=1&query=World+of+Plants+Gardens+by+the+Bay)
   - [Расписание Garden Rhapsody](https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html)
-- [ ] **Открытый Ботанический сад Сингапура** — пройти от Bukit Timah Entrance через Ginger Garden к Swan Lake и Tanglin Gate. *(💰 0 SGD)*.
+- [ ] **Открытый Ботанический сад Сингапура и National Orchid Garden** — пройти от Bukit Timah Entrance через орхидеи и Ginger Garden к Swan Lake и Tanglin Gate (3 января). *(💰 15 SGD)*.
   - *Локация:* [Bukit Timah Entrance](https://www.google.com/maps/search/?api=1&query=Singapore+Botanic+Gardens+Bukit+Timah+Entrance)
   - [Карта и время работы NParks](https://sbg.nparks.gov.sg/visit/general-info/)
-- [ ] **BOH Sungei Palas** — с обзорной площадки рассмотреть ряды чайных кустов и зайти в галерею, если открыта. Транспорт см. в [[Personal Note/Travel/-- Singapore-Malaysia/04 - Финансы/Финансы]].
-  - *Локация:* [BOH Sungei Palas Tea Centre](https://www.google.com/maps?q=4.519577,101.416070)
-- [ ] **Колониальные фасады и лавки Джорджтауна** — пройти по Armenian Street и набережной к клановым пристаням. На частных настилах соблюдать указания жителей.
+- [ ] **Southern Ridges и мост Henderson Waves** — подняться по Marang Trail на Mount Faber и пройти по самому высокому пешеходному мосту Сингапура (4 января). *(💰 0 SGD)*.
+  - *Локация:* [Henderson Waves](https://www.google.com/maps/search/?api=1&query=Henderson+Waves+Singapore)
+- [ ] **Колониальные фасады, Khoo Kongsi и Chew Jetty в Джорджтауне** — пройти по Armenian Street, Улице Гармонии и деревянным причалам на сваях (6 января). *(💰 15–17 MYR)*.
   - *Локация:* [Lebuh Armenian](https://www.google.com/maps/search/?api=1&query=Lebuh+Armenian+George+Town)
-- [ ] **Тропическая зелень в Penang Botanic Gardens** — выбрать прогулку по открытым дорожкам; подъём на Penang Hill оставить на подтверждённый дополнительный выезд.
-  - *Локация:* [Penang Botanic Gardens](https://www.google.com/maps/search/?api=1&query=Penang+Botanic+Gardens)
+- [ ] **Kek Lok Si и Пагода десяти тысяч будд** — подняться к 7-ярусной пагоде и статуе Гуаньинь в Air Itam (7 января, наличные MYR). *(💰 18–20 MYR)*.
+  - *Локация:* [Kek Lok Si Temple](https://www.google.com/maps/search/?api=1&query=Kek+Lok+Si+Temple+Penang)
+- [ ] **Penang National Park и берег Pantai Kerachut** — лесная тропа (3,8 км в одну сторону), меромиктическое озеро и черепаший центр (8 января; паспорт обязателен). *(💰 50 MYR)*.
+  - *Локация:* [Penang National Park Entrance](https://www.google.com/maps/search/?api=1&query=Penang+National+Park+Entrance+Teluk+Bahang)
+- [ ] **Старый Ипох, Han Chin Pet Soo и пещерный храм Sam Poh Tong** — история оловянного бума и карстовые пещерные святилища (9–10 января). *(💰 10–20 MYR)*.
+  - *Локация:* [Han Chin Pet Soo](https://www.google.com/maps/search/?api=1&query=Han+Chin+Pet+Soo+Ipoh)
+- [ ] **Мангры Куала-Селангора и светлячки Kampung Kuantan** — дневные настилы в KSNP и тихая вёсельная лодка после сумерек (16 января). *(💰 110 MYR)*.
+  - *Локация:* [Kampung Kuantan Fireflies Park](https://www.google.com/maps/search/?api=1&query=Kampung+Kuantan+Fireflies+Park+Kuala+Selangor)
+- [ ] **FRIM Forest Skywalk** — прогулка над кронами восстановленного тропического леса ЮНЕСКО (20 января, онлайн-слот заранее). *(💰 45 MYR)*.
+  - *Локация:* [Kepong Botanic Gardens FRIM](https://www.google.com/maps/search/?api=1&query=Kepong+Botanic+Gardens+FRIM)
 
 ## 🛍️ Must-Buy · Чай и сувениры
 
 - [ ] **Копи в заводской упаковке** — сравнить вес пачек и состав смеси в супермаркете. *(💰 8–15 SGD)*.
   - *Локация:* [Bugis Junction](https://www.google.com/maps/search/?api=1&query=Bugis+Junction+Singapore)
-- [ ] **Листовой BOH или Cameron Valley** — небольшая закрытая пачка на подарок. Ориентир RM15–45. *(💰 302–907 ₽)*.
-  - *Локация:* [Cameron Valley Tea House 2](https://www.google.com/maps/search/?api=1&query=Cameron+Valley+Tea+House+2)
-  - [Bharat Group, Cameron Valley](https://www.bharat.com.my/)
+- [ ] **Листовой чай BOH (Cameron Highlands)** — небольшая закрытая пачка на подарок; удобно купить в супермаркете Джорджтауна или NU Sentral. Ориентир RM15–45. *(💰 302–907 ₽)*.
+  - *Локация:* [Супермаркет в NU Sentral](https://www.google.com/maps/search/?api=1&query=NU+Sentral+Kuala+Lumpur)
 - [ ] **Tau sar pneah** — круглое печенье с бобовой начинкой, удобнее везти в коробке. Ориентир RM15–40. *(💰 302–806 ₽)*.
   - *Локация:* [Ghee Hiang, George Town](https://www.google.com/maps/search/?api=1&query=Ghee+Hiang+George+Town)
   - [Каталог Ghee Hiang](https://gheehiang.com/)

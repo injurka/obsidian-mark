@@ -17,14 +17,14 @@ transport_types:
 booking_status: planned
 ---
 
-# 🗓️ День 13: Вторник (12 января) — Petronas и парк KLCC
+# 🗓️ День 12: Вторник (12 января) — Petronas и парк KLCC
 
 ---
 
 ## Важная подготовка и городская / скоростная логистика
 
 > [!IMPORTANT] План и время
-> Утренний план включает парк и вид на башни снаружи. Если захочется подняться на Skybridge, отдельно купить билет на официальном сайте и подойти за 15 минут до своего времени.
+> Утренний план включает парк и вид на башни снаружи. Если захочется подняться на Skybridge и смотровую (86 этаж), нужно заранее купить билет на официальном сайте и подойти за 15 минут до слота (понедельник — выходной, во вторник 12 января башни открыты).
 
 > [!CAUTION] Обстановка на маршруте
 > При грозе из парка сразу перейти в Suria KLCC. Следом можно уехать на LRT с одноимённой станции.
@@ -54,7 +54,7 @@ routes:
 ```
 
 * **09:30 - 10:40** — Озеро и башни Petronas из KLCC Park:
-    * От выхода Suria со стороны озера пройти по дорожкам подальше от фасада, откуда обе башни помещаются в кадр. Прогулка по открытым аллеям. Башни Petronas высотой 451,9 метра и 88 этажей построены в 1998 году по проекту Сезара Пелли; Skybridge на 41–42 этажах соединяет корпуса на высоте около 170 метров. Парк KLCC разбит на 50 акрах вокруг озера и фонтана.
+    * От выхода Suria KLCC со стороны Lake Symphony пройти по аллеям парка подальше от фасада, откуда обе башни целиком помещаются в кадр. Башни Petronas высотой 451,9 м (88 этажей) построены в 1998 году по проекту Сезара Пелли; Skybridge на 41–42 этажах соединяет корпуса на высоте ~170 м, а вокруг разбит парк KLCC (50 акров). На обратном пути зайти в Suria у озера, чтобы переждать жару и пообедать рядом с LRT.
     * _Маршрут на карте (пешком)_: [Google Maps: KLCC LRT Station Kuala Lumpur ➔ KLCC Park Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KLCC+LRT+Station+Kuala+Lumpur&destination=KLCC+Park+Kuala+Lumpur&travelmode=walking)
     * _Ссылка на локацию_: [Google Maps: KLCC Park Kuala Lumpur](https://maps.google.com/?q=KLCC+Park+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=KLCC+Park+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 

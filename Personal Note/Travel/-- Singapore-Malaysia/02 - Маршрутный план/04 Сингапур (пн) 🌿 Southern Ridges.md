@@ -1,5 +1,6 @@
 ---
 day: 5
+cssclasses: activity-timeline
 date: "2027-01-04"
 weekday: "Понедельник"
 title: "🌿 Southern Ridges"
@@ -14,7 +15,7 @@ transport_types: ["mrt", "walk"]
 booking_status: "planned"
 ---
 
-# 🗓️ День 05 — 🌿 Southern Ridges
+# 🗓️ День 04 — 🌿 Southern Ridges
 
 ---
 
@@ -42,19 +43,22 @@ routes:
     line: "Downtown Line"
     code: "DT"
     color: "#005EC4"
+    direction: "Bukit Panjang"
+    stops: 3
   - from: "Chinatown (NE4)"
     to: "HarbourFront (NE1)"
     line: "North East Line"
     code: "NE"
     color: "#9900AA"
     direction: "HarbourFront"
+    stops: 2
 ```
 
 * **09:45 - 11:30** — Marang Trail, Mount Faber и Henderson Waves:
-    * Подняться по ступеням Marang Trail к Faber Point. До моста следовать по открытой части Faber Walk и указателям NParks для обхода закрытого Mount Faber Loop.
+    * Подняться по тенистым ступеням Marang Trail (набор ~70 м) к смотровой Faber Point с панорамой гавани и Сентосы, затем пройти по открытой части Faber Walk (следуя указателям обхода NParks) к мосту Henderson Waves. Это самый высокий пешеходный мост Сингапура (36 м над землёй, длина 274 м), оформленный волнообразными рёбрами из древесины балау. Если жарко или мало сил, завершить прогулку на мосту и спуститься к ближайшей остановке, сохранив день на отдых и сборы.
+    * _Ссылка на локацию_: [Google Maps: Начало Marang Trail](https://maps.google.com/?q=Marang+Trail+Singapore)
     * _Ссылка на локацию_: [Henderson Waves Singapore](https://maps.google.com/?q=Henderson+Waves+Singapore)
     * _Хайкинг-трек_: [HarbourFront → Mount Faber → Henderson Waves](https://www.google.com/maps/dir/HarbourFront+MRT+Singapore/Marang+Trail+Singapore/Faber+Point+Singapore/Henderson+Waves+Singapore/?travelmode=walking)
-    * _Ссылка на локацию_: [Google Maps: Начало Marang Trail](https://maps.google.com/?q=Marang+Trail+Singapore)
 
 > [!IMPORTANT] Обходы и дождь
 > Проверено 14.12.2026. Схема NParks отмечает закрытый участок Mount Faber Loop. Следовать размеченному обходу. При грозе сократить прогулку и спуститься к транспорту по открытым указателям. [Обход Mount Faber](https://www.nparks.gov.sg/docs/default-source/notices-docs/31-jan-2025-mfp-footpath-closure-at-mt-faber-loop_updated.pdf) · [Карта Southern Ridges](https://www.nparks.gov.sg/docs/default-source/parks-docs/shared/hortpark-southern-ridges-diy-walk.pdf) · [Обход в Telok Blangah Hill Park](https://www.nparks.gov.sg/docs/default-source/notices-docs/temporary-closure-of-telok-blangah-hill-park-path_13-jun-2025---31-mar-2028.pdf).
@@ -71,13 +75,40 @@ images: [
     * _Ссылка на локацию_: [Telok Blangah Hill Park Singapore](https://maps.google.com/?q=Telok+Blangah+Hill+Park+Singapore)
     * _Маршрут на карте (пешком)_: [Google Maps: Henderson Waves → Telok Blangah Green](https://www.google.com/maps/dir/?api=1&origin=Henderson+Waves+Singapore&destination=Telok+Blangah+Green+Singapore&travelmode=walking)
 
-* **12:45 - 14:30** — Обед и возвращение:
-    * Спуститься к Telok Blangah MRT. Если обедаешь у HarbourFront, проехать до него одну остановку по Circle Line и вернуться через Chinatown. Для обеда у отеля ехать до Jalan Besar. Вторая половина дня свободна.
+* **12:45 - 14:30** — Обед и возвращение в отель:
+    * Спуститься к Telok Blangah MRT (CC28). Если обедать в VivoCity у HarbourFront, проехать 1 остановку по Circle Line и вернуться через Chinatown; для обеда рядом с отелем ехать до Jalan Besar (DT22). После обеда — свободное время и отдых в отеле.
     * _Ссылка на локацию_: [Google Maps: Telok Blangah MRT](https://maps.google.com/?q=Telok+Blangah+MRT+Singapore)
     * _Маршрут на карте (пешком)_: [Google Maps: Telok Blangah Green → Telok Blangah MRT](https://www.google.com/maps/dir/?api=1&origin=Telok+Blangah+Green+Singapore&destination=Telok+Blangah+MRT+Singapore&travelmode=walking)
 
-* **18:00 - 20:30** — Ужин и сборы:
-    * Подать MDAC, если анкета ещё не подана. Сохранить подтверждение, билет SIN → KUL и адрес фактического первого отеля в Танах-Рате. Сверить Changi T4, багаж и время выезда.
+```transport
+type: metro
+title: "Telok Blangah → HarbourFront → Chinatown → Jalan Besar"
+routes:
+  - from: "Telok Blangah (CC28)"
+    to: "HarbourFront (CC29)"
+    line: "Circle Line"
+    code: "CC"
+    color: "#FA9E0D"
+    direction: "HarbourFront"
+    stops: 1
+  - from: "HarbourFront (NE1)"
+    to: "Chinatown (NE4)"
+    line: "North East Line"
+    code: "NE"
+    color: "#9900AA"
+    direction: "Punggol Coast"
+    stops: 2
+  - from: "Chinatown (DT19)"
+    to: "Jalan Besar (DT22)"
+    line: "Downtown Line"
+    code: "DT"
+    color: "#005EC4"
+    direction: "Sungei Bedok"
+    stops: 3
+```
+
+* **18:00 - 20:30** — Ужин и сборы перед вылетом на Пенанг:
+    * Поужинать в Tekka Centre или рядом с отелем. Проверить, что MDAC на 5 января подан и подтверждение сохранено офлайн, вместе с билетом SQ134 (Changi T2, вылет 09:40) и адресом B Street Hotel (263 Lebuh Pantai, George Town). Собрать чемодан, чтобы утром 5 января выйти в 06:20 без спешки.
 
 ---
 

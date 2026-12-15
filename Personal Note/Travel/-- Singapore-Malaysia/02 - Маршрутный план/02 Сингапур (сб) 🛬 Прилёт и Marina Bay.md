@@ -20,23 +20,23 @@ transport_types:
 booking_status: planned
 ---
 
-# 🗓️ День 03: Суббота (🛬 Прилёт и Marina Bay)
+# 🗓️ День 02: Суббота (🛬 Прилёт и Marina Bay)
 
 ---
 
 ## Важная подготовка и городская / скоростная логистика
 
 > [!IMPORTANT] Документы и маршрут
-> * Прилёт Sichuan Airlines в Changi T2 в 00:10 2 января. Терминал и время сверить в билете. После паспортного контроля найти письмо ICA с e-Pass и проверить последний разрешённый день пребывания. Паспорт, билет в Куала-Лумпур, подтверждение SGAC и адрес гостиницы держать под рукой. [Порядок получения e-Pass](https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/short-term-visit-pass/electronic-visit-pass-%28e-pass%29-retrieval-for-short-term-visitors).
+> * Прилёт Sichuan Airlines в Changi T2 в 00:10 2 января. Терминал и время сверить в билете. После паспортного контроля найти письмо ICA с e-Pass и проверить последний разрешённый день пребывания. Паспорт, билет на Пенанг, подтверждение SGAC и адрес гостиницы держать под рукой. [Порядок получения e-Pass](https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/short-term-visit-pass/electronic-visit-pass-%28e-pass%29-retrieval-for-short-term-visitors).
 > * Ночью MRT уже не ходит: первый поезд из Changi ориентировочно около 05:30, точное время сверить в приложении или на станции. Основной вариант — такси или Grab от стоянки T2 до Hotel 81 Dickson. В смете заложены S$35 с ночной надбавкой, это оценка; цену проверить в приложении до поездки. [Транспорт Changi](https://www.changiairport.com/au/en/experience/travel-inspiration/how-to-choose-the-right-airport-transfer.html).
 > * Забронировать Hotel 81 Dickson с 1 января, стойка круглосуточная. Предупредить отель о заезде около 01:45–02:15 и сохранить подтверждение. Адрес: 3 Dickson Road, Singapore 209530. [Условия размещения отеля](https://www.booking.com/hotel/sg/81-dickson.en-gb.html).
-> * Основной маршрут проходит по бесплатным открытым садам. Оранжереи Flower Dome и Cloud Forest — дополнительный вариант на тот же дневной слот. Обе обычно открыты 09:00–21:00, последний вход в 20:00. На 3 января уточнить технические закрытия перед прогулкой. [Тарифы и покупка](https://www.gardensbythebay.com.sg/en/frequently-asked-questions/general.html). [Календарь закрытий](https://www.gardensbythebay.com.sg/en/plan-your-visit/opening-hours.html).
+> * Основной маршрут проходит по бесплатным открытым садам. Оранжереи Flower Dome и Cloud Forest — дополнительный вариант на тот же дневной слот. Обе обычно открыты 09:00–21:00, последний вход в 20:00. На 2 января уточнить технические закрытия перед прогулкой. [Тарифы и покупка](https://www.gardensbythebay.com.sg/en/frequently-asked-questions/general.html). [Календарь закрытий](https://www.gardensbythebay.com.sg/en/plan-your-visit/opening-hours.html).
 > * 2 января Garden Rhapsody запланирован на 19:45, 20:45 и 21:35. У Supertree Grove действует билетный доступ Christmas Wonderland. Для бесплатного просмотра организатор указывает World of Plants. [Расписание и условия Garden Rhapsody](https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html).
-> * На следующий день, с 3 января, можно подать MDAC на въезд 5 января. Указать рейс SIN → KUL, дату выезда 23 января и фактический первый адрес в Малайзии. [Официальная форма MDAC](https://imigresen-online.imi.gov.my/mdac/register).
+> * На следующий день, с 3 января, можно подать MDAC на въезд 5 января. Указать рейс SIN → PEN, дату выезда 23 января и фактический первый адрес в Малайзии. [Официальная форма MDAC](https://imigresen-online.imi.gov.my/mdac/register).
 
 > [!CAUTION] Безопасность
 > * Во время грозы переждать под крышей, особенно на открытых участках маршрута. Переходы по набережной и Helix Bridge открытые. В оранжерее Cloud Forest прохладнее улицы, поэтому взять лёгкий верхний слой.
-> * После двух ночей в дороге оставить запас сил: если к обеду тяжело, пропустить Helix Bridge и Active Garden и идти в сады прямо от Bayfront. Квартал Kampong Gelam перенесён на вечер [[04 Сингапур (вс) 🌺 Орхидеи и Чайнатаун|дня 04]].
+> * После двух ночей в дороге оставить запас сил: если к обеду тяжело, пропустить Helix Bridge и Active Garden и идти в сады прямо от Bayfront. Квартал Kampong Gelam перенесён на вечер [[03 Сингапур (вс) 🌺 Орхидеи и Чайнатаун|дня 03]].
 
 ---
 
@@ -45,7 +45,7 @@ booking_status: planned
 ### Ночной прилёт и сон
 
 * **00:10 - 01:30** — Прилёт, контроль и багаж в Changi:
-    * В подобранном варианте рейс прибывает в 00:10 по местному времени. Пройти иммиграцию с документами VFTF: паспорт, билет SIN ➔ KUL на 5 января, адрес отеля и подтверждение SGAC. Получить багаж и проверить e-Pass в почте. По дороге в зал купить воду. [Терминалы и багаж Changi](https://www.changiairport.com/en/help/changi-app/baggage-tracker.html).
+    * В подобранном варианте рейс прибывает в 00:10 по местному времени. Пройти иммиграцию с документами VFTF: паспорт, билет SIN ➔ PEN на 5 января, адрес отеля и подтверждение SGAC. Получить багаж и проверить e-Pass в почте. По дороге в зал купить воду. [Терминалы и багаж Changi](https://www.changiairport.com/en/help/changi-app/baggage-tracker.html).
     * _Ссылка на локацию_: [Singapore Changi Airport](https://maps.google.com/?q=Singapore%20Changi%20Airport)<iframe src="https://maps.google.com/maps?q=Singapore%20Changi%20Airport&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 * **01:30 - 02:15** — Ночной трансфер Changi ➔ Jalan Besar:
@@ -58,11 +58,11 @@ booking_status: planned
 
 ### Утро и набережные Marina Bay
 
-* **10:00 - 11:00** — Завтрак и MDAC:
-    * Позавтракать рядом с гостиницей: kaya toast и kopi подойдут после перелёта. Заполнить MDAC, если номер рейса и первый адрес уже подтверждены. Сохранить письмо для паспортного контроля.
+* **10:00 - 11:00** — Завтрак и сверка e-Pass:
+    * Позавтракать рядом с гостиницей: kaya toast и kopi подойдут после перелёта. Сверить письмо ICA с e-Pass и последний разрешённый день пребывания; поставить напоминание на завтра (3 января) подать MDAC на прилёт в Пенанг 5 января.
 
 * **11:00 - 11:30** — MRT из Jalan Besar к Downtown:
-    * Сесть на Downtown Line в сторону Expo, выйти на Downtown (DT17). Дальше пройти по Marina View в сторону Marina Bay City Gallery и воды.
+    * Сесть на Downtown Line в сторону Bukit Panjang (на запад), выйти на Downtown (DT17). Дальше пройти по Marina View в сторону Marina Bay City Gallery и воды.
     * _Маршрут на карте (пешком)_: [Google Maps: Hotel 81 Dickson Singapore ➔ Jalan Besar MRT Station Singapore](https://www.google.com/maps/dir/?api=1&origin=Hotel+81+Dickson+Singapore&destination=Jalan+Besar+MRT+Station+Singapore&travelmode=walking)
     * _Маршрут на карте (транспорт)_: [Google Maps: Jalan Besar MRT Station Singapore ➔ Downtown MRT Station Singapore](https://www.google.com/maps/dir/?api=1&origin=Jalan+Besar+MRT+Station+Singapore&destination=Downtown+MRT+Station+Singapore&travelmode=transit)
     ```transport
@@ -73,12 +73,13 @@ booking_status: planned
         to: "Downtown (DT17)"
         line: "Downtown Line"
         code: "DT"
-        direction: "Expo"
+        color: "#005EC4"
+        direction: "Bukit Panjang"
         stops: 5
     ```
 
 * **11:30 - 12:35** — Набережная и Merlion Park:
-    * От Marina Bay Financial Centre идти вдоль воды в сторону Fullerton Bay Hotel и Merlion Park. Позади фигуры Мерлиона — городской центр, через залив — Marina Bay Sands. Мерлион с львиной головой и рыбьим хвостом — официальный символ Сингапура; нынешняя статуя установлена в 1972 году и смотрит на восток, в сторону восходящего солнца.
+    * От Marina Bay Financial Centre идти вдоль воды мимо Fullerton Bay Hotel к Merlion Park и далее в сторону Jubilee Bridge: за короткий участок открывается панорама залива и Marina Bay Sands. Мерлион с львиной головой и рыбьим хвостом — символ Сингапура; статуя установлена в 1972 году и обращена на восток. При сильном солнце сделать первую паузу в тени под Esplanade.
     * _Маршрут на карте (пешком)_: [Google Maps: Downtown MRT Station Singapore ➔ Merlion Park Singapore](https://www.google.com/maps/dir/?api=1&origin=Downtown+MRT+Station+Singapore&destination=Merlion+Park+Singapore&travelmode=walking)
     * _Ссылка на локацию_: [Merlion Park](https://maps.google.com/?q=Merlion%20Park%20Singapore)<iframe src="https://maps.google.com/maps?q=Merlion%20Park%20Singapore&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
@@ -107,8 +108,8 @@ images: [
 
 * **14:30 - 15:00** — Пеший переход в Gardens by the Bay:
     * Вернуться к берегу и пройти под East Coast Parkway к Bay South Garden или пройти через Bayfront MRT, выход B. Начать осмотр у Dragonfly Lake. [Подходы к Gardens by the Bay](https://www.gardensbythebay.com.sg/en/plan-your-visit/getting-here.html).
-    * _Хайкинг-трек_: [Google Maps: Marina Bay Sands → Gardens by the Bay](https://www.google.com/maps/dir/Marina+Bay+Sands/Gardens+by+the+Bay/?travelmode=walking)
     * _Ссылка на локацию_: [Google Maps: Gardens by the Bay](https://maps.google.com/?q=Gardens+by+the+Bay)
+    * _Хайкинг-трек_: [Google Maps: Marina Bay Sands → Gardens by the Bay](https://www.google.com/maps/dir/Marina+Bay+Sands/Gardens+by+the+Bay/?travelmode=walking)
 
 ### Открытые сады и вечернее шоу
 

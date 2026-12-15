@@ -1,5 +1,6 @@
 ---
 day: 21
+cssclasses: activity-timeline
 date: "2027-01-20"
 weekday: "Среда"
 title: "💻 FRIM Forest Skywalk"
@@ -14,14 +15,15 @@ transport_types: ["taxi", "walk"]
 booking_status: "planned"
 ---
 
-# 🗓️ День 21 — 💻 FRIM Forest Skywalk
+# 🗓️ День 20 — 💻 FRIM Forest Skywalk
 
 ---
 
 ## Важная подготовка и городская / скоростная логистика
 
-> [!IMPORTANT] Время доступа
-> Проверено 14.12.2026. FRIM публикует утреннее окно 08:30–12:30 и закрытие по пятницам. Среда подходит по общему расписанию. Доступ и время входа на 20 января подтвердить при бронировании.
+> [!IMPORTANT] Время доступа и онлайн-бронирование
+> * Проверено 14–15.12.2026. **FRIM Forest Skywalk** работает с субботы по четверг (**пятница — выходной**), утренние 30-минутные слоты **08:30–12:30**.
+> * **Бронировать слот (цель ~10:00) заранее онлайн** на [skywalk.frim.gov.my](https://skywalk.frim.gov.my/): билеты на месте могут быть раскуплены. Тариф для взрослого нерезидента — **RM40** (Skywalk) + **RM5** вход в Kepong Botanic Gardens (итого RM45; дополнительный подъём на 50-метровую башню по желанию +RM10). В дождь и грозу мостки закрывают.
 
 ---
 
@@ -34,10 +36,9 @@ booking_status: "planned"
     * _Маршрут на карте (машина)_: [Google Maps: City Central Hotel → вход Kepong Botanic Gardens](https://www.google.com/maps/dir/?api=1&origin=City+Central+Hotel+KL+Sentral&destination=Kepong+Botanic+Gardens+Entrance+FRIM&travelmode=driving)
 
 * **09:45 - 11:35** — FRIM Forest Skywalk и ботанический сад:
-    * Цель — утренний слот около 10:00 при наличии. От кассы до входа пройти около 100 м по лесной дорожке. На мостках заложить 30–40 минут. Если доступен только поздний слот или мостки закрыты по погоде, оставить прогулку у озера и вернуться к работе по плану.
-    * [Режим работы FRIM](https://www.frim.gov.my/attractions/nature-activities/forest-skywalk/) · [Билеты и тарифы](https://skywalk.frim.gov.my/ticket.cfm).
+    * Подтвердить на стойке оплаченный утренний слот (цель ~10:00) и пройти ~100 м по лесной дорожке ко входу на металлические мостки (высота 18–50 м над пологом восстановленного тропического леса, 30–40 мин прогулки; опционально 50-метровая башня за доплату RM10). Если мостки закрыли из-за погоды, сделать спокойный наземный круг у озера в Kepong Botanic Gardens и вернуться к работе по плану. [Режим работы FRIM](https://www.frim.gov.my/attractions/nature-activities/forest-skywalk/) · [Билеты и тарифы](https://skywalk.frim.gov.my/ticket.cfm) · [Схема от входа сада к кассе и мосткам (FRIM)](https://skywalk.frim.gov.my/FRIMBROCHURESHARE.pdf#page=3).
     * _Ссылка на локацию_: [Google Maps: FRIM Forest Skywalk](https://maps.google.com/?q=FRIM+Forest+Skywalk+Kepong+Botanic+Gardens)
-    * [Схема от входа сада к кассе и мосткам (FRIM)](https://skywalk.frim.gov.my/FRIMBROCHURESHARE.pdf#page=3).
+    * _Хайкинг-трек_: [Google Maps: Kepong Botanic Gardens → FRIM Forest Skywalk](https://www.google.com/maps/dir/Kepong+Botanic+Gardens+Entrance+FRIM/FRIM+Forest+Skywalk+Kepong+Botanic+Gardens/?travelmode=walking)
 
 > [!INFO] Как появился лес
 > В FRIM с 1920-х восстанавливали тропический лес на месте бывших оловянных разработок. В 2025 году лесной парк включили в список ЮНЕСКО. С мостков удобно рассмотреть, как над более низкими кронами поднимаются высокие деревья. [ЮНЕСКО](https://whc.unesco.org/en/list/1734).
@@ -66,6 +67,13 @@ images: [
 
 * **23:00 - 23:30** — Завершение работы и отдых:
     * Сохранить работу и отдохнуть.
+
+---
+
+> [!SUMMARY] ⚡ Оперативный фокус дня (HUD)
+> * 🎫 **Слот Skywalk (~10:00):** Забронировать онлайн заранее (RM40 + RM5 вход в сад); иметь подтверждение офлайн.
+> * 📍 **Точка для Grab:** Указывать **Kepong Botanic Gardens (FRIM)**, а не главный кампус FRIM.
+> * ⏰ **Отсечка возврата:** Заказать обратный Grab не позже **11:45** (подача в Кепонге занимает время), возврат в отель строго до 14:30.
 
 ---
 
