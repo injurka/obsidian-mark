@@ -72,7 +72,7 @@ routes:
 ```gallery
 title: "Лесная тропа до Pantai Kerachut"
 images: [
-"sgmy-09-kerachut-trail-01.png",
+"sgmy-09-kerachut-trail-01.webp",
 "sgmy-09-kerachut-trail-02.png",
 "sgmy-09-kerachut-trail-03.png"
 ]

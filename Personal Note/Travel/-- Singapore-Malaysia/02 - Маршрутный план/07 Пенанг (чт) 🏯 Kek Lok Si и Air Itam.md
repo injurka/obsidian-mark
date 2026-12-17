@@ -76,7 +76,7 @@ title: "Террасы и пагода Kek Lok Si"
 images: [
 "sgmy-08-kek-lok-si-01.png",
 "sgmy-08-kek-lok-si-02.png",
-"sgmy-08-kek-lok-si-03.png"
+"sgmy-08-kek-lok-si-03.webp"
 ]
 ```
 

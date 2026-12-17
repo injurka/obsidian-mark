@@ -190,7 +190,7 @@ title: "Garden Rhapsody из World of Plants"
 images: [
 "sgmy-03-supertrees-01.png",
 "sgmy-03-supertrees-02.png",
-"sgmy-03-supertrees-03.png",
+"sgmy-03-supertrees-03.webp",
 "sgmy-03-supertrees-04.png"
 ]
 ```
