@@ -39,8 +39,8 @@ booking_status: "planned"
     * Прийти в зал KTM Komuter на KL Sentral к 08:25. Линия 1 (Batu Caves – Pulau Sebang), направление Batu Caves, без пересадок. В будничном графике ориентир 08:47 → 09:16. Держать запас на следующую отправку. Время сверить накануне.
     * [Будничное расписание KTMB](https://www.ktmb.com.my/assets/pdf/2026/BC-PS-BC%20WEEKDAY%20%281%29%2010112026.pdf).
     * _Ссылка на локацию_: [Google Maps: KL Sentral, вход на KTM Komuter](https://maps.google.com/?q=KL+Sentral+Kuala+Lumpur)
-    * _Ссылка на локацию_: [Google Maps: Станция Batu Caves](https://maps.google.com/?q=Batu+Caves+KTM+Komuter+Station)
-    * _Маршрут на карте (транспорт)_: [Google Maps: KL Sentral → станция Batu Caves](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+Kuala+Lumpur&destination=Batu+Caves+KTM+Komuter+Station&travelmode=transit)
+    * _Ссылка на локацию_: [Google Maps: Станция Batu Caves](https://maps.google.com/?q=Batu+Caves+Station)
+    * _Маршрут на карте (транспорт)_: [Google Maps: KL Sentral → станция Batu Caves](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+Kuala+Lumpur&destination=Batu+Caves+Station&travelmode=transit)
 
 * **09:30 - 11:10** — Храмовая пещера и лестница:
     * От станции пройти на площадь к **42,7-метровой золотой статуе бога Муругана** и **272 разноцветным ступеням**, ведущим в гигантскую карстовую пещеру возрастом ~400 млн лет (храм **Sri Subramaniar Swamy**, вход бесплатный). В сухую погоду подняться в главный зал (Cathedral Cave), делая паузы на широких площадках; если лестница скользкая или слишком плотный поток перед праздником, осмотреть нижнюю площадь и прилегающие святилища.
@@ -60,7 +60,7 @@ images: [
 
 * **11:10 - 12:30** — Пригородный поезд KTM Komuter обратно в KL Sentral:
     * Линия 1 (Batu Caves – Pulau Sebang), направление Pulau Sebang, без пересадок. Ориентир обратного поезда **11:45 → 12:16** по будничному графику. Если поезд отменён или задерживается, не ждать следующий час — уехать на Grab до Brickfields.
-    * _Маршрут на карте (транспорт)_: [Google Maps: Станция Batu Caves → KL Sentral](https://www.google.com/maps/dir/?api=1&origin=Batu+Caves+KTM+Komuter+Station&destination=KL+Sentral+Kuala+Lumpur&travelmode=transit)
+    * _Маршрут на карте (транспорт)_: [Google Maps: Станция Batu Caves → KL Sentral](https://www.google.com/maps/dir/?api=1&origin=Batu+Caves+Station&destination=KL+Sentral+Kuala+Lumpur&travelmode=transit)
 
 * **12:30 - 13:15** — Обед рядом с отелем:
     * Пообедать в Brickfields.

@@ -180,7 +180,7 @@ images: [
 
 * **19:30 - 20:05** — Garden Rhapsody из World of Plants:
     * Занять свободное место заранее. Бесплатная точка просмотра расположена у World of Plants согласно инструкции для дат Christmas Wonderland. Плановый сеанс 19:45. При плотной толпе можно остаться на следующий только при наличии сил.
-    * _Ссылка на локацию_: [World of Plants](https://maps.google.com/?q=World%20of%20Plants%20Gardens%20by%20the%20Bay)<iframe src="https://maps.google.com/maps?q=World%20of%20Plants%20Gardens%20by%20the%20Bay&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [World of Plants](https://maps.google.com/?q=Gardens%20by%20the%20Bay%20Singapore)<iframe src="https://maps.google.com/maps?q=Gardens%20by%20the%20Bay%20Singapore&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 > [!TIP] Запасной сеанс 2 января
 > Если задержишься на ужине, у шоу есть сеанс в 20:45, а на праздничные даты, включая 2 января, заявлен дополнительный в 21:35. Для бесплатного просмотра ориентируйся на World of Plants. [Расписание Gardens by the Bay](https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html).

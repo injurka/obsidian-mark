@@ -40,8 +40,8 @@ booking_status: planned
 
 * **09:15 - 09:55** — LRT в Pasar Seni:
     * От лофта пешком к Bank Rakyat–Bangsar, затем LRT Kelana Jaya в сторону Gombak. На Pasar Seni выйти по указателям Central Market.
-    * _Маршрут на карте (пешком)_: [Google Maps: The Establishment Bangsar ➔ Bank Rakyat–Bangsar LRT](https://www.google.com/maps/dir/?api=1&origin=3.12777,101.68019&destination=Bank+Rakyat+Bangsar+LRT+Kuala+Lumpur&travelmode=walking)
-    * _Маршрут на карте (транспорт)_: [Google Maps: Bank Rakyat–Bangsar LRT ➔ Pasar Seni MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Bank+Rakyat+Bangsar+LRT+Kuala+Lumpur&destination=Pasar+Seni+MRT+Station+Kuala+Lumpur&travelmode=transit)
+    * _Маршрут на карте (пешком)_: [Google Maps: The Establishment Bangsar ➔ Bank Rakyat–Bangsar LRT](https://www.google.com/maps/dir/?api=1&origin=3.12777,101.68019&destination=Bangsar+LRT+Station+Kuala+Lumpur&travelmode=walking)
+    * _Маршрут на карте (транспорт)_: [Google Maps: Bank Rakyat–Bangsar LRT ➔ Pasar Seni MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Bangsar+LRT+Station+Kuala+Lumpur&destination=Pasar+Seni+MRT+Station+Kuala+Lumpur&travelmode=transit)
 ```transport
 type: metro
 title: "Rapid KL"

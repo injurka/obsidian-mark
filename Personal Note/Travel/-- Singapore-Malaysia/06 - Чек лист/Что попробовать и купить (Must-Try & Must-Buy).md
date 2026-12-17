@@ -77,7 +77,7 @@
 ## 🌿 Must-Do · Впечатления
 
 - [ ] **Набережные Marina Bay и Garden Rhapsody** — посмотреть подсвеченные супердеревья из World of Plants 2 января. *(💰 0 SGD)*.
-  - *Локация:* [World of Plants](https://www.google.com/maps/search/?api=1&query=World+of+Plants+Gardens+by+the+Bay)
+  - *Локация:* [World of Plants](https://www.google.com/maps/search/?api=1&query=Gardens+by+the+Bay+Singapore)
   - [Расписание Garden Rhapsody](https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html)
 - [ ] **Открытый Ботанический сад Сингапура и National Orchid Garden** — пройти от Bukit Timah Entrance через орхидеи и Ginger Garden к Swan Lake и Tanglin Gate (3 января). *(💰 15 SGD)*.
   - *Локация:* [Bukit Timah Entrance](https://www.google.com/maps/search/?api=1&query=Singapore+Botanic+Gardens+Bukit+Timah+Entrance)

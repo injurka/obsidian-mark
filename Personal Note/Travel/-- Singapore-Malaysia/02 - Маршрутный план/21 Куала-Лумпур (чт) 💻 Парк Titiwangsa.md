@@ -40,11 +40,11 @@ booking_status: planned
 
 * **08:15 - 08:45** — Завтрак в Brickfields:
     * Взять roti telur и воду возле отеля перед выездом.
-    * _Маршрут на карте (пешком)_: [Google Maps: City Central Hotel KL Sentral ➔ KL Sentral MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=City+Central+Hotel+KL+Sentral&destination=KL+Sentral+MRT+Station+Kuala+Lumpur&travelmode=walking)
+    * _Маршрут на карте (пешком)_: [Google Maps: City Central Hotel KL Sentral ➔ KL Sentral MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=City+Central+Hotel+KL+Sentral&destination=KL+Sentral+Kuala+Lumpur&travelmode=walking)
 
 * **08:45 - 09:35** — MRT до Titiwangsa:
     * Через KL Sentral выйти к MRT Muzium Negara. По Kajang Line в сторону Kajang ехать до TRX, перейти на Putrajaya Line в сторону Kwasa Damansara и выйти на Titiwangsa (либо на одну остановку раньше — Hospital Kuala Lumpur PY18). Воду взять заранее.
-    * _Маршрут на карте (транспорт)_: [Google Maps: KL Sentral MRT Station Kuala Lumpur ➔ Titiwangsa MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+MRT+Station+Kuala+Lumpur&destination=Titiwangsa+MRT+Station+Kuala+Lumpur&travelmode=transit)
+    * _Маршрут на карте (транспорт)_: [Google Maps: KL Sentral MRT Station Kuala Lumpur ➔ Titiwangsa MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+Kuala+Lumpur&destination=Titiwangsa+MRT+Station+Kuala+Lumpur&travelmode=transit)
     * _Ссылка на локацию_: [Google Maps: Titiwangsa MRT Station Kuala Lumpur](https://maps.google.com/?q=Titiwangsa+MRT+Station+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Titiwangsa+MRT+Station+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```transport
@@ -90,7 +90,7 @@ images: [
 
 * **11:40 - 12:30** — MRT обратно в KL Sentral:
     * По Putrajaya Line в сторону Putrajaya Sentral ехать до TRX, далее по Kajang Line в сторону Kwasa Damansara до Muzium Negara и переход к KL Sentral.
-    * _Маршрут на карте (транспорт)_: [Google Maps: Titiwangsa MRT Station Kuala Lumpur ➔ KL Sentral MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Titiwangsa+MRT+Station+Kuala+Lumpur&destination=KL+Sentral+MRT+Station+Kuala+Lumpur&travelmode=transit)
+    * _Маршрут на карте (транспорт)_: [Google Maps: Titiwangsa MRT Station Kuala Lumpur ➔ KL Sentral MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Titiwangsa+MRT+Station+Kuala+Lumpur&destination=KL+Sentral+Kuala+Lumpur&travelmode=transit)
 ```transport
 type: metro
 title: "Rapid KL"
@@ -114,7 +114,7 @@ routes:
 
 * **12:55 - 13:10** — Пешком от NU Sentral к отелю:
     * Из NU Sentral пройти пешком в отель.
-    * _Маршрут на карте (пешком)_: [Google Maps: KL Sentral MRT Station Kuala Lumpur ➔ City Central Hotel KL Sentral](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+MRT+Station+Kuala+Lumpur&destination=City+Central+Hotel+KL+Sentral&travelmode=walking)
+    * _Маршрут на карте (пешком)_: [Google Maps: KL Sentral MRT Station Kuala Lumpur ➔ City Central Hotel KL Sentral](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+Kuala+Lumpur&destination=City+Central+Hotel+KL+Sentral&travelmode=walking)
 
 ### Работа из номера
 
