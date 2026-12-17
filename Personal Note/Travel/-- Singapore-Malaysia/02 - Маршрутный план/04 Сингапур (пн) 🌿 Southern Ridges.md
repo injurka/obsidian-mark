@@ -71,7 +71,7 @@ routes:
 title: "Marang Trail, Mount Faber и Henderson Waves"
 images: [
 "sgmy-05-southern-ridges-01.png",
-"sgmy-05-southern-ridges-02.png",
+"sgmy-05-southern-ridges-02.webp",
 "sgmy-05-southern-ridges-03.png",
 "sgmy-05-southern-ridges-04.png"
 ]

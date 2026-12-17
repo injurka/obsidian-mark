@@ -88,7 +88,7 @@ routes:
 title: "04 Тайбэй (сб) 🏙️ Храм Луншань, Bopiliao, Симэньдин и Дадаочэн"
 images: [
   "03_longshan_temple.jpg",
-  "Pasted image 20260825154147.png",
+  "Pasted image 20260825154147.webp",
   "Pasted image 20260825154200.png"
 ]
 ```
