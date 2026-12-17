@@ -35,7 +35,7 @@ booking_status: "planned"
 * **08:45 - 09:45** — MRT до HarbourFront:
     * Пройти ~6–7 мин от The Pod @ Beach Road до **Bugis (EW12)**, ехать по East–West Line в сторону Tuas Link до **Outram Park (EW16)** (4 остановки), затем пересесть на North East Line до **HarbourFront (NE1)** (1 остановка). В HarbourFront выйти через **выход D** к Marang Road и началу Marang Trail. Воду и перекус взять в городе. [Схема и выход D (NParks)](https://www.nparks.gov.sg/docs/default-source/parks-docs/shared/hortpark-southern-ridges-diy-walk.pdf#page=3)
     * _Ссылка на локацию_: [Google Maps: Bugis MRT](https://maps.google.com/?q=Bugis+MRT+Singapore)
-    * _Ссылка на локацию_: [Google Maps: HarbourFront MRT, выход D](https://maps.google.com/?q=HarbourFront+MRT+Exit+D+Marang+Road+Singapore)<iframe src="https://maps.google.com/maps?q=HarbourFront+MRT+Exit+D+Marang+Road+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: HarbourFront MRT, выход D](https://maps.google.com/?q=HarbourFront+MRT+Singapore)<iframe src="https://maps.google.com/maps?q=HarbourFront+MRT+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```transport
 type: metro

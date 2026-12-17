@@ -41,8 +41,8 @@ booking_status: "planned"
 * **09:45 - 11:35** — FRIM Forest Skywalk и круг по ботаническому саду:
     * Показать на стойке оплаченный онлайн-слот (~10:00) и пройти ~100 м по лесной дорожке ко входу на **FRIM Forest Skywalk** (**длина 250 м, 11 башен и 8 мостов** на высоте **18–50 м** над кронами, ~30–40 мин спокойного прохода; опциональный подъём на верхнюю 50-метровую башню — доплата RM10).
     * После спуска пройти спокойный плоский круг вокруг озера **Kepong Botanic Gardens** (~1,5 км, 30 мин; в грозу мостки закрывают — тогда оставить только наземную прогулку или сразу уехать в отель). [Режим работы FRIM](https://www.frim.gov.my/attractions/nature-activities/forest-skywalk/) · [Билеты и тарифы](https://skywalk.frim.gov.my/ticket.cfm) · [Схема от входа сада к кассе и мосткам (FRIM)](https://skywalk.frim.gov.my/FRIMBROCHURESHARE.pdf#page=3).
-    * _Ссылка на локацию_: [Google Maps: FRIM Forest Skywalk](https://maps.google.com/?q=FRIM+Forest+Skywalk+Kepong+Botanic+Gardens)
-    * _Хайкинг-трек_: [Google Maps: Вход Kepong Botanic Gardens → Forest Skywalk](https://www.google.com/maps/dir/3.235339,101.634269/FRIM+Forest+Skywalk+Kepong+Botanic+Gardens/?travelmode=walking)
+    * _Ссылка на локацию_: [Google Maps: FRIM Forest Skywalk](https://maps.google.com/?q=FRIM+Forest+Skywalk)
+    * _Хайкинг-трек_: [Google Maps: Вход Kepong Botanic Gardens → Forest Skywalk](https://www.google.com/maps/dir/3.235339,101.634269/FRIM+Forest+Skywalk/?travelmode=walking)
 
 > [!INFO] Как появился лес
 > В FRIM с 1920-х восстанавливали тропический лес на месте бывших оловянных разработок. В 2025 году лесной парк включили в список ЮНЕСКО. С мостков удобно рассмотреть, как над более низкими кронами поднимаются высокие деревья. [ЮНЕСКО](https://whc.unesco.org/en/list/1734).
@@ -59,7 +59,7 @@ images: [
 
 * **11:35 - 12:35** — Grab из FRIM до Brickfields:
     * Доехать до KL Sentral или отеля.
-    * _Маршрут на карте (машина)_: [Google Maps: Вход Kepong Botanic Gardens → City Central Hotel](https://www.google.com/maps/dir/?api=1&origin=Kepong+Botanic+Gardens+Entrance+FRIM&destination=City+Central+Hotel+KL+Sentral&travelmode=driving)
+    * _Маршрут на карте (машина)_: [Google Maps: Вход Kepong Botanic Gardens → City Central Hotel](https://www.google.com/maps/dir/?api=1&origin=FRIM+Kepong&destination=City+Central+Hotel+KL+Sentral&travelmode=driving)
 
 * **12:35 - 13:30** — Обед рядом с отелем:
     * Пообедать; до 14:30 вернуться к рабочему месту.

@@ -51,7 +51,7 @@ booking_status: planned
     * **Tasik Cermin** (открыт с **09:00**, вход через 95-метровый старый шахтный тоннель к скрытому изумрудному озеру в кольце отвесных карстовых скал — **RM12**; прогулка занимает ~45–60 мин, лодочный тур по желанию оплачивается отдельно ~RM30 сверху).
     * *Бесплатная альтернатива в 5 мин езды (или если сильный дождь):* **Kek Lok Tong** — грандиозная сквозная карстовая пещера с выходом в тихий скальный сад с озёрами (открыта с 08:00, вход бесплатный).
     * _Ссылка на локацию_: [Google Maps: Tasik Cermin Ipoh](https://maps.google.com/?q=Tasik+Cermin+Ipoh)
-    * _Ссылка на локацию_: [Google Maps: Kek Lok Tong Cave Temple Ipoh](https://maps.google.com/?q=Kek+Lok+Tong+Cave+Temple+Ipoh)
+    * _Ссылка на локацию_: [Google Maps: Kek Lok Tong Cave Temple Ipoh](https://maps.google.com/?q=Kek+Look+Tong+Ipoh)
 
 * **11:15 - 11:40** — Grab от озера до mu petite:
     * Вызвать Grab обратно к mu petite.
@@ -66,7 +66,7 @@ booking_status: planned
 
 * **13:10 - 13:45** — Grab до вокзала Ипоха:
     * Взять Grab до вокзала с запасом к отправлению. У входа сверить платформу на табло.
-    * _Маршрут на карте (машина)_: [mu petite → Ipoh Railway Station](https://www.google.com/maps/dir/?api=1&origin=mu+petite%2C+32+Jalan+Che+Wan%2C+30250+Ipoh&destination=Ipoh+Railway+Station&travelmode=driving)
+    * _Маршрут на карте (машина)_: [mu petite → Ipoh Railway Station](https://www.google.com/maps/dir/?api=1&origin=4.59059,101.085732&destination=Ipoh+Railway+Station&travelmode=driving)
 
 * **14:41 - 17:05** — ETS из Ипоха до KL Sentral:
     * В Куала-Лумпуре выходить на **KL Sentral**. На станции **KL Sentral** есть пересадка на LRT Kelana Jaya до Bangsar.

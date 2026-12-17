@@ -39,7 +39,7 @@ booking_status: planned
 
 * **08:25 - 08:45** — Пеший переход к KOMTAR:
     * Пройти от отеля к автобусному терминалу KOMTAR.
-    * _Маршрут на карте_: [Capri by Fraser Penang → KOMTAR Bus Terminal Penang](https://www.google.com/maps/dir/?api=1&origin=Capri+by+Fraser+Penang+31+Jalan+Magazine&destination=KOMTAR+Bus+Terminal+Penang&travelmode=walking)
+    * _Маршрут на карте_: [Capri by Fraser Penang → KOMTAR Bus Terminal Penang](https://www.google.com/maps/dir/?api=1&origin=5.411945,100.332656&destination=KOMTAR+Bus+Terminal+Penang&travelmode=walking)
 
 ```gallery
 title: "Пеший переход к KOMTAR"

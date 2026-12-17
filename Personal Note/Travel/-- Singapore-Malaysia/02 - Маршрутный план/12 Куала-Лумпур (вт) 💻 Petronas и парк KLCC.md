@@ -41,8 +41,8 @@ booking_status: planned
 * **08:45 - 09:30** — LRT из Bangsar в KLCC:
     * От лофта пройти до Bank Rakyat–Bangsar. Сесть на LRT Kelana Jaya в сторону Gombak. На KLCC выйти по указателям Suria KLCC и пройти к парку.
     * _Маршрут на карте (пешком)_: [Google Maps: The Establishment Bangsar ➔ Bank Rakyat–Bangsar LRT](https://www.google.com/maps/dir/?api=1&origin=3.12777,101.68019&destination=Bank+Rakyat+Bangsar+LRT+Kuala+Lumpur&travelmode=walking)
-    * _Маршрут на карте (транспорт)_: [Google Maps: Bank Rakyat–Bangsar LRT ➔ KLCC LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Bank+Rakyat+Bangsar+LRT+Kuala+Lumpur&destination=KLCC+LRT+Station+Kuala+Lumpur&travelmode=transit)
-    * _Ссылка на локацию_: [Google Maps: KLCC LRT Station](https://maps.google.com/?q=KLCC+LRT+Station)<iframe src="https://maps.google.com/maps?q=KLCC+LRT+Station&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте (транспорт)_: [Google Maps: Bank Rakyat–Bangsar LRT ➔ KLCC LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Bank+Rakyat+Bangsar+LRT+Kuala+Lumpur&destination=3.15917,101.71389&travelmode=transit)
+    * _Ссылка на локацию_: [Google Maps: KLCC LRT Station](https://maps.google.com/?q=3.15917,101.71389)<iframe src="https://maps.google.com/maps?q=3.15917,101.71389&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```transport
 type: metro
@@ -58,7 +58,7 @@ routes:
 
 * **09:30 - 10:40** — Озеро и башни Petronas из KLCC Park:
     * От выхода Suria KLCC со стороны Lake Symphony пройти по аллеям парка подальше от фасада, откуда обе башни целиком помещаются в кадр. Башни Petronas высотой 451,9 м (88 этажей) построены в 1998 году по проекту Сезара Пелли; Skybridge на 41–42 этажах соединяет корпуса на высоте ~170 м, а вокруг разбит парк KLCC (50 акров). На обратном пути зайти в Suria у озера, чтобы переждать жару и пообедать рядом с LRT.
-    * _Маршрут на карте (пешком)_: [Google Maps: KLCC LRT Station Kuala Lumpur ➔ KLCC Park Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KLCC+LRT+Station+Kuala+Lumpur&destination=KLCC+Park+Kuala+Lumpur&travelmode=walking)
+    * _Маршрут на карте (пешком)_: [Google Maps: KLCC LRT Station Kuala Lumpur ➔ KLCC Park Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=3.15917,101.71389&destination=KLCC+Park+Kuala+Lumpur&travelmode=walking)
     * _Ссылка на локацию_: [Google Maps: KLCC Park Kuala Lumpur](https://maps.google.com/?q=KLCC+Park+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=KLCC+Park+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 > [!TIP] Укрытие рядом
@@ -81,8 +81,8 @@ images: [
 
 * **12:00 - 12:50** — LRT обратно до Bangsar:
     * Со станции KLCC ехать по Kelana Jaya Line в сторону Putra Heights до Bank Rakyat–Bangsar. Затем около 290 м пешком до лофта.
-    * _Маршрут на карте (пешком)_: [Google Maps: Suria KLCC Kuala Lumpur ➔ KLCC LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Suria+KLCC+Kuala+Lumpur&destination=KLCC+LRT+Station+Kuala+Lumpur&travelmode=walking)
-    * _Маршрут на карте (транспорт)_: [Google Maps: KLCC LRT Station Kuala Lumpur ➔ Bank Rakyat–Bangsar LRT](https://www.google.com/maps/dir/?api=1&origin=KLCC+LRT+Station+Kuala+Lumpur&destination=Bank+Rakyat+Bangsar+LRT+Kuala+Lumpur&travelmode=transit)
+    * _Маршрут на карте (пешком)_: [Google Maps: Suria KLCC Kuala Lumpur ➔ KLCC LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Suria+KLCC+Kuala+Lumpur&destination=3.15917,101.71389&travelmode=walking)
+    * _Маршрут на карте (транспорт)_: [Google Maps: KLCC LRT Station Kuala Lumpur ➔ Bank Rakyat–Bangsar LRT](https://www.google.com/maps/dir/?api=1&origin=3.15917,101.71389&destination=Bank+Rakyat+Bangsar+LRT+Kuala+Lumpur&travelmode=transit)
 ```transport
 type: metro
 title: "Rapid KL"

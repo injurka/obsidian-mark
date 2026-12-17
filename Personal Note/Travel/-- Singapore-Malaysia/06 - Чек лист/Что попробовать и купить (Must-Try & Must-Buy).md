@@ -93,7 +93,7 @@
 - [ ] **Старый Ипох, Han Chin Pet Soo, Sam Poh Tong и Tasik Cermin** — история оловянного бума, пещерный храм и скрытое Зеркальное озеро в карстовом карьере (9–10 января). *(💰 22–32 MYR)*.
   - *Локация:* [Tasik Cermin Ipoh](https://www.google.com/maps/search/?api=1&query=Tasik+Cermin+Ipoh)
 - [ ] **Мангры Куала-Селангора и светлячки Kampung Kuantan** — дневные настилы в KSNP и тихая вёсельная лодка после сумерек (16 января). *(💰 110 MYR)*.
-  - *Локация:* [Kampung Kuantan Fireflies Park](https://www.google.com/maps/search/?api=1&query=Kampung+Kuantan+Fireflies+Park+Kuala+Selangor)
+  - *Локация:* [Kampung Kuantan Fireflies Park](https://www.google.com/maps/search/?api=1&query=Kampung+Kuantan+Firefly+Sanctuary+Kuala+Selangor)
 - [ ] **FRIM Forest Skywalk** — прогулка над кронами восстановленного тропического леса ЮНЕСКО (20 января, онлайн-слот заранее). *(💰 45 MYR)*.
   - *Локация:* [Kepong Botanic Gardens FRIM](https://www.google.com/maps/search/?api=1&query=Kepong+Botanic+Gardens+FRIM)
 
