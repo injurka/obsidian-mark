@@ -106,7 +106,6 @@ routes:
     line: "Circle Line"
     code: "CC"
     color: "#FA9E0D"
-    direction: "HarbourFront"
     stops: 1
   - from: "HarbourFront (NE1)"
     to: "Outram Park (NE3)"

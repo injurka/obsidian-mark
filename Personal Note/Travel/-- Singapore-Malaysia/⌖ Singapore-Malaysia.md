@@ -22,7 +22,7 @@ currency_rate:
 
 ## 🗺️ Маршрутный план
 
-[[Personal Note/Travel/-- Singapore-Malaysia/02 - Маршрутный план/Маршрутный план|Открыть 25 маршрутных дней]] · [[Personal Note/Travel/-- Singapore-Malaysia/04 - Финансы/Финансы|Открыть смету]]
+[[Personal Note/Travel/-- Singapore-Malaysia/02 - Маршрутный план/Маршрутный план|Открыть 25 маршрутных дней]] · [[Personal Note/Travel/-- Singapore-Malaysia/04 - Финансы/Финансы|Открыть смету]] · [[Personal Note/Travel/-- Singapore-Malaysia/03 - Бронирования/⌖ Бронирования|Открыть бронирования]]
 
 ## 📝 Краткое описание
 
