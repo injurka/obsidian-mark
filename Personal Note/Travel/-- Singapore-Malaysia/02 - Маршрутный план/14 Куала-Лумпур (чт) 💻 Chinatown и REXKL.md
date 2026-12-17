@@ -4,9 +4,9 @@ cssclasses: activity-timeline
 date: "2027-01-14"
 weekday: "Четверг"
 title: "💻 Chinatown и REXKL"
-location: "Куала-Лумпур ➔ Pasar Seni ➔ Petaling Street ➔ Riveria City KL Sentral"
+location: "Куала-Лумпур ➔ Pasar Seni ➔ Petaling Street ➔ The Establishment Bangsar"
 phase: "💻 Воркейшн · работа 16:00–23:00 MYT"
-accommodation: "Riveria City KL Sentral by Archos, ночь 5 из 6 (10–16 янв)."
+accommodation: "The Establishment Bangsar by Lynhomes, ночь 5 из 6 (10–16 янв)."
 highlight: >-
   Лавки Pasar Seni, книжный лабиринт в бывшем кинотеатре Rex и обед с лапшой и моллюсками.
 is_ready: false
@@ -24,7 +24,7 @@ booking_status: planned
 ## Важная подготовка и городская / скоростная логистика
 
 > [!IMPORTANT] План и время
-> От KL Sentral до Pasar Seni удобна одна остановка LRT Kelana Jaya. Central Market и BookXcess на REXKL можно посещать самостоятельно. Магазин указывает 10:00–22:00 ежедневно.
+> От Bank Rakyat–Bangsar до Pasar Seni две остановки LRT Kelana Jaya. Central Market и BookXcess на REXKL можно посещать самостоятельно. Магазин указывает 10:00–22:00 ежедневно.
 
 > [!CAUTION] Обстановка на маршруте
 > На людной Petaling Street держать телефон и кошелёк ближе к себе. В ливень прятаться под крышей Central Market или REXKL.
@@ -35,20 +35,23 @@ booking_status: planned
 
 ### Утро до начала работы
 
+* **08:45 - 09:15** — Подъём и утренние сборы:
+    * Спокойно проснуться, умыться, одеться, выпить воды и собрать необходимое на день.
+
 * **09:15 - 09:55** — LRT в Pasar Seni:
-    * Пешком к KL Sentral, LRT Kelana Jaya Line в сторону Gombak. На Pasar Seni выйти по указателям Central Market.
-    * _Маршрут на карте (пешком)_: [Google Maps: Riveria City KL Sentral ➔ KL Sentral LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Riveria+City+KL+Sentral+Kuala+Lumpur&destination=KL+Sentral+LRT+Station+Kuala+Lumpur&travelmode=walking)
-    * _Маршрут на карте (транспорт)_: [Google Maps: KL Sentral LRT Station Kuala Lumpur ➔ Pasar Seni MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+LRT+Station+Kuala+Lumpur&destination=Pasar+Seni+MRT+Station+Kuala+Lumpur&travelmode=transit)
+    * От лофта пешком к Bank Rakyat–Bangsar, затем LRT Kelana Jaya в сторону Gombak. На Pasar Seni выйти по указателям Central Market.
+    * _Маршрут на карте (пешком)_: [Google Maps: The Establishment Bangsar ➔ Bank Rakyat–Bangsar LRT](https://www.google.com/maps/dir/?api=1&origin=3.12777,101.68019&destination=Bank+Rakyat+Bangsar+LRT+Kuala+Lumpur&travelmode=walking)
+    * _Маршрут на карте (транспорт)_: [Google Maps: Bank Rakyat–Bangsar LRT ➔ Pasar Seni MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Bank+Rakyat+Bangsar+LRT+Kuala+Lumpur&destination=Pasar+Seni+MRT+Station+Kuala+Lumpur&travelmode=transit)
 ```transport
 type: metro
 title: "Rapid KL"
 routes:
-  - from: "KL Sentral (KJ15)"
+  - from: "Bank Rakyat–Bangsar (KJ16)"
     to: "Pasar Seni (KJ14)"
     line: "Kelana Jaya Line"
     code: "KJ"
     direction: "Gombak"
-    stops: 1
+    stops: 2
 ```
 
 * **10:00 - 10:45** — Central Market (Pasar Seni):
@@ -63,9 +66,12 @@ images: [
 ]
 ```
 
-* **10:45 - 11:40** — Petaling Street и книжный REXKL:
-    * От Central Market пройти через Chinatown к Jalan Sultan (по пути буквально в 2 минутах — старейший индуистский храм Куала-Лумпура **Sri Mahamariamman**, 1873, и восстановленный переулок с муралами **Kwai Chai Hong**). **REXKL** — бывший кинотеатр Rex 1947 года, перестроенный после пожара в культурный кластер: выделить полчаса на многоуровневый книжный лабиринт **BookXcess** (10:00–22:00). Если внутри идёт закрытое мероприятие, ограничиться прогулкой по Чайнатауну и обедом.
+* **10:45 - 11:10** — Пешая прогулка через Chinatown к REXKL:
+    * От Central Market пройти через Chinatown к Jalan Sultan; по пути Sri Mahamariamman (1873) и переулок с муралами Kwai Chai Hong.
     * _Маршрут на карте (пешком)_: [Google Maps: Central Market Kuala Lumpur ➔ REXKL Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Central+Market+Kuala+Lumpur&destination=REXKL+Kuala+Lumpur&travelmode=walking)
+
+* **11:10 - 11:40** — Книжный лабиринт REXKL:
+    * **REXKL** — бывший кинотеатр Rex 1947 года, перестроенный после пожара в культурный кластер: выделить полчаса на многоуровневый книжный лабиринт **BookXcess** (10:00–22:00). Если внутри идёт закрытое мероприятие, ограничиться прогулкой по Чайнатауну и обедом.
     * _Ссылка на локацию_: [Google Maps: REXKL Kuala Lumpur](https://maps.google.com/?q=REXKL+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=REXKL+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 > [!INFO] Книжный магазин в бывшем кинотеатре
@@ -78,35 +84,38 @@ images: [
 ]
 ```
 
-* **11:40 - 12:30** — Обед в Lai Foong Lala Noodles:
-    * Короткий пеший переход до 99 Jalan Sultan. Фирменное блюдо — лапша с моллюсками. При аллергии на моллюсков выбрать одно из заведений REXKL.
+* **11:40 - 11:50** — Пеший переход от REXKL до Lai Foong:
+    * Короткий переход до 99 Jalan Sultan.
     * _Маршрут на карте (пешком)_: [Google Maps: REXKL Kuala Lumpur ➔ Lai Foong Lala Noodles Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=REXKL+Kuala+Lumpur&destination=Lai+Foong+Lala+Noodles+Kuala+Lumpur&travelmode=walking)
+
+* **11:50 - 12:30** — Обед в Lai Foong Lala Noodles:
+    * Фирменное блюдо — лапша с моллюсками. При аллергии на моллюсков выбрать одно из заведений REXKL.
     * _Ссылка на локацию_: [Google Maps: Lai Foong Lala Noodles Kuala Lumpur](https://maps.google.com/?q=Lai+Foong+Lala+Noodles+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Lai+Foong+Lala+Noodles+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 * **12:30 - 13:15** — Обратно в отель через Pasar Seni:
-    * Пешком к Pasar Seni, затем LRT Kelana Jaya Line в сторону Putra Heights до KL Sentral. Вернуться в номер.
-    * _Маршрут на карте (транспорт)_: [Google Maps: Lai Foong Lala Noodles Kuala Lumpur ➔ Riveria City KL Sentral](https://www.google.com/maps/dir/?api=1&origin=Lai+Foong+Lala+Noodles+Kuala+Lumpur&destination=Riveria+City+KL+Sentral+Kuala+Lumpur&travelmode=transit)
+    * Пешком к Pasar Seni, затем LRT Kelana Jaya Line в сторону Putra Heights до Bank Rakyat–Bangsar. От станции около 290 м пешком до лофта.
+    * _Маршрут на карте (транспорт)_: [Google Maps: Lai Foong Lala Noodles Kuala Lumpur ➔ The Establishment Bangsar](https://www.google.com/maps/dir/?api=1&origin=Lai+Foong+Lala+Noodles+Kuala+Lumpur&destination=3.12777,101.68019&travelmode=transit)
 ```transport
 type: metro
 title: "Rapid KL"
 routes:
   - from: "Pasar Seni (KJ14)"
-    to: "KL Sentral (KJ15)"
+    to: "Bank Rakyat–Bangsar (KJ16)"
     line: "Kelana Jaya Line"
     code: "KJ"
     direction: "Putra Heights"
-    stops: 1
+    stops: 2
 ```
 
 ### Работа из номера
 
-* **13:30 - 15:15** — Пауза в номере / rooftop-бассейн:
-    * Оставить время на отдых, разобрать покупки и по желанию поплавать на 53A этаже перед рабочей сменой.
+* **13:30 - 15:15** — Пауза в лофте перед работой:
+    * Разобрать покупки и отдохнуть в лофте или на террасе до рабочей смены.
 
 * **15:15 - 16:00** — Подготовка рабочего места:
     * Проверить следующее окно созвонов и убрать уведомления, связанные с поездкой.
 
-* **16:00 - 23:00** — Рабочий блок из Riveria City KL Sentral by Archos:
+* **16:00 - 23:00** — Работа из лофта в The Establishment Bangsar:
     * Рабочие часы по Москве — 11:00–18:00. Ужин запланировать на паузу между созвонами.
     * При обрыве связи переключиться на уже проверенную мобильную точку доступа из номера.
 

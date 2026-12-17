@@ -3,11 +3,11 @@ day: 9
 cssclasses: activity-timeline
 date: "2027-01-08"
 weekday: "Пятница"
-title: "🌿 Penang National Park"
-location: "Джорджтаун ➔ Teluk Bahang ➔ Pantai Kerachut ➔ Джорджтаун"
+title: "🌿 Penang National Park и пляж Batu Ferringhi"
+location: "Джорджтаун ➔ Teluk Bahang ➔ Pantai Kerachut ➔ Batu Ferringhi ➔ Джорджтаун"
 phase: "🌴 Отпуск"
-accommodation: "Armenian Street Heritage Hotel, ночь 4 из 4"
-highlight: "Тропический лес и берег Pantai Kerachut, весь день для одного маршрута."
+accommodation: "Capri by Fraser Penang, ночь 4 из 4"
+highlight: "Утром тропа к черепашьему пляжу, вечером остановка на Batu Ferringhi и купание, если участок открыт и спасатели разрешают."
 is_ready: false
 mode: "vacation"
 base_city: "Джорджтаун"
@@ -15,7 +15,7 @@ transport_types: ["bus", "walk"]
 booking_status: "planned"
 ---
 
-# 🗓️ День 08 — 🌿 Penang National Park
+# 🗓️ День 08 — 🌿 Penang National Park и пляж Batu Ferringhi
 
 ---
 
@@ -29,16 +29,20 @@ booking_status: "planned"
 
 ## Маршрут
 
+* **07:30 - 08:00** — Подъём и утренние сборы:
+    * Спокойно проснуться, умыться, одеться, выпить воды и собрать необходимое на день.
+
 * **08:00 - 08:45** — Завтрак и подготовка к парку:
-    * Позавтракать рядом с отелем, купить **минимум 1,5–2 л воды** и еду на обед — **на пляже Pantai Kerachut нет магазинов и питьевой воды**. Взять паспорт, наличные RM50 (+ резерв на случай лодки), дождевик, репеллент и обувь с цепкой подошвой. Заранее скачать офлайн-карту (Organic Maps / Maps.me: в джунглях мобильная связь пропадает, а Google Maps плохо знает лесную тропу). Основной багаж остаётся в отеле.
+    * Позавтракать рядом с отелем, купить **минимум 1,5–2 л воды** и еду на обед — **на пляже Pantai Kerachut нет магазинов и питьевой воды**. Взять паспорт, наличные RM50 (+ резерв на случай лодки), дождевик, репеллент, обувь с цепкой подошвой, купальные вещи и лёгкое полотенце. Заранее скачать офлайн-карту (Organic Maps / Maps.me: в джунглях мобильная связь пропадает, а Google Maps плохо знает лесную тропу). Основной багаж остаётся в отеле.
 
 * **08:45 - 10:15** — Rapid Penang до Teluk Bahang:
-    * От Armenian Street Heritage Hotel дойти пешком до автостанции **KOMTAR** (остановка 101 на пути от Weld Quay в Teluk Bahang). Сесть на **Rapid Penang 101** в сторону Teluk Bahang и у водителя уточнить остановку для Penang National Park. От Hub Teluk Bahang дойти ~5–7 мин до пункта регистрации по указателям.
-    * _Ссылка на локацию_: [Penang National Park Entrance Teluk Bahang](https://maps.google.com/?q=Penang+National+Park+Entrance+Teluk+Bahang)<iframe src="https://maps.google.com/maps?q=Penang+National+Park+Entrance+Teluk+Bahang&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * От Capri by Fraser Penang дойти пешком до автостанции **KOMTAR** (остановка 101 на пути от Weld Quay в Teluk Bahang). Сесть на **Rapid Penang 101** в сторону Teluk Bahang и у водителя уточнить остановку для Penang National Park. От Hub Teluk Bahang дойти ~5–7 мин до пункта регистрации по указателям.
     * _Ссылка на локацию_: [Google Maps: KOMTAR Bus Terminal](https://maps.google.com/?q=KOMTAR+Bus+Terminal+Penang)
     * _Ссылка на локацию_: [Google Maps: Hub Teluk Bahang](https://maps.google.com/?q=Hub+Teluk+Bahang+Penang)
-    * _Маршрут на карте (пешком)_: [Google Maps: Armenian Street Heritage Hotel → KOMTAR](https://www.google.com/maps/dir/?api=1&origin=Armenian+Street+Heritage+Hotel+George+Town+Penang&destination=KOMTAR+Bus+Terminal+Penang&travelmode=walking)
+    * _Маршрут на карте (пешком)_: [Google Maps: Capri by Fraser Penang → KOMTAR](https://www.google.com/maps/dir/?api=1&origin=Capri+by+Fraser+Penang+31+Jalan+Magazine&destination=KOMTAR+Bus+Terminal+Penang&travelmode=walking)
     * _Маршрут на карте (пешком)_: [Google Maps: Hub Teluk Bahang → вход Penang National Park](https://www.google.com/maps/dir/?api=1&origin=Hub+Teluk+Bahang+Penang&destination=Penang+National+Park+Entrance+Teluk+Bahang&travelmode=walking)
+    * _Ссылка на локацию_: [Penang National Park Entrance Teluk Bahang](https://maps.google.com/?q=Penang+National+Park+Entrance+Teluk+Bahang)<iframe src="https://maps.google.com/maps?q=Penang+National+Park+Entrance+Teluk+Bahang&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+
 
 ```transport
 type: bus
@@ -65,30 +69,65 @@ routes:
 > [!IMPORTANT] Разворот и запас на погоду
 > Если тропа закрыта, в кассе уточнить короткий открытый участок в нижней части парка. При грозе или подтоплении оставить лес и вернуться в Джорджтаун. На случай сильной усталости на берегу работают лодки обратно к входу (ориентир от RM100 за лодку в одну сторону, оплата наличными — цену согласовать заранее до посадки).
 
+```gallery
+title: "Лесная тропа до Pantai Kerachut"
+images: [
+"sgmy-09-kerachut-trail-01.png",
+"sgmy-09-kerachut-trail-02.png",
+"sgmy-09-kerachut-trail-03.png"
+]
+```
+
 * **12:45 - 13:40** — Берег Pantai Kerachut, озеро и обед:
     * Сразу по приходе (до перерыва **13:00–14:00**) заглянуть в бесплатный **Turtle Conservation Centre** — на этот пляж приплывают зелёные и оливковые морские черепахи. Осмотреть редкое **меромиктическое озеро** у берега (его пресный и солёный слои воды не смешиваются). Пообедать из взятого запаса, не оставляя еду без присмотра из-за макак; купание здесь не рекомендуется из-за течений и медуз.
 
 ```gallery
 title: "Берег Pantai Kerachut и обед"
 images: [
-"sgmy-09-pantai-kerachut.jpg"
+"sgmy-09-pantai-kerachut-01.png",
+"sgmy-09-pantai-kerachut-02.png",
+"sgmy-09-pantai-kerachut-03.png"
 ]
 ```
 
 * **13:40 - 15:45** — Возвращение по лесной тропе:
     * Не позже 13:40 начать обратный путь по знакомой тропе, держась указателей на Teluk Bahang. Вернуться к стойке регистрации до закрытия парка в 16:30 и отметиться на выходе.
 
-* **15:45 - 18:00** — Автобус обратно в Джорджтаун:
-    * От ворот парка дойти ~5–7 мин до **Hub Teluk Bahang** и сесть на **Rapid Penang 101** обратно до **KOMTAR / Lebuh Chulia** (интервал ~15–25 мин; оплата Touch ’n Go или наличные без сдачи). Если лес отменили ещё у входа — вернуться тем же 101 (по желанию с остановкой на обед у Batu Ferringhi). Ужин рядом с отелем и сборы чемодана.
+* **15:45 - 16:30** — Автобус из Teluk Bahang к Batu Ferringhi:
+    * От входа в парк дойти до **Hub Teluk Bahang**. Сесть на **Rapid Penang 101** в сторону **Jeti** и выйти у **PARKROYAL Penang Resort**. До берега пройти через общественный проход. [Карта маршрутов Penang Global Tourism](https://mypenang.gov.my/uploads/downloads/Penang-Tourist-Map-ENG_.pdf#page=2) · [Остановка PARKROYAL](https://busminute.com/malaysia/penang/stops/parkroyal-penang-resort/).
+    * _Ссылка на локацию_: [Google Maps: Batu Ferringhi Beach](https://maps.google.com/?q=Batu+Ferringhi+Beach+Penang)
+
+* **16:30 - 17:30** — Пляж и купание на Batu Ferringhi:
+    * Сначала спросить у спасателей, открыт ли обозначенный участок и можно ли сегодня зайти в воду. Купаться только в разрешённой зоне под их наблюдением, вдали от катеров и гидроциклов. Если спасателей нет, есть запрет или предупреждение о медузах, остаться на берегу. [Условия купания на Batu Ferringhi](https://www.visitpenang.com/practical/safety) · [Малайзийское руководство о флагах и предупреждениях](https://dosh.gov.my/wp-content/uploads/2024/10/Garis-Panduan-Keselamatan-Kesihatan-Pekerjaan-Aktiviti-Rekreasi-Air-2020.pdf#page=22).
+    * [PARKROYAL Penang Resort](https://www.panpacific.com/en/hotels-and-resorts/pr-penang/offers/lifestyle-membership.html) — резервный бассейн рядом с берегом. Действующая публикация описывает дневной пропуск до конца декабря 2026 года. Доступ для гостей извне и цену на **8 января** нужно подтвердить у отеля.
+    * _Ссылка на локацию_: [Google Maps: Batu Ferringhi Beach](https://maps.google.com/?q=Batu+Ferringhi+Beach+Penang)
+
+```gallery
+title: "Пляж и купание на Batu Ferringhi"
+images: [
+"sgmy-09-batu-ferringhi-01.png",
+"sgmy-09-batu-ferringhi-02.png",
+"sgmy-09-batu-ferringhi-03.png"
+]
+```
+
+* **17:30 - 19:00** — Автобус обратно в Джорджтаун:
+    * С ближайшей остановки сесть на **101** в направлении **Jeti**, выйти у **KOMTAR** или **Lebuh Chulia**. Ужин и сбор чемодана к раннему выезду 9 января. При позднем выходе из леса сократить остановку на пляже.
 
 ```transport
 type: bus
-title: "Rapid Penang 101 · обратно в Джорджтаун"
+title: "Rapid Penang 101 · на пляж и обратно в Джорджтаун"
 
 routes:
   - from: "Hub Teluk Bahang"
+    to: "PARKROYAL Penang Resort"
+    route: "Teluk Bahang → Batu Ferringhi"
+    code: "101"
+    operator: "Rapid Penang"
+    direction: "Jeti"
+  - from: "PARKROYAL Penang Resort"
     to: "KOMTAR"
-    route: "Teluk Bahang → KOMTAR"
+    route: "Batu Ferringhi → KOMTAR"
     code: "101"
     operator: "Rapid Penang"
     direction: "Jeti"
@@ -100,16 +139,17 @@ routes:
 > * 🎫 **Регистрация:** Обязательно взять **паспорт**, наличные RM50 и **1,5–2 л воды** (на пляже воды нет); стойка закрыта на обед 13:00–14:00.
 > * 🧭 **Развилка в лесу:** У Teluk Tukun идти **налево вверх на Pantai Kerachut** (направо уходит тропа на Monkey Beach).
 > * 🐢 **Пляж до 13:00:** Черепаший центр на Pantai Kerachut закрыт 13:00–14:00 — зайти сразу по приходе.
-> * ⏰ **Отсечка выхода:** Начать обратную тропу (3,8 км) не позже 13:40, чтобы отметиться на выходе до 16:30 и сесть на автобус 101.
+> * ⏰ **Отсечка выхода:** Начать обратную тропу (3,8 км) не позже 13:40, чтобы отметиться на выходе до 16:30 и сесть на автобус 101 до Batu Ferringhi.
 > * 🧳 **Багаж и вечер:** Чемодан в отеле; вечером собрать вещи к раннему выезду 06:45 на паром 9 января.
 
 ---
 
 ## 💰 Финансовые затраты на день
 
-* Транспорт: `242 ₽`.
+* Транспорт: `242 ₽` — лимит RM12 на автобус 101 с остановкой у пляжа.
 * Питание: `907 ₽`.
 * Входные билеты и активности: `1 008 ₽`.
 * Связь: `0 ₽`.
 * **Итого за день:** `2 157 ₽`.
+* Дневной пропуск в бассейн PARKROYAL — возможная отдельная трата после подтверждения тарифа.
 * Проживание, перелёты и страховой полис учтены отдельно в [[Personal Note/Travel/-- Singapore-Malaysia/04 - Финансы/Финансы]].

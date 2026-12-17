@@ -35,14 +35,16 @@ booking_status: planned
 
 ### Утро до начала работы
 
+* **07:45 - 08:15** — Подъём и утренние сборы:
+    * Спокойно проснуться, умыться, одеться, выпить воды и собрать необходимое на день.
+
 * **08:15 - 08:45** — Завтрак в Brickfields:
     * Взять roti telur и воду возле отеля перед выездом.
     * _Маршрут на карте (пешком)_: [Google Maps: City Central Hotel KL Sentral ➔ KL Sentral MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=City+Central+Hotel+KL+Sentral&destination=KL+Sentral+MRT+Station+Kuala+Lumpur&travelmode=walking)
 
-* **08:45 - 09:55** — MRT и пеший подход к Titiwangsa:
-    * Через KL Sentral выйти к MRT Muzium Negara. По Kajang Line в сторону Kajang ехать до TRX, перейти на Putrajaya Line в сторону Kwasa Damansara и выйти на Titiwangsa (либо на одну остановку раньше — Hospital Kuala Lumpur PY18, откуда пешком к южному берегу ~10–12 мин; от Titiwangsa идти ~15–20 мин по Jalan Pahang и Jalan Kuantan). Воду взять заранее.
+* **08:45 - 09:35** — MRT до Titiwangsa:
+    * Через KL Sentral выйти к MRT Muzium Negara. По Kajang Line в сторону Kajang ехать до TRX, перейти на Putrajaya Line в сторону Kwasa Damansara и выйти на Titiwangsa (либо на одну остановку раньше — Hospital Kuala Lumpur PY18). Воду взять заранее.
     * _Маршрут на карте (транспорт)_: [Google Maps: KL Sentral MRT Station Kuala Lumpur ➔ Titiwangsa MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+MRT+Station+Kuala+Lumpur&destination=Titiwangsa+MRT+Station+Kuala+Lumpur&travelmode=transit)
-    * _Маршрут на карте (пешком)_: [Google Maps: Titiwangsa MRT Station Kuala Lumpur ➔ Taman Tasik Titiwangsa Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Titiwangsa+MRT+Station+Kuala+Lumpur&destination=Taman+Tasik+Titiwangsa+Kuala+Lumpur&travelmode=walking)
     * _Ссылка на локацию_: [Google Maps: Titiwangsa MRT Station Kuala Lumpur](https://maps.google.com/?q=Titiwangsa+MRT+Station+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Titiwangsa+MRT+Station+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```transport
@@ -63,6 +65,10 @@ routes:
     stops: 6
 ```
 
+* **09:35 - 09:55** — Пеший переход от Titiwangsa к озеру:
+    * От Titiwangsa идти ~15–20 мин по Jalan Pahang и Jalan Kuantan; от Hospital Kuala Lumpur PY18 — ~10–12 мин.
+    * _Маршрут на карте (пешком)_: [Google Maps: Titiwangsa MRT Station Kuala Lumpur ➔ Taman Tasik Titiwangsa Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Titiwangsa+MRT+Station+Kuala+Lumpur&destination=Taman+Tasik+Titiwangsa+Kuala+Lumpur&travelmode=walking)
+
 * **09:55 - 11:20** — Озеро Titiwangsa:
     * **Taman Tasik Titiwangsa** (~46 га) — лучшее место для открытой панорамы Petronas Towers, KL Tower и Merdeka 118 над водой при мягком утреннем свете. Пройти один береговой круг с западной стороны и вернуться по тенистой аллее без ожидания аттракционов; при жаре развернуться у первой затенённой площадки с видом на небоскрёбы.
     * _Ссылка на локацию_: [Google Maps: Taman Tasik Titiwangsa Kuala Lumpur](https://maps.google.com/?q=Taman+Tasik+Titiwangsa+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Taman+Tasik+Titiwangsa+Kuala+Lumpur&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
@@ -74,13 +80,16 @@ routes:
 ```gallery
 title: "Озеро Titiwangsa"
 images: [
-"sgmy-21-titiwangsa.jpg"
+"sgmy-22-titiwangsa.jpg"
 ]
 ```
 
-* **11:20 - 12:30** — Возвращение в KL Sentral по MRT:
-    * От озера пешком до Titiwangsa. По Putrajaya Line в сторону Putrajaya Sentral ехать до TRX, далее по Kajang Line в сторону Kwasa Damansara до Muzium Negara и переход к KL Sentral.
+* **11:20 - 11:40** — Пеший переход от озера к станции Titiwangsa:
+    * От озера пройти пешком до метро.
     * _Маршрут на карте (пешком)_: [Google Maps: Taman Tasik Titiwangsa Kuala Lumpur ➔ Titiwangsa MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Taman+Tasik+Titiwangsa+Kuala+Lumpur&destination=Titiwangsa+MRT+Station+Kuala+Lumpur&travelmode=walking)
+
+* **11:40 - 12:30** — MRT обратно в KL Sentral:
+    * По Putrajaya Line в сторону Putrajaya Sentral ехать до TRX, далее по Kajang Line в сторону Kwasa Damansara до Muzium Negara и переход к KL Sentral.
     * _Маршрут на карте (транспорт)_: [Google Maps: Titiwangsa MRT Station Kuala Lumpur ➔ KL Sentral MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Titiwangsa+MRT+Station+Kuala+Lumpur&destination=KL+Sentral+MRT+Station+Kuala+Lumpur&travelmode=transit)
 ```transport
 type: metro
@@ -100,8 +109,11 @@ routes:
     stops: 4
 ```
 
-* **12:30 - 13:10** — Обед у KL Sentral:
-    * Попробовать суп с лапшой или набор с рисом в Quizinn by Rasa. Из NU Sentral пройти пешком в отель.
+* **12:30 - 12:55** — Обед у KL Sentral:
+    * Попробовать суп с лапшой или набор с рисом в Quizinn by Rasa.
+
+* **12:55 - 13:10** — Пешком от NU Sentral к отелю:
+    * Из NU Sentral пройти пешком в отель.
     * _Маршрут на карте (пешком)_: [Google Maps: KL Sentral MRT Station Kuala Lumpur ➔ City Central Hotel KL Sentral](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+MRT+Station+Kuala+Lumpur&destination=City+Central+Hotel+KL+Sentral&travelmode=walking)
 
 ### Работа из номера

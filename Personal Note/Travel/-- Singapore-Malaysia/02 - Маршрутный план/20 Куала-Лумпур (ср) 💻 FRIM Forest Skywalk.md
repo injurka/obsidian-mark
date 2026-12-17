@@ -29,6 +29,9 @@ booking_status: "planned"
 
 ## Маршрут
 
+* **08:15 - 08:45** — Подъём и утренние сборы:
+    * Спокойно проснуться, умыться, одеться, выпить воды и собрать необходимое на день.
+
 * **08:45 - 09:45** — Такси до Kepong Botanic Gardens:
     * Заказать Grab от отеля (~30–45 мин с учётом утреннего трафика). **Критично:** водители часто везут к главному входу **FRIM Main Gate**, откуда до Skywalk ещё 1,5–2 км — указывать пин строго на **Kepong Botanic Gardens (FRIM)** (`3.235339, 101.634269`).
     * _Ссылка на локацию_: [Google Maps: Вход Kepong Botanic Gardens (FRIM)](https://maps.google.com/?q=3.235339,101.634269)<iframe src="https://maps.google.com/maps?q=3.235339,101.634269&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
@@ -54,9 +57,12 @@ images: [
 ]
 ```
 
-* **11:35 - 13:30** — Возвращение в Brickfields и обед:
-    * Доехать до KL Sentral или отеля, пообедать рядом. До 14:30 вернуться к рабочему месту.
+* **11:35 - 12:35** — Grab из FRIM до Brickfields:
+    * Доехать до KL Sentral или отеля.
     * _Маршрут на карте (машина)_: [Google Maps: Вход Kepong Botanic Gardens → City Central Hotel](https://www.google.com/maps/dir/?api=1&origin=Kepong+Botanic+Gardens+Entrance+FRIM&destination=City+Central+Hotel+KL+Sentral&travelmode=driving)
+
+* **12:35 - 13:30** — Обед рядом с отелем:
+    * Пообедать; до 14:30 вернуться к рабочему месту.
 
 ### Работа из номера
 

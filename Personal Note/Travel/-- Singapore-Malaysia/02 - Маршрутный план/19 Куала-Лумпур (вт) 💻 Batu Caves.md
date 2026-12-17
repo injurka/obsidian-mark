@@ -32,6 +32,9 @@ booking_status: "planned"
 
 ## Маршрут
 
+* **07:40 - 08:10** — Подъём и утренние сборы:
+    * Спокойно проснуться, умыться, одеться, выпить воды и собрать необходимое на день.
+
 * **08:10 - 09:30** — KTM Komuter до Batu Caves:
     * Прийти в зал KTM Komuter на KL Sentral к 08:25. В будничном графике ориентир 08:47 → 09:16. Держать запас на следующую отправку. Время сверить накануне.
     * [Будничное расписание KTMB](https://www.ktmb.com.my/assets/pdf/2026/BC-PS-BC%20WEEKDAY%20%281%29%2010112026.pdf).
@@ -58,16 +61,16 @@ routes:
 ```gallery
 title: "Храмовая пещера и лестница"
 images: [
-"sgmy-17-batu-caves-steps.jpg",
-"sgmy-17-batu-caves-interior.jpg"
+"sgmy-20-batu-caves-steps.jpg",
+"sgmy-20-batu-caves-interior.jpg"
 ]
 ```
 
 > [!IMPORTANT] Визит до праздника
 > Основной визит 19 января, до Thaipusam 22 января. Проверить объявления KTMB и ограничения комплекса. На входе следовать местным указателям по одежде.
 
-* **11:10 - 13:15** — Возвращение в KL Sentral и обед:
-    * Ориентир обратного поезда **11:45 → 12:16** по будничному графику. Если поезд отменён или задерживается, не ждать следующий час — уехать на Grab до Brickfields. Обед рядом с отелем.
+* **11:10 - 12:30** — KTM Komuter обратно в KL Sentral:
+    * Ориентир обратного поезда **11:45 → 12:16** по будничному графику. Если поезд отменён или задерживается, не ждать следующий час — уехать на Grab до Brickfields.
     * _Маршрут на карте (транспорт)_: [Google Maps: Станция Batu Caves → KL Sentral](https://www.google.com/maps/dir/?api=1&origin=Batu+Caves+KTM+Komuter+Station&destination=KL+Sentral+Kuala+Lumpur&travelmode=transit)
 
 ```transport
@@ -80,6 +83,9 @@ routes:
     code: "KC"
     direction: "Pulau Sebang"
 ```
+
+* **12:30 - 13:15** — Обед рядом с отелем:
+    * Пообедать в Brickfields.
 
 ### Работа из номера
 

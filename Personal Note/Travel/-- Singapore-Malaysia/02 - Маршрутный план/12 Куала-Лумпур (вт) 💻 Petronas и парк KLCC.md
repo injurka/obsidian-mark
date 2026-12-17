@@ -4,9 +4,9 @@ cssclasses: activity-timeline
 date: "2027-01-12"
 weekday: "Вторник"
 title: "💻 Petronas и парк KLCC"
-location: "Куала-Лумпур ➔ KLCC ➔ Riveria City KL Sentral"
+location: "Куала-Лумпур ➔ KLCC ➔ The Establishment Bangsar"
 phase: "💻 Воркейшн · работа 16:00–23:00 MYT"
-accommodation: "Riveria City KL Sentral by Archos, ночь 3 из 6 (оплачено № 1539370051414790, ≈3 384 ₽/ночь)."
+accommodation: "The Establishment Bangsar by Lynhomes, ночь 3 из 6 (10–16 янв, оплачено)."
 highlight: >-
   Петронас с уровня озера, дорожки между деревьями и несколько часов в центре без сдвига рабочего вечера.
 is_ready: false
@@ -35,22 +35,25 @@ booking_status: planned
 
 ### Утро до начала работы
 
-* **08:45 - 09:30** — LRT из KL Sentral в KLCC:
-    * Внутри KL Sentral идти по указателям LRT Kelana Jaya Line, направление Gombak. На KLCC выйти по указателям Suria KLCC и пройти к парку.
-    * _Маршрут на карте (пешком)_: [Google Maps: Riveria City KL Sentral ➔ KL Sentral LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Riveria+City+KL+Sentral+Kuala+Lumpur&destination=KL+Sentral+LRT+Station+Kuala+Lumpur&travelmode=walking)
-    * _Маршрут на карте (транспорт)_: [Google Maps: KL Sentral LRT Station Kuala Lumpur ➔ KLCC LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+LRT+Station+Kuala+Lumpur&destination=KLCC+LRT+Station+Kuala+Lumpur&travelmode=transit)
+* **08:15 - 08:45** — Подъём и утренние сборы:
+    * Спокойно проснуться, умыться, одеться, выпить воды и собрать необходимое на день.
+
+* **08:45 - 09:30** — LRT из Bangsar в KLCC:
+    * От лофта пройти до Bank Rakyat–Bangsar. Сесть на LRT Kelana Jaya в сторону Gombak. На KLCC выйти по указателям Suria KLCC и пройти к парку.
+    * _Маршрут на карте (пешком)_: [Google Maps: The Establishment Bangsar ➔ Bank Rakyat–Bangsar LRT](https://www.google.com/maps/dir/?api=1&origin=3.12777,101.68019&destination=Bank+Rakyat+Bangsar+LRT+Kuala+Lumpur&travelmode=walking)
+    * _Маршрут на карте (транспорт)_: [Google Maps: Bank Rakyat–Bangsar LRT ➔ KLCC LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Bank+Rakyat+Bangsar+LRT+Kuala+Lumpur&destination=KLCC+LRT+Station+Kuala+Lumpur&travelmode=transit)
     * _Ссылка на локацию_: [Google Maps: KLCC LRT Station](https://maps.google.com/?q=KLCC+LRT+Station)<iframe src="https://maps.google.com/maps?q=KLCC+LRT+Station&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```transport
 type: metro
 title: "Rapid KL"
 routes:
-  - from: "KL Sentral (KJ15)"
+  - from: "Bank Rakyat–Bangsar (KJ16)"
     to: "KLCC (KJ10)"
     line: "Kelana Jaya Line"
     code: "KJ"
     direction: "Gombak"
-    stops: 5
+    stops: 6
 ```
 
 * **09:30 - 10:40** — Озеро и башни Petronas из KLCC Park:
@@ -76,32 +79,32 @@ images: [
     * _Маршрут на карте (пешком)_: [Google Maps: KLCC Park Kuala Lumpur ➔ Suria KLCC Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KLCC+Park+Kuala+Lumpur&destination=Suria+KLCC+Kuala+Lumpur&travelmode=walking)
     * _Ссылка на локацию_: [Google Maps: Suria KLCC](https://maps.google.com/?q=Suria+KLCC)<iframe src="https://maps.google.com/maps?q=Suria+KLCC&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
-* **12:00 - 12:50** — LRT обратно к KL Sentral:
-    * Со станции KLCC ехать по Kelana Jaya Line в сторону Putra Heights до KL Sentral. Затем пешком в отель.
+* **12:00 - 12:50** — LRT обратно до Bangsar:
+    * Со станции KLCC ехать по Kelana Jaya Line в сторону Putra Heights до Bank Rakyat–Bangsar. Затем около 290 м пешком до лофта.
     * _Маршрут на карте (пешком)_: [Google Maps: Suria KLCC Kuala Lumpur ➔ KLCC LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Suria+KLCC+Kuala+Lumpur&destination=KLCC+LRT+Station+Kuala+Lumpur&travelmode=walking)
-    * _Маршрут на карте (транспорт)_: [Google Maps: KLCC LRT Station Kuala Lumpur ➔ KL Sentral LRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KLCC+LRT+Station+Kuala+Lumpur&destination=KL+Sentral+LRT+Station+Kuala+Lumpur&travelmode=transit)
+    * _Маршрут на карте (транспорт)_: [Google Maps: KLCC LRT Station Kuala Lumpur ➔ Bank Rakyat–Bangsar LRT](https://www.google.com/maps/dir/?api=1&origin=KLCC+LRT+Station+Kuala+Lumpur&destination=Bank+Rakyat+Bangsar+LRT+Kuala+Lumpur&travelmode=transit)
 ```transport
 type: metro
 title: "Rapid KL"
 routes:
   - from: "KLCC (KJ10)"
-    to: "KL Sentral (KJ15)"
+    to: "Bank Rakyat–Bangsar (KJ16)"
     line: "Kelana Jaya Line"
     code: "KJ"
     direction: "Putra Heights"
-    stops: 5
+    stops: 6
 ```
 
 ### Работа из номера
 
-* **13:30 - 15:15** — Пауза в студии / rooftop-бассейн:
-    * Время на отдых (по желанию — короткий заплыв на 53A этаже). При необходимости доставку на ужин удобнее заказать на заранее выбранный перерыв.
-    * _Маршрут на карте (пешком)_: [Google Maps: KL Sentral LRT Station Kuala Lumpur ➔ Riveria City KL Sentral](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+LRT+Station+Kuala+Lumpur&destination=Riveria+City+KL+Sentral+Kuala+Lumpur&travelmode=walking)
+* **13:30 - 15:15** — Пауза в лофте перед работой:
+    * Оставить время на отдых в лофте или на террасе. При необходимости доставку на ужин удобнее заказать на заранее выбранный перерыв.
+    * _Маршрут на карте (пешком)_: [Google Maps: Bank Rakyat–Bangsar LRT ➔ The Establishment Bangsar](https://www.google.com/maps/dir/?api=1&origin=Bank+Rakyat+Bangsar+LRT+Kuala+Lumpur&destination=3.12777,101.68019&travelmode=walking)
 
 * **15:15 - 16:00** — Подготовка рабочего места:
     * Поставить воду у рабочего места и открыть ссылки на вечерние созвоны. Если поезд задержался, остаток утреннего плана можно пропустить.
 
-* **16:00 - 23:00** — Рабочий блок из Riveria City KL Sentral by Archos:
+* **16:00 - 23:00** — Работа из лофта в The Establishment Bangsar:
     * Рабочие часы по Москве — 11:00–18:00. Ужин запланировать на паузу между созвонами.
     * При обрыве связи переключиться на уже проверенную мобильную точку доступа из номера.
 

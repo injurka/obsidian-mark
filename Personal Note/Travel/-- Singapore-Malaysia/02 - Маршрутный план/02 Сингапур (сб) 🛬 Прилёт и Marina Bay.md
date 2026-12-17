@@ -17,7 +17,7 @@ transport_types:
   - taxi
   - metro
   - walk
-booking_status: planned
+booking_status: confirmed
 ---
 
 # 🗓️ День 02: Суббота (🛬 Прилёт и Marina Bay)
@@ -27,8 +27,8 @@ booking_status: planned
 ## Важная подготовка и городская / скоростная логистика
 
 > [!IMPORTANT] Документы и маршрут
-> * Прилёт Sichuan Airlines в Changi T2 в 00:10 2 января. Терминал и время сверить в билете. После паспортного контроля найти письмо ICA с e-Pass и проверить последний разрешённый день пребывания. Паспорт, билет на Пенанг, подтверждение SGAC и адрес гостиницы держать под рукой. [Порядок получения e-Pass](https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/short-term-visit-pass/electronic-visit-pass-%28e-pass%29-retrieval-for-short-term-visitors).
-> * Ночью MRT уже не ходит: первый поезд из Changi ориентировочно около 05:30, точное время сверить в приложении или на станции. Основной вариант — такси или Grab от стоянки T2 до **The Pod @ Beach Road** (289 Beach Rd, Level 3). В смете заложены S$35 с ночной надбавкой, это оценка; цену проверить в приложении до поездки. [Транспорт Changi](https://www.changiairport.com/au/en/experience/travel-inspiration/how-to-choose-the-right-airport-transfer.html).
+> * Подтверждённый прилёт Sichuan Airlines 3U3919 в Changi T2 в 00:10 2 января. После паспортного контроля найти письмо ICA с e-Pass и проверить последний разрешённый день пребывания. Паспорт, билет на Пенанг, подтверждение SGAC и адрес гостиницы держать под рукой. [Порядок получения e-Pass](https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/short-term-visit-pass/electronic-visit-pass-%28e-pass%29-retrieval-for-short-term-visitors).
+> * **Трансфер оплачен:** [Заказ Trip.com № 1539370380127377](https://ru.trip.com/airport-transfers/detail?orderid=1539370380127377&oid=1539370380127377&biztype=33&o=1539370380127377&orderId=1539370380127377&ptgroup=18&pttype=18&curr=RUB&locale=ru-RU). Подача в Changi T2 (международные прибытия) с 00:40 2 января, ожидание бесплатно без ограничения по времени по условиям заказа. Поездка до The Pod @ Beach Road (289 Beach Rd, Level 3): 19 км / 19 мин по оценке Trip.com. Цена 3 456,09 ₽ (2 425,51 ₽ картой + 1 030,58 ₽ Trip Coins). Контакт поставщика +65-88973808, данные водителя будут доступны до 22:40 1 января по местному времени. [[Транспорт]]
 > * Подтверждён и оплачен **The Pod @ Beach Road** на 1–5 января (4 ночи, бронь `№ 1539370051408974`, `Single Pod Side Entry Mixed`). Стойка круглосуточная 24/7; заранее предупредить о заезде около 01:45–02:15. Адрес: **289 Beach Rd, Level 3, Singapore 199552**, тел. `+65-62988505`. [[Отели]]
 > * Основной маршрут проходит по бесплатным открытым садам. Оранжереи Flower Dome и Cloud Forest — дополнительный вариант на тот же дневной слот. Обе обычно открыты 09:00–21:00, последний вход в 20:00. На 2 января уточнить технические закрытия перед прогулкой. [Тарифы и покупка](https://www.gardensbythebay.com.sg/en/frequently-asked-questions/general.html). [Календарь закрытий](https://www.gardensbythebay.com.sg/en/plan-your-visit/opening-hours.html).
 > * 2 января Garden Rhapsody запланирован на 19:45, 20:45 и 21:35. У Supertree Grove действует билетный доступ Christmas Wonderland. Для бесплатного просмотра организатор указывает World of Plants. [Расписание и условия Garden Rhapsody](https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html).
@@ -45,11 +45,20 @@ booking_status: planned
 ### Ночной прилёт и сон
 
 * **00:10 - 01:30** — Прилёт, контроль и багаж в Changi:
-    * В подобранном варианте рейс прибывает в 00:10 по местному времени. Пройти иммиграцию с документами VFTF: паспорт, билет SIN ➔ PEN на 5 января, адрес отеля и подтверждение SGAC. Получить багаж и проверить e-Pass в почте. По дороге в зал купить воду. [Терминалы и багаж Changi](https://www.changiairport.com/en/help/changi-app/baggage-tracker.html).
+    * Рейс 3U3919 прибывает в 00:10 по местному времени. Пройти иммиграцию с документами VFTF: паспорт, билет SIN ➔ PEN на 5 января, адрес отеля и подтверждение SGAC. Получить багаж и проверить e-Pass в почте. По дороге в зал купить воду. [Терминалы и багаж Changi](https://www.changiairport.com/en/help/changi-app/baggage-tracker.html).
     * _Ссылка на локацию_: [Singapore Changi Airport](https://maps.google.com/?q=Singapore%20Changi%20Airport)<iframe src="https://maps.google.com/maps?q=Singapore%20Changi%20Airport&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
+```gallery
+title: "Прилёт, контроль и багаж в Changi"
+images: [
+"sgmy-03-changi-01.png",
+"sgmy-03-changi-02.png",
+"sgmy-03-changi-03.png"
+]
+```
+
 * **01:30 - 02:15** — Ночной трансфер Changi ➔ Beach Rd (Kampong Glam):
-    * Взять такси на официальной стоянке T2 или заказать Grab. Дорога около 20–25 минут. Адрес для водителя: **The Pod @ Beach Road, 289 Beach Rd, Level 3, Singapore 199552**. Сверить цену в приложении до поездки. Запасной вариант — дождаться первого MRT около 05:30 в зале ожидания, но тогда ночь в отеле почти пропадает.
+    * После иммиграции и багажа связаться с водителем Trip.com Transfers и пройти в указанное в заказе место встречи в T2. Водитель начинает ожидание в 00:40; фактическое отправление после выхода из аэропорта. Дорога около 19 мин. Grab или официальное такси — только резерв при срыве трансфера.
     * _Маршрут на карте (авто)_: [Google Maps: Singapore Changi Airport ➔ The Pod @ Beach Road Singapore](https://www.google.com/maps/dir/?api=1&origin=Singapore+Changi+Airport&destination=The+Pod+%40+Beach+Road+Boutique+Capsule+Hotel+Singapore&travelmode=driving)
 
 * **02:15 - 10:00** — Заселение и сон:
@@ -58,7 +67,10 @@ booking_status: planned
 
 ### Утро и набережные Marina Bay
 
-* **10:00 - 11:00** — Завтрак и сверка e-Pass:
+* **10:00 - 10:30** — Подъём и утренние сборы:
+    * Спокойно проснуться после ночного прилёта, умыться, одеться, выпить воды и подготовиться к выходу.
+
+* **10:30 - 11:00** — Завтрак и сверка e-Pass:
     * Позавтракать рядом с гостиницей: kaya toast и kopi подойдут после перелёта. Сверить письмо ICA с e-Pass и последний разрешённый день пребывания; поставить напоминание на завтра (3 января) подать MDAC на прилёт в Пенанг 5 января.
 
 * **11:00 - 11:30** — MRT от Bugis к Downtown:
@@ -78,27 +90,37 @@ booking_status: planned
         stops: 3
     ```
 
-* **11:30 - 12:35** — Набережная и Merlion Park:
-    * От Marina Bay Financial Centre идти вдоль воды мимо Fullerton Bay Hotel к Merlion Park и далее в сторону Jubilee Bridge: за короткий участок открывается панорама залива и Marina Bay Sands. Мерлион с львиной головой и рыбьим хвостом — символ Сингапура; статуя установлена в 1972 году и обращена на восток. При сильном солнце сделать первую паузу в тени под Esplanade.
+* **11:30 - 12:00** — Пешая прогулка по набережной к Merlion Park:
+    * От Marina Bay Financial Centre идти вдоль воды мимо Fullerton Bay Hotel к Merlion Park.
     * _Маршрут на карте (пешком)_: [Google Maps: Downtown MRT Station Singapore ➔ Merlion Park Singapore](https://www.google.com/maps/dir/?api=1&origin=Downtown+MRT+Station+Singapore&destination=Merlion+Park+Singapore&travelmode=walking)
+
+* **12:00 - 12:35** — Merlion Park:
+    * Осмотреть панораму залива и Marina Bay Sands. Мерлион с львиной головой и рыбьим хвостом — символ Сингапура; статуя установлена в 1972 году и обращена на восток. При сильном солнце сделать первую паузу в тени под Esplanade.
     * _Ссылка на локацию_: [Merlion Park](https://maps.google.com/?q=Merlion%20Park%20Singapore)<iframe src="https://maps.google.com/maps?q=Merlion%20Park%20Singapore&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```gallery
 title: "Набережная и Merlion Park"
 images: [
-"sgmy-03-merlion.jpg"
+"sgmy-03-merlion-01.png"
 ]
 ```
 
-* **12:35 - 13:35** — Esplanade и Helix Bridge:
-    * От Merlion пройти по Jubilee Bridge к Esplanade, затем вдоль воды к Helix Bridge. Через мост выйти к ArtScience Museum, который хорошо виден с разных точек набережной. Если сил мало, вернуться к Bayfront по теневой стороне и пропустить мост.
+* **12:35 - 12:50** — Пеший переход от Merlion Park к Esplanade:
+    * Пройти по Jubilee Bridge к Esplanade.
+
+* **12:50 - 13:10** — Esplanade и набережная:
+    * Посмотреть архитектуру Esplanade и виды залива.
+
+* **13:10 - 13:35** — Пешая прогулка по Helix Bridge:
+    * От Esplanade идти вдоль воды к Helix Bridge. Через мост выйти к ArtScience Museum, который хорошо виден с разных точек набережной. Если сил мало, вернуться к Bayfront по теневой стороне и пропустить мост.
     * _Маршрут на карте (пешком)_: [Google Maps: Merlion Park Singapore ➔ Helix Bridge Singapore](https://www.google.com/maps/dir/?api=1&origin=Merlion+Park+Singapore&destination=Helix+Bridge+Singapore&travelmode=walking)
     * _Ссылка на локацию_: [Helix Bridge](https://maps.google.com/?q=Helix%20Bridge%20Singapore)
 
 ```gallery
 title: "Esplanade и Helix Bridge"
 images: [
-"sgmy-03-helix-bridge.jpg"
+"sgmy-03-helix-bridge-01.png",
+"sgmy-03-helix-bridge-02.png"
 ]
 ```
 
@@ -124,16 +146,33 @@ images: [
 ```gallery
 title: "Dragonfly Lake и Heritage Gardens"
 images: [
-"sgmy-03-heritage-gardens.jpg"
+"sgmy-03-heritage-gardens.jpg",
+"sgmy-03-heritage-gardens-01.png",
+"sgmy-03-heritage-gardens-02.png"
 ]
 ```
 
-* **16:15 - 17:55** — Active Garden, пауза и свободное время:
-    * По дорожке вдоль воды пройти от Bayfront Plaza к Active Garden. Для свободной части дня выбрать тенистые дорожки и скамейки у водохранилища. Если придёт гроза, переждать под крышей. [Планировщик Gardens by the Bay](https://www.gardensbythebay.com.sg/en/things-to-do/attractions/active-garden-propnex-family-zone.html).
+* **16:15 - 16:30** — Пеший переход к Active Garden:
+    * Пройти по дорожке вдоль воды от Bayfront Plaza к Active Garden.
 
-* **17:55 - 19:10** — Недорогой ужин в Satay by the Bay:
-    * Продолжить пешком до фуд-корта у воды. Выбрать одно блюдо с рисом или лапшой. Satay можно взять дополнительно, если устраивает минимальный заказ. Перед выходом уточнить на карте положение World of Plants, чтобы успеть к шоу.
+* **16:30 - 17:55** — Active Garden, пауза и свободное время:
+    * Для свободной части дня выбрать тенистые дорожки и скамейки у водохранилища. Если придёт гроза, переждать под крышей. [Планировщик Gardens by the Bay](https://www.gardensbythebay.com.sg/en/things-to-do/attractions/active-garden-propnex-family-zone.html).
+
+```gallery
+title: "Active Garden, пауза и свободное время"
+images: [
+"sgmy-03-active-garden-01.png",
+"sgmy-03-active-garden-02.png",
+"sgmy-03-active-garden-03.png"
+]
+```
+
+* **17:55 - 18:10** — Пеший переход к Satay by the Bay:
+    * Продолжить пешком до фуд-корта у воды.
     * _Маршрут на карте (пешком)_: [Google Maps: Gardens by the Bay Singapore ➔ Satay by the Bay Singapore](https://www.google.com/maps/dir/?api=1&origin=Gardens+by+the+Bay+Singapore&destination=Satay+by+the+Bay+Singapore&travelmode=walking)
+
+* **18:10 - 19:10** — Недорогой ужин в Satay by the Bay:
+    * Выбрать одно блюдо с рисом или лапшой. Satay можно взять дополнительно, если устраивает минимальный заказ. Перед выходом уточнить на карте положение World of Plants, чтобы успеть к шоу.
     * _Ссылка на локацию_: [Satay by the Bay](https://maps.google.com/?q=Satay%20by%20the%20Bay%20Singapore)
 
 * **19:10 - 19:30** — Пеший переход к World of Plants:
@@ -149,10 +188,12 @@ images: [
 ```gallery
 title: "Garden Rhapsody из World of Plants"
 images: [
-"sgmy-03-supertrees.jpg"
+"sgmy-03-supertrees-01.png",
+"sgmy-03-supertrees-02.png",
+"sgmy-03-supertrees-03.png",
+"sgmy-03-supertrees-04.png"
 ]
 ```
-
 
 * **20:05 - 20:45** — Возвращение в отель:
     * Выйти к Bayfront MRT (DT16) через подземный переход. На Downtown Line в сторону Bukit Panjang проехать 2 остановки до **Bugis (DT14)**, затем ~6–7 мин пешком до 289 Beach Rd (альтернатива: Circle Line от Bayfront через Promenade до Nicoll Highway CC5, 480 м до отеля).
@@ -176,7 +217,7 @@ images: [
 ---
 
 > [!SUMMARY] ⚡ Оперативный фокус дня (HUD)
-> * 🛬 **Прилёт 00:10:** контроль с документами VFTF, MRT закрыт, такси или Grab до The Pod @ Beach Road (289 Beach Rd, бронь `№ 1539370051408974`); предупредить отель о ночном заезде.
+> * 🛬 **Прилёт 00:10 рейсом 3U3919:** контроль с документами VFTF, оплаченный трансфер T2 с 00:40, бронь № 1539370380127377; предупредить отель о ночном заезде.
 > * ⚠️ **Вечерний доступ:** в 17:30 Supertree Grove закрывается для посетителей без билета Christmas Wonderland.
 > * ⏰ **Шоу:** к 19:30 выйти в World of Plants. Начало 19:45, дополнительные сеансы 20:45 и 21:35.
 
@@ -184,10 +225,10 @@ images: [
 
 ## 💰 Финансовые затраты на день
 
-* Транспорт: `2 591 ₽` (ночное такси S$35 + MRT S$5).
+* Транспорт: `3 780 ₽` (оплаченный трансфер 3 456,09 ₽, из них 1 030,58 ₽ Trip Coins, + план MRT S$5).
 * Питание: `1 619 ₽` (S$25).
 * Входные билеты и активности: `0 ₽`.
 * Связь: `0 ₽`.
-* **Итого за день:** `4 210 ₽`.
+* **Итого за день:** `5 399 ₽`.
 * Проживание, перелёты и страховой полис учтены отдельно в [[Финансы]].
 * Две оранжереи по желанию: S$46, +2 979 ₽.
