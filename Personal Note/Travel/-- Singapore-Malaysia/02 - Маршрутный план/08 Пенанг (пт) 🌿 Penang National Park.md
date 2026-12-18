@@ -1,5 +1,5 @@
 ---
-day: 9
+day: 10
 cssclasses: activity-timeline
 date: "2027-01-08"
 weekday: "Пятница"
@@ -42,7 +42,6 @@ booking_status: "planned"
     * _Маршрут на карте (пешком)_: [Google Maps: Capri by Fraser Penang → KOMTAR](https://www.google.com/maps/dir/?api=1&origin=5.411945,100.332656&destination=KOMTAR+Bus+Terminal+Penang&travelmode=walking)
     * _Маршрут на карте (пешком)_: [Google Maps: Hub Teluk Bahang → вход Penang National Park](https://www.google.com/maps/dir/?api=1&origin=Hub+Teluk+Bahang+Penang&destination=Penang+National+Park+Entrance+Teluk+Bahang&travelmode=walking)
     * _Ссылка на локацию_: [Penang National Park Entrance Teluk Bahang](https://maps.google.com/?q=Penang+National+Park+Entrance+Teluk+Bahang)<iframe src="https://maps.google.com/maps?q=Penang+National+Park+Entrance+Teluk+Bahang&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
-
 
 ```transport
 type: bus

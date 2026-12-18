@@ -1,5 +1,5 @@
 ---
-day: 5
+day: 6
 cssclasses: activity-timeline
 date: "2027-01-04"
 weekday: "Понедельник"
@@ -94,7 +94,7 @@ images: [
     * От Telok Blangah Green спуститься на юго-запад к станции Telok Blangah MRT (CC28), около 15 минут.
 
 * **12:45 - 13:35** — MRT от Telok Blangah MRT к Bugis и отелю:
-    * От **Telok Blangah MRT (CC28)** проехать 1 остановку по Circle Line до HarbourFront (если обедать в VivoCity), затем через Outram Park вернуться до **Bugis (EW12)** (6–7 мин пешком до The Pod @ Beach Road); для обеда у отеля ехать сразу к Bugis / Golden Mile Food Centre на Beach Rd. 
+    * От **Telok Blangah MRT (CC28)** проехать 1 остановку по Circle Line до HarbourFront (если обедать в VivoCity), затем через Outram Park вернуться до **Bugis (EW12)** (6–7 мин пешком до The Pod @ Beach Road); для обеда у отеля ехать сразу к Bugis / Golden Mile Food Centre на Beach Rd.
     * _Ссылка на локацию_: [Google Maps: Telok Blangah MRT](https://maps.google.com/?q=Telok+Blangah+MRT+Singapore)
 
 ```transport

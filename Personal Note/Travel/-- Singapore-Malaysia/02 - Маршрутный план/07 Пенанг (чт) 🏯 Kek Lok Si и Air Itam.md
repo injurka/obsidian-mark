@@ -1,9 +1,9 @@
 ---
-day: 8
+day: 9
 cssclasses: activity-timeline
 date: "2027-01-07"
 weekday: "Четверг"
-title: "Kek Lok Si и рынок Air Itam"
+title: "🏯 Kek Lok Si и рынок Air Itam"
 location: "Джорджтаун ➔ Air Itam ➔ Kek Lok Si ➔ Джорджтаун"
 phase: "🌴 Отпуск"
 accommodation: "Capri by Fraser Penang"

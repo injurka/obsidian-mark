@@ -1,9 +1,9 @@
 ---
-day: 3
+day: 4
 cssclasses: activity-timeline
 date: "2027-01-02"
 weekday: "Суббота"
-title: "Прилёт и Marina Bay"
+title: "🛬 Прилёт и Marina Bay"
 location: "Singapore Changi ➔ Kampong Glam (Beach Rd) ➔ Downtown ➔ Marina Bay ➔ Gardens by the Bay ➔ Beach Rd"
 phase: "🌴 Отпуск. Ночной прилёт, сон и первый день: набережные вокруг залива, открытые сады и вечерние супердеревья."
 accommodation: "The Pod @ Beach Road Boutique Capsule Hotel (оплачено 1–5 янв, № 1539370051408974) · ночной заезд 2 января, см. [[Отели]]"
@@ -39,6 +39,9 @@ booking_status: confirmed
 > * После двух ночей в дороге оставить запас сил: если к обеду тяжело, пропустить Helix Bridge и Active Garden и идти в сады прямо от Bayfront. Квартал Kampong Gelam перенесён на вечер [[03 Сингапур (вс) 🌺 Орхидеи и Чайнатаун|дня 03]].
 
 ---
+
+> [!TIP] Связь
+> Установить eSIM для Сингапура до вылета (план 500 ₽), активировать по инструкции оператора при прибытии. Сохранить QR/настройки офлайн, проверить интернет после выхода из самолёта. [[Финансы]]
 
 ## Маршрут
 
@@ -107,14 +110,14 @@ images: [
 
 * **12:35 - 12:50** — Пеший переход от Merlion Park к Esplanade:
     * Пройти по Jubilee Bridge к Esplanade.
+    * _Маршрут на карте (пешком)_: [Google Maps: Merlion Park Singapore ➔ Esplanade Theatres on the Bay Singapore](https://www.google.com/maps/dir/Merlion+Park+Singapore/Esplanade+Theatres+on+the+Bay+Singapore/?travelmode=walking)
 
 * **12:50 - 13:10** — Esplanade и набережная:
     * Посмотреть архитектуру Esplanade и виды залива.
 
 * **13:10 - 13:35** — Пешая прогулка по Helix Bridge:
-    * От Esplanade идти вдоль воды к Helix Bridge. Через мост выйти к ArtScience Museum, который хорошо виден с разных точек набережной. Если сил мало, вернуться к Bayfront по теневой стороне и пропустить мост.
-    * _Маршрут на карте (пешком)_: [Google Maps: Merlion Park Singapore ➔ Helix Bridge Singapore](https://www.google.com/maps/dir/?api=1&origin=Merlion+Park+Singapore&destination=Helix+Bridge+Singapore&travelmode=walking)
-    * _Ссылка на локацию_: [Helix Bridge](https://maps.google.com/?q=Helix%20Bridge%20Singapore)
+    * От Esplanade идти вдоль воды к Helix Bridge, пересечь мост в сторону ArtScience Museum и пройти в The Shoppes к фуд-корту Rasapura Masters (B2).
+    * _Маршрут на карте (пешком)_: [Google Maps: Esplanade Theatres on the Bay Singapore ➔ Helix Bridge Singapore ➔ Rasapura Masters Marina Bay Sands Singapore](https://www.google.com/maps/dir/Esplanade+Theatres+on+the+Bay+Singapore/Helix+Bridge+Singapore/Rasapura+Masters+Marina+Bay+Sands+Singapore/?travelmode=walking)
 
 ```gallery
 title: "Esplanade и Helix Bridge"
@@ -124,14 +127,13 @@ images: [
 ]
 ```
 
-* **13:35 - 14:30** — Обед у Marina Bay:
-    * Выбрать простое блюдо в фуд-корте. Для еды с собой воспользоваться разрешённой зоной пикника в открытой части Gardens by the Bay уже после перехода. [Правила пикника](https://www.gardensbythebay.com.sg/en/plan-your-visit/visiting-guidelines.html).
-    * _Маршрут на карте (пешком)_: [Google Maps: Helix Bridge Singapore ➔ Gardens by the Bay Singapore](https://www.google.com/maps/dir/?api=1&origin=Helix+Bridge+Singapore&destination=Gardens+by+the+Bay+Singapore&travelmode=walking)
+* **13:35 - 14:30** — Обед в Rasapura Masters:
+    * Фуд-корт в The Shoppes at Marina Bay Sands, уровень B2, #B2-50. Пообедать на месте (например, chicken rice), отдохнуть в помещении и затем идти в сады отдельным переходом. [Официальная страница](https://www.marinabaysands.com/restaurants/rasapura-masters.html) (проверено 17.12.2026).
+    * _Ссылка на локацию_: [Rasapura Masters](https://maps.google.com/?q=Rasapura+Masters+Marina+Bay+Sands+Singapore)
 
 * **14:30 - 15:00** — Пеший переход в Gardens by the Bay:
-    * Вернуться к берегу и пройти под East Coast Parkway к Bay South Garden или пройти через Bayfront MRT, выход B. Начать осмотр у Dragonfly Lake. [Подходы к Gardens by the Bay](https://www.gardensbythebay.com.sg/en/plan-your-visit/getting-here.html).
-    * _Ссылка на локацию_: [Google Maps: Gardens by the Bay](https://maps.google.com/?q=Gardens+by+the+Bay)
-    * _Хайкинг-трек_: [Google Maps: Marina Bay Sands → Gardens by the Bay](https://www.google.com/maps/dir/Marina+Bay+Sands/Gardens+by+the+Bay/?travelmode=walking)
+    * Из Rasapura Masters пройти к Bayfront MRT, следовать указателям к выходу B и по подземному переходу выйти к Dragonfly Bridge. Пересечь мост в сторону Heritage Gardens; осмотр начать у Dragonfly Lake. [Официальная схема подхода](https://www.gardensbythebay.com.sg/en/plan-your-visit/getting-here.html) (проверено 17.12.2026).
+    * _Маршрут на карте (пешком)_: [Google Maps: Rasapura Masters Marina Bay Sands Singapore ➔ Bayfront MRT Station Singapore ➔ Dragonfly Bridge Gardens by the Bay Singapore](https://www.google.com/maps/dir/Rasapura+Masters+Marina+Bay+Sands+Singapore/Bayfront+MRT+Station+Singapore/Dragonfly+Bridge+Gardens+by+the+Bay+Singapore/?travelmode=walking)
 
 ### Открытые сады и вечернее шоу
 
@@ -153,10 +155,12 @@ images: [
 ```
 
 * **16:15 - 16:30** — Пеший переход к Active Garden:
-    * Пройти по дорожке вдоль воды от Bayfront Plaza к Active Garden.
+    * От Heritage Gardens пройти по дорожкам сада к Active Garden.
+    * _Маршрут на карте (пешком)_: [Google Maps: Heritage Gardens Gardens by the Bay Singapore ➔ Active Garden Gardens by the Bay Singapore](https://www.google.com/maps/dir/Heritage+Gardens+Gardens+by+the+Bay+Singapore/Active+Garden+Gardens+by+the+Bay+Singapore/?travelmode=walking)
 
 * **16:30 - 17:55** — Active Garden, пауза и свободное время:
     * Для свободной части дня выбрать тенистые дорожки и скамейки у водохранилища. Если придёт гроза, переждать под крышей. [Планировщик Gardens by the Bay](https://www.gardensbythebay.com.sg/en/things-to-do/attractions/active-garden-propnex-family-zone.html).
+    * _Ссылка на локацию_: [Active Garden](https://maps.google.com/?q=Active+Garden+Gardens+by+the+Bay+Singapore)
 
 ```gallery
 title: "Active Garden, пауза и свободное время"
@@ -169,18 +173,19 @@ images: [
 
 * **17:55 - 18:10** — Пеший переход к Satay by the Bay:
     * Продолжить пешком до фуд-корта у воды.
-    * _Маршрут на карте (пешком)_: [Google Maps: Gardens by the Bay Singapore ➔ Satay by the Bay Singapore](https://www.google.com/maps/dir/?api=1&origin=Gardens+by+the+Bay+Singapore&destination=Satay+by+the+Bay+Singapore&travelmode=walking)
+    * _Маршрут на карте (пешком)_: [Google Maps: Active Garden Gardens by the Bay Singapore ➔ Satay by the Bay Singapore](https://www.google.com/maps/dir/Active+Garden+Gardens+by+the+Bay+Singapore/Satay+by+the+Bay+Singapore/?travelmode=walking)
 
 * **18:10 - 19:10** — Недорогой ужин в Satay by the Bay:
     * Выбрать одно блюдо с рисом или лапшой. Satay можно взять дополнительно, если устраивает минимальный заказ. Перед выходом уточнить на карте положение World of Plants, чтобы успеть к шоу.
     * _Ссылка на локацию_: [Satay by the Bay](https://maps.google.com/?q=Satay%20by%20the%20Bay%20Singapore)
 
 * **19:10 - 19:30** — Пеший переход к World of Plants:
-    * Следовать через центральную часть сада по открытым указателям. Если вход через Supertree Grove закрыт, обойти ограждение по маршруту для посетителей, который покажут сотрудники.
+    * От Satay by the Bay следовать к World of Plants по открытым указателям. Если вход через Supertree Grove закрыт, обойти ограждение по маршруту для посетителей, который покажут сотрудники.
+    * _Маршрут на карте (пешком)_: [Google Maps: Satay by the Bay Singapore ➔ World of Plants Gardens by the Bay Singapore](https://www.google.com/maps/dir/Satay+by+the+Bay+Singapore/World+of+Plants+Gardens+by+the+Bay+Singapore/?travelmode=walking)
 
 * **19:30 - 20:05** — Garden Rhapsody из World of Plants:
     * Занять свободное место заранее. Бесплатная точка просмотра расположена у World of Plants согласно инструкции для дат Christmas Wonderland. Плановый сеанс 19:45. При плотной толпе можно остаться на следующий только при наличии сил.
-    * _Ссылка на локацию_: [World of Plants](https://maps.google.com/?q=Gardens%20by%20the%20Bay%20Singapore)<iframe src="https://maps.google.com/maps?q=Gardens%20by%20the%20Bay%20Singapore&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [World of Plants](https://maps.google.com/?q=World+of+Plants+Gardens+by+the+Bay+Singapore)
 
 > [!TIP] Запасной сеанс 2 января
 > Если задержишься на ужине, у шоу есть сеанс в 20:45, а на праздничные даты, включая 2 января, заявлен дополнительный в 21:35. Для бесплатного просмотра ориентируйся на World of Plants. [Расписание Gardens by the Bay](https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html).
@@ -197,7 +202,7 @@ images: [
 
 * **20:05 - 20:45** — Возвращение в отель:
     * Выйти к Bayfront MRT (DT16) через подземный переход. На Downtown Line в сторону Bukit Panjang проехать 2 остановки до **Bugis (DT14)**, затем ~6–7 мин пешком до 289 Beach Rd (альтернатива: Circle Line от Bayfront через Promenade до Nicoll Highway CC5, 480 м до отеля).
-    * _Маршрут на карте (транспорт)_: [Google Maps: Gardens by the Bay Singapore ➔ The Pod @ Beach Road Singapore](https://www.google.com/maps/dir/?api=1&origin=Gardens+by+the+Bay+Singapore&destination=The+Pod+%40+Beach+Road+Boutique+Capsule+Hotel+Singapore&travelmode=transit)
+    * _Маршрут на карте (транспорт)_: [Google Maps: Gardens by the Bay Singapore ➔ The Pod @ Beach Road Singapore](https://www.google.com/maps/dir/?api=1&origin=World+of+Plants+Gardens+by+the+Bay+Singapore&destination=The+Pod+%40+Beach+Road+Boutique+Capsule+Hotel+Singapore&travelmode=transit)
     ```transport
     type: metro
     title: "MRT Bayfront ➔ Bugis"
@@ -228,7 +233,7 @@ images: [
 * Транспорт: `3 780 ₽` (оплаченный трансфер 3 456,09 ₽, из них 1 030,58 ₽ Trip Coins, + план MRT S$5).
 * Питание: `1 619 ₽` (S$25).
 * Входные билеты и активности: `0 ₽`.
-* Связь: `0 ₽`.
-* **Итого за день:** `5 399 ₽`.
+* Связь: `500 ₽` — eSIM для Сингапура (план).
+* **Итого за день:** `5 899 ₽`.
 * Проживание, перелёты и страховой полис учтены отдельно в [[Финансы]].
 * Две оранжереи по желанию: S$46, +2 979 ₽.
