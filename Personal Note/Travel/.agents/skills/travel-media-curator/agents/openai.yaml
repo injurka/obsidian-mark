@@ -1,0 +1,4 @@
+interface:
+  display_name: "Фотографии и галереи поездки"
+  short_description: "Фотографии и галереи поездки в Travel Vault"
+  default_prompt: "Используй $travel-media-curator для проверки моей поездки в Obsidian."

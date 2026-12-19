@@ -1,0 +1,4 @@
+interface:
+  display_name: "Комплексная проверка поездки"
+  short_description: "Комплексная проверка поездки в Travel Vault"
+  default_prompt: "Используй $travel-trip-auditor для проверки моей поездки в Obsidian."
