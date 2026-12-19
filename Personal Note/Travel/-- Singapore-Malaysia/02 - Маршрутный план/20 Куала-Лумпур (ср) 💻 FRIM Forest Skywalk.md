@@ -21,26 +21,31 @@ booking_status: "planned"
 
 ## Важная подготовка и городская / скоростная логистика
 
-> [!IMPORTANT] Время доступа и онлайн-бронирование
-> * Проверено 14–15.12.2026. **FRIM Forest Skywalk** работает с субботы по четверг (**пятница — выходной**), утренние 30-минутные слоты **08:30–12:30**.
-> * **Бронировать слот (цель ~10:00) заранее онлайн** на [skywalk.frim.gov.my](https://skywalk.frim.gov.my/): билеты на месте могут быть раскуплены. Тариф для взрослого нерезидента — **RM40** (Skywalk) + **RM5** вход в Kepong Botanic Gardens (итого RM45; дополнительный подъём на 50-метровую башню по желанию +RM10). В дождь и грозу мостки закрывают.
-> * Из ibis Styles Sri Damansara до Kepong Botanic Gardens около 10 км и 20–25 минут на Grab. Выехать в 09:00, чтобы прийти к слоту с запасом.
+> [!IMPORTANT] Точка высадки и время
+> Цель — [слот около 10:00](https://skywalk.frim.gov.my/book.cfm), требуется подтверждение. Сохранить билет офлайн. Для машины использовать [Location KBG от FRIM](http://tinyurl.com/GoogleMaps-KBG-FRIM) · 3.2248955, 101.6231833. Это подъезд к саду, до кассы пройти по указателям.
+
+> [!CAUTION] При громе
+> Прервать прогулку и укрыться в капитальном здании или закрытой машине. Не оставаться у озера. Возобновлять прогулку только через 30 минут после последнего грома, если нет иных ограничений. При нехватке времени уехать в ibis.
 
 ---
 
 ## Маршрут
 
-* **08:10 - 08:40** — Подъём и утренние сборы:
-    * Спокойно проснуться, умыться, одеться, выпить воды и собрать необходимое на день.
+### Утро
 
-* **08:40 - 09:00** — Завтрак перед выходом:
-    * Позавтракать в номере или взять еду навынос у отеля. Наполнить бутылку водой и проверить погоду.
+* **08:10 - 08:40** — ☀️ Подъём и сборы:
+    * Собрать дневной рюкзак, проверить прогноз и заряд телефона.
 
-* **09:00 - 09:30** — Такси до Kepong Botanic Gardens:
-    * Заказать Grab от отеля (~20–25 мин). **Критично:** водители часто везут к главному входу **FRIM Main Gate**, откуда до Skywalk ещё 1,5–2 км — указывать пин строго на **Kepong Botanic Gardens (FRIM)** (`3.235339, 101.634269`).
-    * _Ссылка на локацию_: [Google Maps: Вход Kepong Botanic Gardens (FRIM)](https://maps.google.com/?q=3.235339,101.634269)<iframe src="https://maps.google.com/maps?q=3.235339,101.634269&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
-    * [Официальная метка для водителя от FRIM](http://tinyurl.com/GoogleMaps-KBG-FRIM).
-    * _Маршрут на карте (машина)_: [Google Maps: ibis Styles Kuala Lumpur Sri Damansara → Kepong Botanic Gardens](https://www.google.com/maps/dir/?api=1&origin=3.1978355,101.6076512&destination=3.235339,101.634269&travelmode=driving)
+* **08:40 - 09:00** — ☕ Завтрак:
+    * Поесть в номере или взять кофе и перекус возле гостиницы. Набрать воду.
+
+* **09:00 - 09:30** — 🚕 Grab к Kepong Botanic Gardens:
+    * Показать водителю метку сада. Не выбирать общий въезд FRIM Main Gate. После высадки сохранить фактическое место для обратной машины.
+    * _Маршрут на карте (такси)_: [Google Maps: ibis Styles Sri Damansara → Kepong Botanic Gardens](https://www.google.com/maps/dir/?api=1&origin=3.1978355,101.6076512&destination=3.2248955,101.6231833&travelmode=driving)
+
+* **09:30 - 10:00** — 🎫 Касса сада и подход к Skywalk:
+    * Пройти от высадки по указателям к кассе, показать подтверждение. От офиса до мостков около 100 м по лесной дорожке. При задержке спросить о доступе на стойке.
+    * _Маршрут на карте (пешком)_: [Google Maps: Kepong Botanic Gardens → FRIM Forest Skywalk](https://www.google.com/maps/dir/?api=1&origin=3.2248955,101.6231833&destination=FRIM+Forest+Skywalk&travelmode=walking)
 
 ```gallery
 title: "FRIM · касса и схема Skywalk"
@@ -52,54 +57,56 @@ images: [
 
 Фото — [tejaonthehorizon.com](https://www.tejaonthehorizon.com/walkthrough/frim-new-forest-canopy-skywalk-in-kepong-botanic-gardens/)
 
-* **09:30 - 11:30** — FRIM Forest Skywalk и круг по ботаническому саду:
-    * При наличии брони показать на стойке подтверждение [слота около 10:00](https://skywalk.frim.gov.my/book.cfm) и пройти ~100 м по лесной дорожке ко входу на **FRIM Forest Skywalk** (**длина 250 м, 11 башен и 8 мостов** на высоте **18–50 м** над кронами, ~30–40 мин спокойного прохода; опциональный подъём на верхнюю 50-метровую башню — доплата RM10).
-    * После спуска пройти спокойный плоский круг вокруг озера **Kepong Botanic Gardens** (~1,5 км, 30 мин; в грозу мостки закрывают — тогда оставить только наземную прогулку или сразу уехать в отель). [Режим работы FRIM](https://www.frim.gov.my/attractions/nature-activities/forest-skywalk/) · [Билеты и тарифы](https://skywalk.frim.gov.my/ticket.cfm) · [Схема от входа сада к кассе и мосткам (FRIM)](https://skywalk.frim.gov.my/FRIMBROCHURESHARE.pdf#page=3).
-    * _Ссылка на локацию_: [Google Maps: FRIM Forest Skywalk](https://maps.google.com/?q=FRIM+Forest+Skywalk)
-    * _Хайкинг-трек_: [Google Maps: Вход Kepong Botanic Gardens → Forest Skywalk](https://www.google.com/maps/dir/3.235339,101.634269/FRIM+Forest+Skywalk/?travelmode=walking)
-
-> [!INFO] Как появился лес
-> В FRIM с 1920-х восстанавливали тропический лес на месте бывших оловянных разработок. В 2025 году лесной парк включили в список ЮНЕСКО. С мостков удобно рассмотреть, как над более низкими кронами поднимаются высокие деревья. [ЮНЕСКО](https://whc.unesco.org/en/list/1734).
-
-> [!TIP] Если закрыли мостки
-> При отмене из-за погоды перейти на разрешённый наземный круг в Kepong Botanic Gardens либо ехать в отель. До 11:30 заказать обратную машину.
+* **10:00 - 10:40** — 🌳 Смотровая FRIM Forest Skywalk:
+    * При подтверждённом времени пройти 250 м по восьми мостам между одиннадцатью башнями. Для съёмки выбрать просвет между кронами. Дополнительная башня 50 м по желанию.
+    * _Ссылка на локацию_: [Google Maps: FRIM Forest Skywalk](https://maps.google.com/?q=FRIM+Forest+Skywalk)<iframe src="https://maps.google.com/maps?q=FRIM+Forest+Skywalk&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
-title: "FRIM Forest Skywalk и ботанический сад"
+title: "Мостки, башня и просветы в кронах"
 images: [
-"sgmy-21-frim-canopy.jpg",
 "sgmy-21-forest-skywalk-tower.jpg",
-"sgmy-21-forest-skywalk-bridge.jpg"
+"sgmy-21-forest-skywalk-bridge.jpg",
+"sgmy-21-frim-canopy.jpg"
 ]
 ```
 
 Фото — [tejaonthehorizon.com](https://www.tejaonthehorizon.com/walkthrough/frim-new-forest-canopy-skywalk-in-kepong-botanic-gardens/)
 
-* **11:30 - 12:00** — Grab из FRIM до отеля:
-    * Доехать до ibis Styles Sri Damansara (~20–25 мин).
-    * _Маршрут на карте_: [Google Maps: Вход Kepong Botanic Gardens → ibis Styles](https://www.google.com/maps/dir/?api=1&origin=3.235339%2C101.634269&destination=ibis+Styles+Kuala+Lumpur+Sri+Damansara&travelmode=driving)
-    * Сверить точку посадки у входа в сад с водителем. При необходимости отправить ему текущую геопозицию.
+* **10:40 - 11:15** — 🚶 Прогулка у озера:
+    * Небольшой круг по открытой части сада только в безопасную погоду. Если мостки закрыты по технической причине, можно провести здесь больше времени. При громе сразу в укрытие.
+    * _Ссылка на локацию_: [Google Maps: Озеро ботанического сада](https://maps.google.com/?q=Kepong+Botanic+Gardens+Lake)
 
-* **12:00 - 12:50** — Обед рядом с отелем:
-    * Пообедать; до 14:30 вернуться к рабочему месту.
+* **11:15 - 11:30** — 🚶 Возврат к месту высадки:
+    * Пройти по указателям к выходу. Сверить точку на телефоне с местом высадки, при необходимости отправить водителю геопозицию.
+    * _Ссылка на локацию_: [Google Maps: Kepong Botanic Gardens](https://maps.google.com/?q=3.2248955,101.6231833)
 
-### Работа из номера
+* **11:30 - 12:00** — 🚕 Grab в ibis:
+    * Время включает подачу. Если водитель подъехал к другому въезду, отправить сохранённую метку.
+    * _Маршрут на карте (такси)_: [Google Maps: Kepong Botanic Gardens → ibis Styles Sri Damansara](https://www.google.com/maps/dir/?api=1&origin=3.2248955,101.6231833&destination=3.1978355,101.6076512&travelmode=driving)
 
-* **14:30 - 16:00** — Пауза и подготовка к работе:
-    * Проверить Wi-Fi и резервный мобильный интернет, подготовить воду и ужин.
+* **12:00 - 12:50** — 🍚 Обед рядом с гостиницей:
+    * Поесть в районе Jalan Cempaka SD 12/5 и вернуться в номер. При задержке взять еду с собой.
 
-* **16:00 - 23:00** — Рабочий блок из ibis Styles Kuala Lumpur Sri Damansara:
-    * Рабочие часы по Москве — 11:00–18:00. В перерыве поужинать. При сбое отельной сети переключиться на проверенную мобильную точку доступа.
+### Работа в ibis
 
-* **23:00 - 23:30** — Завершение работы и отдых:
-    * Сохранить работу и отдохнуть.
+* **12:50 - 15:15** — 🛋️ Отдых перед сменой:
+    * Переодеться, принять душ и отдохнуть. Подготовить еду на вечер.
+
+* **15:15 - 16:00** — 🎧 Проверка связи:
+    * Проверить микрофон, VPN и доступ через мобильную сеть. Открыть расписание встреч.
+
+* **16:00 - 23:00** — 💻 Рабочая смена:
+    * По Москве 11:00–18:00. Во время перерыва поесть. Если пропадёт Wi-Fi, подключить ноутбук к точке доступа телефона.
+
+* **23:00 - 23:30** — 🌙 Завершение работы и отдых:
+    * Сохранить работу. Поставить технику на зарядку и отдохнуть.
 
 ---
 
 > [!SUMMARY] ⚡ Оперативный фокус дня (HUD)
-> * 🎫 **Слот Skywalk (~10:00):** Забронировать онлайн заранее (RM40 + RM5 вход в сад); иметь подтверждение офлайн.
-> * 📍 **Точка для Grab:** Указывать **Kepong Botanic Gardens (FRIM)**, а не главный кампус FRIM.
-> * ⏰ **Отсечка возврата:** Заказать обратный Grab не позже **11:30**, возврат в отель строго до 14:30.
+> * 📍 **09:00** · Kepong Botanic Gardens, 3.2248955, 101.6231833. Сохранить место высадки.
+> * 🎫 **10:00** · Ориентир до подтверждения. При громе сразу в укрытие.
+> * 🚕 **11:30** · Вызвать обратную машину. При задержке сократить круг у воды.
 
 ---
 
@@ -111,3 +118,11 @@ images: [
 * Связь: `0 ₽`.
 * **Итого за день:** `2 620 ₽`.
 * Проживание, перелёты и страховой полис учтены отдельно в [[Personal Note/Travel/-- Singapore-Malaysia/04 - Финансы/Финансы]].
+
+Входы · RM40 на Skywalk без MyKad и ориентировочно RM5 в сад уже учтены. Дополнительный подъём на башню 50 м стоит RM10 сверх плана.
+
+---
+
+## Источники
+
+Проверено 19 декабря 2026 года. [Подъезд к KBG](https://www.frim.gov.my/contact-us/address/) · [Условия доступа](https://www.frim.gov.my/attractions/nature-activities/forest-skywalk/) · [Тарифы](https://skywalk.frim.gov.my/ticket.cfm) · [Грозовая безопасность](https://www.weather.gov/safety/lightning-tips).

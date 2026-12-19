@@ -21,30 +21,31 @@ booking_status: "planned"
 
 ## Важная подготовка и городская / скоростная логистика
 
-> [!IMPORTANT] MRT, KTM Komuter, дресс-код и запас на возврат
-> * От Sri Damansara Barat (PY06) до Kampung Batu (PY13) — 7 остановок. Далее KTM Komuter до Batu Caves. Ориентиры по [будничному расписанию](https://www.ktmb.com.my/wp-content/uploads/2026/11/Jadual-Komuter-BC-PS-Weekday-10-Nov-2026.pdf) — туда 09:10–09:16, обратно 11:45–11:52. 18 января сверить [изменения KTMB](https://www.ktmb.com.my/train-timetable/) к Thaipusam. Если рейсы отменены или сильно сдвинулись, воспользоваться Grab.
-> * В главный храмовый зал **строгий дресс-код**: плечи и колени должны быть закрыты (для мужчин и женщин). У подножия лестницы при необходимости дают в аренду саронг (~RM5 аренда + залог, наличные).
+> [!IMPORTANT] Пересадка в Kampung Batu
+> Сверить [будничное расписание KTMB](https://www.ktmb.com.my/train-timetable/) и праздничные изменения вечером 18-го. Выбранные рейсы ориентировочные. При задержке сокращать осмотр.
 
-> [!CAUTION] Обезьяны на лестнице
-> На 272 ступенях много наглых длиннохвостых макак — они выхватывают еду, пластиковые пакеты, открытые бутылки и даже очки. Все пакеты и еду убрать глубоко в закрытый рюкзак до подъёма.
+> [!CAUTION] Лестница и пещера
+> Закрыть плечи и колени. Убрать еду, бутылки и пакеты в закрытый рюкзак до подъёма. Не кормить макак, держать дистанцию и соблюдать ограничения комплекса.
 
 ---
 
 ## Маршрут
 
-* **07:20 - 07:50** — Подъём и утренние сборы:
-    * Спокойно проснуться, умыться, одеться, выпить воды и собрать необходимое на день.
+### Утро
 
-* **07:50 - 08:10** — Завтрак перед выходом:
-    * Позавтракать в номере или взять еду навынос у отеля. Наполнить бутылку водой и проверить погоду.
+* **07:20 - 07:50** — ☀️ Подъём и сборы:
+    * Собрать дневной рюкзак, проверить прогноз и заряд телефона.
 
-* **08:10 - 08:20** — Пешком к MRT Sri Damansara Barat:
-    * Пройти 330 м от отеля до станции.
-    * _Маршрут на карте (пешком)_: [Google Maps: ibis Styles Kuala Lumpur Sri Damansara → Sri Damansara Barat MRT Station](https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Kuala+Lumpur+Sri+Damansara&destination=Sri+Damansara+Barat+MRT+Station&travelmode=walking)
+* **07:50 - 08:10** — ☕ Завтрак:
+    * Поесть в номере или взять кофе и перекус возле гостиницы. Набрать воду.
 
-* **08:20 - 08:45** — MRT до Kampung Batu:
-    * По Putrajaya Line в сторону Putrajaya Sentral проехать 7 остановок до **Kampung Batu (PY13)**. Поезда ходят каждые 5–10 минут.
-    * _Маршрут на карте (транспорт)_: [Google Maps: Sri Damansara Barat MRT ➔ Kampung Batu MRT](https://www.google.com/maps/dir/?api=1&origin=Sri+Damansara+Barat+MRT+Station+Kuala+Lumpur&destination=Kampung+Batu+MRT+Station+Kuala+Lumpur&travelmode=transit)
+* **08:10 - 08:20** — 🚶 Пешком к станции:
+    * Идти по Jalan Cempaka SD 12/5 к входу A.
+    * _Маршрут на карте (пешком)_: [Google Maps: ibis Styles Kuala Lumpur Sri Damansara → Sri Damansara Barat Station Pintu A](https://www.google.com/maps/dir/ibis+Styles+Kuala+Lumpur+Sri+Damansara/Sri+Damansara+Barat+Station+Pintu+A/data=!4m2!4m1!3e2)
+
+* **08:20 - 08:45** — 🚇 MRT до Kampung Batu:
+    * По Putrajaya Line в сторону Putrajaya Sentral семь остановок до PY13.
+    * _Маршрут на карте (общественный транспорт)_: [Google Maps: Sri Damansara Barat MRT Station → Kampung Batu MRT Station](https://www.google.com/maps/dir/Sri+Damansara+Barat+MRT+Station/Kampung+Batu+MRT+Station/data=!4m2!4m1!3e3)
 
 ```transport
 type: metro
@@ -58,45 +59,68 @@ routes:
     stops: 7
 ```
 
-* **08:45 - 09:10** — Пересадка на KTM Komuter в Kampung Batu:
-    * Выйти из MRT и по указателям KTM перейти к платформе в сторону Batu Caves. Проверить табло и оплату. Если пропустили поезд, проверить следующий ориентировочно в 09:35 и сократить прогулку или взять Grab.
-    * _Ссылка на локацию_: [Google Maps: Kampung Batu KTM Station](https://maps.google.com/?q=Kampung+Batu+KTM+Station)
-
-* **09:10 - 09:16** — KTM Komuter до Batu Caves:
-    * Две остановки до конечной. [Будничное расписание KTMB](https://www.ktmb.com.my/wp-content/uploads/2026/11/Jadual-Komuter-BC-PS-Weekday-10-Nov-2026.pdf).
-    * _Ссылка на локацию_: [Google Maps: Batu Caves KTM Station](https://maps.google.com/?q=Batu+Caves+KTM+Station)
-
-* **09:16 - 09:25** — Пешком от станции к площади:
-    * Пройти к большой золотой статуе и лестнице. Проверить доступ в комплекс.
-    * _Маршрут на карте (пешком)_: [Google Maps: Batu Caves KTM Station → Lord Murugan Statue Batu Caves](https://www.google.com/maps/dir/?api=1&origin=Batu+Caves+KTM+Station&destination=Lord+Murugan+Statue+Batu+Caves&travelmode=walking)
-
-* **09:25 - 11:10** — Храмовая пещера и лестница:
-    * У **42,7-метровой золотой статуи бога Муругана** начинается лестница с **272 разноцветными ступенями**, ведущими в гигантскую карстовую пещеру возрастом ~400 млн лет (храм **Sri Subramaniar Swamy**, вход бесплатный). В сухую погоду подняться в главный зал (Cathedral Cave), делая паузы на широких площадках; если лестница скользкая или слишком плотный поток перед праздником, осмотреть нижнюю площадь и прилегающие святилища.
-    * _Ссылка на локацию_: [Batu Caves](https://maps.google.com/?q=Batu+Caves)<iframe src="https://maps.google.com/maps?q=Batu+Caves&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
-    * [Tourism Malaysia](https://www.malaysia.travel/index.php/explore/batu-caves).
+* **08:45 - 09:10** — 🚶 Пересадка на KTM Komuter:
+    * Ориентир A, Jalan 1/18B. Выйти через турникеты, по указателям пройти к KTM, проверить оплату и платформу в сторону Batu Caves.
+    * _Маршрут на карте (пешком)_: [Google Maps: Kampung Batu Station → Kampung Batu KTM Station](https://www.google.com/maps/dir/Kampung+Batu+Station/Kampung+Batu+KTM+Station/data=!4m2!4m1!3e2)
 
 ```gallery
-title: "Храмовая пещера и лестница"
+title: "Вход на KTM со стороны Jalan 1/18B"
 images: [
-"sgmy-20-batu-caves-steps.jpg",
+"sgmy-20-kampung-batu-ktm.jpg"
+]
+```
+
+[Фото](https://commons.wikimedia.org/wiki/File%3AKampung_Batu_KTM_Station_Jalan_1_18B_entrance_%28220710%29.jpg) · \*angys\* · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+* **09:10 - 09:16** — 🚆 Поезд до Batu Caves:
+    * Две остановки через Taman Wahyu. При опоздании следующий ориентир 09:35–09:41, время обратного выхода не менять.
+    * _Маршрут на карте (общественный транспорт)_: [Google Maps: Kampung Batu KTM Station → Batu Caves KTM Station](https://www.google.com/maps/dir/Kampung+Batu+KTM+Station/Batu+Caves+KTM+Station/data=!4m2!4m1!3e3)
+
+* **09:16 - 09:25** — 🚶 Пешком к статуе Муругана:
+    * От станции пройти к золотой статуе и проверить доступ на лестницу.
+    * _Маршрут на карте (пешком)_: [Google Maps: Batu Caves KTM Station → Lord Murugan Statue Batu Caves](https://www.google.com/maps/dir/Batu+Caves+KTM+Station/Lord+Murugan+Statue+Batu+Caves/data=!4m2!4m1!3e2)
+
+* **09:25 - 09:45** — 🪷 Площадь и лестница:
+    * Снять лестницу от подножия и начать подъём по 272 ступеням. При скоплении людей оставить свободным путь паломникам.
+    * _Ссылка на локацию_: [Google Maps: Lord Murugan Statue Batu Caves](https://maps.google.com/?q=Lord+Murugan+Statue+Batu+Caves)<iframe src="https://maps.google.com/maps?q=Lord+Murugan+Statue+Batu+Caves&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+
+```gallery
+title: "Подножие и цветные ступени"
+images: [
+"sgmy-20-batu-caves-steps.jpg"
+]
+```
+
+* **09:45 - 11:10** — 🛕 Храмовая пещера Batu Caves:
+    * Закончить подъём в своём темпе. Пройти под сводом к дальней части пещеры, если она открыта. На съёмку внутри отвести время до 11:00.
+    * _Ссылка на локацию_: [Google Maps: Batu Caves Temple](https://maps.google.com/?q=Batu+Caves+Temple)<iframe src="https://maps.google.com/maps?q=Batu+Caves+Temple&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+
+```gallery
+title: "Внутри храмовой пещеры"
+images: [
 "sgmy-20-batu-caves-interior.jpg"
 ]
 ```
 
-> [!IMPORTANT] Визит до праздника
-> Основной визит 19 января, до Thaipusam 22 января. Проверить объявления KTMB и ограничения комплекса. На входе следовать местным указателям по одежде.
+* **11:10 - 11:35** — 🚶 Спуск и переход на станцию:
+    * Спуститься к статуе и пройти обратно к платформе. При очереди начать спуск раньше.
+    * _Маршрут на карте (пешком)_: [Google Maps: Lord Murugan Statue Batu Caves → Batu Caves KTM Station](https://www.google.com/maps/dir/Lord+Murugan+Statue+Batu+Caves/Batu+Caves+KTM+Station/data=!4m2!4m1!3e2)
 
-* **11:10 - 11:45** — Спуск, переход к станции и ожидание:
-    * Спуститься по лестнице и вернуться на платформу KTM. При изменении расписания проверить Grab до отеля.
-    * _Маршрут на карте (пешком)_: [Google Maps: Lord Murugan Statue Batu Caves → Batu Caves KTM Station](https://www.google.com/maps/dir/?api=1&origin=Lord+Murugan+Statue+Batu+Caves&destination=Batu+Caves+KTM+Station&travelmode=walking)
+* **11:35 - 11:45** — 🚆 Ожидание поезда KTM:
+    * Проверить отправление и направление на табло. В случае отмены сравнить время следующего поезда и Grab до ibis.
+    * _Ссылка на локацию_: [Google Maps: Batu Caves KTM Station](https://maps.google.com/?q=Batu+Caves+KTM+Station)
 
-* **11:45 - 11:52** — KTM Komuter до Kampung Batu:
-    * Выйти на Kampung Batu и перейти по указателям к MRT Putrajaya Line.
-    * _Ссылка на локацию_: [Google Maps: Kampung Batu KTM Station](https://maps.google.com/?q=Kampung+Batu+KTM+Station)
+* **11:45 - 11:52** — 🚆 Поезд до Kampung Batu:
+    * Две остановки. Следующий ориентир 12:45–12:52. При задержке взять еду с собой, к 14:15 вернуться в номер.
+    * _Маршрут на карте (общественный транспорт)_: [Google Maps: Batu Caves KTM Station → Kampung Batu KTM Station](https://www.google.com/maps/dir/Batu+Caves+KTM+Station/Kampung+Batu+KTM+Station/data=!4m2!4m1!3e3)
 
-* **11:52 - 12:30** — MRT от Kampung Batu до Sri Damansara Barat:
-    * Сесть в сторону Kwasa Damansara, проехать 7 остановок. От станции пройти 330 м до отеля.
-    * _Маршрут на карте (общественный транспорт)_: [Google Maps: Kampung Batu MRT → ibis Styles Kuala Lumpur Sri Damansara](https://www.google.com/maps/dir/?api=1&origin=Kampung+Batu+MRT&destination=ibis+Styles+Kuala+Lumpur+Sri+Damansara&travelmode=transit)
+* **11:52 - 12:00** — 🚶 Переход на платформу городской линии:
+    * Следовать указателям к Putrajaya Line. Снова пройти турникеты.
+    * _Маршрут на карте (пешком)_: [Google Maps: Kampung Batu KTM Station → Kampung Batu Station](https://www.google.com/maps/dir/Kampung+Batu+KTM+Station/Kampung+Batu+Station/data=!4m2!4m1!3e2)
+
+* **12:00 - 12:20** — 🚇 MRT до Sri Damansara Barat:
+    * Семь остановок к Kwasa Damansara. Если время ожидания дольше, сдвинуть обед.
+    * _Маршрут на карте (общественный транспорт)_: [Google Maps: Kampung Batu MRT Station → Sri Damansara Barat MRT Station](https://www.google.com/maps/dir/Kampung+Batu+MRT+Station/Sri+Damansara+Barat+MRT+Station/data=!4m2!4m1!3e3)
 
 ```transport
 type: metro
@@ -110,26 +134,33 @@ routes:
     stops: 7
 ```
 
-* **12:30 - 13:20** — Обед рядом с отелем:
-    * Пообедать в кафе Бандар-Шри-Дамансара.
+* **12:20 - 12:30** — 🚶 Пешком в гостиницу:
+    * На выходе A повернуть на Jalan Cempaka SD 12/5. Нужен дом 5.
+    * _Маршрут на карте (пешком)_: [Google Maps: Sri Damansara Barat Station Pintu A → ibis Styles Kuala Lumpur Sri Damansara](https://www.google.com/maps/dir/Sri+Damansara+Barat+Station+Pintu+A/ibis+Styles+Kuala+Lumpur+Sri+Damansara/data=!4m2!4m1!3e2)
 
-### Работа из номера
+* **12:30 - 13:20** — 🍚 Обед рядом с гостиницей:
+    * Поесть в районе Jalan Cempaka SD 12/5 и вернуться в номер. При задержке взять еду с собой.
 
-* **14:30 - 16:00** — Пауза и подготовка к работе:
-    * Проверить Wi-Fi и резервный мобильный интернет, подготовить воду и ужин.
+### Работа в ibis
 
-* **16:00 - 23:00** — Рабочий блок из ibis Styles Kuala Lumpur Sri Damansara:
-    * Рабочие часы по Москве — 11:00–18:00. В перерыве поужинать. При сбое отельной сети переключиться на проверенную мобильную точку доступа.
+* **13:20 - 15:15** — 🛋️ Отдых перед сменой:
+    * Переодеться, принять душ и отдохнуть. Подготовить еду на вечер.
 
-* **23:00 - 23:30** — Завершение работы и отдых:
-    * Сохранить работу и отдохнуть.
+* **15:15 - 16:00** — 🎧 Проверка связи:
+    * Проверить микрофон, VPN и доступ через мобильную сеть. Открыть расписание встреч.
+
+* **16:00 - 23:00** — 💻 Рабочая смена:
+    * По Москве 11:00–18:00. Во время перерыва поесть. Если пропадёт Wi-Fi, подключить ноутбук к точке доступа телефона.
+
+* **23:00 - 23:30** — 🌙 Завершение работы и отдых:
+    * Сохранить работу. Поставить технику на зарядку и отдохнуть.
 
 ---
 
 > [!SUMMARY] ⚡ Оперативный фокус дня (HUD)
-> * 🚇 **MRT + KTM** · Пересадка в Kampung Batu. Электрички в 09:10 и 11:45, сверить 18 января. В 11:10 начать спуск. Если поезд отменили, вызвать Grab. Вернуться к 14:30.
-> * 👕 **Дресс-код:** Закрытые плечи и колени обязательны (аренда саронга на месте за наличные).
-> * 🐒 **Макаки:** Никаких пакетов и еды в руках на лестнице — всё убрать в закрытый рюкзак.
+> * 🚆 **Kampung Batu** · Раздельная оплата MRT и KTM. Туда 09:10, следующий ориентир 09:35.
+> * ⏰ **11:10** · Начать спуск к поезду в 11:45. При задержке сверить 12:45 или вызвать машину.
+> * 📍 **14:15** · Быть в номере до подготовки к смене.
 
 ---
 
@@ -141,3 +172,9 @@ routes:
 * Связь: `0 ₽`.
 * **Итого за день:** `1 149 ₽`.
 * Проживание, перелёты и страховой полис учтены отдельно в [[Personal Note/Travel/-- Singapore-Malaysia/04 - Финансы/Финансы]].
+
+---
+
+## Источники
+
+Проверено 19 декабря 2026 года. [Будничная таблица с 10 ноября 2026 года](https://www.ktmb.com.my/wp-content/uploads/2026/11/Jadual-Komuter-BC-PS-Weekday-10-Nov-2026.pdf) · [Изменения KTMB](https://www.ktmb.com.my/train-timetable/) · [Переход к KTM](https://www.mrt.com.my/ssp/Kampung_Batu_Station.htm).
