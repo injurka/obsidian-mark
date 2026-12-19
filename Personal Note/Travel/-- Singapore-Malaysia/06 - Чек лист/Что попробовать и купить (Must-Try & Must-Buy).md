@@ -30,9 +30,9 @@
 ### Ипох · Old Town
 
 - [ ] **Ipoh white coffee** — попросить kopi putih; для менее сладкого варианта уточнить количество сгущённого молока. *(💰 RM5–10, ориентир)*.
-  - *Локация:* [Кофейни Jalan Bandar Timah](https://maps.google.com/?q=Jalan+Bandar+Timah+Ipoh+white+coffee).
+  - *Локация:* [Sin Yoon Loong · 15A Jalan Bandar Timah](https://maps.google.com/?q=Kedai+Kopi+Sin+Yoon+Loong+Ipoh).
 - [ ] **Nga choy gai** — курица с ростками фасоли и рисом или рисовой лапшой. *(💰 RM12–25, ориентир)*.
-  - *Локация:* [Район Jalan Yau Tet Shin](https://maps.google.com/?q=Jalan+Yau+Tet+Shin+Ipoh).
+  - *Локация:* [Lou Wong · 29–31 Jalan Yau Tet Shin](https://maps.google.com/?q=Restoran+Tauge+Ayam+Lou+Wong+29-31+Jalan+Yau+Tet+Shin+Ipoh).
 - [ ] **Kai si hor fun** — рисовая лапша в бульоне с курицей. Уточнить состав бульона, если важны морепродукты. *(💰 RM8–15, ориентир)*.
   - *Локация:* [Kong Heng Square](https://maps.google.com/?q=Kong+Heng+Square+Ipoh).
 
@@ -90,8 +90,8 @@
   - *Локация:* [Kek Lok Si Temple](https://www.google.com/maps/search/?api=1&query=Kek+Lok+Si+Temple+Penang)
 - [ ] **Penang National Park и берег Pantai Kerachut** — лесная тропа (3,8 км в одну сторону), меромиктическое озеро и черепаший центр (8 января; паспорт обязателен). *(💰 50 MYR)*.
   - *Локация:* [Penang National Park Entrance](https://www.google.com/maps/search/?api=1&query=Penang+National+Park+Entrance+Teluk+Bahang)
-- [ ] **Старый Ипох, Han Chin Pet Soo, Sam Poh Tong и Tasik Cermin** — история оловянного бума, пещерный храм и скрытое Зеркальное озеро в карстовом карьере (9–10 января). *(💰 22–32 MYR)*.
-  - *Локация:* [Tasik Cermin Ipoh](https://www.google.com/maps/search/?api=1&query=Tasik+Cermin+Ipoh)
+- [ ] **Старый Ипох, Han Chin Pet Soo, Sam Poh Tong и Tasik Cermin** — история оловянного бума, пещерный храм и скрытое Зеркальное озеро в карстовом карьере (9–10 января). *(💰 RM12 на озеро и до RM20 на добровольный взнос в музее)*.
+  - *Локация:* [Tasik Cermin 1](https://maps.google.com/?q=Tasik+Cermin+1+Ipoh).
 - [ ] **Мангры Куала-Селангора и светлячки Kampung Kuantan** — дневные настилы в KSNP и тихая вёсельная лодка после сумерек (16 января). *(💰 110 MYR)*.
   - *Локация:* [Kampung Kuantan Fireflies Park](https://www.google.com/maps/search/?api=1&query=Kampung+Kuantan+Firefly+Sanctuary+Kuala+Selangor)
 - [ ] **FRIM Forest Skywalk** — прогулка над кронами восстановленного тропического леса ЮНЕСКО (20 января, онлайн-слот заранее). *(💰 45 MYR)*.
