@@ -26,7 +26,7 @@ flowchart TD
 
 ## Composition API
 
-```ts
+```vue
 <script setup lang="ts">
 const value = ref('')
 </script>
@@ -73,7 +73,7 @@ const value = ref('')
 
 ## Option API
 
-```ts
+```vue
 <script lang="ts">
 const value = ref('')
 </script>

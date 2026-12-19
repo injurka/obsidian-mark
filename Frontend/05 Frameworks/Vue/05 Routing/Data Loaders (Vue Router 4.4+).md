@@ -68,7 +68,7 @@ app.mount('#app')
 
 ```vue
 <!-- src/pages/users/[id].vue -->
-<script lang="ts" setup>
+<script lang="ts">
 import { defineBasicLoader } from 'vue-router/experimental'
 import { getUserById } from '@/api/users'
 
@@ -114,7 +114,7 @@ export const userQuery = defineQueryOptions((id: string) => ({
 ```
 
 ```vue
-<script lang="ts" setup>
+<script lang="ts">
 import { defineColadaLoader } from 'vue-router/experimental/pinia-colada'
 import { userQuery } from '@/queries/users'
 
@@ -194,7 +194,7 @@ export const productQuery = defineQueryOptions((id: string) => ({
 
 ```vue
 <!-- src/pages/products/index.vue: список ждёт данные до рендера -->
-<script lang="ts" setup>
+<script lang="ts">
 import { defineColadaLoader } from 'vue-router/experimental/pinia-colada'
 import { productsQuery } from '@/queries/products'
 
@@ -221,7 +221,7 @@ const { data, isLoading, error } = useProducts()
 **Упражнение.** Перенеси загрузку карточки товара из `onMounted` в data loader, чтобы страница рендерилась без пустого кадра. — 30 минут.
 
 **Шаги:**
-1. Опиши `defineBasicLoader('/products/[id]', async (to, { signal }) => getProduct(to.params.id, { signal }), { key: 'product' })` в `<script setup>` страницы.
+1. Опиши `defineBasicLoader('/products/[id]', async (to, { signal }) => getProduct(to.params.id, { signal }), { key: 'product' })` в обычном `<script lang="ts">` страницы и экспортируй загрузчик. Вызови его в отдельном `<script setup lang="ts">`. [Пример Vue Router](https://router.vuejs.org/data-loaders/defining-loaders.html).
 2. В компоненте деструктурируй `data`, `isLoading`, `error`, `reload` и отрисуй три состояния; кнопку «Повторить» повесь на `reload`.
 3. Добавь второй, ленивый лоадер рекомендаций (`lazy: true`) и убедись, что он не блокирует навигацию.
 4. Имитируй ошибку API и медленный ответ: проверь, что брошенная ошибка отменяет переход и попадает в `router.onError`, а `signal` абортится при уходе со страницы.

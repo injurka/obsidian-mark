@@ -205,7 +205,7 @@ app.directive('pin', (el: HTMLElement, binding: DirectiveBinding) => {
 
 ### defineComponent
 
-```ts
+```vue
 <script lang="ts">
 import { defineComponent } from 'vue'
 
@@ -229,7 +229,7 @@ export default defineComponent({
 
 ### Setup
 
-```ts
+```vue
 <script setup lang="ts">
 import type { Directive } from 'vue'
 

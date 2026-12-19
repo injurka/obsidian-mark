@@ -54,7 +54,7 @@ const incRef = useTemplateRef<HTMLButtonElement>('inc')
 defineExpose({ focus: () => incRef.value?.focus(), stepBy: (delta: number) => move(delta * step) })
 ```
 
-`defineModel` — сахар над `props.modelValue` + `emit('update:modelValue')`, `required` запрещает монтировать без `v-model`. `defineSlots` типизирует имя слота и его props. `defineExpose` открывает наружу `focus()` и `stepBy()`, внутренние `value` и `incRef` остаются закрытыми.
+`defineModel` — сахар над `props.modelValue` + `emit('update:modelValue')`, `required` требует передать проп модели и даёт предупреждение в dev при его отсутствии. `defineSlots` типизирует имя слота и его props. `defineExpose` открывает наружу `focus()` и `stepBy()`, внутренние `value` и `incRef` остаются закрытыми.
 
 ### 3. Границы и шаблон
 

@@ -29,33 +29,13 @@ FROM #vue/internals AND -#vue/moc AND -#vue/decision AND -#vue/practice
 SORT level ASC, file.name ASC
 ```
 
-## По уровням
-
-### Basic
+## Экспериментальные механизмы
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/internals AND -#vue/moc AND -#vue/decision AND -#vue/practice
-WHERE level = "basic"
-SORT level ASC, file.name ASC
-```
-
-### Middle
-
-```dataview
-TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/internals AND -#vue/moc AND -#vue/decision AND -#vue/practice
-WHERE level = "middle"
-SORT level ASC, file.name ASC
-```
-
-### Senior
-
-```dataview
-TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/internals AND -#vue/moc AND -#vue/decision AND -#vue/practice
-WHERE level = "senior"
-SORT level ASC, file.name ASC
+FROM #vue/internals AND -#vue/moc
+WHERE status = "experimental"
+SORT file.name ASC
 ```
 
 ## Как поддерживать

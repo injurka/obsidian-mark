@@ -46,7 +46,7 @@ graph TD
 Как выглядит сгенерированный код:
 
 **Исходный Vue SFC (Vapor):**
-```html
+```vue
 <script setup>
 import { ref } from 'vue'
 const count = ref(0)

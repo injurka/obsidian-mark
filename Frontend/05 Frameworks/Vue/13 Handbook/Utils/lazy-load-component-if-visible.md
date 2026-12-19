@@ -125,7 +125,7 @@ flowchart TD
 
 ## Usage
 
-```ts
+```vue
 <script setup lang="ts">
 import Loading from './components/Loading.vue';
 import { lazyLoadComponentIfVisible } from './utils';

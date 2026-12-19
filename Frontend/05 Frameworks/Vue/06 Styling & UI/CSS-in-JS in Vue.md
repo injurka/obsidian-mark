@@ -81,12 +81,18 @@ export const buttonVariants = cva(
 export type ButtonVariants = VariantProps<typeof buttonVariants>
 ```
 
+Сохраните предыдущий блок в `ui/button.ts` и установите `class-variance-authority`. Вынесем типы вариантов в отдельные свойства. Компилятору SFC достаточно увидеть имена пропсов в самом компоненте.
+
 ```vue
 <!-- ui/Button.vue -->
 <script setup lang="ts">
 import { buttonVariants, type ButtonVariants } from './button'
 
-const props = defineProps<ButtonVariants & { label: string }>()
+const props = defineProps<{
+  label: string
+  variant?: ButtonVariants['variant']
+  size?: ButtonVariants['size']
+}>()
 </script>
 
 <template>

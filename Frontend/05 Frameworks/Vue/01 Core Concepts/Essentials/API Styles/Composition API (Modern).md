@@ -31,7 +31,7 @@ flowchart TD
 
 ## `defineComponent()`
 
-```ts
+```vue
 <script lang="ts">
 import { defineComponent, ref } from 'vue';
 
@@ -62,7 +62,7 @@ export default defineComponent({
 
 ## `<script setup />`
 
-```ts
+```vue
 <script lang="ts" setup>
 import { ref } from 'vue';
 

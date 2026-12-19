@@ -11,7 +11,7 @@ vue_version: "3.5.47"
 
 # Picture similarity
 
-```ts
+```vue
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
 import * as tf from '@tensorflow/tfjs';

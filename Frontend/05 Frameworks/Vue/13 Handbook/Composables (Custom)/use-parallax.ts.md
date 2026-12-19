@@ -11,7 +11,7 @@ vue_version: "3.5.47"
 
 # use-parallax
 
-```ts
+```vue
 <script setup lang="ts">
 const container = ref(null)
 const { tilt, roll } = useParallax(container)

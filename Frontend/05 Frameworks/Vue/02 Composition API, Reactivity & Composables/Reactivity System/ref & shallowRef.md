@@ -3,7 +3,7 @@ type: note
 tags:
   - vue/reactivity
   - vue/reactivity/system
-level: middle
+level: basic
 status: stable
 verified: 2026-12-13
 vue_version: "3.5.47"
@@ -11,9 +11,35 @@ vue_version: "3.5.47"
 
 # ref & shallowRef
 
-В Vue 3 функции `track` и `trigger` являются частью внутренней реализации реактивности и обычно не используются напрямую в пользовательском коде. Однако для демонстрации принципа работы `ref` с использованием Proxy в TypeScript, мы можем создать упрощенный пример:
+`ref` хранит значение и сообщает Vue о его изменениях. В скрипте обращайтесь к `.value`. В шаблоне верхнеуровневый ref разворачивается автоматически.
 
-## Пример реализации:
+## Счётчик
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const count = ref(0)
+</script>
+
+<template>
+  <button @click="count++">В корзине {{ count }}</button>
+</template>
+```
+
+Для объекта `ref({ count: 0 })` Vue отслеживает и запись в `cart.value.count`. У `shallowRef` реактивна только замена `.value`. Это удобно, когда данные поступают готовыми снимками.
+
+```ts
+import { shallowRef } from 'vue'
+
+const cart = shallowRef({ count: 0 })
+cart.value = { ...cart.value, count: cart.value.count + 1 }
+console.log(cart.value.count)
+```
+
+## Как представить себе подписку
+
+В учебной модели ниже используется Proxy. В Vue 3.5 сам ref устроен через геттер и сеттер класса `RefImpl`. Подробности — в [[ref vs reactive internals]].
 
 ```typescript
 type Ref<T> = {
@@ -64,7 +90,7 @@ console.log(count.value); // Вывод: Getting value, 1
 
 **shallowRef** можно использовать для оптимизации реактивности вашего приложения *Vue*. Как вы уже догадались, `shallowRef` - это неглубокая версия **ref()**.
 
-```ts
+```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
 
@@ -80,7 +106,7 @@ const state = shallowRef({
 
 > Нет реакции при изменении
 > 
-```ts
+```vue
 <script setup lang="ts">
 import { shallowRef, watch } from 'vue'
 
@@ -110,7 +136,7 @@ watch(state, (newState) => {
 
 Реактивность корректно срабатывает, если мы передаем полностью новое значение в свойство `.value`:
 
-```ts
+```vue
 <script setup lang="ts">
 import { shallowRef, watch } from 'vue'
 

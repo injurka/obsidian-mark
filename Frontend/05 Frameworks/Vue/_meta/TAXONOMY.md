@@ -11,7 +11,7 @@ vue_version: "3.5.47"
 
 # Таксономия тегов
 
-Дерево тегов базы. Тег — это не «красиво», а ось агрегации: по нему строятся [[00 MOC|MOC-карты]] и запросы Dataview. Количество заметок — на 13.12.2026.
+Дерево тегов базы. Тег — это не «красиво», а ось агрегации: по нему строятся [[00 MOC|MOC-карты]] и запросы Dataview. Счётчики разделов ориентировочные. Для актуального списка откройте карту раздела.
 
 ## Правила
 
@@ -44,7 +44,7 @@ vue_version: "3.5.47"
 | `vue/state/pinia` | 7 | Pinia: сторы, плагины, SSR, тесты |
 | `vue/state/external` | 3 | Vuex (legacy), XState, Nanostores |
 | `vue/router` | 11 | Vue Router 5, файловый роутинг, гарды, data loaders |
-| `vue/styling` | 13 | Стили, transitions, UI-библиотеки |
+| `vue/styling` | 14 | Стили, transitions, UI-библиотеки |
 | `vue/styling/ui-libs` | 7 | Vuetify, PrimeVue, Reka UI, shadcn-vue, Nuxt UI, Element/Naive |
 | `vue/performance` | 9 | Компилятор, Vapor, виртуализация, профилирование |
 | `vue/testing` | 9 | Vitest, VTU, Testing Library, MSW, E2E |
@@ -93,7 +93,7 @@ vue_version: "3.5.47"
 | `vue/history` | 1 | История версий |
 | `vue/links` | 1 | Полезные ссылки |
 | `vue/meta/canon` | 1 | Карта канонов (MOC) |
-| `vue/moc` | 1 | MOC-файлы (исключаются из запросов) |
+| `vue/moc` | 17 | MOC-файлы (исключаются из запросов) |
 
 ## Служебные поля вместо тегов
 

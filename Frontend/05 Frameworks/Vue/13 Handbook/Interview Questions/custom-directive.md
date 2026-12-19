@@ -32,7 +32,7 @@ flowchart TD
 
 ## Composition API
 
-```ts
+```vue
 <script lang="ts" setup>
 /**
  *  @description
@@ -98,7 +98,7 @@ function handleClick() {
 
 ## Option API
 
-```ts
+```vue
 <script>
 /**
  *  @description

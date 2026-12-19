@@ -11,7 +11,7 @@ vue_version: "3.5.47"
 
 # Carousel
 
-```ts
+```vue
 <script setup>
 const items = ref([ 1, 2, 3, 4, 5 ]);
 const currentIndex = ref(0);

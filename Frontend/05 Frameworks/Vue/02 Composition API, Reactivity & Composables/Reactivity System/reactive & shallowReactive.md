@@ -25,7 +25,7 @@ vue_version: "3.5.47"
 ## **Пример использования `reactive`**
 
 ### 1. Простой пример с объектом
-```typescript
+```vue
 <script setup lang="ts">
 import { reactive } from 'vue';
 
@@ -58,7 +58,7 @@ function increment() {
 
 `reactive` автоматически делает вложенные объекты реактивными.
 
-```typescript
+```vue
 <script setup lang="ts">
 import { reactive } from 'vue';
 
@@ -92,7 +92,7 @@ function updateCity() {
 
 `reactive` также работает с массивами.
 
-```typescript
+```vue
 <script setup lang="ts">
 import { reactive } from 'vue';
 

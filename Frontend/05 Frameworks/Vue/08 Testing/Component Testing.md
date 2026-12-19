@@ -93,7 +93,7 @@ expect(wrapper.get('.card').text()).toContain('Подпись под карто�
 expect(wrapper.get('.hit').text()).toBe('Хит')
 ```
 
-Строка в `slots` — это **текст**, а не HTML: `'<em>Хит</em>'` отрендерится экранированным. Разметку передавайте через `h()`, а slot-props проверяйте компонентом-обёрткой (harness) в отдельном `.vue`-файле — строковая заглушка слота их не получает.
+Vue Test Utils компилирует строку в `slots` как шаблон. При `badge: '<em>Хит</em>'` появится элемент `em`. Проверьте его через `expect(wrapper.get('em').text()).toBe('Хит')`. В строковом шаблоне scoped-слота доступны `params`, например `'{{ params.price }}'`. Для сложной логики удобно передать функцию или компонент. [Примеры VTU](https://test-utils.vuejs.org/guide/advanced/slots.html).
 
 ## provide/inject
 

@@ -11,7 +11,7 @@ vue_version: "3.5.47"
 
 # 00 MOC: карта базы Vue
 
-Всего заметок базы: **374**, из них внутренностей — 160.
+В базе **411 Markdown-файлов**, включая карты, практику и служебные страницы. Из них 160 разборов исходников.
 Карты разделов собирают заметки запросами Dataview по тегам; структура папок остаётся для навигации.
 
 ## Карты разделов
@@ -23,7 +23,7 @@ vue_version: "3.5.47"
 | 03 Async UI & SSR | 9 | [[MOC 03 Async UI & SSR]] |
 | 04 State Management | 13 | [[MOC 04 State Management]] |
 | 05 Routing | 11 | [[MOC 05 Routing]] |
-| 06 Styling & UI | 13 | [[MOC 06 Styling & UI]] |
+| 06 Styling & UI | 14 | [[MOC 06 Styling & UI]] |
 | 07 Performance | 9 | [[MOC 07 Performance]] |
 | 08 Testing | 9 | [[MOC 08 Testing]] |
 | 09 Architecture | 9 | [[MOC 09 Architecture]] |

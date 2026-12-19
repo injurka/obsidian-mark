@@ -15,6 +15,8 @@ vue_version: "3.5.47"
 
 ## С чего начать
 
+- [[ref & shallowRef]] — basic, stable
+- [[computed]] — basic, stable
 - [[Reactivity in Depth]] — middle, stable
 - [[Reactivity System]] — middle, stable
 - [[watch]] — middle, stable

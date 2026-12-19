@@ -18,8 +18,8 @@ aliases:
 Ниже — про типизацию, деструктуризацию и значения по умолчанию. Базовое объявление пропсов — в [[Props & One-Way Data Flow]].
 
 
-Родительская компонента:
-```ts
+Родительский компонент
+```vue
 <script setup lang="ts">
 import { ref } from 'vue';
 import ChildComponent from './ChildComponent.vue';
@@ -32,21 +32,11 @@ const parentMessage = ref('Hello from parent!');
 </template>
 ```
 
-Дочерняя компонента:
-```ts
+Дочерний компонент с объявлением через тип
+```vue
 <script setup lang="ts">
 
-// TS
-defineProps<{message: string}>();
-
-// JS
-defineProps({
-  message: {
-    type: String,
-    required: true,
-  },
-});
-
+defineProps<{ message: string }>()
 </script>
 
 <template>
@@ -54,9 +44,19 @@ defineProps({
 </template>
 ```
 
-В этом примере `defineProps` используется в дочерней компоненте для определения пропса `message`, который ожидается от родительской компоненты. Пропс объявлен как обязательный (`required: true`), поэтому Vue будет выдавать предупреждение, если родительская компонента не передаст этот пропс.
+Вариант с проверкой во время выполнения. Используйте одно объявление на компонент.
 
-Также, в дочерней компоненте, пропсы деструктурируются для использования в шаблоне. Это позволяет использовать пропсы без префикса `props.` в шаблоне.
+```vue
+<script setup lang="ts">
+defineProps({ message: { type: String, required: true } })
+</script>
+
+<template>
+  <div>{{ message }}</div>
+</template>
+```
+
+В обоих вариантах `message` доступен в шаблоне без деструктуризации. Родитель должен передать строку. В режиме разработки Vue предупредит об отсутствии обязательного пропса.
 
 ---
 
@@ -177,7 +177,7 @@ flowchart TD
 
 Самое простое решение - обращаться к реквизитам как к `props.count`, чтобы сохранить реактивность:
 
-```ts
+```vue
 <script setup lang="ts">
 import { computed } from 'vue'
 
@@ -194,7 +194,7 @@ const doubleCount = computed(() => props.count * 2)
 
 Если вы не можете жить без деструктуризации, *Vue* предоставляет специальный **toRefs**:
 
-```ts
+```vue
 <script setup lang="ts">
 import { computed, toRefs } from 'vue'
 

@@ -18,11 +18,10 @@ canonical: "[[Reactivity in Depth]]"
 
 ## 1. Концепция и Архитектура (Mental Model)
 
-- **`targetMap` — `WeakMap<any, KeyToDepMap>`** (`reactive.ts`): ключ-объект не удерживается, GC собирает `depsMap` вместе с ним.
-- **Вторая линия — привязка эффектов:** `doWatch` захватывает `currentInstance` и пушит `effect` в `instance.effects`, при unmount они останавливаются.
-- **Работает только при синхронном вызове в `setup()`:** после первого `await` `currentInstance` уже `null`, и эффект ни к чему не привязан.
-- **Вне компонента без `effectScope`** эффект некому остановить — `watch`/`customRef` дают вечные подписки.
-- **`onCleanup`/`onScopeDispose`** — единственный способ снять `addEventListener` и таймеры, созданные внутри эффекта.
+- **`targetMap` — `WeakMap<any, KeyToDepMap>`** (`dep.ts`): ключ-объект не удерживается, GC собирает `depsMap` вместе с ним.
+- Синхронно созданный в `setup()` наблюдатель попадает в активный `EffectScope` компонента. При размонтировании Vue останавливает этот scope.
+- После асинхронной границы проверьте контекст. В `<script setup>` компилятор восстанавливает его после top-level `await`. Для произвольного колбэка таймера такой гарантии нет.
+- У наблюдателей, созданных вне scope, сохраняйте функцию остановки. Подписки и таймеры очищайте через `onCleanup` или `onScopeDispose`.
 - **Синглтоны** (`export const state = reactive({})`) живут весь процесс: накопленные в них данные GC не собирает.
 
 ## 2. Визуализация (Mermaid)
@@ -44,7 +43,7 @@ graph TD
 ```
 
 ## 3. Ссылки на исходный код
-- `packages/reactivity/src/effect.ts` (`WeakMap targetMap`)
+- `packages/reactivity/src/dep.ts` (`WeakMap targetMap`)
 - `packages/runtime-core/src/apiWatch.ts` (привязка к `currentInstance`)
 - Канон темы: [[Reactivity in Depth]]
 
@@ -53,7 +52,7 @@ graph TD
 Ключевой механизм безопасности ядра — `WeakMap`. 
 
 ```typescript
-// packages/reactivity/src/reactive.ts
+// packages/reactivity/src/dep.ts
 
 // targetMap использует объект в качестве ключа. 
 // Если на 'target' больше нет ссылок, сборщик мусора V8 уничтожает 
@@ -61,21 +60,19 @@ graph TD
 export const targetMap = new WeakMap<any, KeyToDepMap>()
 ```
 
-Вторая линия обороны — привязка эффектов в компонентах:
+Создание `ReactiveEffect` учитывает `activeEffectScope` в `packages/reactivity/src/effect.ts`. При размонтировании компонента рендерер вызывает `instance.scope.stop()`. Отдельный scope можно создать и остановить вручную.
 
-```typescript
-// packages/runtime-core/src/apiWatch.ts
-function doWatch(...) {
-  const instance = currentInstance // Захватываем текущий компонент
-  
-  const effect = new ReactiveEffect(...)
-  
-  if (instance) {
-    // Внимание! Это работает только если watch вызван СИНХРОННО
-    // пока currentInstance не занулён ядром.
-    instance.effects.push(effect)
-  }
-}
+```ts
+import { effectScope, ref, watch } from 'vue'
+
+const count = ref(0)
+const scope = effectScope()
+scope.run(() => {
+  watch(count, value => console.log(value), { flush: 'sync' })
+})
+count.value++ // 1
+scope.stop()
+count.value++ // подписка уже остановлена
 ```
 
 ## 5. Оптимизации и Edge Cases (Подводные камни)

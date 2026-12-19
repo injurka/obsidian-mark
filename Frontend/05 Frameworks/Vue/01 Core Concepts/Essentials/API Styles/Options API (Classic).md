@@ -33,7 +33,7 @@ flowchart TD
 
 ## Классическая реализация
 
-```ts
+```vue
 <script>
 export default {
   data() {
@@ -59,7 +59,7 @@ export default {
 
 ## Через множество `defineComponent`
 
-```ts
+```vue
 <script lang="ts">
 import { defineComponent } from 'vue';
 
@@ -91,7 +91,7 @@ export default {
 
 ## Через `defineComponent` и `components`
 
-```ts
+```vue
 <script lang="ts">
 import { defineComponent } from 'vue';
 

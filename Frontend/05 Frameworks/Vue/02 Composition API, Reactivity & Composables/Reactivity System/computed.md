@@ -3,7 +3,7 @@ type: note
 tags:
   - vue/reactivity
   - vue/reactivity/system
-level: middle
+level: basic
 status: stable
 verified: 2026-12-13
 vue_version: "3.5.47"

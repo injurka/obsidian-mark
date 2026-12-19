@@ -117,7 +117,7 @@ export default {
 ---
 
 ## Composition API
-```ts
+```vue
 <script setup lang="ts">
 /**
  * @description

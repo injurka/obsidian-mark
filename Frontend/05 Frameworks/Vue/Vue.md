@@ -8,9 +8,42 @@ verified: 2026-12-13
 vue_version: "3.5.47"
 ---
 
-# Vue 3: база знаний (декабрь 2026)
+# Vue 3
 
-Vue сегодня — это не только рантайм на 30 КБ, а полноценная экосистема: компилятор с оптимизациями, Vapor Mode без виртуального DOM, файловый роутинг в ядре Vue Router, серверный рендеринг через Nuxt и сборка на Rust через Vite + Rolldown. Эта база собрана так, чтобы от основ дойти до исходников фреймворка, не потеряв актуальность: у каждой заметки указано, к какой версии она относится.
+Выберите задачу. Для первого знакомства хватит одного компонента и нескольких минут.
+
+| Цель | Первый шаг |
+|---|---|
+| Собрать первый экран | [[Essentials (Vue)]] → [[ref & shallowRef]] → [[watch]] |
+| Выбрать подход | [[Decisions]] · [[Canonical Map]] |
+| Проверить себя | [[Practice]] · [[Question Bank]] |
+| Разобраться в исходниках | [[Vue Internals]] → [[00 learning roadmap]] |
+
+## Маршруты обучения
+
+### Первое приложение
+
+Отмечайте шаг, когда сможете повторить его без подсказки.
+
+- [ ] [[Essentials (Vue)]] · [[Components (Vue)]] · [[SFC]] — вывести список товаров и передать цену в карточку.
+- [ ] [[ref & shallowRef]] · [[computed]] · [[watch]] — посчитать сумму и сохранить корзину при изменении.
+- [ ] [[Pinia]] · [[Vue Router 5]] — открыть корзину на другой странице и сохранить выбранные позиции.
+- [ ] [[Testing Strategy]] · [[Accessibility (Vue)]] — проверить работу формы с клавиатуры и написать тест.
+- [ ] [[Practice]] — собрать сквозной проект и пройти шесть лабораторных.
+
+### Другие маршруты
+
+**Мидл → сеньор.** [[Rendering Mechanism]] → [[Reactivity in Depth]] → [[Compiler Optimizations & Static Hoisting]] → [[Performance Optimization]] → [[Data Fetching Fundamentals]] → [[TanStack Query (Vue Query)]] → [[Application Architecture]] → [[Server-Side Rendering (SSR)]] и [[Hydration Strategies & Lazy Hydration (Vue 3.5+)]].
+
+**Собеседования.** [[Interview]] → [[reactivity-mechanisms]] → [[lifecycle-order]] → [[slots-vs-props]] → [[custom-directive]] → [[custom-v-model]] → [[Performance Optimization]] → [[Security: XSS, CSRF & CSP]].
+
+**Вглубь фреймворка.** [[Vue Internals]] → [[00 learning roadmap]] → разделы `99 Internals`: реактивность → рендерер → компилятор → Vapor → SSR.
+
+---
+
+## Карта экосистемы
+
+Базовая линия примеров — Vue 3.5. Для экспериментальных API проверяйте статус и версию в шапке статьи. [Руководство Vue](https://vuejs.org/guide/introduction.html) и [[История версий (Vue)]] помогут сверить поведение со своим проектом.
 
 Схема: карта всей экосистемы — кто за что отвечает и что с чем связано.
 
@@ -143,6 +176,7 @@ flowchart TD
 * [[Typed Routes (unplugin-vue-router)]], [[Data Loaders (Vue Router 4.4+)]], [[Nuxt File-Based Routing]].
 
 ### 🎨 06 Styling & UI
+* [[Accessibility (Vue)]] — клавиатура, фокус после навигации и сообщения формы.
 * [[CSS Features (Scoped, Modules, :deep, :slotted)]] и [[v-bind in CSS (Dynamic Styles)]].
 * [[Tailwind CSS & UnoCSS]], [[Transitions & TransitionGroup]], [[Animation Libraries (VueUse Motion, GSAP)]].
 * [[Component Libraries]] — карта: [[shadcn-vue]], [[Reka UI (formerly Radix Vue)]], [[Nuxt UI (Tailwind-based)]], [[Vuetify]], [[PrimeVue]], [[Element Plus & Naive UI]].
@@ -207,32 +241,20 @@ flowchart TD
 | `<Suspense>` | **экспериментально** | API может меняться; в Vapor-режиме отсутствует |
 | Vapor Mode | **3.6 RC** | точечно и в новых приложениях, не для миграции |
 | Vue Router 5 file-based routing | стабильно | `next()` в гардах deprecated |
-| Vue Router data loaders | стабильно | `defineBasicLoader`, `defineColadaLoader` |
+| Vue Router data loaders | экспериментально | `defineBasicLoader`, `defineColadaLoader` |
 | Nuxt Nitro v3 | опционально в 4.7, по умолчанию в Nuxt 5 | Nuxt 5 — в разработке |
 | Vue RSC / Server Components | экспериментально | не часть стабильного Vue |
 | Reactivity Transform (`$ref`) | удалён | не использовать |
 
 ---
 
-## Маршруты обучения
-
-**С нуля до уверенного мидла.** [[Essentials (Vue)]] → [[Components (Vue)]] → [[SFC]] → [[Reactivity System]] → [[watch]] → [[Pinia]] → [[Vue Router 5]] → [[Testing Strategy]] → собрать CRUD-проект на Vite.
-
-**Мидл → сеньор.** [[Rendering Mechanism]] → [[Reactivity in Depth]] → [[Compiler Optimizations & Static Hoisting]] → [[Performance Optimization]] → [[Data Fetching Fundamentals]] → [[TanStack Query (Vue Query)]] → [[Application Architecture]] → [[Server-Side Rendering (SSR)]] и [[Hydration Strategies & Lazy Hydration (Vue 3.5+)]].
-
-**Собеседования.** [[Interview]] → [[reactivity-mechanisms]] → [[lifecycle-order]] → [[slots-vs-props]] → [[custom-directive]] → [[custom-v-model]] → [[Performance Optimization]] → [[Security: XSS, CSRF & CSP]].
-
-**Вглубь фреймворка.** [[Vue Internals]] → [[Vue Internals Prompt]] → разделы `99 Internals`: реактивность → рендерер → компилятор → Vapor → SSR.
-
----
-
 ## Как устроена база
 
-- Нумерация папок (`01`…`13`) задаёт порядок чтения; внутри — тематические подпапки.
+- Нумерация папок (`01`…`14`) задаёт порядок чтения; внутри — тематические подпапки.
 - `99 Internals` — исследование исходников, не учебник по API.
 - Заметки пишутся под конкретную версию; в начале спорных тем стоит врезка «Актуально на…».
 - Экспериментальное всегда помечено явно: Suspense, Vapor, RSC, typed query params.
-- Почти каждая тема сопровождена 1–2 **Mermaid-схемами** (397 диаграмм в 376 заметках): поток данных, состояния, последовательности вызовов. Все схемы прогнаны через Mermaid-парсер и отрендерены — битых нет.
+- Схемы Mermaid показывают поток данных, состояния и последовательности вызовов.
 
 ## Связанное
 

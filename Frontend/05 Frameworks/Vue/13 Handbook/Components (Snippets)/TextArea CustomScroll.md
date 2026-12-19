@@ -11,7 +11,7 @@ vue_version: "3.5.47"
 
 # TextArea CustomScroll
 
-```ts
+```vue
 <script setup lang="ts">
 const text = ref<string>('')
 const textarea = ref<HTMLTextAreaElement>()

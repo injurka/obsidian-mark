@@ -34,7 +34,7 @@ sequenceDiagram
 
 ## Пример
 
-```ts
+```vue
 <script setup lang="ts">
 import { ref } from 'vue'
 
@@ -75,7 +75,7 @@ function reset() {
 
 Мы определяем события `increment`, `decrement` и `reset`, которые компонент может вызывать. Затем мы создаем функции для изменения состояния и вызываем соответствующие события при изменении состояния. Вызов `emits('decrement')` в функции `decrement` служит для того, чтобы сообщить родительскому компоненту о том, что событие `decrement` было вызвано внутри этого компонента.
 
-```ts
+```vue
 <script setup lang="ts">
 import ChildComponent from './ChildComponent.vue'
 

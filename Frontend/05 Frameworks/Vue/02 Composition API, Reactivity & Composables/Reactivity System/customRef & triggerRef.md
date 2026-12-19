@@ -65,7 +65,7 @@ export function useDebouncedRef<T>(initialValue: T, delay: number = 200) {
 
 ### Использование в компоненте:
 
-```ts
+```vue
 <script setup>
 import { useDebouncedRef } from './debounced-ref'
 const debouncedValue = useDebouncedRef<string>('initial value', 300)

@@ -174,6 +174,8 @@ export const buttonVariants = cva(
 export type ButtonVariants = VariantProps<typeof buttonVariants>
 ```
 
+Компонент зависит от Reka UI, `cn` и соседнего `index.ts` с вариантами кнопки. Объявим только те свойства `Primitive`, которые передаём дальше.
+
 ```vue
 <!-- src/components/ui/button/Button.vue -->
 <script setup lang="ts">
@@ -182,7 +184,9 @@ import { Primitive, type PrimitiveProps } from 'reka-ui'
 import { cn } from '@/lib/utils'
 import { buttonVariants, type ButtonVariants } from '.'
 
-interface Props extends PrimitiveProps {
+interface Props {
+  as?: PrimitiveProps['as']
+  asChild?: boolean
   variant?: ButtonVariants['variant']
   size?: ButtonVariants['size']
   class?: HTMLAttributes['class']

@@ -29,7 +29,7 @@ flowchart TD
 
 У меня есть див, а внутри него слот, и он вот у меня именованый. Я хочу чтобы у меня див не рисовался если в слоте ничего нет. Как это сделать?
 
-```ts
+```vue
 <script lang="ts" setup>
 
 </script>
@@ -90,7 +90,7 @@ flowchart TD
 ## Composition API
 
 > child.vue
-```ts
+```vue
 <script setup lang="ts">
 /**
  * @description
@@ -112,7 +112,7 @@ flowchart TD
 ```
 
 > parent.vue
-```ts
+```vue
 <script setup lang="ts">
 import Child from './child.vue'
 
@@ -202,7 +202,7 @@ const last = ref('last-name')
 ## Composition API
 
 > child.vue
-```ts
+```vue
 <script setup lang="ts">
 /**
  * @description
@@ -227,7 +227,7 @@ const dialog = useSyncProps()
 ```
 
 >parent.vue
-```ts
+```vue
 <script setup lang="ts">
 import Child from './child.vue'
 

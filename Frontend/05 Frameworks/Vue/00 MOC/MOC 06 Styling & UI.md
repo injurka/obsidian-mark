@@ -11,9 +11,11 @@ vue_version: "3.5.47"
 
 # MOC: 06 Styling & UI
 
-Scoped-стили, Tailwind, transitions, UI-библиотеки. **13 заметок**, тег `#vue/styling`.
+Scoped-стили, Tailwind, transitions, UI-библиотеки. **14 заметок**, тег `#vue/styling`.
 
 ## С чего начать
+
+- [[Accessibility (Vue)]] — basic, stable
 
 - [[CSS Features (Scoped, Modules, :deep, :slotted)]] — middle, stable
 - [[Tailwind CSS & UnoCSS]] — middle, stable

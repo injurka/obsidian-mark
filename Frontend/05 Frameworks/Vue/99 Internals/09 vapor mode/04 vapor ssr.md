@@ -4,9 +4,9 @@ tags:
   - vue/internals
   - vue/internals/vapor
 level: internals
-status: stable
+status: experimental
 verified: 2026-12-13
-vue_version: "3.5.47"
+vue_version: "3.6.0-rc.19"
 canonical: "[[Vapor Mode (No Virtual DOM)]]"
 ---
 

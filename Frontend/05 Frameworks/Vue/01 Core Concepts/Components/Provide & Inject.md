@@ -61,7 +61,7 @@ provide('location', {
 ```
 
 > Дочерний компонент
-```ts
+```vue
 <script setup>
 import { inject } from 'vue'
 
