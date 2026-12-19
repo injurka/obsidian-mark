@@ -83,6 +83,7 @@
   - *Локация:* [Bukit Timah Entrance](https://www.google.com/maps/search/?api=1&query=Singapore+Botanic+Gardens+Bukit+Timah+Entrance)
   - [Карта и время работы NParks](https://sbg.nparks.gov.sg/visit/general-info/)
 - [ ] **Southern Ridges и мост Henderson Waves** — подняться по Marang Trail на Mount Faber и пройти по самому высокому пешеходному мосту Сингапура (4 января). *(💰 0 SGD)*.
+- [ ] **Сентоса по погоде** — перейти на островок у Palawan Beach и посмотреть на бухту с Fort Siloso Skywalk (4 января после обеда, вход пешком по Boardwalk). *(💰 0 SGD)*.
   - *Локация:* [Henderson Waves](https://www.google.com/maps/search/?api=1&query=Henderson+Waves+Singapore)
 - [ ] **Колониальные фасады, Khoo Kongsi и Chew Jetty в Джорджтауне** — пройти по Armenian Street, Улице Гармонии и деревянным причалам на сваях (6 января). *(💰 15–17 MYR)*.
   - *Локация:* [Lebuh Armenian](https://www.google.com/maps/search/?api=1&query=Lebuh+Armenian+George+Town)
