@@ -24,30 +24,31 @@ booking_status: planned
 
 ## Важная подготовка и городская / скоростная логистика
 
-> [!IMPORTANT] Утро в KLCC и смена отеля
-> Утренний план включает парк и вид на башни снаружи. Если захочется подняться на Skybridge и смотровую (86 этаж), нужно заранее купить билет на официальном сайте и подойти за 15 минут до слота (понедельник — выходной, во вторник 12 января башни открыты).
-> * Чемодан собрать до выхода и оставить в номере. Вернуться из KLCC к **11:20**, закрыть чек-аут до **12:00** и поехать на MRT Raja Uda → Sri Damansara Barat (13 остановок, ~30–35 мин, 330 м пешком до отеля). Заезд в ibis Styles — после **14:00**; при раннем приезде оставить чемодан на круглосуточной стойке.
+> [!IMPORTANT] Смена жилья
+> Оставить собранный чемодан в студии. Из Suria выйти желательно в 10:40, крайний срок 10:50. Подъём на башни в план не входит.
 
-> [!CAUTION] Обстановка на маршруте
-> При грозе из парка сразу перейти в Suria KLCC. Следом можно вернуться к MRT Persiaran KLCC.
+> [!TIP] При ливне
+> Если парк закрыт, вернуться в студию. Suria открывается с 10:00. В ibis при задержке ключа запросить тихое место с розеткой.
 
 ---
 
 ## Маршрут
 
-### Утро до начала работы
+### Утро
 
-* **07:45 - 08:15** — Подъём и утренние сборы:
-    * Спокойно проснуться, умыться, одеться, выпить воды и собрать необходимое на день.
+* **07:45 - 08:15** — ☀️ Подъём и сборы:
+    * Собрать дневной рюкзак, проверить прогноз и заряд телефона.
 
-* **08:15 - 08:40** — Сборы чемодана и выход из студии:
-    * Собрать основной багаж, оставить чемодан в номере и взять дневной рюкзак. Чек-аут — после возвращения из KLCC, до 12:00.
+* **08:15 - 08:40** — 🧳 Собрать чемодан:
+    * Оставить вещи в номере. Проверить порядок возврата ключей и залога.
 
-* **08:40 - 09:10** — MRT от Raja Uda до Persiaran KLCC и пешком к парку:
-    * От студии пройти 280 м до **Raja Uda (PY19)**. По Putrajaya Line в сторону Putrajaya Sentral проехать 2 остановки (Ampang Park, Persiaran KLCC) до **Persiaran KLCC (PY21)**, затем пешком около 10 минут к KLCC Park.
-    * _Маршрут на карте (пешком)_: [Google Maps: Residence KL City Centre ➔ Raja Uda MRT](https://www.google.com/maps/dir/?api=1&origin=3.16718,101.71225&destination=Raja+Uda+MRT+Station+Kuala+Lumpur&travelmode=walking)
-    * _Маршрут на карте (транспорт)_: [Google Maps: Raja Uda MRT ➔ Persiaran KLCC MRT](https://www.google.com/maps/dir/?api=1&origin=Raja+Uda+MRT+Station+Kuala+Lumpur&destination=Persiaran+KLCC+MRT+Station+Kuala+Lumpur&travelmode=transit)
-    * _Ссылка на локацию_: [Google Maps: Persiaran KLCC MRT Station](https://maps.google.com/?q=Persiaran+KLCC+MRT+Station+Kuala+Lumpur)
+* **08:40 - 08:50** — 🚶 Пешком к Raja Uda:
+    * Пройти около 280 м от дома к станции.
+    * _Маршрут на карте (пешком)_: [Google Maps: Armani Residence Lorong Raja Uda 1 → Raja Uda Station](https://www.google.com/maps/dir/Armani+Residence+Lorong+Raja+Uda+1+Kuala+Lumpur/Raja+Uda+Station+Kuala+Lumpur/data=!4m2!4m1!3e2)
+
+* **08:50 - 09:10** — 🚇 MRT до Persiaran KLCC:
+    * Две остановки в сторону Putrajaya Sentral через Ampang Park. На выходе идти к парку.
+    * _Маршрут на карте (общественный транспорт)_: [Google Maps: Raja Uda MRT Station → Persiaran KLCC MRT Station](https://www.google.com/maps/dir/Raja+Uda+MRT+Station+Kuala+Lumpur/Persiaran+KLCC+MRT+Station+Kuala+Lumpur/data=!4m2!4m1!3e3)
 
 ```transport
 type: metro
@@ -61,16 +62,9 @@ routes:
     stops: 2
 ```
 
-* **09:10 - 10:15** — Озеро и башни Petronas из KLCC Park:
-    * От выхода Persiaran KLCC пройти к аллеям парка подальше от фасада, откуда обе башни целиком помещаются в кадр. Башни Petronas высотой 451,9 м (88 этажей) построены в 1998 году по проекту Сезара Пелли; Skybridge на 41–42 этажах соединяет корпуса на высоте ~170 м, а вокруг разбит парк KLCC (50 акров). На обратном пути зайти в Suria у озера, чтобы передохнуть в прохладе.
-    * _Маршрут на карте (пешком)_: [Google Maps: Persiaran KLCC MRT Station ➔ KLCC Park Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Persiaran+KLCC+MRT+Station+Kuala+Lumpur&destination=KLCC+Park+Kuala+Lumpur&travelmode=walking)
-    * _Ссылка на локацию_: [Google Maps: KLCC Park Kuala Lumpur](https://maps.google.com/?q=KLCC+Park+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=KLCC+Park+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
-
-> [!TIP] Укрытие рядом
-> Уличную часть легко сократить до короткого захода к озеру. При дожде остаётся крытая часть комплекса.
-
-> [!INFO] Восьмиконечная звезда в плане башен
-> План каждого этажа построен на двух наложенных квадратах, а полукруглые выступы увеличивают площадь. С дорожки вдоль озера попробуй проследить, как эти округлые и угловатые части чередуются на фасаде. [Архитектура Petronas Twin Towers](https://www.petronastwintowers.com.my/the-towers/design-structure/).
+* **09:10 - 10:15** — 🏙️ Парк KLCC и башни Petronas:
+    * С дальнего берега озера обе башни помещаются в кадр. Пройти вдоль воды к входу в Suria. При дожде сократить круг.
+    * _Маршрут на карте (пешком)_: [Google Maps: Persiaran KLCC Station → KLCC Park → Suria KLCC](https://www.google.com/maps/dir/Persiaran+KLCC+Station+Kuala+Lumpur/KLCC+Park+Kuala+Lumpur/Suria+KLCC+Kuala+Lumpur/data=!4m2!4m1!3e2)
 
 ```gallery
 title: "Озеро и башни Petronas из KLCC Park"
@@ -81,14 +75,17 @@ images: [
 ]
 ```
 
-* **10:15 - 10:50** — Поздний завтрак в Suria KLCC:
-    * Взять кофе и лёгкий перекус у входа со стороны парка. Выйти в 10:50 даже при очереди. Обед в 13:00 рядом с новым отелем.
-    * _Маршрут на карте (пешком)_: [Google Maps: KLCC Park Kuala Lumpur ➔ Suria KLCC Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KLCC+Park+Kuala+Lumpur&destination=Suria+KLCC+Kuala+Lumpur&travelmode=walking)
-    * _Ссылка на локацию_: [Google Maps: Suria KLCC](https://maps.google.com/?q=Suria+KLCC)<iframe src="https://maps.google.com/maps?q=Suria+KLCC&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+* **10:15 - 10:40** — ☕ Завтрак в Suria KLCC:
+    * Взять кофе и перекус у входа со стороны парка. При очереди взять с собой.
+    * _Ссылка на локацию_: [Google Maps: Suria KLCC Kuala Lumpur](https://maps.google.com/?q=Suria+KLCC+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Suria+KLCC+Kuala+Lumpur&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
-* **10:50 - 11:20** — Возвращение в студию:
-    * От Suria KLCC дойти до MRT Persiaran KLCC, проехать 2 остановки по Putrajaya Line в сторону Kwasa Damansara до Raja Uda и пройти 280 м до Residence KL City Centre.
-    * _Маршрут на карте (транспорт)_: [Google Maps: Suria KLCC ➔ Residence KL City Centre](https://www.google.com/maps/dir/?api=1&origin=Suria+KLCC+Kuala+Lumpur&destination=3.16718,101.71225&travelmode=transit)
+* **10:40 - 10:55** — 🚶 Пешком к Persiaran KLCC:
+    * Вернуться к станции через парк. При задержке выйти не позже 10:50.
+    * _Маршрут на карте (пешком)_: [Google Maps: Suria KLCC → Persiaran KLCC Station](https://www.google.com/maps/dir/Suria+KLCC+Kuala+Lumpur/Persiaran+KLCC+Station+Kuala+Lumpur/data=!4m2!4m1!3e2)
+
+* **10:55 - 11:10** — 🚇 MRT до Raja Uda:
+    * Две остановки в сторону Kwasa Damansara.
+    * _Маршрут на карте (общественный транспорт)_: [Google Maps: Persiaran KLCC MRT Station → Raja Uda MRT Station](https://www.google.com/maps/dir/Persiaran+KLCC+MRT+Station+Kuala+Lumpur/Raja+Uda+MRT+Station+Kuala+Lumpur/data=!4m2!4m1!3e3)
 
 ```transport
 type: metro
@@ -102,16 +99,23 @@ routes:
     stops: 2
 ```
 
-* **11:20 - 12:00** — Чек-аут из Residence KL City Centre:
-    * Забрать чемодан, закрыть расчёт до 12:00 и проверить возврат залога 200 MYR. Если обнаружились замечания по номеру, сообщить хосту сейчас.
+* **11:10 - 11:20** — 🚶 Пешком за багажом:
+    * Вернуться в студию по утреннему пути.
+    * _Маршрут на карте (пешком)_: [Google Maps: Raja Uda Station → Armani Residence Lorong Raja Uda 1](https://www.google.com/maps/dir/Raja+Uda+Station+Kuala+Lumpur/Armani+Residence+Lorong+Raja+Uda+1+Kuala+Lumpur/data=!4m2!4m1!3e2)
 
-* **12:00 - 12:10** — Пешком к MRT Raja Uda:
-    * Пройти 280 м до станции с чемоданом.
-    * _Маршрут на карте (пешком)_: [Google Maps: Residence KL City Centre ➔ Raja Uda MRT](https://www.google.com/maps/dir/?api=1&origin=3.16718,101.71225&destination=Raja+Uda+MRT+Station+Kuala+Lumpur&travelmode=walking)
+### Переезд в Бандар-Шри-Дамансара
 
-* **12:10 - 12:50** — MRT Raja Uda → Sri Damansara Barat:
-    * По Putrajaya Line в сторону Kwasa Damansara проехать 13 остановок до **Sri Damansara Barat (PY06)**. Поезда ходят каждые 5–10 минут; это прямая линия без пересадки.
-    * _Маршрут на карте (транспорт)_: [Google Maps: Raja Uda MRT ➔ ibis Styles Kuala Lumpur Sri Damansara](https://www.google.com/maps/dir/?api=1&origin=Raja+Uda+MRT+Station+Kuala+Lumpur&destination=3.1978355,101.6076512&travelmode=transit)
+* **11:20 - 12:00** — 🔑 Выезд из студии:
+    * Забрать чемодан, проверить ящики, вернуть ключи и сверить возврат залога.
+    * _Ссылка на локацию_: [Google Maps: Armani Residence · Lorong Raja Uda 1](https://maps.google.com/?q=3.16718,101.71225)
+
+* **12:00 - 12:10** — 🚶 К Raja Uda с чемоданом:
+    * С багажом выбрать вход с лифтом.
+    * _Маршрут на карте (пешком)_: [Google Maps: Armani Residence Lorong Raja Uda 1 → Raja Uda Station](https://www.google.com/maps/dir/Armani+Residence+Lorong+Raja+Uda+1+Kuala+Lumpur/Raja+Uda+Station+Kuala+Lumpur/data=!4m2!4m1!3e2)
+
+* **12:10 - 12:50** — 🚇 MRT до Sri Damansara Barat:
+    * Ехать напрямую в сторону Kwasa Damansara, 13 остановок. Нужен выход A.
+    * _Маршрут на карте (общественный транспорт)_: [Google Maps: Raja Uda MRT Station → Sri Damansara Barat MRT Station](https://www.google.com/maps/dir/Raja+Uda+MRT+Station+Kuala+Lumpur/Sri+Damansara+Barat+MRT+Station/data=!4m2!4m1!3e3)
 
 ```transport
 type: metro
@@ -125,34 +129,47 @@ routes:
     stops: 13
 ```
 
-* **12:50 - 13:00** — Пешком до ibis Styles:
-    * От выхода Serambi MRT пройти около 330 м до отеля, 5 Jalan Cempaka SD 12/5, Bandar Sri Damansara.
-    * _Ссылка на локацию_: [Google Maps: ibis Styles Kuala Lumpur Sri Damansara](https://maps.google.com/?q=3.1978355,101.6076512)
+* **12:50 - 13:00** — 🚶 От выхода A пешком в ibis Styles:
+    * Пройти около 330 м по Jalan Cempaka SD 12/5 к дому 5. [Фасад и фото ibis](https://all.accor.com/hotel/9216/index.en.shtml).
+    * _Маршрут на карте (пешком)_: [Google Maps: Sri Damansara Barat Station Pintu A → ibis Styles Kuala Lumpur Sri Damansara](https://www.google.com/maps/dir/Sri+Damansara+Barat+Station+Pintu+A/ibis+Styles+Kuala+Lumpur+Sri+Damansara/data=!4m2!4m1!3e2)
 
-* **13:00 - 14:00** — Обед и ожидание заселения:
-    * Оставить чемодан на стойке (24/7), если номер ещё не готов, и пообедать в ресторане отеля или ближайшем кафе.
+```gallery
+title: "Выход A на Jalan Cempaka SD 12/5"
+images: [
+"sgmy-13-barat-exit-a.jpg"
+]
+```
 
-* **14:00 - 14:30** — Заселение в ibis Styles Kuala Lumpur Sri Damansara:
-    * Заселиться после 14:00, внести возвратный залог 100 MYR наличными. Попросить тихий номер вдали от дороги и лифта; проверить стол, розетки и напор воды.
+[Фото](https://commons.wikimedia.org/wiki/File%3APY06_Sri_Damansara_Barat_MRT_Entrance_A_20221213_105747.jpg) · Wiki Farazi · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-### Работа из номера
+* **13:00 - 14:00** — 🍛 Обед рядом с ibis:
+    * Оставить багаж на стойке, взять бирку и узнать, где можно работать при задержке номера. Поесть рядом.
+    * _Ссылка на локацию_: [Google Maps: ibis Styles Sri Damansara](https://maps.google.com/?q=3.1978355,101.6076512)
 
-* **14:30 - 16:00** — Разбор вещей, пауза и проверка связи:
-    * Разложить рабочее место, проверить Wi-Fi, рабочий VPN и мобильный хот-спот CelcomDigi. При слабом сигнале сразу запросить замену номера. Доставку ужина удобнее заказать на заранее выбранный перерыв.
-    * До 15:15 провести пробный звонок с VPN по Wi-Fi и через раздачу с телефона. Если номер задержат, найти тихое место с розеткой в лобби и выйти на связь оттуда.
+* **14:00 - 14:30** — 🏨 Заселение в ibis Styles:
+    * Получить ключ, забрать вещи, попросить тихий номер со столом. Взять квитанцию за залог.
+    * _Ссылка на локацию_: [Google Maps: ibis Styles Sri Damansara](https://maps.google.com/?q=3.1978355,101.6076512)
 
-* **16:00 - 23:00** — Работа из номера в ibis Styles Kuala Lumpur Sri Damansara:
-    * Рабочие часы по Москве — 11:00–18:00. Ужин запланировать на паузу между созвонами; при обрыве связи переключиться на проверенную мобильную точку доступа.
+* **14:30 - 15:15** — 📶 Настройка рабочего места:
+    * Проверить скорость, звук и розетки. Если номер ещё не готов, сесть в согласованном месте в лобби и сразу проверить сеть.
 
-* **23:00 - 23:30** — Завершение работы и отдых:
-    * Сохранить работу. После созвонов поужинать или отдыхать в номере.
+### Работа в ibis
+
+* **15:15 - 16:00** — 🎧 Проверка связи:
+    * Проверить микрофон, VPN и доступ через мобильную сеть. Сделать пробный звонок по Wi-Fi и с телефона.
+
+* **16:00 - 23:00** — 💻 Рабочая смена:
+    * По Москве 11:00–18:00. Во время перерыва поесть. Если пропадёт Wi-Fi, подключить ноутбук к точке доступа телефона.
+
+* **23:00 - 23:30** — 🌙 Завершение работы и отдых:
+    * Сохранить работу. Поставить технику на зарядку и отдохнуть.
 
 ---
 
 > [!SUMMARY] ⚡ Оперативный фокус дня (HUD)
-> * 🧳 **10:50** · Выйти из Suria, к 11:20 вернуться в студию. Забрать чемодан и проверить возврат залога RM200 до 12:00.
-> * 🚇 **12:10** · Raja Uda → Sri Damansara Barat напрямую. Заселение в ibis с 14:00, подготовить RM100 для залога.
-> * 💻 **15:15** · Проверить Wi-Fi, VPN и мобильную сеть. При задержке номера работать из лобби. Смена в 16:00.
+> * 🧳 **10:50** · Крайний выход из Suria. К 11:20 в студию, до 12:00 сдать ключи.
+> * 🚇 **12:10** · Прямой MRT до Sri Damansara Barat, выход A на Jalan Cempaka SD 12/5.
+> * 💻 **14:30** · Проверка сети даже при задержке ключа. К 15:15 выбрать рабочее место.
 
 ---
 
@@ -165,12 +182,10 @@ routes:
 * **Итого за день:** `1 149 ₽`.
 * Проживание, перелёты и страховой полис учтены отдельно в [[Personal Note/Travel/-- Singapore-Malaysia/04 - Финансы/Финансы]].
 
+Залоги по [[Отели|бронированиям]] · получить обратно RM200 за студию, подготовить RM100 наличными в ibis. Доплата RM55 за проживание учтена отдельно.
+
+---
+
 ## Источники
 
-Ссылки проверены 9 и 18 декабря 2026 года. Временные окна в плане приблизительные.
-
-* [KLCC The Place](https://klcctheplace.com.my/about-us/)
-* [Маршрут к башням](https://www.petronastwintowers.com.my/plan-your-visit/getting-here/)
-* [Вход на башни Petronas](https://www.petronastwintowers.com.my/plan-your-visit/admission-ticketing/)
-* [Tourism Malaysia о фудкорте Signatures](https://www.malaysia.travel/explore/top-places-to-visit-in-kuala-lumpur)
-* [MRT Putrajaya Line](https://www.mymrt.com.my/projects/putrajaya-line/)
+Проверено 19 декабря 2026 года. [Suria KLCC](https://www.suriaklcc.com.my/plan-your-visit) · [Парк](https://www.suriaklcc.com.my/attractions/klcc-park) · [Выходы станции](https://mrt.com.my/ssp/Sri_Damansara_West_Station.htm) · [ibis Styles](https://all.accor.com/hotel/9216/index.en.shtml).

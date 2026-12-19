@@ -18,7 +18,7 @@ booking_status: planned
 
 # 🗓️ День 10 — Пещерный храм, поезд и заселение у станции Raja Uda
 
-## Перед выходом
+## Важная подготовка и городская / скоростная логистика
 
 > [!IMPORTANT] Багаж, озеро и поезд
 > * Целевой ETS №9127 **14:41–17:05, Ipoh → KL Sentral**. Проверить места на 10 января. Резерв — EP 9031, 15:30–17:55; EP 9133 (17:41–20:05) только при согласованном позднем заселении, иначе есть риск не успеть к 21:00. Вагон проверить в билете, платформу на табло. [Январское расписание KTMB](https://www.ktmb.com.my/wp-content/uploads/2026/11/Jadual-Tren-ETS-1-Jan-2027-Southbound.pdf#page=1)
@@ -152,15 +152,24 @@ images: [
     * В 17:01 станция Kuala Lumpur. Остаться в вагоне до **KL Sentral в 17:05**. Сохранить QR для выхода.
     * _Ссылка на локацию_: [Google Maps: KL Sentral](https://maps.google.com/?q=KL+Sentral+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=KL+Sentral+Kuala+Lumpur&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
-### Вечер · заселение и подготовка к работе
+### Вечер · от поезда к студии
 
-* **17:05 - 17:35** — Переход от ETS к MRT Muzium Negara:
-    * От зала ETS пройти по указателям MRT/Muzium Negara по крытому переходу; с чемоданом использовать лифты. Если очередь на MRT большая или тяжело с багажом — вызвать Grab от KL Sentral.
-    * _Маршрут на карте (пешком)_: [Google Maps: KL Sentral KTM ETS → Muzium Negara MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+KTM+ETS&destination=Muzium+Negara+MRT+Station+Kuala+Lumpur&travelmode=walking)
+* **17:05 - 17:35** — 🚶 От платформы ETS к Muzium Negara:
+    * На KL Sentral выйти по QR билета. По указателям MRT пройти по крытому переходу, с багажом использовать лифт. При задержке предупредить хозяина до выезда.
+    * _Маршрут на карте (пешком)_: [Google Maps: KL Sentral KTM ETS → Muzium Negara Station](https://www.google.com/maps/dir/KL+Sentral+KTM+ETS/Muzium+Negara+Station+Kuala+Lumpur/data=!4m2!4m1!3e2)
 
-* **17:35 - 18:15** — MRT Muzium Negara → TRX → Raja Uda:
-    * По Kajang Line в сторону Kajang проехать 4 остановки до **TRX (KG20)**, внутри оплаченной зоны перейти на Putrajaya Line в сторону Kwasa Damansara и проехать 4 остановки до **Raja Uda (PY19)**.
-    * _Маршрут на карте (транспорт)_: [Google Maps: KL Sentral → Residence KL City Centre — Raja Uda](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+Kuala+Lumpur&destination=3.16718,101.71225&travelmode=transit)
+```gallery
+title: "Крытый переход к Muzium Negara"
+images: [
+"sgmy-11-kl-linkway.jpg"
+]
+```
+
+[Фото](https://commons.wikimedia.org/wiki/File%3AKL_Sentral_MRT_Linkway_5.jpg) · Slleong · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+* **17:35 - 18:15** — 🚇 MRT через TRX до Raja Uda:
+    * По Kajang Line в сторону Kajang ехать четыре остановки. На TRX внутри оплаченной зоны перейти на Putrajaya Line в сторону Kwasa Damansara. Ещё четыре остановки до Raja Uda.
+    * _Маршрут на карте (общественный транспорт)_: [Google Maps: Muzium Negara MRT Station → TRX → Raja Uda MRT Station](https://www.google.com/maps/dir/Muzium+Negara+MRT+Station+Kuala+Lumpur/Tun+Razak+Exchange+MRT+Station+Kuala+Lumpur/Raja+Uda+MRT+Station+Kuala+Lumpur/data=!4m2!4m1!3e3)
 
 ```transport
 type: metro
@@ -180,32 +189,33 @@ routes:
     stops: 4
 ```
 
-* **18:15 - 18:25** — Пешком от Raja Uda до студии:
-    * Выйти из метро и пройти около 280 м до **Residence KL City Centre - 2mins MRT**, Lorong Raja Uda 1.
-    * _Маршрут на карте (пешком)_: [Google Maps: Raja Uda MRT → Residence KL City Centre](https://www.google.com/maps/dir/?api=1&origin=Raja+Uda+MRT+Station+Kuala+Lumpur&destination=3.16718,101.71225&travelmode=walking)
-    * _Ссылка на локацию_: [Residence KL City Centre — Raja Uda](https://maps.google.com/?q=3.16718,101.71225)
+* **18:15 - 18:25** — 🚶 Пешком к Armani Residence:
+    * Пройти около 280 м до Lorong Raja Uda 1. Вход сверить по фотографии из инструкции Dion Homestay.
+    * _Маршрут на карте (пешком)_: [Google Maps: Raja Uda Station → Armani Residence Lorong Raja Uda 1](https://www.google.com/maps/dir/Raja+Uda+Station+Kuala+Lumpur/Armani+Residence+Lorong+Raja+Uda+1+Kuala+Lumpur/data=!4m2!4m1!3e2)
 
-* **18:25 - 19:05** — Заселение в Residence KL City Centre:
-    * Заселиться по инструкциям Dion Homestay из заказа Trip.com. Проверить номер, розетки у стола, Wi-Fi и напор воды; попросить тихий номер вдали от дороги. Внести возвратный залог 200 MYR.
+* **18:25 - 19:05** — 🏠 Заселение в студию:
+    * Получить ключи до 21:00, уточнить возврат залога, проверить стол, розетки и Wi-Fi. При позднем приезде взять еду с собой.
+    * _Ссылка на локацию_: [Google Maps: Armani Residence · Lorong Raja Uda 1](https://maps.google.com/?q=3.16718,101.71225)
 
-* **19:15 - 20:15** — Ужин в Кампунг-Бару:
-    * Пройти по улицам Кампунг-Бару и поужинать в местном кафе: nasi lemak, nasi campur или roti canai. При желании дойти до Saloma Link (~800 м) — вечерний вид на Petronas Towers.
-    * _Ссылка на локацию_: [Google Maps: Kampung Baru Kuala Lumpur](https://maps.google.com/?q=Kampung+Baru+Kuala+Lumpur)
-    * _Ссылка на локацию_: [Google Maps: Saloma Link Kuala Lumpur](https://maps.google.com/?q=Saloma+Link+Kuala+Lumpur)
-    * _Маршрут на карте (пешком)_: [Google Maps: Lorong Raja Uda 1 Kuala Lumpur → Jalan Raja Muda Musa Kampung Baru Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Lorong+Raja+Uda+1+Kuala+Lumpur&destination=Jalan+Raja+Muda+Musa+Kampung+Baru+Kuala+Lumpur&travelmode=walking)
+* **19:05 - 19:15** — 🚶 Пешком на Jalan Raja Muda Musa:
+    * Идти в сторону Jalan Raja Muda Musa. Если путь займёт дольше, выбрать место поближе.
+    * _Маршрут на карте (пешком)_: [Google Maps: Armani Residence Lorong Raja Uda 1 → Jalan Raja Muda Musa Kampung Baru](https://www.google.com/maps/dir/Armani+Residence+Lorong+Raja+Uda+1+Kuala+Lumpur/Jalan+Raja+Muda+Musa+Kampung+Baru/data=!4m2!4m1!3e2)
 
-* **20:15 - 20:45** — Возвращение в студию и проверка рабочего места:
-    * Вернуться в студию, разложить рабочее место и провести пробный видеозвонок с рабочим VPN через Wi-Fi и мобильный хот-спот CelcomDigi. При слабом сигнале или шуме сразу запросить замену номера.
-    * _Маршрут на карте (пешком)_: [Google Maps: Jalan Raja Muda Musa Kampung Baru Kuala Lumpur → Lorong Raja Uda 1 Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Jalan+Raja+Muda+Musa+Kampung+Baru+Kuala+Lumpur&destination=Lorong+Raja+Uda+1+Kuala+Lumpur&travelmode=walking)
+* **19:15 - 20:15** — 🍛 Ужин в Кампунг-Бару:
+    * Взять nasi lemak или nasi campur. Оставить мост Saloma на завтра.
+    * _Ссылка на локацию_: [Google Maps: Jalan Raja Muda Musa Kampung Baru](https://maps.google.com/?q=Jalan+Raja+Muda+Musa+Kampung+Baru)<iframe src="https://maps.google.com/maps?q=Jalan+Raja+Muda+Musa+Kampung+Baru&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+
+* **20:15 - 20:45** — 🚶 В студию и проверка связи:
+    * Вернуться по знакомому пути. Проверить видеозвонок с VPN через Wi-Fi и мобильный интернет.
+    * _Маршрут на карте (пешком)_: [Google Maps: Jalan Raja Muda Musa Kampung Baru → Armani Residence Lorong Raja Uda 1](https://www.google.com/maps/dir/Jalan+Raja+Muda+Musa+Kampung+Baru/Armani+Residence+Lorong+Raja+Uda+1+Kuala+Lumpur/data=!4m2!4m1!3e2)
 
 ---
 
 > [!SUMMARY] ⚡ Оперативный фокус дня (HUD)
-> * ⏰ **08:15** · Выехать из mù petite. Ранняя сдача номера только по согласованию. К 10:40 выйти с озера, в 11:30 вернуться в отель.
-> * 🧳 **13:10** · С багажом на вокзал. К 14:10 быть в зоне ожидания ETS, проход закрывается в 14:36.
-> * 🚆 **Поезд ETS №9127 (14:41):** Выходить на **KL Sentral** (не перепутать с предыдущей станцией *Kuala Lumpur*) и идти к MRT Muzium Negara или на стоянку Grab.
-> * 🏨 **Заезд до 21:00:** Residence KL City Centre, Lorong Raja Uda 1; заранее связаться с Dion Homestay, залог 200 MYR.
-> * 💻 **Тест воркейшна:** Вечером проверить Wi-Fi, VPN, розетки у стола и мобильный хот-спот до первой смены 11 января.
+> * 🧳 **08:15** · Выехать из mù petite. В 10:40 вызвать машину у озера, в 11:30 вернуться в отель. Без ранней сдачи номера выселиться до 12:00.
+> * 🚆 **13:10** · С багажом на вокзал. В 14:10 ждать посадки, проход закроют в 14:36. EP9127 в 14:41.
+> * 📍 **17:05** · Выйти на KL Sentral, пропустив Kuala Lumpur в 17:01.
+> * 🔑 **До 21:00** · Заселиться на Lorong Raja Uda 1. При задержке связаться с Dion Homestay через заказ.
 
 ---
 
