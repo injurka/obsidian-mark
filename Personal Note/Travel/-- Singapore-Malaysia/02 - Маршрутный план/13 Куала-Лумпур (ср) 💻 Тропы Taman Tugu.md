@@ -29,17 +29,30 @@ booking_status: "planned"
 
 ## Маршрут
 
-* **08:15 - 08:45** — Подъём и утренние сборы:
+* **07:55 - 08:25** — Подъём и утренние сборы:
     * Спокойно проснуться, умыться, одеться, выпить воды и собрать необходимое на день.
+
+* **08:25 - 08:45** — Завтрак перед выходом:
+    * Позавтракать в номере или взять еду навынос у отеля. Наполнить бутылку водой и проверить погоду.
 
 * **08:45 - 09:25** — Grab от ibis Styles до Taman Tugu Nursery:
     * Заказать машину от отеля до Nursery, вход E1 на Persiaran Sultan Salahuddin. В утренний пик закладывать 30–35 минут.
     * _Ссылка на локацию_: [Taman Tugu Nursery Kuala Lumpur](https://maps.google.com/?q=Taman+Tugu+Nursery+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Taman+Tugu+Nursery+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
     * _Маршрут на карте (машина)_: [Google Maps: ibis Styles Kuala Lumpur Sri Damansara → Taman Tugu Nursery](https://www.google.com/maps/dir/?api=1&origin=3.1978355,101.6076512&destination=Taman+Tugu+Nursery+Kuala+Lumpur&travelmode=driving)
+    * Открыть карту из галереи до выхода из машины. Красный E1 находится у Nursery. [Интерактивная схема](https://tamantugu.my/location-map/).
+
+```gallery
+title: "Taman Tugu · карта цветных петель и входов"
+images: [
+"sgmy-14-taman-tugu-map.webp"
+]
+```
+
+Схема — [Taman Tugu](https://tamantugu.my/location-map/)
 
 * **09:25 - 11:15** — Тропы Taman Tugu:
     * **Taman Tugu** — сохранённый участок вторичного тропического леса (66 акров) в центре Куала-Лумпура с чёткой цветной разметкой и пронумерованными столбиками-чекпоинтами (заблудиться сложно).
-    * **Схема петель от Nursery (E1):** основной комфортный маршрут — **Green Trail (~1,5 км) + Yellow Trail** (вместе **~3 км**, набор ~100–120 м, 1–1,5 ч); при силах и запасе времени можно докрутить **White Trail** (итого ~4,5–5 км). После сильного дождя или при усталости — короткий **Blue Trail (~1 км)** прямо рядом со стартом. У входа обязательно сфотографировать карту петель на стенде (Google Maps лесные петли не рисует; навигация идёт по цветным меткам и карте на стенде). [Маршруты и длина петель](https://tamantugu.my/things-to-do/) · [Входы и карта](https://tamantugu.my/visitor-information/) · [Карта маршрутов на Komoot](https://www.komoot.com/highlight/183606).
+    * **От Nursery (E1)** пройти Green + Yellow, всего около 3 км. С White получится 4 км, с White и Orange суммарно 5 км. Длинный вариант только при сухой тропе и запасе времени. К 10:45 начать возврат к E1, в 11:15 вызвать машину. [Цветные петли и карта Taman Tugu](https://tamantugu.my/things-to-do/). На входе сфотографировать актуальный стенд и проверить закрытые участки.
     * _Ссылка на локацию_: [Google Maps: Taman Tugu Trailhead (Nursery E1)](https://maps.google.com/?q=Taman+Tugu+Nursery+Kuala+Lumpur)
 
 > [!TIP] Возвращение к работе
@@ -48,9 +61,12 @@ booking_status: "planned"
 ```gallery
 title: "Тропы Taman Tugu"
 images: [
-"sgmy-14-taman-tugu.jpg"
+"sgmy-14-taman-tugu.jpg",
+"sgmy-14-taman-tugu-board.webp"
 ]
 ```
+
+Фото — [tamantugu.my](https://tamantugu.my/things-to-do/)
 
 * **11:15 - 12:05** — Grab от Taman Tugu до отеля:
     * Заказать машину от того же входа. При грозе оставить лес на другое утро. До 14:30 вернуться в номер.

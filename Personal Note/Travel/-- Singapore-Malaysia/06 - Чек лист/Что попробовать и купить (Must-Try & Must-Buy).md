@@ -15,7 +15,7 @@
 - [ ] **Laksa** — рисовая лапша в остром кокосовом бульоне. Уточнить состав, если важны морепродукты и рыбная паста. *(💰 6–10 SGD)*.
   - *Локация:* [Chinatown Complex Food Centre](https://www.google.com/maps/search/?api=1&query=Chinatown+Complex+Food+Centre+Singapore)
 - [ ] **Satay** — шашлычки с арахисовым соусом. Перед заказом сверить минимальное число шпажек. *(💰 12–20 SGD)*.
-  - *Локация:* [Satay by the Bay](https://www.google.com/maps/search/?api=1&query=Satay+by+the+Bay+Singapore)
+  - *Локация:* [Satay Street у Lau Pa Sat](https://maps.google.com/?q=Satay+Street+Boon+Tat+Street+Singapore) вечером по желанию. После шоу учитывать усталость и дорогу до отеля.
 - [ ] **Chili crab** — краб в густом остром томатно-яичном соусе, культовое блюдо сингапурских морепродуктовых ресторанов. *(💰 25–40 SGD)*.
   - *Локация:* [Jumbo Seafood, East Coast](https://www.google.com/maps/search/?api=1&query=Jumbo+Seafood+East+Coast+Singapore)
 - [ ] **Bak kut teh** — свиные рёбрышки в перечном бульоне с чесноком, подаются с рисом и youtiao. *(💰 8–12 SGD)*.

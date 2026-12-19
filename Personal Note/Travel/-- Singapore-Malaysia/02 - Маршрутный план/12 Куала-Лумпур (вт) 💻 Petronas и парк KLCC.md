@@ -26,7 +26,7 @@ booking_status: planned
 
 > [!IMPORTANT] Утро в KLCC и смена отеля
 > Утренний план включает парк и вид на башни снаружи. Если захочется подняться на Skybridge и смотровую (86 этаж), нужно заранее купить билет на официальном сайте и подойти за 15 минут до слота (понедельник — выходной, во вторник 12 января башни открыты).
-> * Чемодан собрать до выхода и оставить в номере. Вернуться из KLCC к **11:40**, закрыть чек-аут до **12:00** и поехать на MRT Raja Uda → Sri Damansara Barat (13 остановок, ~30–35 мин, 330 м пешком до отеля). Заезд в ibis Styles — после **14:00**; при раннем приезде оставить чемодан на круглосуточной стойке.
+> * Чемодан собрать до выхода и оставить в номере. Вернуться из KLCC к **11:20**, закрыть чек-аут до **12:00** и поехать на MRT Raja Uda → Sri Damansara Barat (13 остановок, ~30–35 мин, 330 м пешком до отеля). Заезд в ibis Styles — после **14:00**; при раннем приезде оставить чемодан на круглосуточной стойке.
 
 > [!CAUTION] Обстановка на маршруте
 > При грозе из парка сразу перейти в Suria KLCC. Следом можно вернуться к MRT Persiaran KLCC.
@@ -61,8 +61,8 @@ routes:
     stops: 2
 ```
 
-* **09:10 - 10:30** — Озеро и башни Petronas из KLCC Park:
-    * От выхода Persiaran KLCC пройти к аллеям парка подальше от фасада, откуда обе башни целиком помещаются в кадр. Башни Petronas высотой 451,9 м (88 этажей) построены в 1998 году по проекту Сезара Пелли; Skybridge на 41–42 этажах соединяет корпуса на высоте ~170 м, а вокруг разбит парк KLCC (50 акров). На обратном пути зайти в Suria у озера, чтобы переждать жару и пообедать рядом с метро.
+* **09:10 - 10:15** — Озеро и башни Petronas из KLCC Park:
+    * От выхода Persiaran KLCC пройти к аллеям парка подальше от фасада, откуда обе башни целиком помещаются в кадр. Башни Petronas высотой 451,9 м (88 этажей) построены в 1998 году по проекту Сезара Пелли; Skybridge на 41–42 этажах соединяет корпуса на высоте ~170 м, а вокруг разбит парк KLCC (50 акров). На обратном пути зайти в Suria у озера, чтобы передохнуть в прохладе.
     * _Маршрут на карте (пешком)_: [Google Maps: Persiaran KLCC MRT Station ➔ KLCC Park Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Persiaran+KLCC+MRT+Station+Kuala+Lumpur&destination=KLCC+Park+Kuala+Lumpur&travelmode=walking)
     * _Ссылка на локацию_: [Google Maps: KLCC Park Kuala Lumpur](https://maps.google.com/?q=KLCC+Park+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=KLCC+Park+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
@@ -75,16 +75,18 @@ routes:
 ```gallery
 title: "Озеро и башни Petronas из KLCC Park"
 images: [
-"sgmy-13-petronas-klcc.jpg"
+"sgmy-13-petronas-klcc.jpg",
+"sgmy-13-symphony-lake.jpg",
+"sgmy-13-petronas-skyline.jpg"
 ]
 ```
 
-* **10:30 - 11:10** — Ранний обед в Suria KLCC:
-    * Подняться в Signatures Food Court на втором уровне. Попробовать nasi kerabu у стойки с малайской кухней или взять рис с курицей.
+* **10:15 - 10:50** — Поздний завтрак в Suria KLCC:
+    * Взять кофе и лёгкий перекус у входа со стороны парка. Выйти в 10:50 даже при очереди. Обед в 13:00 рядом с новым отелем.
     * _Маршрут на карте (пешком)_: [Google Maps: KLCC Park Kuala Lumpur ➔ Suria KLCC Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KLCC+Park+Kuala+Lumpur&destination=Suria+KLCC+Kuala+Lumpur&travelmode=walking)
     * _Ссылка на локацию_: [Google Maps: Suria KLCC](https://maps.google.com/?q=Suria+KLCC)<iframe src="https://maps.google.com/maps?q=Suria+KLCC&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
-* **11:10 - 11:40** — Возвращение в студию:
+* **10:50 - 11:20** — Возвращение в студию:
     * От Suria KLCC дойти до MRT Persiaran KLCC, проехать 2 остановки по Putrajaya Line в сторону Kwasa Damansara до Raja Uda и пройти 280 м до Residence KL City Centre.
     * _Маршрут на карте (транспорт)_: [Google Maps: Suria KLCC ➔ Residence KL City Centre](https://www.google.com/maps/dir/?api=1&origin=Suria+KLCC+Kuala+Lumpur&destination=3.16718,101.71225&travelmode=transit)
 
@@ -100,7 +102,7 @@ routes:
     stops: 2
 ```
 
-* **11:40 - 12:00** — Чек-аут из Residence KL City Centre:
+* **11:20 - 12:00** — Чек-аут из Residence KL City Centre:
     * Забрать чемодан, закрыть расчёт до 12:00 и проверить возврат залога 200 MYR. Если обнаружились замечания по номеру, сообщить хосту сейчас.
 
 * **12:00 - 12:10** — Пешком к MRT Raja Uda:
@@ -137,12 +139,20 @@ routes:
 
 * **14:30 - 16:00** — Разбор вещей, пауза и проверка связи:
     * Разложить рабочее место, проверить Wi-Fi, рабочий VPN и мобильный хот-спот CelcomDigi. При слабом сигнале сразу запросить замену номера. Доставку ужина удобнее заказать на заранее выбранный перерыв.
+    * До 15:15 провести пробный звонок с VPN по Wi-Fi и через раздачу с телефона. Если номер задержат, найти тихое место с розеткой в лобби и выйти на связь оттуда.
 
 * **16:00 - 23:00** — Работа из номера в ibis Styles Kuala Lumpur Sri Damansara:
     * Рабочие часы по Москве — 11:00–18:00. Ужин запланировать на паузу между созвонами; при обрыве связи переключиться на проверенную мобильную точку доступа.
 
 * **23:00 - 23:30** — Завершение работы и отдых:
     * Сохранить работу. После созвонов поужинать или отдыхать в номере.
+
+---
+
+> [!SUMMARY] ⚡ Оперативный фокус дня (HUD)
+> * 🧳 **10:50** · Выйти из Suria, к 11:20 вернуться в студию. Забрать чемодан и проверить возврат залога RM200 до 12:00.
+> * 🚇 **12:10** · Raja Uda → Sri Damansara Barat напрямую. Заселение в ibis с 14:00, подготовить RM100 для залога.
+> * 💻 **15:15** · Проверить Wi-Fi, VPN и мобильную сеть. При задержке номера работать из лобби. Смена в 16:00.
 
 ---
 

@@ -22,7 +22,7 @@ booking_status: "planned"
 ## Важная подготовка и городская / скоростная логистика
 
 > [!IMPORTANT] Параметры трека и обходы NParks
-> * **Дистанция и рельеф:** ~**3,5–4 км** от HarbourFront MRT (выход D) до Telok Blangah MRT (CC28), суммарный набор высоты ~**105 м** (2,5–3 часа с остановками). Западные участки (Forest Walk ➔ HortPark, ещё +2–3 км) — только по желанию и при сухой погоде.
+> * **Дистанция и рельеф:** ~**3,5–4 км** от HarbourFront MRT (выход D) до Telok Blangah MRT (CC28), суммарный набор высоты ~**105 м** (около 3 часов с остановками, плюс запас на спуск). Западные участки (Forest Walk ➔ HortPark, ещё +2–3 км) — только по желанию и при сухой погоде.
 > * **Проверено 14.12.2026:** на Mount Faber Loop и в Telok Blangah Hill Park действуют временные закрытия троп NParks — идти строго по размеченным обходам. В грозу немедленно сойти с открытого моста к ближайшему спуску.
 
 ---
@@ -81,6 +81,7 @@ images: [
     * После моста Henderson Waves идти по открытым дорожкам **Telok Blangah Hill Park** (следуя указателям обхода NParks мимо Terrace Garden и Alkaff Mansion) в сторону **Telok Blangah Green**. *Важно:* если решишь завершить прогулку сразу после Henderson Waves, спуск вниз ведёт на **Henderson Road** (там автобусы до HarbourFront, до метро пешком далеко). Если сухо и есть силы — можно продлить маршрут по Forest Walk до HortPark.
     * _Ссылка на локацию_: [Google Maps: Telok Blangah Hill Park](https://maps.google.com/?q=Telok+Blangah+Hill+Park+Singapore)
     * _Хайкинг-трек_: [Google Maps: Henderson Waves → Telok Blangah Green → Telok Blangah MRT](https://www.google.com/maps/dir/Henderson+Waves+Singapore/Telok+Blangah+Hill+Park+Singapore/Telok+Blangah+MRT+Singapore/?travelmode=walking)
+    * Перед прогулкой сохранить [схему закрытого участка NParks](https://www.nparks.gov.sg/docs/default-source/notices-docs/temporary-closure-of-telok-blangah-hill-park-path_13-jun-2025---31-mar-2028.pdf#page=1). На местности следовать указателям обхода.
 
 ```gallery
 title: "Telok Blangah Hill Park"
@@ -90,12 +91,14 @@ images: [
 ]
 ```
 
-* **12:30 - 12:45** — Пеший спуск от Telok Blangah Hill Park к MRT:
-    * От Telok Blangah Green спуститься на юго-запад к станции Telok Blangah MRT (CC28), около 15 минут.
+* **12:30 - 13:00** — Пеший спуск от Telok Blangah Hill Park к MRT:
+    * От Telok Blangah Green спускаться к Telok Blangah MRT (CC28) по открытым дорожкам. Из получаса оставить 10–15 минут на обход и поиск входа.
+    * _Маршрут на карте (пешком)_: [Google Maps: Telok Blangah Hill Park Singapore → Telok Blangah MRT Singapore](https://www.google.com/maps/dir/?api=1&origin=Telok+Blangah+Hill+Park+Singapore&destination=Telok+Blangah+MRT+Singapore&travelmode=walking)
 
-* **12:45 - 13:35** — MRT от Telok Blangah MRT к Bugis и отелю:
-    * От **Telok Blangah MRT (CC28)** проехать 1 остановку по Circle Line до HarbourFront (если обедать в VivoCity), затем через Outram Park вернуться до **Bugis (EW12)** (6–7 мин пешком до The Pod @ Beach Road); для обеда у отеля ехать сразу к Bugis / Golden Mile Food Centre на Beach Rd.
+* **13:00 - 13:50** — MRT от Telok Blangah MRT к Bugis и отелю:
+    * От Telok Blangah одну остановку до HarbourFront, там перейти на North East Line до Outram Park. Затем по East–West Line в сторону Pasir Ris до Bugis. До отеля ещё 6–7 минут пешком.
     * _Ссылка на локацию_: [Google Maps: Telok Blangah MRT](https://maps.google.com/?q=Telok+Blangah+MRT+Singapore)
+    * _Маршрут на карте (общественный транспорт)_: [Google Maps: Telok Blangah MRT Singapore → Bugis MRT Singapore](https://www.google.com/maps/dir/?api=1&origin=Telok+Blangah+MRT+Singapore&destination=Bugis+MRT+Singapore&travelmode=transit)
 
 ```transport
 type: metro
@@ -123,7 +126,7 @@ routes:
     stops: 4
 ```
 
-* **13:35 - 14:30** — Обед рядом с отелем и отдых:
+* **13:50 - 14:40** — Обед рядом с отелем и отдых:
     * Пообедать около Bugis или на Beach Rd; вторая половина дня свободна.
 
 * **18:00 - 20:30** — Ужин и сборы перед вылетом на Пенанг:

@@ -50,6 +50,7 @@ booking_status: confirmed
 * **00:10 - 01:30** — Прилёт, контроль и багаж в Changi:
     * Рейс 3U3919 прибывает в 00:10 по местному времени. Пройти иммиграцию с документами VFTF: паспорт, билет SIN ➔ PEN на 5 января, адрес отеля и подтверждение SGAC. Получить багаж и проверить e-Pass в почте. По дороге в зал купить воду. [Терминалы и багаж Changi](https://www.changiairport.com/en/help/changi-app/baggage-tracker.html).
     * _Ссылка на локацию_: [Singapore Changi Airport](https://maps.google.com/?q=Singapore%20Changi%20Airport)<iframe src="https://maps.google.com/maps?q=Singapore%20Changi%20Airport&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * В T2 включить eSIM или Wi-Fi, открыть заказ и сверить дверь встречи с водителем. На фото Jewel показан днём. Ночью водопад выключен, идти в Jewel за трансфером не нужно. [Карта Changi](https://www.changiairport.com/en/at-changi/map.html)
 
 ```gallery
 title: "Прилёт, контроль и багаж в Changi"
@@ -77,7 +78,7 @@ images: [
     * Позавтракать рядом с гостиницей: kaya toast и kopi подойдут после перелёта. Сверить письмо ICA с e-Pass и последний разрешённый день пребывания; поставить напоминание на завтра (3 января) подать MDAC на прилёт в Пенанг 5 января.
 
 * **11:00 - 11:30** — MRT от Bugis к Downtown:
-    * Пройти ~6–7 мин (510 м) до **Bugis MRT (DT14)**, сесть на Downtown Line в сторону Expo и выйти через 3 остановки на **Downtown (DT17)**. Дальше пройти по Marina View в сторону Marina Bay City Gallery и воды.
+    * Пройти ~6–7 мин (510 м) до **Bugis MRT (DT14)**, сесть на Downtown Line через Promenade в сторону Sungei Bedok (DT37), направление сверить по табло и выйти через 3 остановки на **Downtown (DT17)**. Дальше пройти по Marina View в сторону Marina Bay City Gallery и воды.
     * _Маршрут на карте (пешком)_: [Google Maps: The Pod @ Beach Road ➔ Bugis MRT Station Singapore](https://www.google.com/maps/dir/?api=1&origin=The+Pod+%40+Beach+Road+Boutique+Capsule+Hotel+Singapore&destination=Bugis+MRT+Station+Singapore&travelmode=walking)
     * _Маршрут на карте (транспорт)_: [Google Maps: Bugis MRT Station Singapore ➔ Downtown MRT Station Singapore](https://www.google.com/maps/dir/?api=1&origin=Bugis+MRT+Station+Singapore&destination=Downtown+MRT+Station+Singapore&travelmode=transit)
     ```transport
@@ -89,7 +90,7 @@ images: [
         line: "Downtown Line"
         code: "DT"
         color: "#005EC4"
-        direction: "Expo"
+        direction: "Sungei Bedok"
         stops: 3
     ```
 
@@ -114,6 +115,14 @@ images: [
 
 * **12:50 - 13:10** — Esplanade и набережная:
     * Посмотреть архитектуру Esplanade и виды залива.
+    * _Ссылка на локацию_: [Google Maps: Esplanade Theatres on the Bay Singapore](https://maps.google.com/?q=Esplanade+Theatres+on+the+Bay+Singapore)
+
+```gallery
+title: "Esplanade · два купола у залива"
+images: [
+"sgmy-03-esplanade-theatres.png"
+]
+```
 
 * **13:10 - 13:35** — Пешая прогулка по Helix Bridge:
     * От Esplanade идти вдоль воды к Helix Bridge, пересечь мост в сторону ArtScience Museum и пройти в The Shoppes к фуд-корту Rasapura Masters (B2).
@@ -171,21 +180,22 @@ images: [
 ]
 ```
 
-* **17:55 - 18:10** — Пеший переход к Satay by the Bay:
-    * Продолжить пешком до фуд-корта у воды.
-    * _Маршрут на карте (пешком)_: [Google Maps: Active Garden Gardens by the Bay Singapore ➔ Satay by the Bay Singapore](https://www.google.com/maps/dir/Active+Garden+Gardens+by+the+Bay+Singapore/Satay+by+the+Bay+Singapore/?travelmode=walking)
+* **17:55 - 18:15** — Пешком к Golden Garden:
+    * От Active Garden идти по указателям на главный вход и Golden Garden.
+    * _Маршрут на карте (пешком)_: [Google Maps: Active Garden Gardens by the Bay Singapore → McDonald’s Gardens by the Bay Singapore](https://www.google.com/maps/dir/?api=1&origin=Active+Garden+Gardens+by+the+Bay+Singapore&destination=McDonald%E2%80%99s+Gardens+by+the+Bay+Singapore&travelmode=walking)
 
-* **18:10 - 19:10** — Недорогой ужин в Satay by the Bay:
-    * Выбрать одно блюдо с рисом или лапшой. Satay можно взять дополнительно, если устраивает минимальный заказ. Перед выходом уточнить на карте положение World of Plants, чтобы успеть к шоу.
-    * _Ссылка на локацию_: [Satay by the Bay](https://maps.google.com/?q=Satay%20by%20the%20Bay%20Singapore)
+* **18:15 - 19:00** — Ужин у Golden Garden:
+    * Быстрый ужин в [McDonald’s у Golden Garden](https://www.gardensbythebay.com.sg/en/things-to-do/dine-and-shop/mcdonalds.html). При длинной очереди взять перекус с собой. В 19:00 выйти к месту шоу.
+    * _Ссылка на локацию_: [Google Maps: McDonald’s Gardens by the Bay Singapore](https://maps.google.com/?q=McDonald%E2%80%99s+Gardens+by+the+Bay+Singapore)
 
-* **19:10 - 19:30** — Пеший переход к World of Plants:
-    * От Satay by the Bay следовать к World of Plants по открытым указателям. Если вход через Supertree Grove закрыт, обойти ограждение по маршруту для посетителей, который покажут сотрудники.
-    * _Маршрут на карте (пешком)_: [Google Maps: Satay by the Bay Singapore ➔ World of Plants Gardens by the Bay Singapore](https://www.google.com/maps/dir/Satay+by+the+Bay+Singapore/World+of+Plants+Gardens+by+the+Bay+Singapore/?travelmode=walking)
+* **19:00 - 19:30** — Пешком к World of Plants:
+    * Следовать указателям открытого маршрута. При ограждениях спросить сотрудников, где смотреть шоу без билета. К 19:30 занять место до начала в 19:45.
+    * _Маршрут на карте (пешком)_: [Google Maps: McDonald’s Gardens by the Bay Singapore → World of Plants Gardens by the Bay Singapore](https://www.google.com/maps/dir/?api=1&origin=McDonald%E2%80%99s+Gardens+by+the+Bay+Singapore&destination=World+of+Plants+Gardens+by+the+Bay+Singapore&travelmode=walking)
 
 * **19:30 - 20:05** — Garden Rhapsody из World of Plants:
     * Занять свободное место заранее. Бесплатная точка просмотра расположена у World of Plants согласно инструкции для дат Christmas Wonderland. Плановый сеанс 19:45. При плотной толпе можно остаться на следующий только при наличии сил.
     * _Ссылка на локацию_: [World of Plants](https://maps.google.com/?q=World+of+Plants+Gardens+by+the+Bay+Singapore)
+    * Если вместо ужина был только перекус и остались силы, после шоу можно поехать на [Satay Street у Lau Pa Sat](https://maps.google.com/?q=Satay+Street+Boon+Tat+Street+Singapore). Тогда возвращение в отель будет позже 20:45.
 
 > [!TIP] Запасной сеанс 2 января
 > Если задержишься на ужине, у шоу есть сеанс в 20:45, а на праздничные даты, включая 2 января, заявлен дополнительный в 21:35. Для бесплатного просмотра ориентируйся на World of Plants. [Расписание Gardens by the Bay](https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html).
@@ -224,7 +234,7 @@ images: [
 > [!SUMMARY] ⚡ Оперативный фокус дня (HUD)
 > * 🛬 **Прилёт 00:10 рейсом 3U3919:** контроль с документами VFTF, оплаченный трансфер T2 с 00:40, бронь № 1539370380127377; предупредить отель о ночном заезде.
 > * ⚠️ **Вечерний доступ:** в 17:30 Supertree Grove закрывается для посетителей без билета Christmas Wonderland.
-> * ⏰ **Шоу:** к 19:30 выйти в World of Plants. Начало 19:45, дополнительные сеансы 20:45 и 21:35.
+> * ⏰ **Шоу:** к 19:30 занять место у World of Plants. Начало 19:45, дополнительные сеансы 20:45 и 21:35.
 
 ---
 

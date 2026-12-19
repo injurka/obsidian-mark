@@ -25,10 +25,10 @@ booking_status: planned
 ## Важная подготовка и городская / скоростная логистика
 
 > [!IMPORTANT] План и время
-> Прямая Putrajaya Line от **Sri Damansara Barat (PY06)** до **Titiwangsa (PY17)**: 11 остановок, около 25–30 минут, пересадка не нужна. На Titiwangsa идти к западному краю озера по Jalan Pahang и Jalan Kuantan (15–20 минут); можно выйти на одну остановку раньше, на **Hospital Kuala Lumpur (PY18)**, и дойти за 10–12 минут. Время на подход заложено в оба окна.
+> От Sri Damansara Barat (PY06) ехать до Hospital Kuala Lumpur (PY18), 12 остановок. Это следующая станция после Titiwangsa (PY17). Выход B на Jalan Kuantan, дальше пешком к озеру. Обратно тем же путём.
 
 > [!CAUTION] Обстановка на маршруте
-> По предупреждению о грозе отменить парк. В дождь с самого утра заменить поездку на крытое кафе или торговый центр Ampang Park. На открытом берегу укрытий мало.
+> По предупреждению о грозе отменить парк. В дождь с самого утра остаться в кафе рядом с отелем. На открытом берегу укрытий мало.
 
 ---
 
@@ -44,27 +44,28 @@ booking_status: planned
 
 * **08:45 - 08:55** — Пешком к MRT Sri Damansara Barat:
     * Пройти 330 м от отеля до станции.
+    * _Маршрут на карте (пешком)_: [Google Maps: ibis Styles Kuala Lumpur Sri Damansara → Sri Damansara Barat MRT Station](https://www.google.com/maps/dir/?api=1&origin=ibis+Styles+Kuala+Lumpur+Sri+Damansara&destination=Sri+Damansara+Barat+MRT+Station&travelmode=walking)
 
-* **08:55 - 09:30** — MRT до Titiwangsa:
-    * По Putrajaya Line в сторону Putrajaya Sentral проехать 11 остановок до **Titiwangsa (PY17)**. Воду взять заранее.
-    * _Маршрут на карте (транспорт)_: [Google Maps: Sri Damansara Barat MRT ➔ Titiwangsa MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Sri+Damansara+Barat+MRT+Station+Kuala+Lumpur&destination=Titiwangsa+MRT+Station+Kuala+Lumpur&travelmode=transit)
-    * _Ссылка на локацию_: [Google Maps: Titiwangsa MRT Station Kuala Lumpur](https://maps.google.com/?q=Titiwangsa+MRT+Station+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Titiwangsa+MRT+Station+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+* **08:55 - 09:30** — MRT до Hospital Kuala Lumpur:
+    * По Putrajaya Line в сторону Putrajaya Sentral проехать 12 остановок до **Hospital Kuala Lumpur (PY18)**. Воду взять заранее.
+    * _Маршрут на карте (транспорт)_: [Google Maps: Sri Damansara Barat MRT ➔ Hospital Kuala Lumpur MRT Station Exit B](https://www.google.com/maps/dir/?api=1&origin=Sri+Damansara+Barat+MRT+Station+Kuala+Lumpur&destination=Hospital+Kuala+Lumpur+MRT+Station+Exit+B&travelmode=transit)
+    * _Ссылка на локацию_: [Google Maps: Hospital Kuala Lumpur MRT Station Exit B](https://maps.google.com/?q=Hospital+Kuala+Lumpur+MRT+Station+Exit+B)<iframe src="https://maps.google.com/maps?q=Hospital+Kuala+Lumpur+MRT+Station+Exit+B&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```transport
 type: metro
 title: "Rapid KL"
 routes:
   - from: "Sri Damansara Barat (PY06)"
-    to: "Titiwangsa (PY17)"
+    to: "Hospital Kuala Lumpur (PY18)"
     line: "Putrajaya Line"
     code: "PY"
     direction: "Putrajaya Sentral"
-    stops: 11
+    stops: 12
 ```
 
-* **09:30 - 09:50** — Пеший переход от Titiwangsa к озеру:
-    * От Titiwangsa идти ~15–20 мин по Jalan Pahang и Jalan Kuantan; от Hospital Kuala Lumpur PY18 — ~10–12 мин.
-    * _Маршрут на карте (пешком)_: [Google Maps: Titiwangsa MRT Station Kuala Lumpur ➔ Taman Tasik Titiwangsa Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Titiwangsa+MRT+Station+Kuala+Lumpur&destination=Taman+Tasik+Titiwangsa+Kuala+Lumpur&travelmode=walking)
+* **09:30 - 09:50** — Пеший переход от Hospital Kuala Lumpur к озеру:
+    * Выйти через B на Jalan Kuantan. Идти к парку по тротуару, по пути отметить переход для возвращения.
+    * _Маршрут на карте (пешком)_: [Google Maps: Hospital Kuala Lumpur MRT Station Exit B ➔ Taman Tasik Titiwangsa Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Hospital+Kuala+Lumpur+MRT+Station+Exit+B&destination=Taman+Tasik+Titiwangsa+Kuala+Lumpur&travelmode=walking)
 
 * **09:50 - 11:20** — Озеро Titiwangsa:
     * **Taman Tasik Titiwangsa** (~46 га) — лучшее место для открытой панорамы Petronas Towers, KL Tower и Merdeka 118 над водой при мягком утреннем свете. Пройти один береговой круг с западной стороны и вернуться по тенистой аллее без ожидания аттракционов; при жаре развернуться у первой затенённой площадки с видом на небоскрёбы.
@@ -77,27 +78,30 @@ routes:
 ```gallery
 title: "Озеро Titiwangsa"
 images: [
-"sgmy-22-titiwangsa.jpg"
+"sgmy-22-titiwangsa.jpg",
+"sgmy-22-titiwangsa-park.jpg"
 ]
 ```
 
-* **11:20 - 11:40** — Пеший переход от озера к станции Titiwangsa:
-    * От озера пройти пешком до метро.
-    * _Маршрут на карте (пешком)_: [Google Maps: Taman Tasik Titiwangsa Kuala Lumpur ➔ Titiwangsa MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Taman+Tasik+Titiwangsa+Kuala+Lumpur&destination=Titiwangsa+MRT+Station+Kuala+Lumpur&travelmode=walking)
+Фото — [Wikimedia Commons · 1](https://commons.wikimedia.org/wiki/File:Taman_Tasik_Titiwangsa_%28220413%29_08.jpg)
+
+* **11:20 - 11:40** — Пеший переход от озера к Hospital Kuala Lumpur:
+    * Вернуться по Jalan Kuantan ко входу B Hospital Kuala Lumpur (PY18).
+    * _Маршрут на карте (пешком)_: [Google Maps: Taman Tasik Titiwangsa Kuala Lumpur ➔ Hospital Kuala Lumpur MRT Station Exit B](https://www.google.com/maps/dir/?api=1&origin=Taman+Tasik+Titiwangsa+Kuala+Lumpur&destination=Hospital+Kuala+Lumpur+MRT+Station+Exit+B&travelmode=walking)
 
 * **11:40 - 12:20** — MRT обратно в Sri Damansara:
-    * По Putrajaya Line в сторону Kwasa Damansara проехать 11 остановок до Sri Damansara Barat и пройти 330 м до отеля.
-    * _Маршрут на карте (транспорт)_: [Google Maps: Titiwangsa MRT Station Kuala Lumpur ➔ ibis Styles Kuala Lumpur Sri Damansara](https://www.google.com/maps/dir/?api=1&origin=Titiwangsa+MRT+Station+Kuala+Lumpur&destination=3.1978355,101.6076512&travelmode=transit)
+    * По Putrajaya Line в сторону Kwasa Damansara проехать 12 остановок до Sri Damansara Barat и пройти 330 м до отеля.
+    * _Маршрут на карте (транспорт)_: [Google Maps: Hospital Kuala Lumpur MRT Station Exit B ➔ ibis Styles Kuala Lumpur Sri Damansara](https://www.google.com/maps/dir/?api=1&origin=Hospital+Kuala+Lumpur+MRT+Station+Exit+B&destination=3.1978355,101.6076512&travelmode=transit)
 ```transport
 type: metro
 title: "Rapid KL"
 routes:
-  - from: "Titiwangsa (PY17)"
+  - from: "Hospital Kuala Lumpur (PY18)"
     to: "Sri Damansara Barat (PY06)"
     line: "Putrajaya Line"
     code: "PY"
     direction: "Kwasa Damansara"
-    stops: 11
+    stops: 12
 ```
 
 * **12:20 - 13:10** — Обед рядом с отелем:
@@ -131,7 +135,7 @@ routes:
 
 ## Источники
 
-Ссылки проверены 9 декабря 2026 года, маршрут MRT — 18 декабря 2026 года. Временные окна в плане приблизительные.
+Ссылки проверены 9 декабря 2026 года, маршрут MRT — 19 декабря 2026 года. Временные окна в плане приблизительные.
 
 * [DBKL о Taman Tasik Titiwangsa](https://www.dbkl.gov.my/fasiliti-awam/taman-awam/taman-tasik-titiwangsa)
 * [карта MRT Corp](https://www.mymrt.com.my/projects/travel-with-mrt/)

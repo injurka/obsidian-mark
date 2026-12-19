@@ -40,29 +40,59 @@ booking_status: planned
 * **08:30 - 09:00** — Поездка на Grab до Sam Poh Tong:
     * Заказать машину от mu petite до входа в Sam Poh Tong (Gunung Rapat, ~15 мин). Сохранить пин у дороги для короткого переезда к озеру.
     * _Ссылка на локацию_: [Google Maps: Sam Poh Tong Temple Ipoh](https://maps.google.com/?q=Sam+Poh+Tong+Temple+Ipoh)<iframe src="https://maps.google.com/maps?q=Sam+Poh+Tong+Temple+Ipoh&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте_: [Google Maps: 32 Jalan Che Wan Ipoh → Sam Poh Tong Temple Ipoh](https://www.google.com/maps/dir/?api=1&origin=32+Jalan+Che+Wan+Ipoh&destination=Sam+Poh+Tong+Temple+Ipoh&travelmode=driving)
 
-* **09:00 - 09:55** — Пещерный храм Sam Poh Tong:
-    * **Sam Poh Tong** — старейший и самый известный буддийский пещерный храм Ипоха (основан в 1890-х в карстовой скале Gunung Rapat, вход бесплатный, обычно открыт 08:00–14:00/15:00). Осмотреть молельные залы внутри известняковой пещеры, садик с прудом за скальным тоннелем и при желании заглянуть в соседние **Ling Sen Tong** / **Nam Thean Tong** в паре минут пешком вдоль той же скалы.
+* **09:00 - 09:45** — Пещерный храм Sam Poh Tong:
+    * При позднем старте ехать сразу к озеру. Если идёшь по плану, от входа пройти через известняковую пещеру во двор с павильоном и прудом. Вернуться к дороге до 09:45, вызвать машину. Соседние храмы оставить на другой раз.
+    * _Ссылка на локацию_: [Google Maps: Sam Poh Tong Temple Ipoh](https://maps.google.com/?q=Sam+Poh+Tong+Temple+Ipoh)
 
-* **09:55 - 10:10** — Grab от Sam Poh Tong к Tasik Cermin или Kek Lok Tong:
+```gallery
+title: "Sam Poh Tong · фасад и проход"
+images: [
+"sgmy-11-sam-poh-tong.jpg",
+"sgmy-11-sam-poh-tong-entrance.jpg"
+]
+```
+
+Фото — [Wikimedia Commons · 1](https://commons.wikimedia.org/wiki/File:Sam_Poh_Tong_Temple.jpg) · [Wikimedia Commons · 2](https://commons.wikimedia.org/wiki/File:Sam_Poh_Tong_cave_entrance.jpg)
+
+* **09:45 - 10:00** — Grab от Sam Poh Tong к Tasik Cermin или Kek Lok Tong:
     * Короткий переезд (~5–10 мин) с запасом на подачу машины.
+    * _Маршрут на карте_: [Google Maps: Sam Poh Tong Temple Ipoh → Tasik Cermin 1 Ipoh](https://www.google.com/maps/dir/?api=1&origin=Sam+Poh+Tong+Temple+Ipoh&destination=Tasik+Cermin+1+Ipoh&travelmode=driving)
+    * _Маршрут на карте_: [Google Maps: Sam Poh Tong Temple Ipoh → Kek Lok Tong Ipoh](https://www.google.com/maps/dir/?api=1&origin=Sam+Poh+Tong+Temple+Ipoh&destination=Kek+Lok+Tong+Ipoh&travelmode=driving)
 
-* **10:10 - 11:15** — Tasik Cermin (Зеркальное озеро) или Kek Lok Tong:
-    * **Tasik Cermin** (открыт с **09:00**, вход через 95-метровый старый шахтный тоннель к скрытому изумрудному озеру в кольце отвесных карстовых скал — **RM12**; прогулка занимает ~45–60 мин, лодочный тур по желанию оплачивается отдельно ~RM30 сверху).
+* **10:00 - 10:55** — Tasik Cermin (Зеркальное озеро) или Kek Lok Tong:
+    * Основной вариант — [Tasik Cermin 1](https://tasikcermin.com/). Через старый шахтный тоннель выйти к озеру, снять отражения со смотровой площадки и вернуться тем же путём. Лодку пропустить. Если озеро закрыто, выбрать вместо него пещеру и сад Kek Lok Tong. При задержке машины ехать из Sam Poh Tong сразу в отель.
     * *Бесплатная альтернатива в 5 мин езды (или если сильный дождь):* **Kek Lok Tong** — грандиозная сквозная карстовая пещера с выходом в тихий скальный сад с озёрами (открыта с 08:00, вход бесплатный).
     * _Ссылка на локацию_: [Google Maps: Tasik Cermin Ipoh](https://maps.google.com/?q=Tasik+Cermin+Ipoh)
     * _Ссылка на локацию_: [Google Maps: Kek Lok Tong Cave Temple Ipoh](https://maps.google.com/?q=Kek+Look+Tong+Ipoh)
+    * В 10:50 вызвать Grab к выходу с выбранной площадки.
 
-* **11:15 - 11:40** — Grab от озера до mu petite:
-    * Вызвать Grab обратно к mu petite.
+```gallery
+title: "Tasik Cermin · тоннель и берег. Запасной вариант — арка и сад Kek Lok Tong"
+images: [
+"sgmy-11-tasik-cermin-tunnel.png",
+"sgmy-11-tasik-cermin-lake.png",
+"sgmy-11-kek-lok-tong-gate.jpg",
+"sgmy-11-kek-lok-tong-garden.jpg"
+]
+```
 
-* **11:40 - 12:00** — Выезд из mu petite:
+Фото — [tasikcermin.com](https://tasikcermin.com/) · [ipoh-city.com](https://www.ipoh-city.com/attraction/Kek_Lok_Tong_Temple/)
+
+* **10:55 - 11:30** — Grab от озера или пещеры до mu petite:
+    * Выехать на Grab к отелю, к 11:30 вернуться за чемоданом. Если плановый приезд позже 11:30, связаться с отелем.
+    * _Маршрут на карте_: [Google Maps: Tasik Cermin 1 Ipoh → 32 Jalan Che Wan Ipoh](https://www.google.com/maps/dir/?api=1&origin=Tasik+Cermin+1+Ipoh&destination=32+Jalan+Che+Wan+Ipoh&travelmode=driving)
+    * _Маршрут на карте_: [Google Maps: Kek Lok Tong Ipoh → 32 Jalan Che Wan Ipoh](https://www.google.com/maps/dir/?api=1&origin=Kek+Lok+Tong+Ipoh&destination=32+Jalan+Che+Wan+Ipoh&travelmode=driving)
+
+* **11:30 - 12:00** — Выезд из mu petite:
     * Забрать чемодан и выехать до 12:00. При необходимости оставить багаж на стойке на время обеда.
 
 ### День · прямой поезд в Куала-Лумпур
 
 * **12:00 - 13:10** — Обед рядом с отелем:
     * Пообедать, купить воду на поезд и забрать чемодан.
+    * До поездки на вокзал сохранить из заказа инструкцию Dion Homestay с фотографией входа, кодом доступа и контактом хоста. При задержке предупредить о времени заезда.
 
 * **13:10 - 13:45** — Grab до вокзала Ипоха:
     * Взять Grab до вокзала с запасом к отправлению. У входа сверить платформу на табло.
@@ -76,6 +106,7 @@ booking_status: planned
 
 * **17:05 - 17:35** — Переход от ETS к MRT Muzium Negara:
     * От зала ETS пройти по указателям MRT/Muzium Negara по крытому переходу; с чемоданом использовать лифты. Если очередь на MRT большая или тяжело с багажом — вызвать Grab от KL Sentral.
+    * _Маршрут на карте (пешком)_: [Google Maps: KL Sentral KTM ETS → Muzium Negara MRT Station Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=KL+Sentral+KTM+ETS&destination=Muzium+Negara+MRT+Station+Kuala+Lumpur&travelmode=walking)
 
 * **17:35 - 18:15** — MRT Muzium Negara → TRX → Raja Uda:
     * По Kajang Line в сторону Kajang проехать 4 остановки до **TRX (KG20)**, внутри оплаченной зоны перейти на Putrajaya Line в сторону Kwasa Damansara и проехать 4 остановки до **Raja Uda (PY19)**.
@@ -111,14 +142,16 @@ routes:
     * Пройти по улицам Кампунг-Бару и поужинать в местном кафе: nasi lemak, nasi campur или roti canai. При желании дойти до Saloma Link (~800 м) — вечерний вид на Petronas Towers.
     * _Ссылка на локацию_: [Google Maps: Kampung Baru Kuala Lumpur](https://maps.google.com/?q=Kampung+Baru+Kuala+Lumpur)
     * _Ссылка на локацию_: [Google Maps: Saloma Link Kuala Lumpur](https://maps.google.com/?q=Saloma+Link+Kuala+Lumpur)
+    * _Маршрут на карте (пешком)_: [Google Maps: Lorong Raja Uda 1 Kuala Lumpur → Jalan Raja Muda Musa Kampung Baru Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Lorong+Raja+Uda+1+Kuala+Lumpur&destination=Jalan+Raja+Muda+Musa+Kampung+Baru+Kuala+Lumpur&travelmode=walking)
 
 * **20:15 - 20:45** — Возвращение в студию и проверка рабочего места:
     * Вернуться в студию, разложить рабочее место и провести пробный видеозвонок с рабочим VPN через Wi-Fi и мобильный хот-спот CelcomDigi. При слабом сигнале или шуме сразу запросить замену номера.
+    * _Маршрут на карте (пешком)_: [Google Maps: Jalan Raja Muda Musa Kampung Baru Kuala Lumpur → Lorong Raja Uda 1 Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Jalan+Raja+Muda+Musa+Kampung+Baru+Kuala+Lumpur&destination=Lorong+Raja+Uda+1+Kuala+Lumpur&travelmode=walking)
 
 ---
 
 > [!SUMMARY] ⚡ Оперативный фокус дня (HUD)
-> * ⏰ **Утро в Ипохе (08:30–11:15):** Выехать пораньше, чтобы без спешки успеть **Sam Poh Tong + Tasik Cermin** (RM12, вход через тоннель) и вернуться к чек-ауту в 12:00.
+> * ⏰ **Утро в Ипохе (08:30–10:55):** Выехать пораньше, чтобы без спешки успеть **Sam Poh Tong + Tasik Cermin** (RM12, вход через тоннель) и вернуться к чек-ауту в 12:00.
 > * 🚆 **Поезд ETS №9127 (14:41):** Выходить на **KL Sentral** (не перепутать с предыдущей станцией *Kuala Lumpur*) и идти к MRT Muzium Negara или на стоянку Grab.
 > * 🏨 **Заезд до 21:00:** Residence KL City Centre, Lorong Raja Uda 1; заранее связаться с Dion Homestay, залог 200 MYR.
 > * 💻 **Тест воркейшна:** Вечером проверить Wi-Fi, VPN, розетки у стола и мобильный хот-спот до первой смены 11 января.

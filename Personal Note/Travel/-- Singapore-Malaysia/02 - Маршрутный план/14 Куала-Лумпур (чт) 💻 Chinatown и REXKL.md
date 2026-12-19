@@ -36,8 +36,11 @@ booking_status: planned
 
 ### Утро до начала работы
 
-* **08:15 - 08:45** — Подъём и утренние сборы:
+* **07:55 - 08:25** — Подъём и утренние сборы:
     * Спокойно проснуться, умыться, одеться, выпить воды и собрать необходимое на день.
+
+* **08:25 - 08:45** — Завтрак перед выходом:
+    * Позавтракать в номере или взять еду навынос у отеля. Наполнить бутылку водой и проверить погоду.
 
 * **08:45 - 09:50** — MRT до Pasar Seni:
     * От отеля пройти 330 м до **Sri Damansara Barat (PY06)**. По Putrajaya Line в сторону Putrajaya Sentral проехать 17 остановок до **TRX (PY23)**, внутри оплаченной зоны перейти на Kajang Line в сторону Kwasa Damansara и проехать 3 остановки до **Pasar Seni (KG16)**. Выйти по указателям Central Market.
@@ -61,7 +64,11 @@ routes:
     stops: 3
 ```
 
-* **09:50 - 10:35** — Central Market (Pasar Seni):
+* **09:50 - 10:00** — От Pasar Seni к фасаду Central Market:
+    * Пройти от станции к зданию и снять фасад до открытия в 10:00.
+    * _Маршрут на карте (пешком)_: [Google Maps: Pasar Seni MRT Kuala Lumpur → Central Market Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Pasar+Seni+MRT+Kuala+Lumpur&destination=Central+Market+Kuala+Lumpur&travelmode=walking)
+
+* **10:00 - 10:35** — Central Market (Pasar Seni):
     * Посмотреть ремесленные лавки и сравнить ткани нескольких продавцов. От станции идти по Jalan Hang Kasturi. Central Market открылся в 1888 году как мокрый рынок и до сих пор занимает историческое здание у реки; сегодня здесь ремесла, батик и сувениры.
     * _Маршрут на карте (пешком)_: [Google Maps: Pasar Seni MRT Station Kuala Lumpur ➔ Central Market Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Pasar+Seni+MRT+Station+Kuala+Lumpur&destination=Central+Market+Kuala+Lumpur&travelmode=walking)
     * _Ссылка на локацию_: [Google Maps: Central Market Kuala Lumpur](https://maps.google.com/?q=Central+Market+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Central+Market+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
@@ -74,22 +81,34 @@ images: [
 ```
 
 * **10:35 - 11:00** — Пешая прогулка через Chinatown к REXKL:
-    * От Central Market пройти через Chinatown к Jalan Sultan; по пути Sri Mahamariamman (1873) и переулок с муралами Kwai Chai Hong.
-    * _Маршрут на карте (пешком)_: [Google Maps: Central Market Kuala Lumpur ➔ REXKL Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Central+Market+Kuala+Lumpur&destination=REXKL+Kuala+Lumpur&travelmode=walking)
+    * Через ворота Petaling Street идти к REXKL. Только при запасе времени заглянуть во дворик Kwai Chai Hong. К 11:00 быть на Jalan Sultan, при задержке пропустить дворик.
+    * _Маршрут на карте (пешком)_: [Google Maps: Central Market Kuala Lumpur → Petaling Street Market Kuala Lumpur → REXKL Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=Central+Market+Kuala+Lumpur&destination=REXKL+Kuala+Lumpur&travelmode=walking&waypoints=Petaling+Street+Market+Kuala+Lumpur)
+    * _Маршрут на карте (пешком)_: [Google Maps: Через Petaling Street и Kwai Chai Hong · при запасе времени](https://www.google.com/maps/dir/?api=1&origin=Central+Market+Kuala+Lumpur&destination=REXKL+Kuala+Lumpur&travelmode=walking&waypoints=Petaling+Street+Market+Kuala+Lumpur%7CKwai+Chai+Hong+Kuala+Lumpur)
+
+```gallery
+title: "Ворота Petaling Street"
+images: [
+"sgmy-15-petaling-street.jpg"
+]
+```
 
 * **11:00 - 11:30** — Книжный лабиринт REXKL:
-    * **REXKL** — бывший кинотеатр Rex 1947 года, перестроенный после пожара в культурный кластер: выделить полчаса на многоуровневый книжный лабиринт **BookXcess** (10:00–22:00). Если внутри идёт закрытое мероприятие, ограничиться прогулкой по Чайнатауну и обедом.
+    * Искать вход с Jalan Sultan и указатели BookXcess внутри здания. **REXKL** — бывший кинотеатр Rex 1947 года, перестроенный после пожара в культурный кластер: выделить полчаса на многоуровневый книжный лабиринт **BookXcess** (10:00–22:00). Если внутри идёт закрытое мероприятие, ограничиться прогулкой по Чайнатауну и обедом.
     * _Ссылка на локацию_: [Google Maps: REXKL Kuala Lumpur](https://maps.google.com/?q=REXKL+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=REXKL+Kuala+Lumpur&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 > [!INFO] Книжный магазин в бывшем кинотеатре
 > Поднявшись к книжным полкам, остановись у лестницы. Сверху хорошо видно, как книжный магазин использует разные уровни и высокий объём бывшего кинотеатра. [REXKL](https://rexkl.com/).
 
 ```gallery
-title: "Petaling Street и книжный REXKL"
+title: "REXKL · вход со стороны зала и книжные галереи BookXcess"
 images: [
-"sgmy-15-petaling-street.jpg"
+"sgmy-15-rexkl-entrance.jpg",
+"sgmy-15-rexkl-hall.jpg",
+"sgmy-15-rexkl-aisle.jpg"
 ]
 ```
+
+Фото — [bookxcess.com](https://www.bookxcess.com/pages/rex-kl) · [The Edge Malaysia, вход изнутри](https://theedgemalaysia.com/article/carrying-predecessors-spirit)
 
 * **11:30 - 11:40** — Пеший переход от REXKL до Lai Foong:
     * Короткий переход до 99 Jalan Sultan.
