@@ -8,7 +8,7 @@ location: "Changi T2 ➔ The Pod ➔ Marina Bay ➔ Gardens by the Bay ➔ The P
 phase: "🌴 Отпуск"
 accommodation: "The Pod @ Beach Road Boutique Capsule Hotel (оплачено 1–5 янв, № 1539370051408974) · ночной заезд 2 января, см. [[Отели]]"
 highlight: >-
-  Прилететь после полуночи, выспаться и обойти залив: набережные, Helix Bridge, открытые сады и вечерние огни Supertrees.
+  От старой пристани с красными фонарями до сада, который загорается под музыку. По пути вокруг залива колючие купола Эспланады и спирали моста Helix окажутся совсем близко.
 is_ready: false
 mode: vacation
 base_city: Сингапур
@@ -61,13 +61,14 @@ images: [
     * Подняться на третий этаж. Капсула оплачена с предыдущей ночи. Убрать багаж, зарядить телефон и поставить будильник.
     * _Ссылка на локацию_: [Google Maps: The Pod @ Beach Road](https://maps.google.com/?q=The+Pod+Boutique+Capsule+Hotel+289+Beach+Road%2C+Singapore)<iframe src="https://maps.google.com/maps?q=The+Pod+Boutique+Capsule+Hotel+289+Beach+Road%2C+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
-### Marina Bay
+### Marina Bay · от старого причала к стеклянным куполам
 
 * **10:00 - 10:30** — Подъём и сборы:
     * Взять воду, камеру и защиту от солнца.
 
 * **10:30 - 11:00** — Завтрак у The Pod:
-    * Попробовать kaya toast и kopi. Проверить в письме ICA последний разрешённый день пребывания. [Получение e-Pass](https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/short-term-visit-pass/electronic-visit-pass-%28e-pass%29-retrieval-for-short-term-visitors)
+    * Заказать **kaya toast**. Между тонкими ломтиками горячего хлеба — холодное масло и густой крем из кокосового молока и яиц. К сладкой начинке хорошо взять [kopi O kosong](https://www.visitsingapore.com/things-to-do/dining/local-food-and-drinks/order-coffee-like-a-local/), чёрный кофе без сахара. Если хочется кофе со сгущёнкой, достаточно сказать **kopi**.
+    * Проверить в письме ICA последний разрешённый день пребывания. [Получение e-Pass](https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/short-term-visit-pass/electronic-visit-pass-%28e-pass%29-retrieval-for-short-term-visitors)
 
 * **11:00 - 11:30** — MRT Bugis → Downtown:
     * Дойти до Bugis через вход E, заложить около 12 минут. На DT14 сесть в сторону Sungei Bedok через Promenade и выйти на Downtown DT17 через три остановки.
@@ -88,10 +89,11 @@ routes:
 
 * **11:30 - 12:00** — Набережная к Merlion:
     * От станции Downtown DT17 выйти к воде через Marina View. Идти вдоль залива мимо Fullerton Bay Hotel.
+    * У Fullerton Bay поискать надпись **Clifford Pier**. В 1933 году здесь открыли [морской причал](https://www.roots.gov.sg/-/media/Roots/Images/resources/muse/issues/021-bemuse_v5_issue4.pdf#page=33). Многие переселенцы впервые ступили на землю Сингапура именно здесь. По вечерам лодочники держали курс на красные масляные фонари. Так за этим местом закрепилось имя **红灯码头**, «причал красных фонарей». Оглянуться на воду и представить, как выглядел этот берег с лодки.
     * _Маршрут на карте (пешком)_: [Google Maps: Downtown → Fullerton Bay → Merlion Park](https://www.google.com/maps/dir/Downtown+Station%2C+Singapore/The+Fullerton+Bay+Hotel%2C+Singapore/Merlion+Park%2C+Singapore/data=!4m2!4m1!3e2)
 
 * **12:00 - 12:35** — Merlion Park:
-    * Снять панораму залива и Мерлиона на фоне Marina Bay Sands. В жару сделать паузу в тени.
+    * Если подойти к [Мерлиону](https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/marina-bay/merlion-park/) сбоку, под львиной гривой хорошо видна чешуя. В одной фигуре соединили два рассказа об острове. Рыбий хвост отсылает к рыбацкому прошлому Темасека, голова льва обыгрывает название Сингапура — «город льва». Для общего плана отойти так, чтобы струя воды не перекрывала башни Marina Bay Sands. В жару сделать паузу в тени.
     * _Ссылка на локацию_: [Google Maps: Merlion Park](https://maps.google.com/?q=Merlion+Park%2C+Singapore)<iframe src="https://maps.google.com/maps?q=Merlion+Park%2C+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```gallery
@@ -106,7 +108,7 @@ images: [
     * _Маршрут на карте (пешком)_: [Google Maps: Merlion Park → Jubilee Bridge → Esplanade](https://www.google.com/maps/dir/Merlion+Park%2C+Singapore/Jubilee+Bridge%2C+Singapore/Esplanade+Theatres+on+the+Bay%2C+Singapore/data=!4m2!4m1!3e2)
 
 * **12:50 - 13:10** — Esplanade:
-    * Снять панораму залива и купола с набережной. Если устал, можно пропустить мост и доехать прямо до The Shoppes.
+    * На панораме с Jubilee Bridge оба купола похожи на половинки дуриана. С набережной видно, что каждый «шип» — [алюминиевый козырёк](https://www.esplanade.com/about-us/our-story/architecture) над стеклянной крышей. Посмотреть вдоль поверхности купола, где шипы разворачиваются к солнцу под разными углами. Если устал, можно пропустить Helix Bridge и доехать прямо до The Shoppes.
     * _Ссылка на локацию_: [Google Maps: Esplanade](https://maps.google.com/?q=Esplanade+Theatres+on+the+Bay%2C+Singapore)
 
 ```gallery
@@ -118,6 +120,7 @@ images: [
 
 * **13:10 - 13:50** — Helix Bridge → The Shoppes:
     * У стройки NS Square следовать [обходу по Raffles Avenue](https://www.mindef.gov.sg/news-and-events/latest-releases/06sep23_nr/). Перейти Helix Bridge к ArtScience Museum и зайти в The Shoppes. В грозу переждать под крышей.
+    * В середине [Helix](https://www.coxarchitecture.com.au/project/the-helix-bridge/?discipline=architecture) посмотреть вдоль настила в сторону белых лепестков музея. Две стальные спирали, задуманные по образцу ДНК, то сходятся в кадре, то расходятся. Сбоку, с одной из площадок, хорошо виден весь изгиб моста над заливом.
     * _Маршрут на карте (пешком)_: [Google Maps: Esplanade → Helix Bridge → Rasapura Masters](https://www.google.com/maps/dir/Esplanade+Theatres+on+the+Bay%2C+Singapore/Helix+Bridge%2C+Singapore/Rasapura+Masters+Marina+Bay+Sands%2C+Singapore/data=!4m2!4m1!3e2)
 
 ```gallery
@@ -130,16 +133,18 @@ images: [
 
 * **13:50 - 14:30** — Обед в Rasapura Masters:
     * Спуститься на B2, место № B2-50. Взять chicken rice и отдохнуть в прохладе. [Фуд-корт](https://www.marinabaysands.com/restaurants/rasapura-masters.html)
+    * У **chicken rice** сначала попробовать ложку риса без добавок, а затем понемногу подмешать имбирь и чили. В Ипохе будет с чем сравнить — там к курице закажем целую тарелку хрустящих ростков.
     * _Ссылка на локацию_: [Google Maps: Rasapura Masters](https://maps.google.com/?q=Rasapura+Masters+Marina+Bay+Sands%2C+Singapore)
 
-### Gardens by the Bay
+### Gardens by the Bay · стрекозы у воды и огни над садом
 
 * **14:30 - 15:00** — К садам через Bayfront:
     * Из The Shoppes идти к выходу B станции Bayfront. Пройти по подземному переходу и пересечь Dragonfly Bridge. [Схема подхода](https://www.gardensbythebay.com.sg/en/plan-your-visit/getting-here.html)
     * _Маршрут на карте (пешком)_: [Google Maps: Rasapura Masters → Bayfront → Dragonfly Bridge](https://www.google.com/maps/dir/Rasapura+Masters+Marina+Bay+Sands%2C+Singapore/Bayfront+Station+Exit+B%2C+Singapore/Dragonfly+Bridge+Gardens+by+the+Bay%2C+Singapore/data=!4m2!4m1!3e2)
 
 * **15:00 - 16:15** — Dragonfly Lake и Heritage Gardens:
-    * Пройти вдоль озера по настилам и заглянуть в тематические сады. В индийском найти баньян, в малайском — пряные растения.
+    * Остановиться у кромки настила там, где из воды торчат стебли. Именно в таких зарослях удобно высматривать стрекоз. Тростник на входе и выходе из озера [фильтрует воду для сада](https://www.gardensbythebay.com.sg/en/about-us/our-gardens-story/sustainability-efforts.html), а среди корней и листьев прячется мелкая рыба.
+    * От воды свернуть в **Heritage Gardens**. В индийском саду поискать баньян и проследить, как от веток к земле тянутся воздушные корни. В малайском саду отыскать знакомые по кухне пряные растения.
     * _Маршрут на карте (пешком)_: [Google Maps: Dragonfly Bridge → Dragonfly Lake → Heritage Gardens](https://www.google.com/maps/dir/Dragonfly+Bridge+Gardens+by+the+Bay%2C+Singapore/Dragonfly+Lake+Gardens+by+the+Bay%2C+Singapore/Heritage+Gardens+Gardens+by+the+Bay%2C+Singapore/data=!4m2!4m1!3e2)
     * _Ссылка на локацию_: [Google Maps: Heritage Gardens](https://maps.google.com/?q=Heritage+Gardens+Gardens+by+the+Bay%2C+Singapore)
 
@@ -161,7 +166,7 @@ images: [
     * _Маршрут на карте (пешком)_: [Google Maps: Heritage Gardens → Active Garden](https://www.google.com/maps/dir/Heritage+Gardens+Gardens+by+the+Bay%2C+Singapore/Active+Garden+Gardens+by+the+Bay%2C+Singapore/data=!4m2!4m1!3e2)
 
 * **16:30 - 17:55** — Отдых в Active Garden:
-    * Выбрать скамейку в тени у водохранилища. Оставить время на отдых после перелёта.
+    * Выбрать скамейку у воды и дать ногам отдохнуть. У самого моря здесь целое пресное водохранилище. От приливов его отделяет плотина. Если захочется почитать в тени, самое время открыть [[Куда ушло море с Beach Road|историю двух Пляжных улиц]].
     * _Ссылка на локацию_: [Google Maps: Active Garden](https://maps.google.com/?q=Active+Garden+Gardens+by+the+Bay%2C+Singapore)
 
 ```gallery
@@ -175,6 +180,7 @@ images: [
 
 * **17:55 - 18:15** — К Golden Garden:
     * Идти по указателям на главный вход к McDonald’s.
+    * Пока светло, рассмотреть ближайший **Supertree** снизу вверх. На стволе закреплены [панели с живыми растениями](https://www.gardensbythebay.com.sg/en/learn-with-us/explore-resources/articles/supertree-grove-and-supertree-observatory.html). Ближе всего к земле проще различить розетки бромелий и свисающие листья папоротников. Через пару часов отсюда будут видны в основном светящиеся ветви.
     * _Маршрут на карте (пешком)_: [Google Maps: Active Garden → Golden Garden](https://www.google.com/maps/dir/Active+Garden+Gardens+by+the+Bay%2C+Singapore/McDonald%27s+Gardens+by+the+Bay%2C+Singapore/data=!4m2!4m1!3e2)
 
 * **18:15 - 19:00** — Ужин у Golden Garden:
@@ -186,7 +192,7 @@ images: [
     * _Маршрут на карте (пешком)_: [Google Maps: Golden Garden → World of Plants](https://www.google.com/maps/dir/McDonald%27s+Gardens+by+the+Bay%2C+Singapore/World+of+Plants+Gardens+by+the+Bay%2C+Singapore/data=!4m2!4m1!3e2)
 
 * **19:30 - 20:05** — Garden Rhapsody · 19:45:
-    * Снимать панораму светового шоу из World of Plants. [Запасные сеансы](https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html) в 20:45 и 21:35. При выборе позднего сеанса сдвинуть возвращение в отель.
+    * На открытом месте в **World of Plants** выбрать просвет, где в кадр входят сразу несколько крон. В начале мелодии интересно следить за одним деревом, потом перевести взгляд на всю панораму сада и поймать момент, когда свет перебегает с ветки на ветку. [Запасные сеансы](https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html) в 20:45 и 21:35. При выборе позднего сеанса сдвинуть возвращение в отель.
     * _Ссылка на локацию_: [Google Maps: World of Plants](https://maps.google.com/?q=World+of+Plants+Gardens+by+the+Bay%2C+Singapore)
 
 ```gallery

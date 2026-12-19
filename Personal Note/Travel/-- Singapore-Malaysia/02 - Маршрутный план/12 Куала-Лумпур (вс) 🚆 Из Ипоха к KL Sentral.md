@@ -8,7 +8,7 @@ location: "mù petite ➔ Sam Poh Tong ➔ Tasik Cermin 1 ➔ mù petite ➔ Ipo
 phase: "🌴 Отпуск"
 accommodation: "Residence KL City Centre - 2mins MRT (студия Dualkey 27 м², 10–12 января, оплачено)"
 highlight: >-
-  Утром пещерный храм и Зеркальное озеро. В 13:10 выезд на вокзал, в 14:41 поезд в Куала-Лумпур. Вечером заселение у Raja Uda.
+  Две утренние прогулки начнутся с прохода в скале. За храмовым гротом откроется тихий двор, а за тоннелем в соседнем холме — Зеркальное озеро. К ужину за окнами уже будут огни Куала-Лумпура.
 is_ready: false
 mode: transit
 base_city: Куала-Лумпур
@@ -71,7 +71,8 @@ images: [
 Фото входа — [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sam_Poh_Tong_cave_entrance.jpg)
 
 * **08:45 - 09:25** — Пещерный храм Sam Poh Tong:
-    * От фасада пройти через грот к внутреннему двору и пруду, если проход открыт. К 09:25 вернуться к точке высадки.
+    * У входа в **Sam Poh Tong** сначала заглянуть в сад к пруду. На маленьких островках сложены миниатюрные скалы по образцу гор Хуаншань. Стоит опустить камеру к уровню воды, и за этими крохотными вершинами вырастет настоящая стена известняка.
+    * Если проход открыт, пройти от фасада через грот к внутреннему двору. Оглянуться из двора на тёмный проём в скале. **К 09:25** вернуться к точке высадки.
     * _Ссылка на локацию_: [Google Maps: Sam Poh Tong Temple Ipoh](https://maps.google.com/?q=Sam+Poh+Tong+Temple+Ipoh)<iframe src="https://maps.google.com/maps?q=Sam+Poh+Tong+Temple+Ipoh&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
@@ -92,7 +93,8 @@ images: [
 
 * **09:50 - 10:50** — Смотровая Tasik Cermin 1:
     * Пеший вход через тоннель к Зеркальному озеру, без лодки. Ориентир RM12. При онлайн-покупке обменять электронный билет на бумажный у стойки № 3.
-    * Снять отражения со смотровой площадки. Обратно через тот же тоннель. К **10:40** выйти к месту посадки и вызвать машину.
+    * В конце [тоннеля](https://www.tourismperakmalaysia.com/gunung-rapat/) сначала виден маленький светлый прямоугольник. Выйти на площадку и дать глазам привыкнуть к свету. При штиле скалы сходятся со своим отражением так плотно, что берег выдаёт только тонкая полоса зелени. Если по озеру идёт рябь, оставить в кадре край тёмного проёма.
+    * Обратно через тот же тоннель. К **10:40** выйти к месту посадки и вызвать машину.
     * _Ссылка на локацию_: [Google Maps: Tasik Cermin 1 Ipoh](https://maps.google.com/?q=Tasik+Cermin+1+Ipoh)<iframe src="https://maps.google.com/maps?q=Tasik+Cermin+1+Ipoh&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
@@ -117,6 +119,7 @@ images: [
 * **11:30 - 12:45** — Обед в Taman Jubilee:
     * Если ключ уже сдан, дойти до Yong Suan, 2 Jalan Yang Kalsom. Попробовать nasi kandar с ayam merah. При длинной очереди выбрать кафе поблизости.
     * Если чемодан остался в номере, сначала выселиться до 12:00. С вещами выбрать короткий обед или еду навынос.
+    * У **nasi kandar** в названии сохранилось коромысло уличного торговца. На одном конце он нёс корзину с рисом, на другом — с добавками к нему. Сегодня у прилавка можно выбрать курицу и попросить полить рис понемногу разными карри.
     * _Маршрут на карте (пешком)_: [Google Maps: 32 Jalan Che Wan Ipoh → Kedai Kopi Yong Suan 2 Jalan Yang Kalsom Ipoh](https://www.google.com/maps/dir/32+Jalan+Che+Wan+Ipoh/Kedai+Kopi+Yong+Suan+2+Jalan+Yang+Kalsom+Ipoh/data=!4m2!4m1!3e2)
 
 * **12:45 - 13:10** — Пешком за багажом:
@@ -201,7 +204,8 @@ routes:
     * _Маршрут на карте (пешком)_: [Google Maps: Armani Residence Lorong Raja Uda 1 → Jalan Raja Muda Musa Kampung Baru](https://www.google.com/maps/dir/Armani+Residence+Lorong+Raja+Uda+1+Kuala+Lumpur/Jalan+Raja+Muda+Musa+Kampung+Baru/data=!4m2!4m1!3e2)
 
 * **19:15 - 20:15** — Ужин в Кампунг-Бару:
-    * Взять nasi lemak или nasi campur. Оставить мост Saloma на завтра.
+    * На Jalan Raja Muda Musa присмотреть место, куда захочется вернуться утром. На ужин взять **nasi lemak**. Сначала попробовать тёплый рис с кокосовым молоком, потом собрать в ложке понемногу самбала, хрустящих анчоусов и арахиса. Огурец оставить на случай, если перца окажется много.
+    * Если хочется самому выбрать гарниры, подойдёт **nasi campur**. Мост Saloma оставить на завтра.
     * _Ссылка на локацию_: [Google Maps: Jalan Raja Muda Musa Kampung Baru](https://maps.google.com/?q=Jalan+Raja+Muda+Musa+Kampung+Baru)<iframe src="https://maps.google.com/maps?q=Jalan+Raja+Muda+Musa+Kampung+Baru&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 * **20:15 - 20:45** — В студию и проверка связи:
@@ -226,3 +230,9 @@ routes:
 * Связь: `0 ₽`.
 * **Итого за день:** `3 165 ₽`.
 * Проживание, авиабилеты и полис учтены отдельно в [[Финансы]].
+
+---
+
+## Источники
+
+[Сады пещерных храмов Ипоха](https://www.malaysia.travel/explore/5-stunning-cave-temples-to-visit-in-ipoh) · [Откуда взялось название nasi kandar](https://www.malaysia.travel/index.php/explore/a-gastronomic-journey-through-penang-s-culinary-gems) · [Что входит в nasi lemak](https://www.malaysia.travel/explore/malaysian-food-52-top-picks-you-shouldn-t-miss)

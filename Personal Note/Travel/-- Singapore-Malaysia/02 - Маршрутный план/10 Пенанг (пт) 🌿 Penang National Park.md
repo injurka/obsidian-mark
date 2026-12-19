@@ -7,7 +7,8 @@ title: "🌿 Penang National Park и пляж Batu Ferringhi"
 location: "Capri ➔ KOMTAR ➔ Taman Negara ➔ Pantai Kerachut ➔ Hub Teluk Bahang ➔ Batu Ferringhi по желанию ➔ Komtar Utara"
 phase: "🌴 Отпуск"
 accommodation: "Capri by Fraser Penang, ночь 4 из 4"
-highlight: "Тропа через лес к Pantai Kerachut. В 13:00 идти обратно. На Batu Ferringhi выходить только при запасе времени."
+highlight: >-
+  У развилки тропа уходит от моря круто вверх, а через лес спускается к песчаному пляжу. У Pantai Kerachut за полосой песка прячется озеро, в котором пресная вода может лежать поверх солёной.
 is_ready: false
 mode: "vacation"
 base_city: "Джорджтаун"
@@ -78,6 +79,7 @@ images: [
 * **09:30 - 11:30** — Тропа к Pantai Kerachut:
     * После первого пляжа перейти мост. У развилки в районе Teluk Tukun идти **налево вверх по указателям Kerachut Beach**, вдоль берега уходит путь к Monkey Beach. [Фото развилки и подъёма](https://onpenang.com/penang-national-park-hike-to-turtle-beach/)
     * Около 3,5–3,8 км в одну сторону, набор около 170 м. На корнях и ступенях после дождя идти медленнее. Сверяться со схемой у стойки и указателями. [Карта троп](https://www.mypenang.gov.my/uploads/downloads/The-Other-Side-of-The-Island-Teluk-Bahang-English.pdf)
+    * На подъёме шум берега постепенно стихает. Удобно делать короткие остановки там, где крупные корни расходятся от ствола плоскими стенками. На спуске попробовать угадать по звуку, когда за деревьями снова откроется море.
     * _Ссылка на локацию_: [Google Maps: Pantai Kerachut](https://maps.google.com/?q=Pantai+Kerachut+Penang)
 
 ```gallery
@@ -96,7 +98,8 @@ images: [
 ```
 
 * **11:30 - 12:10** — Прогулка к озеру и черепашьему центру:
-    * У моста искать табличку Meromictic Lake. Уровень воды зависит от сезона. Если Turtle Conservation Centre открыт, пройти к нему вдоль берега. Видимость черепах зависит от работы центра.
+    * На мосту у **Meromictic Lake** посмотреть на песчаную перемычку между морем и озером. Когда котловина наполняется, более плотная морская вода может остаться у дна, а пресная — поверх неё. С моста [эти два слоя](https://www.wildlife.gov.my/en/taman-negara-pulau-pinang/) почти невозможно различить. Если воды мало, зато видно, какую часть берега в другой сезон занимает озеро.
+    * Если **Turtle Conservation Centre** открыт, пройти к нему вдоль берега. Возможность увидеть черепах зависит от работы центра.
     * _Ссылка на локацию_: [Google Maps: Meromictic Lake](https://maps.google.com/?q=Meromictic+Lake+Pantai+Kerachut+Penang)
     * _Ссылка на локацию_: [Google Maps: Turtle Conservation Centre](https://maps.google.com/?q=Turtle+Conservation+Centre+Pantai+Kerachut+Penang)
 
@@ -156,6 +159,7 @@ routes:
 * **16:45 - 17:30** — Берег Batu Ferringhi:
     * Пройти через гостевую зону [Ferringhi Bay](https://www.mypenang.gov.my/view_directory.php?id=SHpFamUzWWpoUkFEUndINFFnWVdqdz09) у **1 Jalan Batu Ferringhi** к морю. [Фото набережной](https://ferringhibay.com/). Повернуть обратно к 17:15. Если пеший подход займёт больше 15 минут, пропустить берег.
     * При запрете, предупреждении о медузах или отсутствии спасателей оставаться на берегу. В воду только в обозначенной зоне с разрешения спасателей. [Флаги и предупреждения](https://dosh.gov.my/wp-content/uploads/2024/10/Garis-Panduan-Keselamatan-Kesihatan-Pekerjaan-Aktiviti-Rekreasi-Air-2020.pdf#page=22)
+    * Если получится выйти к воде, сравнить этот берег с утренним Kerachut. Здесь над полосой песка высятся отели. После лесной тропы даже шум с террас у воды будет в новинку. Хорошее место просто сесть и дать ногам отдохнуть.
     * _Маршрут на карте (пешком)_: [Google Maps: PARKROYAL Penang Resort → Ferringhi Bay Jalan Batu Ferringhi Penang](https://www.google.com/maps/dir/PARKROYAL+Penang+Resort/Ferringhi+Bay+Jalan+Batu+Ferringhi+Penang/data=!4m2!4m1!3e2)
 
 ```gallery

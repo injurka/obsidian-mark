@@ -7,7 +7,8 @@ title: "💻 FRIM Forest Skywalk"
 location: "Куала-Лумпур (Sri Damansara) ➔ Kepong Botanic Gardens ➔ Sri Damansara"
 phase: "💻 Воркейшн · работа 16:00–23:00 MYT"
 accommodation: "ibis Styles Kuala Lumpur Sri Damansara, ночь 9 из 11 (12–23 янв)."
-highlight: "Лесная прогулка над кронами и короткий круг по ботаническому саду Кепонга."
+highlight: >-
+  В Ипохе историю оловянных приисков хранят в музее. В Кепонге на месте старых выработок уже шумит целый лес. С мостков FRIM его можно увидеть сверху.
 is_ready: false
 mode: "workation"
 base_city: "Куала-Лумпур"
@@ -31,7 +32,7 @@ booking_status: "planned"
 
 ## Маршрут
 
-### Утро
+### Кепонг · лес над бывшими приисками
 
 * **08:10 - 08:40** — Подъём и сборы:
     * Собрать дневной рюкзак, проверить прогноз и заряд телефона.
@@ -45,6 +46,7 @@ booking_status: "planned"
 
 * **09:30 - 10:00** — Касса сада и подход к Skywalk:
     * Пройти от высадки по указателям к кассе, показать подтверждение. От офиса до мостков около 100 м по лесной дорожке. При задержке спросить о доступе на стойке.
+    * На этой короткой дорожке присмотреться к молодым деревцам под высокими стволами. В конце 1920-х годов лесоводы начали [большой эксперимент в Кепонге](https://www.frim.gov.my/about-us/history-of-frim/). На нарушенной добычей олова земле они испытывали, какие деревья приживутся вместе. В 1929 году здесь уже работал питомник.
     * _Маршрут на карте (пешком)_: [Google Maps: Kepong Botanic Gardens → FRIM Forest Skywalk](https://www.google.com/maps/dir/?api=1&origin=3.2248955,101.6231833&destination=FRIM+Forest+Skywalk&travelmode=walking)
 
 ```gallery
@@ -58,7 +60,8 @@ images: [
 Фото — [tejaonthehorizon.com](https://www.tejaonthehorizon.com/walkthrough/frim-new-forest-canopy-skywalk-in-kepong-botanic-gardens/)
 
 * **10:00 - 10:40** — Смотровая FRIM Forest Skywalk:
-    * При подтверждённом времени пройти 250 м по восьми мостам между одиннадцатью башнями. Для съёмки выбрать просвет между кронами. Дополнительная башня 50 м по желанию.
+    * При подтверждённом времени пройти 250 м по восьми мостам между одиннадцатью башнями. Самый интересный момент — когда ветви, которые с земли казались недосягаемыми, оказываются на уровне глаз. Хорошо видно, как отличаются размер листьев, цвет молодой листвы и форма каждой кроны.
+    * С ближайшей открытой площадки посмотреть, как отдельные кроны смыкаются до самого горизонта. Именно восстановление [тропического леса на месте выработок](https://whc.unesco.org/en/list/1734) принесло парку FRIM признание ЮНЕСКО. Дополнительная башня высотой 50 м по желанию.
     * _Ссылка на локацию_: [Google Maps: FRIM Forest Skywalk](https://maps.google.com/?q=FRIM+Forest+Skywalk)<iframe src="https://maps.google.com/maps?q=FRIM+Forest+Skywalk&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
@@ -74,6 +77,7 @@ images: [
 
 * **10:40 - 11:15** — Прогулка у озера:
     * Небольшой круг по открытой части сада только в безопасную погоду. Если мостки закрыты по технической причине, можно провести здесь больше времени. При громе сразу в укрытие.
+    * С берега поискать глазами башни, между которыми только что шли. Интересно, сколько из них скроет листва, если отойти всего на несколько шагов от воды.
     * _Ссылка на локацию_: [Google Maps: Озеро ботанического сада](https://maps.google.com/?q=Kepong+Botanic+Gardens+Lake)
 
 * **11:15 - 11:30** — Возврат к месту высадки:
@@ -126,3 +130,5 @@ images: [
 ## Источники
 
 Проверено 19 декабря 2026 года. [Подъезд к KBG](https://www.frim.gov.my/contact-us/address/) · [Условия доступа](https://www.frim.gov.my/attractions/nature-activities/forest-skywalk/) · [Тарифы](https://skywalk.frim.gov.my/ticket.cfm) · [Грозовая безопасность](https://www.weather.gov/safety/lightning-tips).
+
+[FRIM · устройство Forest Skywalk](https://www.frim.gov.my/attractions/nature-activities/forest-skywalk/)

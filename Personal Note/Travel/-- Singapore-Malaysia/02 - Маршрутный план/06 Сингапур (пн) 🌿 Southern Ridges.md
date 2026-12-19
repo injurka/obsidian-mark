@@ -7,7 +7,8 @@ title: "🌿 Southern Ridges и Сентоса"
 location: "The Pod ➔ Nicoll Highway ➔ HarbourFront ➔ Mount Faber ➔ Henderson Waves ➔ Telok Blangah ➔ VivoCity ➔ Sentosa Boardwalk ➔ Sensoryscape ➔ Palawan Beach ➔ Siloso Beach ➔ Fort Siloso Skywalk ➔ HarbourFront ➔ Nicoll Highway ➔ The Pod"
 phase: "🌴 Отпуск"
 accommodation: "The Pod @ Beach Road Boutique Capsule Hotel, ночь 4/4 (оплачено № 1539370051408974, выезд утром 5 янв)"
-highlight: "Утром увидеть Сентосу с Mount Faber и пройти по волнам Henderson Waves. После обеда, если хватит сил, перейти пролив пешком, выйти на островок у Palawan Beach и посмотреть на бухту с высоты крон."
+highlight: >-
+  Утром с Mount Faber видно, как кабинки канатной дороги уходят через пролив к Сентосе. Если останутся силы, после обеда перейдём на остров пешком и посмотрим с высоты на тот же путь в обратную сторону.
 is_ready: false
 mode: "vacation"
 base_city: "Сингапур"
@@ -65,10 +66,11 @@ routes:
     stops: 7
 ```
 
-### Southern Ridges
+### Southern Ridges · из гавани на холмы и мост Henderson Waves
 
 * **09:45 - 10:45** — Подъём на Mount Faber:
     * С Marang Road начать хайкинг по тенистым ступеням к вершине. На Faber Point сделать остановку для панорамы гавани и Сентосы.
+    * У самой смотровой стоит оглянуться и на склон. Чуть ниже площадки [серия панно](https://www.nparks.gov.sg/visit/parks/park-detail/mount-faber-park/) рассказывает, как менялся Сингапур. После вчерашней Beach Road интересно сравнить старые виды побережья с портом внизу. Запомнить, куда над водой уходит вереница кабинок.
     * _Ссылка на локацию_: [Google Maps: Faber Point](https://www.google.com/maps/search/?api=1&query=Faber+Point+Mount+Faber+Park%2C+Singapore)
     * _Хайкинг-трек_: [Google Maps: HarbourFront → Marang Road → Faber Point](https://www.google.com/maps/dir/HarbourFront+Station+Exit+D%2C+Singapore/Marang+Road%2C+Singapore/Faber+Point+Mount+Faber+Park%2C+Singapore/data=!4m2!4m1!3e2)
 
@@ -82,6 +84,7 @@ images: [
 
 * **10:45 - 11:30** — Faber Walk → Henderson Waves:
     * От Faber Point продолжить прогулку к мосту по разметке Faber Walk. На [схеме обхода Mount Faber](https://www.nparks.gov.sg/docs/default-source/notices-docs/31-jan-2025-mfp-footpath-closure-at-mt-faber-loop_updated.pdf#page=1) оранжевый путь без ступеней, чёрный — со ступенями. На месте следовать открытым указателям. [Henderson Waves у NParks](https://www.nparks.gov.sg/visit/parks/telok-blangah-hill-park/special-features/henderson-waves)
+    * У [Henderson Waves](https://www.nparks.gov.sg/visit/parks/telok-blangah-hill-park/special-features/henderson-waves) семь изогнутых рёбер. На подходе получается одна длинная волна, а на самом мосту внутри неё обнаруживаются тенистые ниши со скамейками. Здесь ещё хорошо слышны машины на Henderson Road. Дальше за поворотом шум постепенно стихает.
     * _Ссылка на локацию_: [Google Maps: Henderson Waves](https://www.google.com/maps/search/?api=1&query=Henderson+Waves%2C+Singapore)
     * _Хайкинг-трек_: [Google Maps: Faber Point → Henderson Waves](https://www.google.com/maps/dir/Faber+Point+Mount+Faber+Park%2C+Singapore/Henderson+Waves%2C+Singapore/data=!4m2!4m1!3e2)
 
@@ -209,6 +212,7 @@ images: [
 * **16:40 - 17:10** — Fort Siloso Skywalk:
     * Подняться на лифте у Siloso Point. Пройти 181 м над кронами до входа в форт. На обратном пути остановиться там, где открывается вид на берег и канатную дорогу. Спуститься тем же лифтом.
     * [Skywalk](https://www.sentosa.com.sg/en/things-to-do/attractions/fort-siloso-skywalk/) открыт ежедневно с 09:00 до 22:00, вход свободный. Последний вход в сам форт в 17:30. На экспозицию нужно ещё 1,5–2 часа, сегодня разворачиваемся у входа.
+    * С этой стороны особенно хорошо видно, как узок вход в гавань между Сентосой и главным островом. Отсюда [батареи форта Силосо](https://www.roots.gov.sg/-/media/Roots/Files/Sentosa-Heritage-Trails/Sentosa-Heritage-Trail_Map_English.pdf#page=1) прикрывали западный вход в Keppel Harbour. Теперь можно найти вдалеке утренний Mount Faber и проследить взглядом весь путь над проливом.
     * _Ссылка на локацию_: [Google Maps: Fort Siloso Skywalk](https://maps.google.com/?q=Fort+Siloso+Skywalk+Sentosa%2C+Singapore)<iframe src="https://maps.google.com/maps?q=Fort+Siloso+Skywalk+Sentosa%2C+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```gallery

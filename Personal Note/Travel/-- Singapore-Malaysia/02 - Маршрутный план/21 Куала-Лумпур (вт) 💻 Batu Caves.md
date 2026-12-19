@@ -7,7 +7,8 @@ title: "💻 Batu Caves"
 location: "Куала-Лумпур (Sri Damansara) ➔ Batu Caves ➔ Sri Damansara"
 phase: "💻 Воркейшн · работа 16:00–23:00 MYT"
 accommodation: "ibis Styles Kuala Lumpur Sri Damansara, ночь 8 из 11 (12–23 янв)."
-highlight: "Один храмовый визит, известняковый зал и утренняя поездка на MRT и KTM Komuter."
+highlight: >-
+  За золотой фигурой Муругана лестница уходит прямо в скалу. Снизу трудно угадать, сколько света в пещере наверху и как высоко над крышами святилищ открывается небо.
 is_ready: false
 mode: "workation"
 base_city: "Куала-Лумпур"
@@ -31,7 +32,7 @@ booking_status: "planned"
 
 ## Маршрут
 
-### Утро
+### К храму Муругана за три дня до Тайпусама
 
 * **07:20 - 07:50** — Подъём и сборы:
     * Собрать дневной рюкзак, проверить прогноз и заряд телефона.
@@ -80,7 +81,8 @@ images: [
     * _Маршрут на карте (пешком)_: [Google Maps: Batu Caves KTM Station → Lord Murugan Statue Batu Caves](https://www.google.com/maps/dir/Batu+Caves+KTM+Station/Lord+Murugan+Statue+Batu+Caves/data=!4m2!4m1!3e2)
 
 * **09:25 - 09:45** — Площадь и лестница:
-    * Снять лестницу от подножия и начать подъём по 272 ступеням. При скоплении людей оставить свободным путь паломникам.
+    * У подножия посмотреть на длинное копьё с наконечником в форме листа в руке Муругана. Это [**вел**](https://www.malaymail.com/amp/news/life/2021/01/27/covid-19-devotees-to-celebrate-thaipusam-with-simple-prayers-family-members/1944544). Согласно индуистскому мифу, это дар его матери, богини Парвати. С этим копьём Муруган отправился на битву с демонами. Через несколько дней на Тайпусам сюда придут люди, которые дали Муругану обет.
+    * Снять лестницу снизу и начать подъём по **272 ступеням**. Останавливаться у края на площадках, оставляя проход паломникам.
     * _Ссылка на локацию_: [Google Maps: Lord Murugan Statue Batu Caves](https://maps.google.com/?q=Lord+Murugan+Statue+Batu+Caves)<iframe src="https://maps.google.com/maps?q=Lord+Murugan+Statue+Batu+Caves&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
@@ -91,7 +93,8 @@ images: [
 ```
 
 * **09:45 - 11:10** — Храмовая пещера Batu Caves:
-    * Закончить подъём в своём темпе. Пройти под сводом к дальней части пещеры, если она открыта. На съёмку внутри отвести время до 11:00.
+    * На верхней площадке дать глазам привыкнуть к полумраку. Под известняковым сводом стоят целые святилища со своими яркими башенками и крышами. Вспомнить утро в Ипохе, где за гротом Sam Poh Tong вдруг открылся двор.
+    * Если дальняя часть открыта, пройти к ней под сводом. Здесь стоит посмотреть прямо вверх, откуда через разрыв в скале падает дневной свет. Несколько минут просто послушать, как под потолком расходится эхо шагов и голосов. Снимать до **11:00** только там, где разрешено, оставляя молящихся за кадром.
     * _Ссылка на локацию_: [Google Maps: Batu Caves Temple](https://maps.google.com/?q=Batu+Caves+Temple)<iframe src="https://maps.google.com/maps?q=Batu+Caves+Temple&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
@@ -176,3 +179,5 @@ routes:
 ## Источники
 
 Проверено 19 декабря 2026 года. [Будничная таблица с 10 ноября 2026 года](https://www.ktmb.com.my/wp-content/uploads/2026/11/Jadual-Komuter-BC-PS-Weekday-10-Nov-2026.pdf) · [Изменения KTMB](https://www.ktmb.com.my/train-timetable/) · [Переход к KTM](https://www.mrt.com.my/ssp/Kampung_Batu_Station.htm).
+
+[Tourism Malaysia · храмовая пещера](https://www.malaysia.travel/explore/4-top-cultural-destinations-in-selangor)

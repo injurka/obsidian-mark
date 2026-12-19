@@ -8,7 +8,7 @@ location: "Sri Damansara ➔ Pasar Seni ➔ Petaling Street ➔ REXKL ➔ Jalan 
 phase: "💻 Воркейшн · работа 16:00–23:00 MYT"
 accommodation: "ibis Styles Kuala Lumpur Sri Damansara, ночь 3 из 11 (12–23 янв)."
 highlight: >-
-  Лавки Pasar Seni, книжный лабиринт в бывшем кинотеатре Rex и обед с лапшой и моллюсками.
+  Под крышей Central Market когда-то продавали свежие продукты, а теперь развешивают батик. За углом у старого кинотеатра тоже новая жизнь — по бывшему зрительному залу можно бродить между книжными полками.
 is_ready: false
 mode: workation
 base_city: Куала-Лумпур
@@ -34,7 +34,7 @@ booking_status: planned
 
 ## Маршрут
 
-### Утро
+### От голубого фасада Pasar Seni к балкону кинотеатра Rex
 
 * **07:55 - 08:25** — Подъём и сборы:
     * Собрать дневной рюкзак, проверить прогноз и заряд телефона.
@@ -72,7 +72,8 @@ routes:
     * _Маршрут на карте (пешком)_: [Google Maps: Pasar Seni Station → Central Market](https://www.google.com/maps/dir/Pasar+Seni+Station+Kuala+Lumpur/Central+Market+Kuala+Lumpur/data=!4m2!4m1!3e2)
 
 * **10:00 - 10:35** — Central Market · ремёсла:
-    * Осмотреть лавки с батиком, сравнить ткани и цены. Выходить на Jalan Hang Kasturi.
+    * На голубом фасаде найти надпись **Pasar Seni**, «рынок искусств». [История рынка](https://centralmarket.com.my/about/) началась в 1888 году с торговли свежими продуктами. Сегодня за этими дверями можно провести всё утро, перебирая яркие отрезы ткани.
+    * У прилавка с батиком выбрать два похожих растительных узора и спросить, как их наносили. **Canting** — маленький инструмент с носиком, которым ведут по ткани горячую восковую линию. При технике **cap** мастер раз за разом [оттискивает рисунок штампом](https://batikboutique.com/pages/art-of-batik). Интересно сравнить края лепестков и места, где сходятся повторы. Выходить на Jalan Hang Kasturi.
     * _Ссылка на локацию_: [Google Maps: Central Market Kuala Lumpur](https://maps.google.com/?q=Central+Market+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Central+Market+Kuala+Lumpur&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
@@ -94,7 +95,8 @@ images: [
 ```
 
 * **11:00 - 11:30** — Книжный лабиринт REXKL:
-    * Войти со стороны 80 Jalan Sultan и подняться на второй этаж в BookXcess. С верхнего яруса видно, как стеллажи вписаны в старый зрительный зал.
+    * Войти с Jalan Sultan, 80 и подняться на второй этаж в [**BookXcess**](https://www.bookxcess.com/pages/rex-kl). Сначала пройти вглубь между высокими стеллажами. За очередным узким проходом полки вдруг расступаются, и видно сразу несколько уровней бывшего кинотеатра.
+    * С верхнего яруса попробовать мысленно убрать книжные ряды. Где сидел бы зритель с билетом на балкон и куда он смотрел? На обратном пути можно полистать альбом о Малайзии. К 11:30 спуститься на улицу.
     * _Ссылка на локацию_: [Google Maps: REXKL Kuala Lumpur](https://maps.google.com/?q=REXKL+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=REXKL+Kuala+Lumpur&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
@@ -113,7 +115,7 @@ images: [
     * _Маршрут на карте (пешком)_: [Google Maps: REXKL → Lai Foong Lala Noodles](https://www.google.com/maps/dir/REXKL+Kuala+Lumpur/Lai+Foong+Lala+Noodles+Kuala+Lumpur/data=!4m2!4m1!3e2)
 
 * **11:40 - 12:20** — Обед в Lai Foong:
-    * Попробовать лапшу с моллюсками. При аллергии выбрать другое блюдо в REXKL. Если к полудню ещё нет столика, сменить место.
+    * На вывеске **lala** означает моллюсков. В [Lai Foong](https://guide.michelin.com/my/en/kuala-lumpur-region/kuala-lumpur/restaurant/lai-fong-lala-noodles) их подают с лапшой в бульоне с имбирём и китайским жёлтым вином. Сначала попробовать сам бульон, затем выловить из него тонкую лапшу. При аллергии выбрать другое блюдо в REXKL. Если к полудню ещё нет столика, сменить место.
     * _Ссылка на локацию_: [Google Maps: Lai Foong Lala Noodles Kuala Lumpur](https://maps.google.com/?q=Lai+Foong+Lala+Noodles+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Lai+Foong+Lala+Noodles+Kuala+Lumpur&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 * **12:20 - 12:30** — Пешком до Pasar Seni:
