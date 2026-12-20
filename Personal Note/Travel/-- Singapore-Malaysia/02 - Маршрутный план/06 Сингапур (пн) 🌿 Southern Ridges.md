@@ -20,7 +20,12 @@ booking_status: "planned"
 
 ---
 
-## Важная подготовка и городская / скоростная логистика
+## Перед выходом
+
+> [!SUMMARY] Фокус дня
+> * **14:00 · VivoCity** — для пешего входа на Сентосу идти на первый этаж в Lobby F. При грозе или усталости спуститься в MRT и ехать в отель.
+> * **17:10 · Siloso Point** — начать возвращение. Beach Shuttle до Beach Station → Sentosa Express до VivoCity → MRT HarbourFront.
+> * **Завтра в 07:00** — выйти из The Pod с багажом. Вечером сохранить документы офлайн.
 
 > [!IMPORTANT] Southern Ridges · обходы и выход с тропы
 > * При досрочном завершении трека у Henderson Waves сесть на автобус с Henderson Road до HarbourFront.
@@ -33,8 +38,8 @@ booking_status: "planned"
 > [!CAUTION] Сентоса по погоде
 > За обедом проверить [карту молний](https://www.weather.gov.sg/lightning/lightning/lightningalertinformationsystem.jsp). При громе остаться в здании, пропустить пляж и мосты. Возобновлять прогулку только через [30 минут после последнего грома](https://www.weather.gov.sg/wp-content/uploads/2015/03/LightningPublic.pdf) и после снятия ограничений.
 
-> [!NOTE]- Карта Сентосы и фотографии
-> [Схема острова и остановок, декабрь 2026](https://www.sentosa.com.sg/-/media/sentosa/discovery-guide/2026/sentosa-discovery-guide-december-2026-en.pdf?revision=9571afa9-dda0-4e10-816a-950c1e90d2f4#page=24) · [[Сингапур — районы и логистика#Фотографии Сентосы|Источники снимков]]. Расписание и условия входа сверены 19.12.2026. Перед выходом проверить объявления [Sentosa](https://www.sentosa.com.sg/getting-around/).
+> [!NOTE]- Карта Сентосы
+> [Схема острова и остановок, декабрь 2026](https://www.sentosa.com.sg/-/media/sentosa/discovery-guide/2026/sentosa-discovery-guide-december-2026-en.pdf?revision=9571afa9-dda0-4e10-816a-950c1e90d2f4#page=24). Расписание и условия входа сверены 19.12.2026. Перед выходом проверить объявления [Sentosa](https://www.sentosa.com.sg/getting-around/).
 
 ## Маршрут
 
@@ -48,14 +53,15 @@ booking_status: "planned"
 
 * **08:45 - 09:45** — MRT Nicoll Highway → HarbourFront:
     * От The Pod дойти до Nicoll Highway CC5. Платформа B, **Clockwise Loop** через Promenade и Bayfront. Проверить, что состав идёт через Bayfront без поворота к Dhoby Ghaut. Через семь остановок выйти на HarbourFront CC29, выход D к Marang Road и началу Marang Trail. [Выход D и начало тропы](https://www.nparks.gov.sg/docs/default-source/parks-docs/shared/hortpark-southern-ridges-diy-walk.pdf#page=3)
+    * _Ссылка на локацию_: [Google Maps: Начало Marang Trail](https://maps.google.com/?q=Marang+Trail+Marang+Road%2C+Singapore)
     * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Nicoll Highway](https://www.google.com/maps/dir/The+Pod+Boutique+Capsule+Hotel+289+Beach+Road%2C+Singapore/Nicoll+Highway+MRT+Station%2C+Singapore/data=!4m2!4m1!3e2)
     * _Ссылка на локацию_: [Google Maps: HarbourFront · выход D](https://maps.google.com/?q=HarbourFront+MRT+Exit+D+Marang+Road%2C+Singapore)<iframe src="https://maps.google.com/maps?q=HarbourFront+MRT+Exit+D+Marang+Road%2C+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
-    * _Ссылка на локацию_: [Google Maps: Начало Marang Trail](https://maps.google.com/?q=Marang+Trail+Marang+Road%2C+Singapore)
 
 ```transport
 type: metro
 title: "MRT Nicoll Highway → HarbourFront"
+showMap: true
 routes:
   - from: "Nicoll Highway (CC5)"
     to: "HarbourFront (CC29)"
@@ -127,6 +133,7 @@ images: [
 ```transport
 type: metro
 title: "MRT Telok Blangah → HarbourFront"
+showMap: true
 routes:
   - from: "Telok Blangah (CC28)"
     to: "HarbourFront (CC29)"
@@ -169,8 +176,9 @@ images: [
     * _Ссылка на локацию_: [Google Maps: Sentosa Sensoryscape](https://maps.google.com/?q=Sentosa+Sensoryscape%2C+Singapore)<iframe src="https://maps.google.com/maps?q=Sentosa+Sensoryscape%2C+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```gallery
-title: "Sensoryscape · праздничная подсветка в феврале 2026 года"
+title: "Sensoryscape · узоры дневного света и праздничная подсветка"
 images: [
+"sgmy-05-sentosa-sensoryscape-day.png",
 "sgmy-05-sentosa-sensoryscape.jpg"
 ]
 ```
@@ -185,9 +193,10 @@ images: [
     * _Ссылка на локацию_: [Google Maps: Southernmost Point of Continental Asia](https://maps.google.com/?q=Southernmost+Point+of+Continental+Asia+Palawan+Beach+Sentosa%2C+Singapore)<iframe src="https://maps.google.com/maps?q=Southernmost+Point+of+Continental+Asia+Palawan+Beach+Sentosa%2C+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```gallery
-title: "Palawan Beach · мост через лагуну"
+title: "Palawan Beach · подвесной мост и вид на берег"
 images: [
-"sgmy-05-sentosa-palawan.jpg"
+"sgmy-05-sentosa-palawan-bridge.png",
+"sgmy-05-sentosa-palawan-beach.png"
 ]
 ```
 
@@ -202,6 +211,7 @@ images: [
 ```gallery
 title: "Siloso Beach · бухта за пальмами"
 images: [
+"sgmy-05-sentosa-siloso-lagoon.png",
 "sgmy-05-sentosa-siloso.jpg"
 ]
 ```
@@ -216,8 +226,10 @@ images: [
     * _Ссылка на локацию_: [Google Maps: Fort Siloso Skywalk](https://maps.google.com/?q=Fort+Siloso+Skywalk+Sentosa%2C+Singapore)<iframe src="https://maps.google.com/maps?q=Fort+Siloso+Skywalk+Sentosa%2C+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```gallery
-title: "Побережье со стороны форта · Siloso Point"
+title: "Fort Siloso Skywalk · башня лифта, мост и вид на пролив"
 images: [
+"sgmy-05-fort-siloso-lift.png",
+"sgmy-05-fort-siloso-skywalk.png",
 "sgmy-05-sentosa-view.jpg"
 ]
 ```
@@ -250,6 +262,7 @@ routes:
 ```transport
 type: metro
 title: "MRT HarbourFront → Nicoll Highway"
+showMap: true
 routes:
   - from: "HarbourFront (CC29)"
     to: "Nicoll Highway (CC5)"
@@ -268,13 +281,6 @@ routes:
 * **20:00 - 21:00** — Сборы в The Pod:
     * Вернуться в отель, собрать чемодан и сверить норму багажа AK1720. Сохранить билет, MDAC и адрес Capri by Fraser Penang офлайн. К 22:00 лечь спать. Будильник на 06:20, [[07 Пенанг (вт) ✈️ Перелёт и первый вечер|выход завтра в 07:00]].
     * _Маршрут на карте (пешком)_: [Google Maps: Golden Mile Food Centre → The Pod](https://www.google.com/maps/dir/Golden+Mile+Food+Centre%2C+Singapore/The+Pod+Boutique+Capsule+Hotel+289+Beach+Road%2C+Singapore/data=!4m2!4m1!3e2)
-
----
-
-> [!SUMMARY] Оперативный фокус дня (HUD)
-> * **14:00 · VivoCity** — для пешего входа на Сентосу идти на первый этаж в Lobby F. При грозе или усталости спуститься в MRT и ехать в отель.
-> * **17:10 · Siloso Point** — начать возвращение. Beach Shuttle до Beach Station → Sentosa Express до VivoCity → MRT HarbourFront.
-> * **Завтра в 07:00** — выйти из The Pod с багажом. Вечером сохранить документы офлайн.
 
 ---
 

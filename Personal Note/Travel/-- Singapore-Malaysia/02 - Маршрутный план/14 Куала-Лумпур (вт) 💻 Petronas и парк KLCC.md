@@ -22,7 +22,12 @@ booking_status: planned
 
 ---
 
-## Важная подготовка и городская / скоростная логистика
+## Перед выходом
+
+> [!SUMMARY] Фокус дня
+> * **10:50** · Крайний выход из Suria. К 11:20 в студию, до 12:00 сдать ключи.
+> * **12:10** · Прямой MRT до Sri Damansara Barat, выход A на Jalan Cempaka SD 12/5.
+> * **14:30** · Проверка сети даже при задержке ключа. К 15:15 выбрать рабочее место.
 
 > [!IMPORTANT] Смена жилья
 > Оставить собранный чемодан в студии. Из Suria выйти желательно в 10:40, крайний срок 10:50. Подъём на башни в план не входит.
@@ -52,6 +57,7 @@ booking_status: planned
 ```transport
 type: metro
 title: "Rapid KL"
+showMap: true
 routes:
   - from: "Raja Uda (PY19)"
     to: "Persiaran KLCC (PY21)"
@@ -90,6 +96,7 @@ images: [
 ```transport
 type: metro
 title: "Rapid KL"
+showMap: true
 routes:
   - from: "Persiaran KLCC (PY21)"
     to: "Raja Uda (PY19)"
@@ -120,6 +127,7 @@ routes:
 ```transport
 type: metro
 title: "Rapid KL"
+showMap: true
 routes:
   - from: "Raja Uda (PY19)"
     to: "Sri Damansara Barat (PY06)"
@@ -139,8 +147,6 @@ images: [
 "sgmy-13-barat-exit-a.jpg"
 ]
 ```
-
-[Фото](https://commons.wikimedia.org/wiki/File%3APY06_Sri_Damansara_Barat_MRT_Entrance_A_20221213_105747.jpg) · Wiki Farazi · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 * **13:00 - 14:00** — Обед рядом с ibis:
     * Оставить багаж на стойке, взять бирку и узнать, где можно работать при задержке номера. Поесть рядом.
@@ -163,13 +169,6 @@ images: [
 
 * **23:00 - 23:30** — Завершение работы и отдых:
     * Сохранить работу. Поставить технику на зарядку и отдохнуть.
-
----
-
-> [!SUMMARY] Оперативный фокус дня (HUD)
-> * **10:50** · Крайний выход из Suria. К 11:20 в студию, до 12:00 сдать ключи.
-> * **12:10** · Прямой MRT до Sri Damansara Barat, выход A на Jalan Cempaka SD 12/5.
-> * **14:30** · Проверка сети даже при задержке ключа. К 15:15 выбрать рабочее место.
 
 ---
 

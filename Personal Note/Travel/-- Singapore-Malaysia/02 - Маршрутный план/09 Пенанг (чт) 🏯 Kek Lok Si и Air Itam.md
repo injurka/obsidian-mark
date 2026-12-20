@@ -20,16 +20,15 @@ booking_status: planned
 
 ## Перед выходом
 
+> [!SUMMARY] Фокус дня
+> * **08:25** · Выйти к KOMTAR. До Air Itam ехать в сторону Bukit Bendera, обратно — к Jeti.
+> * **11:55** · Начать спуск. Если очередь к лифту, пропустить верхнюю площадку.
+> * **14:50–15:10** · Church Street Pier. К **15:25** дойти до особняка на 29 Church Street. Вечером подготовить паспорт и карту на завтра.
+
 > [!IMPORTANT] Автобус 204 и время спуска
 > * Мелкие наличные без сдачи для автобуса, до RM20 на пагоду и подъёмник. [Схема 204](https://busminute.com/malaysia/penang/lines/204-rapid-penang/)
 > * [Kek Lok Si](https://mypenang.gov.my/view_directory.php?id=c2pkMG9tMEw2UUwzUk1hVTNWV3ZXZz09) · ориентир 08:30–17:30. В 11:55 начать спуск к рынку. [Фуникулёр Penang Hill](https://corporate.penanghill.gov.my/images/images/Press_Release/2026/ENG_-_PENYELENGARAAN_BERJADUAL_TAHUNAN_KALI_PERTAMA_2027.pdf#page=1) закрыт 4–10 января.
 > * [Pinang Peranakan Mansion](https://www.pinangperanakanmansion.com.my/) · 09:30–17:30, RM30. Вечером купить еду на завтра и проверить способ оплаты в парке.
-
-> [!TIP]- Фото для ориентира в пути
-> [Терминал KOMTAR](https://www.penang-traveltips.com/komtar-bus-terminal.htm) · [Рынок Air Itam](https://www.penang-traveltips.com/ayer-itam-market.htm) · [Подход к храму](https://www.penang-insider.com/kek-lok-si-temple-penang-guide/)
-
-> [!NOTE]- Если заранее куплен билет в Blue Mansion
-> Вместо Church Street Pier выйти у Hotel Cititel. Оттуда идти к **14 Leith Street**. Цель — 15:00, крайний ориентир 15:15 к [экскурсии в 15:30](https://www.cheongfatttzemansion.com/thebluemansion/discover/daily-tours/). Если ожидание 204 съедает запас, проверить Grab ещё у рынка. После экскурсии вернуться в Capri. Запасной ужин — Red Garden на Lebuh Leith.
 
 ---
 
@@ -50,7 +49,6 @@ booking_status: planned
 ```gallery
 title: "KOMTAR · сначала вход к платформам, затем башня"
 images: [
-"sgmy-08-komtar-terminal.jpg",
 "sgmy-08-komtar-01.png",
 "sgmy-08-komtar-02.png"
 ]
@@ -97,11 +95,12 @@ images: [
 ```gallery
 title: "Гуаньинь · верхний павильон"
 images: [
+"sgmy-08-kek-lok-si-guanyin.png",
 "sgmy-08-kek-lok-si-03.webp"
 ]
 ```
 
-### От лотков Air Itam к зелёному особняку на Church Street
+### От лотков Air Itam к пирсу и зелёному особняку на Church Street
 
 * **11:55 - 12:15** — Спуск к Air Itam:
     * Вернуться по торговой лестнице и идти к Sister Curry Mee.
@@ -118,7 +117,6 @@ images: [
 
 * **13:25 - 14:50** — 204 → Church Street Pier:
     * Время включает ожидание. Дневной интервал может достигать 45 минут. Направление — Weld Quay, выйти у Church Street Pier.
-    * _Ссылка на локацию_: [Google Maps: Church Street Pier Penang](https://maps.google.com/?q=Church+Street+Pier+Penang)
 
 ```transport
 type: bus
@@ -132,11 +130,24 @@ routes:
     direction: "Weld Quay / Jeti"
 ```
 
-* **14:50 - 15:15** — Пешком к особняку:
-    * От Church Street Pier идти до зелёного фасада по адресу 29 Church Street.
+* **14:50 - 15:10** — Прогулка по Church Street Pier:
+    * От остановки на Weld Quay выйти к широкой лестнице [Church Street Pier](https://gtwhi.com.my/church-street-pier/). Снизу хорошо видны две арки и надпись «est. 1897». Для кадра с обеими башенками встать напротив середины лестницы.
+    * Подняться под крышу и пройти вдоль колонн к воде. Сравнить вид на пролив со вчерашним у Chew Jetty. Если проход перекрыт, остаться у фасада. При задержке автобуса сократить прогулку и в 15:10 идти к особняку.
+    * _Ссылка на локацию_: [Google Maps: Church Street Pier Penang](https://maps.google.com/?q=Church+Street+Pier+Penang)
+
+```gallery
+title: "Church Street Pier · фасад с Weld Quay и крытая галерея"
+images: [
+"sgmy-08-church-street-pier-front.png",
+"sgmy-08-church-street-pier-arches.png"
+]
+```
+
+* **15:10 - 15:25** — Пешком к особняку:
+    * От пирса перейти Weld Quay по переходу. Идти по Lebuh Gereja вглубь квартала до зелёного фасада по адресу 29 Church Street.
     * _Маршрут на карте (пешком)_: [Google Maps: Church Street Pier Penang → Pinang Peranakan Mansion Penang](https://www.google.com/maps/dir/Church+Street+Pier+Penang/Pinang+Peranakan+Mansion+Penang/data=!4m2!4m1!3e2)
 
-* **15:15 - 16:45** — Музей Pinang Peranakan Mansion:
+* **15:25 - 16:55** — Музей Pinang Peranakan Mansion:
     * За зелёным фасадом [дома Чун Кен Кви](https://www.pinangperanakanmansion.com.my/) собрали обстановку богатой перанаканской семьи. Сам владелец, у которого в этом доме были и жилые комнаты, и контора, к перанаканам не принадлежал.
     * Во внутреннем дворе опустить взгляд на английскую напольную плитку, потом рассмотреть китайские резные панели и шотландское чугунное литьё. После блеска золота в Khoo Kongsi особенно интересно разглядывать вещи вблизи — узор на краю фарфоровой чашки, застёжку украшения, тонкие перемычки в резьбе. Вход RM30, закрытие в 17:30.
     * _Ссылка на локацию_: [Google Maps: Pinang Peranakan Mansion Penang](https://maps.google.com/?q=Pinang+Peranakan+Mansion+Penang)<iframe src="https://maps.google.com/maps?q=Pinang+Peranakan+Mansion+Penang&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
@@ -150,13 +161,13 @@ images: [
 ]
 ```
 
-* **16:45 - 17:15** — Пешком в Capri:
+* **16:55 - 17:25** — Пешком в Capri:
     * Вернуться с Church Street к отелю.
     * _Маршрут на карте (пешком)_: [Google Maps: Pinang Peranakan Mansion Penang → Capri by Fraser Penang](https://www.google.com/maps/dir/Pinang+Peranakan+Mansion+Penang/Capri+by+Fraser+Penang/data=!4m2!4m1!3e2)
 
 ### Вечер · подготовка к треку и New Lane
 
-* **17:15 - 18:15** — Отдых и сборы в Capri:
+* **17:25 - 18:15** — Отдых и сборы в Capri:
     * Купить воду и еду на утро и на тропу. Проверить погоду, скачать схему и приготовить паспорт. Для входа взять банковскую карту, работающую в Малайзии, для проезда — наличные. Сверить развилку на Kerachut Beach.
 
 * **18:15 - 18:45** — Пешком на New Lane:
@@ -170,13 +181,7 @@ images: [
 ```gallery
 title: "New Lane · уличные столики"
 images: [
-"sgmy-08-hawker-centres-02.png"
-]
-```
-
-```gallery
-title: "Запасной вариант · Red Garden на Lebuh Leith"
-images: [
+"sgmy-08-hawker-centres-02.png",
 "sgmy-08-hawker-centres-01.png"
 ]
 ```
@@ -184,13 +189,6 @@ images: [
 * **20:00 - 20:30** — Пешком в Capri:
     * Вернуться на Jalan Magazine. Будильник на 06:15.
     * _Маршрут на карте (пешком)_: [Google Maps: New Lane Hawker Centre Lorong Baru Penang → Capri by Fraser Penang](https://www.google.com/maps/dir/New+Lane+Hawker+Centre+Lorong+Baru+Penang/Capri+by+Fraser+Penang/data=!4m2!4m1!3e2)
-
----
-
-> [!SUMMARY] Оперативный фокус дня (HUD)
-> * **08:25** · Выйти к KOMTAR. До Air Itam ехать в сторону Bukit Bendera, обратно — к Jeti.
-> * **11:55** · Начать спуск. Если очередь к лифту, пропустить верхнюю площадку.
-> * **15:15** · Особняк на 29 Church Street. Вечером подготовить паспорт и карту на завтра.
 
 ---
 

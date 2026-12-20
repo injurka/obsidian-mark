@@ -24,12 +24,35 @@ function check(file: string, name: string) {
 }
 for (const file of [...new Bun.Glob('**/*.md').scanSync({cwd: root})].sort()) {
   const md = readFileSync(resolve(root, file), 'utf8')
-  for (const m of md.matchAll(/!\[\[([^|\]]+?\.(?:png|jpe?g|webp|gif|heic|heif|svg))(?:\|[^\]]*)?\]\]/gi)) check(file,m[1])
+  // Примеры кода, вставки заметок и PDF не являются изображениями.
+  let fence = ''
+  for (const [i, line] of md.split(/\r?\n/).entries()) {
+    const marker = line.match(/^\s*(`{3,}|~{3,})/)?.[1]
+    if (fence) {
+      if (marker?.startsWith(fence) && line.trim() === marker) fence = ''
+      continue
+    }
+    if (marker) {
+      fence = marker
+      continue
+    }
+    const text = line.replace(/(`+)[^`]*?\1/g, '')
+    const wiki = /!\[\[[^\]\n|]+\.(?:png|jpe?g|webp|gif|heic|heif|svg|bmp|avif)(?:[|#][^\]]*)?\]\]/i
+    const inline = /!\[(?!\[)[^\]]*\]\s*(?:\(|\[)|<img\b/i
+    if (wiki.test(text) || inline.test(text))
+      issue(file + ':' + (i + 1), 'Изображение вне gallery — используй блок даже для одного файла')
+  }
   const cover = md.match(/^cover:\s*["']?([^"'\n]+)["']?\s*$/m)
   if (cover) check(file, cover[1].trim())
   const { galleries } = extractGalleryBlocks(md)
   if ((md.match(/^\s*```gallery\s*$/gm) ?? []).length !== galleries.length) issue(file,'Ошибка разбора gallery')
-  for (const gallery of galleries) for (const name of gallery.images) check(file,name)
+  for (const gallery of galleries) {
+    if (!gallery.title.trim()) issue(file, 'В gallery нужен непустой title')
+    for (const name of gallery.images) {
+      if (/^https?:/i.test(name)) issue(file, 'В gallery требуется локальный файл')
+      else check(file, name)
+    }
+  }
   if (!/^02[^/]*\/\d/.test(file)) continue
   const activities = parseActivitiesFromMarkdown(md)
   let count = 0

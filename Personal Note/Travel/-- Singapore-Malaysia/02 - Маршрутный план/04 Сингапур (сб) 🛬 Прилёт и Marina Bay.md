@@ -77,6 +77,7 @@ images: [
 ```transport
 type: metro
 title: "MRT Bugis → Downtown"
+showMap: true
 routes:
   - from: "Bugis (DT14)"
     to: "Downtown (DT17)"
@@ -213,6 +214,7 @@ images: [
 ```transport
 type: metro
 title: "MRT Bayfront → Bugis"
+showMap: true
 routes:
   - from: "Bayfront (DT16)"
     to: "Bugis (DT14)"

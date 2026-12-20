@@ -59,8 +59,8 @@
 
 ### Ипох · Old Town
 
-- [ ] **Ipoh white coffee** — взять горячий kopi putih. За меньшую сладость в заказе отвечают слова «kurang manis». Через дорогу у Nam Heong к нему можно взять яичный тарт. *(💰 RM5–10, ориентир)*.
-  - *Локация:* [Sin Yoon Loong · 15A Jalan Bandar Timah](https://maps.google.com/?q=Kedai+Kopi+Sin+Yoon+Loong+Ipoh).
+- [ ] **Ipoh white coffee** — взять горячий kopi putih. За меньшую сладость в заказе отвечают слова «kurang manis». Вечером после пещеры зайти в кофейню у поля Padang. *(💰 RM5–10, ориентир)*.
+  - *Локация:* [OldTown Ipoh Padang · 3 Jalan Tun Sambanthan](https://maps.google.com/?q=OldTown+White+Coffee+Ipoh+Padang).
 - [ ] **Nga choy gai** — нежная курица, рис или лапша и щедрая порция ростков маша. Самые толстые звонко хрустят, стоит попробовать их отдельно. *(💰 RM12–25, ориентир)*.
   - *Локация:* [Lou Wong · 29–31 Jalan Yau Tet Shin](https://maps.google.com/?q=Restoran+Tauge+Ayam+Lou+Wong+29-31+Jalan+Yau+Tet+Shin+Ipoh).
 - [ ] **Kai si hor fun** — рисовая лапша в бульоне с курицей. Уточнить состав бульона, если важны морепродукты. *(💰 RM8–15, ориентир)*.
@@ -102,7 +102,8 @@
   - *Локация:* [Kek Lok Si Temple](https://www.google.com/maps/search/?api=1&query=Kek+Lok+Si+Temple+Penang)
 - [ ] **Penang National Park и берег Pantai Kerachut** — лесная тропа (3,8 км в одну сторону), меромиктическое озеро и черепаший центр (8 января; паспорт обязателен). *(💰 50 MYR)*.
   - *Локация:* [Penang National Park Entrance](https://www.google.com/maps/search/?api=1&query=Penang+National+Park+Entrance+Teluk+Bahang)
-- [ ] **Старый Ипох, Han Chin Pet Soo, Sam Poh Tong и Tasik Cermin** — история оловянного бума, пещерный храм и скрытое Зеркальное озеро в карстовом карьере (9–10 января). *(💰 RM12 на озеро и до RM20 на добровольный взнос в музее)*.
+- [ ] **Gua Tempurung** · 9 января подняться к пятой площадке, на обратном пути остановиться в Wind Tunnel. [Сухой Tour 2](https://gua-tempurung.com/book?package=TOW) · RM50.
+- [ ] **Kek Lok Tong и Tasik Cermin 1** · 10 января выйти из [грота в сад](https://maps.google.com/?q=Kek+Lok+Tong+Ipoh), а из шахтного тоннеля к озеру. Ориентир RM12 без лодки.
   - *Локация:* [Tasik Cermin 1](https://maps.google.com/?q=Tasik+Cermin+1+Ipoh).
 - [ ] **Мангры Куала-Селангора и светлячки Kampung Kuantan** — днём высмотреть илистых прыгунов с настила, вечером с лодки дождаться одновременной вспышки на ветвях берёмбанга (16 января, при подтверждённом трансфере и подходящей погоде). *(💰 110 MYR)*.
   - *Локация:* [Kampung Kuantan Fireflies Park](https://www.google.com/maps/search/?api=1&query=Kampung+Kuantan+Firefly+Sanctuary+Kuala+Selangor)

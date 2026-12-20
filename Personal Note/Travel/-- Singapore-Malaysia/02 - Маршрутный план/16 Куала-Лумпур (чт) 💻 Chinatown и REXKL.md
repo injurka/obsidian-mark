@@ -22,7 +22,11 @@ booking_status: planned
 
 ---
 
-## Важная подготовка и городская / скоростная логистика
+## Перед выходом
+
+> [!SUMMARY] Фокус дня
+> * **TRX** · Туда пересесть на Kajang Line, обратно на Putrajaya Line к Kwasa Damansara.
+> * **12:00** · Если ещё в очереди, взять еду с собой. В 12:20 выйти к Pasar Seni.
 
 > [!IMPORTANT] Рынок и книжный лабиринт
 > Central Market и BookXcess в четверг открываются в 10:00. На пересадке в TRX следовать указателям Kajang Line. При ливне сократить уличную часть, переждать под крышей.
@@ -52,6 +56,7 @@ booking_status: planned
 ```transport
 type: metro
 title: "Rapid KL"
+showMap: true
 routes:
   - from: "Sri Damansara Barat (PY06)"
     to: "Tun Razak Exchange (TRX) (PY23)"
@@ -108,8 +113,6 @@ images: [
 ]
 ```
 
-Фото — [bookxcess.com](https://www.bookxcess.com/pages/rex-kl) · [The Edge Malaysia, вход изнутри](https://theedgemalaysia.com/article/carrying-predecessors-spirit)
-
 * **11:30 - 11:40** — Пешком до Lai Foong:
     * По Jalan Sultan дойти до дома 99.
     * _Маршрут на карте (пешком)_: [Google Maps: REXKL → Lai Foong Lala Noodles](https://www.google.com/maps/dir/REXKL+Kuala+Lumpur/Lai+Foong+Lala+Noodles+Kuala+Lumpur/data=!4m2!4m1!3e2)
@@ -128,6 +131,7 @@ images: [
 ```transport
 type: metro
 title: "Rapid KL"
+showMap: true
 routes:
   - from: "Pasar Seni (KG16)"
     to: "Tun Razak Exchange (TRX) (KG20)"
@@ -160,12 +164,6 @@ routes:
 
 * **23:00 - 23:30** — Завершение работы и отдых:
     * Сохранить работу. Поставить технику на зарядку и отдохнуть.
-
----
-
-> [!SUMMARY] Оперативный фокус дня (HUD)
-> * **TRX** · Туда пересесть на Kajang Line, обратно на Putrajaya Line к Kwasa Damansara.
-> * **12:00** · Если ещё в очереди, взять еду с собой. В 12:20 выйти к Pasar Seni.
 
 ---
 

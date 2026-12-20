@@ -49,6 +49,7 @@ booking_status: planned
 ```transport
 type: metro
 title: "Rapid KL"
+showMap: true
 routes:
   - from: "Sri Damansara Barat (PY06)"
     to: "Hospital Kuala Lumpur (PY18)"
@@ -69,8 +70,6 @@ images: [
 ]
 ```
 
-[Фото](https://commons.wikimedia.org/wiki/File%3APintu_B_MRT_Hospital_Kuala_Lumpur_%28230317%29.jpg) · LegendaryLim · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-
 * **09:50 - 10:35** — Панорама с берега Titiwangsa:
     * Идти по западному берегу до первого просвета, где над водой покажется город. У ног — [водоём на месте бывшей горной выработки](https://www.dbkl.gov.my/en/fasiliti-awam/taman-awam/taman-tasik-titiwangsa). В Кепонге вчера поднимались над лесом, выросшим на такой земле, а здесь можно увидеть её очертания с берега.
     * Сначала отыскать знакомую пару шпилей Petronas. Попробовать повторить кадр с озера в KLCC, только теперь оставить по краям соседние башни и деревья. При лёгком ветре опустить камеру и снять одни отражения.
@@ -83,8 +82,6 @@ images: [
 "sgmy-22-titiwangsa.jpg"
 ]
 ```
-
-Фото — [Wikimedia Commons · 1](https://commons.wikimedia.org/wiki/File:Taman_Tasik_Titiwangsa_%28220413%29_08.jpg)
 
 * **10:35 - 11:20** — Обратно по тенистой аллее:
     * Вернуться к сохранённому входу без полного обхода озера. Если погода портится, выйти раньше.
@@ -106,6 +103,7 @@ images: [
 ```transport
 type: metro
 title: "Rapid KL"
+showMap: true
 routes:
   - from: "Hospital Kuala Lumpur (PY18)"
     to: "Sri Damansara Barat (PY06)"

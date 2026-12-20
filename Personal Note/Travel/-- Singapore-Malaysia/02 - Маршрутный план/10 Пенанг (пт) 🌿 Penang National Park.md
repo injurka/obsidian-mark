@@ -22,13 +22,16 @@ booking_status: "planned"
 
 ## Перед выходом
 
+> [!SUMMARY] Фокус дня
+> * **07:15** · К KOMTAR с паспортом, картой, наличными, водой и едой. Уточнить у водителя остановку Taman Negara.
+> * **13:00** · Уже идти обратно. В 15:25 отметиться на выходе, закрытие в 16:30.
+> * **16:00** · При задержке ехать сразу до Komtar Utara.
+> * **Завтра в 06:15** · Выйти с чемоданом к парому на 07:00.
+
 > [!IMPORTANT] Вход в парк и обратный путь
 > * [PERHILITAN](https://www.wildlife.gov.my/en/taman-negara-pulau-pinang/) · стойка работает 08:00–16:30, ежедневно перерыв 13:00–14:00. Паспорт и [RM50 для взрослого иностранца](https://files.wildlife.gov.my/wildlife-wp-media/2025/09/12060821/PERATURAN_PERATURAN_TNPP.pdf#page=9).
 > * Взять **банковскую карту, работающую в Малайзии**. [On Penang](https://onpenang.com/penang-national-park/) и [Where2Go](https://where2go.com.my/penang/attractions/national-park/) сообщают об оплате входа только картой. Если есть лишь наличные, уточнить способ оплаты до выезда у администрации, **+60 4 881 3530**. Для автобуса взять мелкие наличные.
 > * В 13:00 уже идти обратно. Если темп медленнее плана, повернуть раньше. При грозе или подтоплении следовать инструкциям рейнджеров. При закрытой тропе и хорошей погоде запасной вариант — Penang Botanic Gardens.
-
-> [!NOTE]- Сохранить вечером 7 января
-> [Карта Teluk Bahang](https://www.mypenang.gov.my/uploads/downloads/The-Other-Side-of-The-Island-Teluk-Bahang-English.pdf) · [Схема RISM](https://rism.org.my/wp-content/uploads/2022/01/RISM-Easy-Weekend-Hikes-2020_compressed-1.pdf#page=8) · [Остановки 101](https://busminute.com/malaysia/penang/lines/101-rapid-penang/). Скачать район в офлайн-картах. Лодку на обратную дорогу заранее согласовать по времени, месту и цене. Без договорённости рассчитывать на пеший возврат.
 
 ---
 
@@ -85,14 +88,7 @@ images: [
 ```gallery
 title: "Маршрут и ориентиры · направление по указателям"
 images: [
-"sgmy-09-kerachut-guide.png",
-"sgmy-09-kerachut-path-03.png"
-]
-```
-
-```gallery
-title: "Подвесной мост в парке · отдельный объект вне маршрута"
-images: [
+"sgmy-09-kerachut-path-03.png",
 "sgmy-09-kerachut-path-01.webp"
 ]
 ```
@@ -106,11 +102,10 @@ images: [
 ```gallery
 title: "Мост и озеро · табличка у берега"
 images: [
-"sgmy-09-meromictic-lake-sign.jpg"
+"Pasted image 20261220123210.png",
+"Pasted image 20261220123338.png"
 ]
 ```
-
-Фото — [Shimworld](https://shimworld.wordpress.com/2011/08/26/turtle-sanctuary-at-kerachut-beach-penang-malaysia/)
 
 * **12:10 - 13:00** — Обед на Pantai Kerachut:
     * Съесть взятый с собой обед. Беречь еду от макак и унести мусор. Из-за течений и медуз остаться на берегу. При опоздании сократить паузу. В 13:00 идти обратно.
@@ -196,15 +191,7 @@ routes:
     * _Ссылка на локацию_: [Google Maps: 1st Avenue Mall Penang](https://maps.google.com/?q=1st+Avenue+Mall+Penang)
 
 * **20:10 - 20:40** — Сборы в отеле:
-    * Проверить билет ETS, паспорт, адрес Raja Tun Uda и время отправления из Джорджтауна. Уточнить хранение чемодана в Ипохе. Будильник на 05:30.
-
----
-
-> [!SUMMARY] Оперативный фокус дня (HUD)
-> * **07:15** · К KOMTAR с паспортом, картой, наличными, водой и едой. Уточнить у водителя остановку Taman Negara.
-> * **13:00** · Уже идти обратно. В 15:25 отметиться на выходе, закрытие в 16:30.
-> * **16:00** · При задержке ехать сразу до Komtar Utara.
-> * **Завтра в 06:15** · Выйти с чемоданом к парому на 07:00.
+    * Проверить билет ETS, паспорт, адрес Raja Tun Uda и время отправления из Джорджтауна. Проверить ответ mù petite о хранении чемодана, доступ на Tour 2 и договорённость с водителем в обе стороны до Gua Tempurung. Сохранить его контакт офлайн. Будильник на 05:30.
 
 ---
 

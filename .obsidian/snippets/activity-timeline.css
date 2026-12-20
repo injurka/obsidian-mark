@@ -69,3 +69,74 @@
   color: var(--text-accent);
   font-variant-numeric: tabular-nums;
 }
+
+/* Day briefings in itinerary notes, in Reading view and Live Preview. */
+.activity-timeline .el-h2:has(+ * > .callout[data-callout="summary"]) > h2 {
+  margin-bottom: 0.4em;
+}
+
+.activity-timeline .callout[data-callout="summary"] {
+  /* global.css expects RGB channels for the callout background and borders. */
+  --callout-color: 13, 119, 111;
+  --callout-radius: 12px;
+  padding: 0;
+  margin-block: 0.6em;
+  mix-blend-mode: normal;
+  background-color: rgba(var(--callout-color), 0.06) !important;
+
+  & > .callout-title {
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.65em 1em;
+    background-color: transparent !important;
+    color: var(--text-normal) !important;
+    font-weight: 650;
+  }
+
+  & > .callout-content {
+    padding: 0 1em;
+  }
+
+  & > .callout-content > ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  & > .callout-content > ul > li {
+    margin: 0;
+    padding: 0.6em 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+
+    & + li {
+      border-top: 1px solid rgba(var(--callout-color), 0.16);
+    }
+
+    & > .list-bullet {
+      display: none;
+    }
+
+    & > p {
+      margin: 0;
+    }
+
+    /* Obsidian may insert a bullet span before the leading time or label. */
+    & > strong:first-of-type,
+    & > p:first-of-type > strong:first-child {
+      padding: 0.1em 0.5em;
+      border-radius: 6px;
+      background: rgba(var(--callout-color), 0.12);
+      font-size: 0.92em;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      box-decoration-break: clone;
+    }
+  }
+}
+
+.theme-dark .activity-timeline .callout[data-callout="summary"] {
+  --callout-color: 94, 218, 198;
+  border-left-color: rgb(var(--callout-color)) !important;
+  background-color: rgba(var(--callout-color), 0.07) !important;
+}
