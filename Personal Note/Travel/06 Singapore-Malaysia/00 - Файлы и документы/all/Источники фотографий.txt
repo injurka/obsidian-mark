@@ -245,3 +245,9 @@ sgmy-04-transit-card.png | Оригинальная схема для Travel, Ch
 
 sgmy-07-transit-card.png | Оригинальная схема для Travel, ChatGPT, 20.12.2026 | Условный вид карты, без сторонних снимков | Данные: https://myrapid.com.my/wp-content/uploads/2026/01/ENG-RAPID-KEMBARA-FAQ-DEC-2025.pdf#page=2 | Без переработки чужих изображений.
 
+
+sgmy-03-chengdu-skp-14.jpg — Chengdu SKP · The Paper https://m.thepaper.cn/newsDetail_forward_21238011 · https://imagepphcloud.thepaper.cn/pph/image/230/464/14.jpg
+
+sgmy-03-chengdu-skp-15.jpg — Chengdu SKP · The Paper https://m.thepaper.cn/newsDetail_forward_21238011 · https://imagepphcloud.thepaper.cn/pph/image/230/464/15.jpg
+
+sgmy-03-chengdu-skp-12.jpg — Chengdu SKP · The Paper https://m.thepaper.cn/newsDetail_forward_21238011 · https://imagepphcloud.thepaper.cn/pph/image/230/464/12.jpg
