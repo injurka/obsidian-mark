@@ -90,7 +90,7 @@ images: [
 * **11:10 - 11:55** — Смотровая у Гуаньинь:
     * Если нет очереди, подняться на наклонном лифте к статуе и вернуться к лестнице до 11:55. Ориентир RM16 туда и обратно, проверить цену в кассе. При задержке сразу идти вниз к лестнице.
     * Снизу над крышами виден павильон, а вблизи под ним открывается бронзовая фигура Гуаньинь высотой около 30 м. От колонн оглянуться на террасы и попробовать отыскать знакомую восьмигранную пагоду среди черепичных крыш.
-    * _Ссылка на локацию_: [Google Maps: Павильон Гуаньинь](https://maps.google.com/?q=Kuan+Yin+Statue+Kek+Lok+Si+Penang)<iframe src="https://maps.google.com/maps?q=Kuan+Yin+Statue+Kek+Lok+Si+Penang&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Павильон Гуаньинь](https://maps.google.com/?q=5.39808,100.27315)<iframe src="https://maps.google.com/maps?q=5.39808,100.27315&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
 title: "Гуаньинь · верхний павильон"

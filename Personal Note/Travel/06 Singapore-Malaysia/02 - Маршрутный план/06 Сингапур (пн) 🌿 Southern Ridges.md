@@ -54,7 +54,7 @@ booking_status: "planned"
 * **08:45 - 09:45** — MRT Nicoll Highway → HarbourFront:
     * От The Pod дойти до Nicoll Highway CC5. Платформа B, **Clockwise Loop** через Promenade и Bayfront. Проверить, что состав идёт через Bayfront без поворота к Dhoby Ghaut. Через семь остановок выйти на HarbourFront CC29, выход D к Marang Road и началу Marang Trail. [Выход D и начало тропы](https://www.nparks.gov.sg/docs/default-source/parks-docs/shared/hortpark-southern-ridges-diy-walk.pdf#page=3)
     * _Ссылка на локацию_: [Google Maps: Начало Marang Trail](https://maps.google.com/?q=Marang+Trail+Marang+Road%2C+Singapore)
-    * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Nicoll Highway](https://www.google.com/maps/dir/The+Pod+Boutique+Capsule+Hotel+289+Beach+Road%2C+Singapore/Nicoll+Highway+MRT+Station%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Nicoll Highway](https://www.google.com/maps/dir/1.300817,103.860678/1.2997277,103.8634922/data=!4m2!4m1!3e2)
     * _Ссылка на локацию_: [Google Maps: HarbourFront · выход D](https://maps.google.com/?q=HarbourFront+MRT+Exit+D+Marang+Road%2C+Singapore)<iframe src="https://maps.google.com/maps?q=HarbourFront+MRT+Exit+D+Marang+Road%2C+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 
@@ -146,7 +146,7 @@ routes:
 
 * **13:15 - 14:00** — Обед в Food Republic · VivoCity:
     * [Food Republic](https://www.vivocity.com.sg/stores/food-republic/) на уровне 3, № 03-01, ежедневно 10:00–22:00. Взять chicken rice или суп с лапшой. Перед выходом передохнуть в прохладе и пополнить запас воды.
-    * _Ссылка на локацию_: [Google Maps: Food Republic](https://maps.google.com/?q=Food+Republic+VivoCity%2C+Singapore)
+    * _Ссылка на локацию_: [Google Maps: Food Republic](https://maps.google.com/?q=1.2646789,103.8223039)
 
 > [!TIP] Решение в 14:00
 > Если ноги устали или над проливом гроза, из VivoCity спуститься на HarbourFront MRT и сразу ехать к The Pod по вечернему маршруту. До ужина останется время на душ и сон. Если хочется только к морю, после Palawan вернуться на Beach Station и уехать на монорельсе.
@@ -156,7 +156,7 @@ routes:
 * **14:00 - 14:35** — VivoCity → Sentosa Boardwalk → Resorts World:
     * Спуститься на **Level 1, Lobby F**, выйти к воде и перейти пролив по крытому настилу. На открытом участке посмотреть в сторону Mount Faber и найти над проливом кабинки канатной дороги. На острове следовать указателям Sentosa Express к Resorts World Station.
     * Пеший вход бесплатный. Посадка на монорельс на третьем этаже VivoCity платная и в план не входит.
-    * _Маршрут на карте (пешком)_: [Google Maps: VivoCity → Boardwalk → Resorts World Station](https://www.google.com/maps/dir/VivoCity+Lobby+F%2C+Singapore/Sentosa+Boardwalk%2C+Singapore/Resorts+World+Station+Sentosa+Express%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: VivoCity → Boardwalk → Resorts World Station](https://www.google.com/maps/dir/1.2630552,103.8233265/1.2609567,103.8235248/1.2555418,103.8209626/data=!4m2!4m1!3e2)
 
 ```gallery
 title: "Sentosa Boardwalk · выход к воде и переход через пролив"
@@ -168,7 +168,7 @@ images: [
 
 * **14:35 - 14:45** — Sentosa Express → Imbiah:
     * На Resorts World Station сесть в сторону Beach Station. Через одну остановку выйти на **Imbiah** и идти к Lookout Loop. Если очередь длинная, идти пешком по указателям Sensoryscape.
-    * _Ссылка на локацию_: [Google Maps: Imbiah Station](https://maps.google.com/?q=Imbiah+Station+Sentosa+Express%2C+Singapore)
+    * _Ссылка на локацию_: [Google Maps: Imbiah Station](https://maps.google.com/?q=1.2539153,103.8194525)
 
 * **14:45 - 15:10** — Sensoryscape · от Lookout Loop к Glow Garden:
     * Спуститься по [садовой дорожке](https://sensoryscape.sentosa.com.sg/en/getting-here.html) от Imbiah к Beach Station. В Lookout Loop посмотреть на сады сверху, в Tactile Trellis пройти под плетёными арками, у Symphony Streams остановиться у воды. Ориентир внизу — цветы Glow Garden.
@@ -185,7 +185,7 @@ images: [
 
 * **15:10 - 15:25** — Beach Station → Palawan Beach:
     * У Beach Station свернуть к Palawan Beach и идти вдоль берега к подвесному мосту. Держать море справа. На указателях искать Southernmost Point of Continental Asia.
-    * _Маршрут на карте (пешком)_: [Google Maps: Beach Station → подвесной мост](https://www.google.com/maps/dir/Beach+Station+Sentosa+Express%2C+Singapore/Palawan+Beach+Suspension+Bridge+Sentosa%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Beach Station → подвесной мост](https://www.google.com/maps/dir/1.2512942,103.8177659/1.2484953,103.8218691/data=!4m2!4m1!3e2)
 
 * **15:25 - 15:50** — Palawan Beach · мост и островок:
     * Перейти по подвесному мосту, подняться на открытую смотровую башню и посмотреть в обе стороны. С одной стороны видны лагуна и мост на фоне пальм, с другой — корабли в проливе. Вернуться по тому же мосту.
@@ -202,11 +202,11 @@ images: [
 
 * **15:50 - 16:05** — Palawan Beach → Beach Station:
     * Вернуться к транспортному узлу по береговой дорожке. Здесь можно закончить прогулку и сесть на Sentosa Express в сторону VivoCity.
-    * _Маршрут на карте (пешком)_: [Google Maps: Мост → Beach Station](https://www.google.com/maps/dir/Palawan+Beach+Suspension+Bridge+Sentosa%2C+Singapore/Beach+Station+Sentosa+Express%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Мост → Beach Station](https://www.google.com/maps/dir/1.2484953,103.8218691/1.2512942,103.8177659/data=!4m2!4m1!3e2)
 
 * **16:05 - 16:40** — Siloso Beach → Siloso Point:
     * От Beach Station продолжить на запад по Siloso Beach Walk. У пляжа выйти на песок к лагуне, затем вернуться на дорожку и идти к Siloso Point. У дальнего конца пляжа искать башню с лифтом Fort Siloso Skywalk.
-    * _Маршрут на карте (пешком)_: [Google Maps: Beach Station → Siloso Beach → Skywalk](https://www.google.com/maps/dir/Beach+Station+Sentosa+Express%2C+Singapore/Siloso+Beach+Sentosa%2C+Singapore/Fort+Siloso+Skywalk+Sentosa%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Beach Station → Siloso Beach → Skywalk](https://www.google.com/maps/dir/1.2512942,103.8177659/1.2521121,103.817529/1.2581583,103.810586/data=!4m2!4m1!3e2)
 
 ```gallery
 title: "Siloso Beach · бухта за пальмами"
@@ -253,11 +253,11 @@ routes:
 
 * **17:40 - 18:00** — Sentosa Express → VivoCity:
     * На Beach Station сесть на [монорельс](https://www.sentosa.com.sg/en/things-to-do/attractions/sentosa-express/) до конечной VivoCity через Imbiah и Resorts World. Выезд с острова бесплатный. С уровня 3 по указателям MRT спуститься к Circle Line.
-    * _Ссылка на локацию_: [Google Maps: VivoCity Station](https://maps.google.com/?q=VivoCity+Sentosa+Express+Station%2C+Singapore)
+    * _Ссылка на локацию_: [Google Maps: VivoCity Station](https://maps.google.com/?q=1.265099,103.8223324)
 
 * **18:00 - 19:00** — MRT HarbourFront → Nicoll Highway:
     * На HarbourFront CC29 выбрать **Anticlockwise Loop** через Keppel и Marina Bay. Пропустить состав с конечной Prince Edward Road. До Nicoll Highway CC5 семь остановок. Дойти до The Pod, оставить вещи и освежиться перед ужином.
-    * _Маршрут на карте (пешком)_: [Google Maps: Nicoll Highway → The Pod](https://www.google.com/maps/dir/Nicoll+Highway+MRT+Station%2C+Singapore/The+Pod+Boutique+Capsule+Hotel+289+Beach+Road%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Nicoll Highway → The Pod](https://www.google.com/maps/dir/1.2997277,103.8634922/1.300817,103.860678/data=!4m2!4m1!3e2)
 
 ```transport
 type: metro
@@ -275,12 +275,12 @@ routes:
 
 * **19:00 - 20:00** — Ужин в Golden Mile:
     * Дойти до Golden Mile Food Centre на Beach Road. Запасной вариант — кафе на Arab Street.
-    * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Golden Mile Food Centre](https://www.google.com/maps/dir/The+Pod+Boutique+Capsule+Hotel+289+Beach+Road%2C+Singapore/Golden+Mile+Food+Centre%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Golden Mile Food Centre](https://www.google.com/maps/dir/1.300817,103.860678/1.3031546,103.8638712/data=!4m2!4m1!3e2)
     * _Ссылка на локацию_: [Google Maps: Golden Mile Food Centre](https://www.google.com/maps/search/?api=1&query=Golden+Mile+Food+Centre%2C+Singapore)
 
 * **20:00 - 21:00** — Сборы в The Pod:
     * Вернуться в отель, собрать чемодан и сверить норму багажа AK1720. Сохранить билет, MDAC и адрес Capri by Fraser Penang офлайн. К 22:00 лечь спать. Будильник на 06:20, [[07 Пенанг (вт) ✈️ Перелёт и первый вечер|выход завтра в 07:00]].
-    * _Маршрут на карте (пешком)_: [Google Maps: Golden Mile Food Centre → The Pod](https://www.google.com/maps/dir/Golden+Mile+Food+Centre%2C+Singapore/The+Pod+Boutique+Capsule+Hotel+289+Beach+Road%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Golden Mile Food Centre → The Pod](https://www.google.com/maps/dir/1.3031546,103.8638712/1.300817,103.860678/data=!4m2!4m1!3e2)
 
 ---
 
@@ -291,4 +291,4 @@ routes:
 * Входные билеты и активности: `0 ₽`.
 * Связь: `0 ₽`.
 * **Итого за день:** `2 008 ₽`.
-* Проживание, перелёты и страховой полис учтены отдельно в [[Personal Note/Travel/-- Singapore-Malaysia/04 - Финансы/Финансы]].
+* Проживание, перелёты и страховой полис учтены отдельно в [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы]].

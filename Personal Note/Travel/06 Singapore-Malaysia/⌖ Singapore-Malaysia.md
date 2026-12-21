@@ -10,6 +10,7 @@ tags:
   - Воркейшн
   - Малайзия
 cities:
+  - Чэнду
   - Сингапур
   - Джорджтаун
   - Ипох
@@ -25,7 +26,7 @@ currency_rate:
 
 ## 🗺️ Маршрутный план
 
-[[Personal Note/Travel/-- Singapore-Malaysia/02 - Маршрутный план/Маршрутный план|Открыть 27 маршрутных дней]] · [[Personal Note/Travel/-- Singapore-Malaysia/04 - Финансы/Финансы|Открыть смету]] · [[Personal Note/Travel/-- Singapore-Malaysia/03 - Бронирования/⌖ Бронирования|Открыть бронирования]]
+[[Personal Note/Travel/06 Singapore-Malaysia/02 - Маршрутный план/Маршрутный план|Открыть 27 маршрутных дней]] · [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы|Открыть смету]] · [[Personal Note/Travel/06 Singapore-Malaysia/03 - Бронирования/⌖ Бронирования|Открыть бронирования]]
 
 ## 📝 Краткое описание
 
@@ -74,7 +75,7 @@ currency_rate:
 
 ## 📚 Почитать в дороге
 
-[[Куда ушло море с Beach Road|Куда ушло море с Beach Road]] · [[Personal Note/Travel/-- Singapore-Malaysia/06 - Чек лист/Что попробовать и купить (Must-Try & Must-Buy)|Что заказать по пути]] · [[История Сингапур|История Сингапура]] · [[История Малайзия|История Малайзии]]
+[[Куда ушло море с Beach Road|Куда ушло море с Beach Road]] · [[Personal Note/Travel/06 Singapore-Malaysia/06 - Чек лист/Что попробовать и купить (Must-Try & Must-Buy)|Что заказать по пути]] · [[История Сингапур|История Сингапура]] · [[История Малайзия|История Малайзии]]
 
 ## 🗓️ Календарь поездки
 

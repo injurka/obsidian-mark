@@ -56,11 +56,11 @@ images: [
 
 * **01:30 - 02:15** — Трансфер в The Pod:
     * Встретиться с водителем у двери из заказа. Уезжать сразу после получения багажа, 01:30 — ориентир. В Jewel идти не нужно. Если трансфер сорвётся, взять Grab или официальное такси.
-    * _Маршрут на карте (авто)_: [Google Maps: Changi T2 → The Pod](https://www.google.com/maps/dir/?api=1&origin=Changi+Airport+Terminal+2+Arrival+Pick+Up%2C+Singapore&destination=The+Pod+Boutique+Capsule+Hotel+289+Beach+Road%2C+Singapore&travelmode=driving)
+    * _Маршрут на карте (авто)_: [Google Maps: Changi T2 → The Pod](https://www.google.com/maps/dir/?api=1&origin=Changi+Airport+Terminal+2+Arrival+Pick+Up%2C+Singapore&destination=1.300817,103.860678&travelmode=driving)
 
 * **02:15 - 10:00** — Заселение и сон:
     * Подняться на третий этаж. Капсула оплачена с предыдущей ночи. Убрать багаж, зарядить телефон и поставить будильник.
-    * _Ссылка на локацию_: [Google Maps: The Pod @ Beach Road](https://maps.google.com/?q=The+Pod+Boutique+Capsule+Hotel+289+Beach+Road%2C+Singapore)<iframe src="https://maps.google.com/maps?q=The+Pod+Boutique+Capsule+Hotel+289+Beach+Road%2C+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: The Pod @ Beach Road](https://maps.google.com/?q=1.300817,103.860678)<iframe src="https://maps.google.com/maps?q=1.300817,103.860678&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ### Marina Bay · от старого причала к стеклянным куполам
 
@@ -73,7 +73,7 @@ images: [
 
 * **11:00 - 11:25** — EZ-Link на станции Bugis:
     * От The Pod идти около 12 минут до входа E. До турникетов найти [SimplyGo Ticket Office](https://www.simplygo.com.sg/locations/simplygo-ticket-offices) (10:00–21:00). Искать надпись **SimplyGo EZ-Link**, взрослый тариф.
-    * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Bugis](https://www.google.com/maps/dir/The+Pod+Boutique+Capsule+Hotel+289+Beach+Road%2C+Singapore/Bugis+MRT+Station+Exit+E%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Bugis](https://www.google.com/maps/dir/1.300817,103.860678/1.3001271,103.8551797/data=!4m2!4m1!3e2)
     * Показать кассиру фразу «One adult SimplyGo EZ-Link card, please. Could you top it up with another ten dollars?» Из S$10 за карту S$5 уже на балансе. После пополнения проверить остаток S$15. [Тариф SimplyGo](https://simplygo.com.sg/travel-cards)
     * Если касса закрыта, спросить EZ-Link в 7-Eleven и уточнить баланс. Если платишь банковской картой, приложить одну и ту же карту на входе и выходе.
 
@@ -222,7 +222,7 @@ images: [
 * **20:05 - 20:45** — MRT Bayfront → Bugis:
     * Выйти к Bayfront DT16. В сторону Bukit Panjang две остановки до Bugis DT14, затем через выход E пешком в отель. При толпе возвращение может занять больше времени.
     * _Маршрут на карте (пешком)_: [Google Maps: World of Plants → Bayfront](https://www.google.com/maps/dir/World+of+Plants+Gardens+by+the+Bay%2C+Singapore/Bayfront+MRT+Station+Exit+B%2C+Singapore/data=!4m2!4m1!3e2)
-    * _Маршрут на карте (пешком)_: [Google Maps: Bugis → The Pod](https://www.google.com/maps/dir/Bugis+MRT+Station+Exit+E%2C+Singapore/The+Pod+Boutique+Capsule+Hotel+289+Beach+Road%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Bugis → The Pod](https://www.google.com/maps/dir/1.3001271,103.8551797/1.300817,103.860678/data=!4m2!4m1!3e2)
 
 ```transport
 type: metro

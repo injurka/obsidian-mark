@@ -97,7 +97,7 @@ images: [
     * На мосту у **Meromictic Lake** посмотреть на песчаную перемычку между морем и озером. Когда котловина наполняется, более плотная морская вода может остаться у дна, а пресная — поверх неё. С моста [эти два слоя](https://www.wildlife.gov.my/en/taman-negara-pulau-pinang/) почти невозможно различить. Если воды мало, зато видно, какую часть берега в другой сезон занимает озеро.
     * Если **Turtle Conservation Centre** открыт, пройти к нему вдоль берега. Возможность увидеть черепах зависит от работы центра.
     * _Ссылка на локацию_: [Google Maps: Meromictic Lake](https://maps.google.com/?q=Meromictic+Lake+Pantai+Kerachut+Penang)
-    * _Ссылка на локацию_: [Google Maps: Turtle Conservation Centre](https://maps.google.com/?q=Turtle+Conservation+Centre+Pantai+Kerachut+Penang)
+    * _Ссылка на локацию_: [Google Maps: Turtle Conservation Centre](https://maps.google.com/?q=5.4496202,100.1825741)
 
 ```gallery
 title: "Мост и озеро · табличка у берега"
@@ -203,4 +203,4 @@ routes:
 * Связь: `0 ₽`.
 * **Итого за день:** `2 157 ₽`.
 * В лимит не входят лодка, такси и [бассейн PARKROYAL](https://www.panpacific.com/en/hotels-and-resorts/pr-penang/offers/lifestyle-membership.html). Условия доступа на 8 января заранее уточнить у отеля.
-* Проживание, перелёты и страховой полис учтены отдельно в [[Personal Note/Travel/-- Singapore-Malaysia/04 - Финансы/Финансы]].
+* Проживание, перелёты и страховой полис учтены отдельно в [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы]].
