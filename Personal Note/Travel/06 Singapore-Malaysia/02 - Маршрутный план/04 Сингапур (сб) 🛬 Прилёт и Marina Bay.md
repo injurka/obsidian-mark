@@ -28,6 +28,7 @@ booking_status: confirmed
 
 > [!SUMMARY] Фокус дня
 > * **00:10** · 3U3919, Changi T2. Предупредить The Pod о заезде около 01:45–02:15. Водитель ждёт с 00:40 по местному времени.
+> * **11:00** · На Bugis купить EZ-Link до турникетов. С работающей бесконтактной Visa/Mastercard кассу можно пропустить.
 > * **19:30** · занять место у World of Plants. С 17:30 в Supertree Grove пускают с билетом Christmas Wonderland.
 
 > [!NOTE]- Бронь и связь
@@ -70,9 +71,21 @@ images: [
     * Заказать **kaya toast**. Между тонкими ломтиками горячего хлеба — холодное масло и густой крем из кокосового молока и яиц. К сладкой начинке хорошо взять [kopi O kosong](https://www.visitsingapore.com/things-to-do/dining/local-food-and-drinks/order-coffee-like-a-local/), чёрный кофе без сахара. Если хочется кофе со сгущёнкой, достаточно сказать **kopi**.
     * Проверить в письме ICA последний разрешённый день пребывания. [Получение e-Pass](https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/short-term-visit-pass/electronic-visit-pass-%28e-pass%29-retrieval-for-short-term-visitors)
 
-* **11:00 - 11:30** — MRT Bugis → Downtown:
-    * Дойти до Bugis через вход E, заложить около 12 минут. На DT14 сесть в сторону Sungei Bedok через Promenade и выйти на Downtown DT17 через три остановки.
+* **11:00 - 11:25** — EZ-Link на станции Bugis:
+    * От The Pod идти около 12 минут до входа E. До турникетов найти [SimplyGo Ticket Office](https://www.simplygo.com.sg/locations/simplygo-ticket-offices) (10:00–21:00). Искать надпись **SimplyGo EZ-Link**, взрослый тариф.
     * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Bugis](https://www.google.com/maps/dir/The+Pod+Boutique+Capsule+Hotel+289+Beach+Road%2C+Singapore/Bugis+MRT+Station+Exit+E%2C+Singapore/data=!4m2!4m1!3e2)
+    * Показать кассиру фразу «One adult SimplyGo EZ-Link card, please. Could you top it up with another ten dollars?» Из S$10 за карту S$5 уже на балансе. После пополнения проверить остаток S$15. [Тариф SimplyGo](https://simplygo.com.sg/travel-cards)
+    * Если касса закрыта, спросить EZ-Link в 7-Eleven и уточнить баланс. Если платишь банковской картой, приложить одну и ту же карту на входе и выходе.
+
+```gallery
+title: "EZ-Link · покупка на Bugis"
+images: [
+"sgmy-04-transit-card.png"
+]
+```
+
+* **11:25 - 11:45** — MRT Bugis → Downtown:
+    * На DT14 сесть в сторону Sungei Bedok через Promenade и выйти на Downtown DT17 через три остановки.
 
 ```transport
 type: metro
@@ -88,12 +101,12 @@ routes:
     stops: 3
 ```
 
-* **11:30 - 12:00** — Набережная к Merlion:
+* **11:45 - 12:15** — Набережная к Merlion:
     * От станции Downtown DT17 выйти к воде через Marina View. Идти вдоль залива мимо Fullerton Bay Hotel.
     * У Fullerton Bay поискать надпись **Clifford Pier**. В 1933 году здесь открыли [морской причал](https://www.roots.gov.sg/-/media/Roots/Images/resources/muse/issues/021-bemuse_v5_issue4.pdf#page=33). Многие переселенцы впервые ступили на землю Сингапура именно здесь. По вечерам лодочники держали курс на красные масляные фонари. Так за этим местом закрепилось имя **红灯码头**, «причал красных фонарей». Оглянуться на воду и представить, как выглядел этот берег с лодки.
     * _Маршрут на карте (пешком)_: [Google Maps: Downtown → Fullerton Bay → Merlion Park](https://www.google.com/maps/dir/Downtown+Station%2C+Singapore/The+Fullerton+Bay+Hotel%2C+Singapore/Merlion+Park%2C+Singapore/data=!4m2!4m1!3e2)
 
-* **12:00 - 12:35** — Merlion Park:
+* **12:15 - 12:35** — Merlion Park:
     * Если подойти к [Мерлиону](https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/marina-bay/merlion-park/) сбоку, под львиной гривой хорошо видна чешуя. В одной фигуре соединили два рассказа об острове. Рыбий хвост отсылает к рыбацкому прошлому Темасека, голова льва обыгрывает название Сингапура — «город льва». Для общего плана отойти так, чтобы струя воды не перекрывала башни Marina Bay Sands. В жару сделать паузу в тени.
     * _Ссылка на локацию_: [Google Maps: Merlion Park](https://maps.google.com/?q=Merlion+Park%2C+Singapore)<iframe src="https://maps.google.com/maps?q=Merlion+Park%2C+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
@@ -232,10 +245,10 @@ routes:
 
 ## 💰 Финансовые затраты на день
 
-* Транспорт: `3 780 ₽` (оплаченный трансфер 3 456,09 ₽, из них 1 030,58 ₽ Trip Coins, + план MRT S$5).
+* Транспорт: `4 104 ₽` (оплаченный трансфер 3 456,09 ₽, из них 1 030,58 ₽ Trip Coins, + MRT S$5 + выпуск EZ-Link S$5).
 * Питание: `1 619 ₽` (S$25).
 * Входные билеты и активности: `0 ₽`.
 * Связь: `500 ₽` — eSIM для Сингапура (план).
-* **Итого за день:** `5 899 ₽`.
+* **Итого за день:** `6 223 ₽`.
 * Проживание, перелёты и страховой полис учтены отдельно в [[Финансы]].
 * Cloud Forest в базовую сумму не входит. Прежняя оценка S$46 (+2 979 ₽) относится к двум оранжереям. Перед покупкой проверить тариф на выбранный билет.

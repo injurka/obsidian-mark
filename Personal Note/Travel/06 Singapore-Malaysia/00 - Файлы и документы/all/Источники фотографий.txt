@@ -240,3 +240,8 @@ https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Covered_walkway_connect
 08/sgmy-08-kek-lok-si-guanyin.png · Pasted image 20261220115606.png
 08/sgmy-08-church-street-pier-front.png · вид с улицы, знак TCE · вложение к сообщению о [Church Street Pier](https://gtwhi.com.my/church-street-pier/)
 08/sgmy-08-church-street-pier-arches.png · лестница и арки · второе изображение в галерее, предоставлено пользователем
+
+sgmy-04-transit-card.png | Оригинальная схема для Travel, ChatGPT, 20.12.2026 | Условный вид карты, без сторонних снимков | Данные: https://simplygo.com.sg/travel-cards | Без переработки чужих изображений.
+
+sgmy-07-transit-card.png | Оригинальная схема для Travel, ChatGPT, 20.12.2026 | Условный вид карты, без сторонних снимков | Данные: https://myrapid.com.my/wp-content/uploads/2026/01/ENG-RAPID-KEMBARA-FAQ-DEC-2025.pdf#page=2 | Без переработки чужих изображений.
+

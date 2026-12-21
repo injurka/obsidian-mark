@@ -14,7 +14,7 @@ cities:
   - Джорджтаун
   - Ипох
   - Куала-Лумпур
-total_budget_rub: 242462
+total_budget_rub: 238833
 currency_rate:
   SGD: 64.77
   MYR: 20.16
