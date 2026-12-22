@@ -126,9 +126,10 @@ images: [
     * _Ссылка на локацию_: [Google Maps: Esplanade](https://maps.google.com/?q=Esplanade+Theatres+on+the+Bay%2C+Singapore)
 
 ```gallery
-title: "Купола Esplanade"
+title: "Купола Esplanade и Jubilee Bridge"
 images: [
-"sgmy-03-esplanade-theatres.png"
+"sgmy-03-esplanade-theatres.png",
+"sgmy-03-jubilee-bridge.png"
 ]
 ```
 

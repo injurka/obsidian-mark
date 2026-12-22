@@ -27,12 +27,14 @@ mindmap
         ["🍵 Чайный путь и морской бриз (14 дней)"]
         ["🏞️ Янцзы: искусство, горы и реки (18 дней)"]
       🇯🇵 Восточная Азия
-        ["🇯🇵 Япония: Золотое Кольцо (14 дней)"]
+        ["🇯🇵 Япония · Путь восходящего солнца (14 дней)"]
         ["🇰🇷 Южная Корея: Гранд-Экспедиция (15 дней)"]
       🌴 Юго-Восточная и Южная Азия
         ["🇳🇵 Непал: Крыша Мира (9 дней)"]
         ["🇱🇰 Шри-Ланка: Цейлонский Экспресс (9 дней)"]
         ["🌋 Индонезия: Вулканы Явы и Бали (11 дней)"]
+        ["🌊 Нуса-Пенида · 22–23 декабря 2026 (2 дня)"]
+        ["🌊 佩妮达岛 · 简体中文版（2天）"]
         ["🐉 Вьетнам: Дракон Индокитая (12 дней)"]
         ["🏖️ Пхукет: Андаманский Бриз (5 дней)"]
         ["🇸🇬 Сингапур: Город Будущего (4 дня)"]
@@ -63,11 +65,13 @@ mindmap
 |    🌲 **Россия**     | **[[Personal Note/Travel/-- Altai/Altai\|Алтайский Меридиан]]**                                             | **10** | Телецкое озеро, Чемал, Караколы, Чуйский тракт, Марс, Ретранслятор 3038 м                                                 |
 |    🌌 **Россия**     | **[[Personal Note/Travel/-- Murmansk/Murmansk\|Мурманск и Арктика]]**                                       | **4**  | Ледокол Ленин, Алёша, Териберка, Баренцево море, Саамы, Северное сияние                                                   |
 |    🌊 **Россия**     | **[[Personal Note/Travel/-- Владивосток/Владивосток\|Владивосток и Японское море]]**                        | **7**  | Мыс Тобизина, мыс Вятлина, катер к ларгам, Токаревский маяк, Океанариум, сопки и морепродукты                             |
-|    🇯🇵 **Япония**    | **[[Personal Note/Travel/-- Japan/Japan\|Путь восходящего солнца]]**                                        | **14** | Токио, Камакура (океан), Хаконэ (онсэн), Киото (3д), Нара, каньон Миноо, Осака, Хиросима, Миядзима (Мисэн), Замок Химэдзи |
+|    🇯🇵 **Япония**    | **[[Personal Note/Travel/-- Japan/Japan\|Путь восходящего солнца]]**                                        | **14** | Токио, Камакура (океан), Хаконэ (онсэн), Киото (3д), Нара, каньон Миноо, Осака, Хиросима, Ономити, замок Химэдзи, Осака |
 |    🇨🇳 **Китай**     | **[[Personal Note/Travel/-- The Southern Cloud Trail/The Southern Cloud Trail\|The Southern Cloud Trail]]** | **12** | Куньмин, Каменный лес, Дали, Лицзян, Ущелье Прыгающего Тигра, Шангри-Ла                                                   |
 |    🇨🇳 **Китай**     | **[[Personal Note/Travel/- TODO/-- Tea Path/Tea Path\|Чайный путь и морской бриз]]**                        | **14** | Уишань, Фучжоу, Цюаньчжоу, Сямэнь и Гуланъюй — Фуцзянь на скоростных поездах                                              |
 |    🇨🇳 **Китай**     | **[[Personal Note/Travel/- TODO/-- Yangtze Flow/Yangtze Flow\|Янцзы: искусство, горы и реки]]**             | **18** | Ухань, Цзиндэчжэнь, Хуаншань, Нанкин — сердце Центрального Китая вдоль Янцзы                                              |
 |   🇮🇩 **Индонезия**  | **[[Personal Note/Travel/-- Indonesia/Indonesia\|Вулканы Явы и Дзен Бали]]**                                | **11** | Боробудур, Прамбанан, поезда KAI, кратер Бромо, Синее Пламя Иджена, Убуд, Секумпул, Улувату                               |
+|   🇮🇩 **Индонезия**  | **[[Personal Note/Travel/-- Nusa Penida/Nusa Penida\|Нуса-Пенида · между двумя катерами]]** | **2** | Санур, Келингкинг, Angel’s Billabong, Broken Beach и утро в Blue Harbor |
+|   🇮🇩 **Индонезия**  | **[[Personal Note/Travel/-- 佩妮达岛/佩妮达岛\|佩妮达岛 · 简体中文版]]** | **2** | 萨努尔、精灵沙滩、天神浴池、破碎沙滩与 Blue Harbor 的海边清晨 |
 |   🇱🇰 **Шри-Ланка**  | **[[Personal Note/Travel/-- Sri Lanka/Sri Lanka\|Цейлонский Экспресс]]**                                    | **9**  | Сигирия, Дамбулла, Храм Зуба Будды, Нувара-Элия, Синий поезд в Эллу, Сафари Удавалаве, Мирисса, Форт Галле                |
 |     🇳🇵 **Непал**    | **[[Personal Note/Travel/-- Nepal/Nepal\|Крыша Мира и Аннапурна]]**                                         | **9**  | Катманду (Боднатх, Сваямбунатх), Бхактапур, полет в Покхару, Озеро Фева, Рассвет на Poon Hill (3210 м), Дхаулагири, Патан |
 |     🇵🇪 **Перу**     | **[[Personal Note/Travel/-- Peru/Peru\|Империя Инков и Анды]]**                                             | **10** | Лима (Мирафлорес), Куско, Мачу-Пикчу (ЮНЕСКО), поезд Vistadome, Соляные копи Марас, Радужные горы (5036 м)                |
@@ -95,6 +99,8 @@ mindmap
 * 🇵🇪 [**-- Peru**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20Peru/Peru.md) — 10 дней по Перу
 * 🇱🇰 [**-- Sri Lanka**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20Sri%20Lanka/Sri%20Lanka.md) — 9 дней по Шри-Ланке
 * 🇮🇩 [**-- Indonesia**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20Indonesia/Indonesia.md) — 11 дней по Индонезии
+* 🇮🇩 [**-- Nusa Penida**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20Nusa%20Penida/Nusa%20Penida.md) — 22–23 декабря 2026, остров с ночёвкой из Санура
+* 🇮🇩 [**-- 佩妮达岛**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20%E4%BD%A9%E5%A6%AE%E8%BE%BE%E5%B2%9B/%E4%BD%A9%E5%A6%AE%E8%BE%BE%E5%B2%9B.md) — 2026年12月22日至23日，简体中文版
 * 🇯🇵 [**-- Japan**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20Japan/Japan.md) — 14 дней по Японии
 * 🌲 [**-- Altai**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20Altai/Altai.md) — 10 дней по Алтаю
 * 🌌 [**-- Murmansk**](file:///home/injurka/Documents/obsidian-mark/Personal%20Note/Travel/--%20Murmansk/Murmansk.md) — 4 дня в Заполярье и Териберке
@@ -171,7 +177,8 @@ bunx --bun @limiteddissolve/obsidian-importer \
 ```bash
 bunx --bun @limiteddissolve/obsidian-importer \
   --api-url "https://trip-scheduler-api.limited-dissolve.ru" \
-  --dir "~/Documents/obsidian-mark/Personal Note/Travel/-- Japan" \
+  --dir "$HOME/Documents/obsidian-mark/Personal Note/Travel/-- Japan" \
+  --config "$HOME/Documents/obsidian-mark/Personal Note/Travel/-- Japan/importer.config.json" \
   --start-date "2027-09-28" \
   --status draft \
   --visibility public \

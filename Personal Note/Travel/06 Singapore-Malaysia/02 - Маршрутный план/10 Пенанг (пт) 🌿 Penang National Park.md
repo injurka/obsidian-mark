@@ -102,8 +102,8 @@ images: [
 ```gallery
 title: "Мост и озеро · табличка у берега"
 images: [
-"Pasted image 20261220123210.png",
-"Pasted image 20261220123338.png"
+"sgmy-09-penang-wooden-jetty.png",
+"sgmy-09-meromictic-lake-sign.png"
 ]
 ```
 

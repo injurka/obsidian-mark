@@ -71,7 +71,7 @@ booking_status: planned
 ```gallery
 title: "Kek Lok Tong · арка и сад"
 images: [
-"Pasted image 20261220141103.png",
+"sgmy-11-kek-lok-tong-entrance.png",
 "sgmy-11-kek-lok-tong-garden.jpg"
 ]
 ```
