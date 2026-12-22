@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="34.835159" lon="135.4684789"><name>Станция Миноо</name></wpt>
+<wpt lat="34.808152" lon="135.445456"><name>Исибаси-хандай-маэ</name></wpt>
+<trk><name>🚆 Hankyu Minoh · Станция Миноо → Исибаси-хандай-маэ</name><type>train</type><trkseg>
+<trkpt lat="34.835159" lon="135.4684789"/>
+<trkpt lat="34.83505" lon="135.46836"/>
+<trkpt lat="34.83415" lon="135.46817"/>
+<trkpt lat="34.83264" lon="135.46817"/>
+<trkpt lat="34.83016" lon="135.46723"/>
+<trkpt lat="34.82692" lon="135.46648"/>
+<trkpt lat="34.81925" lon="135.46523"/>
+<trkpt lat="34.81878" lon="135.4651"/>
+<trkpt lat="34.81847" lon="135.4649"/>
+<trkpt lat="34.8182" lon="135.46462"/>
+<trkpt lat="34.81793" lon="135.46412"/>
+<trkpt lat="34.81569" lon="135.45812"/>
+<trkpt lat="34.81398" lon="135.45402"/>
+<trkpt lat="34.81351" lon="135.45309"/>
+<trkpt lat="34.81042" lon="135.4489"/>
+<trkpt lat="34.80856" lon="135.44658"/>
+<trkpt lat="34.80776" lon="135.44596"/>
+<trkpt lat="34.808152" lon="135.445456"/>
+</trkseg></trk></gpx>

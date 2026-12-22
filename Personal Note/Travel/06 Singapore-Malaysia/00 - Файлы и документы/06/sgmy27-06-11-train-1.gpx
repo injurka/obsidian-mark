@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>Маршрут по железнодорожной сети. Положение конкретного состава и номер пути могут отличаться. © OpenStreetMap contributors · https://www.openstreetmap.org/copyright · ODbL 1.0 · Geofabrik 2026-12-21</desc></metadata>
+<wpt lat="1.2555418" lon="103.8209626"><name>Resorts World</name></wpt>
+<wpt lat="1.2539153" lon="103.8194525"><name>Imbiah</name></wpt>
+<trk><name>🚆 Sentosa Express · Resorts World → Imbiah</name><type>train</type><trkseg>
+<trkpt lat="1.2555418" lon="103.8209626"/>
+<trkpt lat="1.2555074" lon="103.8209935"/>
+<trkpt lat="1.2553109" lon="103.8208218"/>
+<trkpt lat="1.2551893" lon="103.8207196"/>
+<trkpt lat="1.2550512" lon="103.8205987"/>
+<trkpt lat="1.2549781" lon="103.8205428"/>
+<trkpt lat="1.2548588" lon="103.8204555"/>
+<trkpt lat="1.2547245" lon="103.8203577"/>
+<trkpt lat="1.254623" lon="103.8202846"/>
+<trkpt lat="1.2545335" lon="103.8202033"/>
+<trkpt lat="1.2544209" lon="103.8200846"/>
+<trkpt lat="1.2542351" lon="103.8198727"/>
+<trkpt lat="1.2540874" lon="103.8197033"/>
+<trkpt lat="1.253896" lon="103.8194957"/>
+<trkpt lat="1.2539153" lon="103.8194525"/>
+</trkseg></trk></gpx>

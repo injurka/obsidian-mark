@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="35.6905728" lon="139.6982015"><name>JR Синдзюку</name></wpt>
+<wpt lat="35.6594821" lon="139.7005723"><name>Сибуя, выход Хатико</name></wpt>
+<trk><name>🚆 JR Yamanote · JR Синдзюку → Сибуя, выход Хатико</name><type>train</type><trkseg>
+<trkpt lat="35.6905728" lon="139.6982015"/>
+<trkpt lat="35.69167" lon="139.70004"/>
+<trkpt lat="35.68712" lon="139.70148"/>
+<trkpt lat="35.68555" lon="139.70222"/>
+<trkpt lat="35.67936" lon="139.70377"/>
+<trkpt lat="35.67842" lon="139.70384"/>
+<trkpt lat="35.67667" lon="139.70413"/>
+<trkpt lat="35.67552" lon="139.70412"/>
+<trkpt lat="35.67489" lon="139.70399"/>
+<trkpt lat="35.6722" lon="139.70295"/>
+<trkpt lat="35.67042" lon="139.70251"/>
+<trkpt lat="35.65956" lon="139.70118"/>
+<trkpt lat="35.6594821" lon="139.7005723"/>
+</trkseg></trk></gpx>

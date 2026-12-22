@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>GTFS · BAS.MY Ipoh · https://developer.data.gov.my/realtime-api/gtfs-static.en · Выбран участок маршрута, линия упрощена.</desc></metadata>
+<wpt lat="4.594224" lon="101.07236"><name>Medan Kidd</name></wpt>
+<wpt lat="4.474362" lon="101.1677"><name>Gopeng</name></wpt>
+<trk><name>🚌 A34 · Medan Kidd → Gopeng</name><type>bus</type><trkseg>
+<trkpt lat="4.594224" lon="101.07236"/>
+<trkpt lat="4.5899691" lon="101.0774983"/>
+<trkpt lat="4.5893422" lon="101.0814245"/>
+<trkpt lat="4.591351" lon="101.082428"/>
+<trkpt lat="4.5870456" lon="101.0845866"/>
+<trkpt lat="4.585155" lon="101.0869401"/>
+<trkpt lat="4.58435" lon="101.0912988"/>
+<trkpt lat="4.5832433" lon="101.094539"/>
+<trkpt lat="4.5830021" lon="101.096288"/>
+<trkpt lat="4.5818746" lon="101.1012106"/>
+<trkpt lat="4.5738475" lon="101.1114532"/>
+<trkpt lat="4.569829" lon="101.113394"/>
+<trkpt lat="4.5659281" lon="101.1136204"/>
+<trkpt lat="4.5614409" lon="101.1127283"/>
+<trkpt lat="4.5601796" lon="101.1122042"/>
+<trkpt lat="4.5568321" lon="101.1135828"/>
+<trkpt lat="4.5535424" lon="101.1162343"/>
+<trkpt lat="4.5421432" lon="101.1218887"/>
+<trkpt lat="4.5387655" lon="101.1246711"/>
+<trkpt lat="4.5305863" lon="101.1297083"/>
+<trkpt lat="4.5283296" lon="101.1306167"/>
+<trkpt lat="4.5217947" lon="101.1337745"/>
+<trkpt lat="4.518259" lon="101.135712"/>
+<trkpt lat="4.5107943" lon="101.1406517"/>
+<trkpt lat="4.5002698" lon="101.1477274"/>
+<trkpt lat="4.4928881" lon="101.1511079"/>
+<trkpt lat="4.4892317" lon="101.1532527"/>
+<trkpt lat="4.474362" lon="101.1677"/>
+</trkseg></trk></gpx>

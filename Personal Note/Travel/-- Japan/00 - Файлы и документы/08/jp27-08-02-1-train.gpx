@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="34.9865637" lon="135.7583859"><name>Вокзал Киото</name></wpt>
+<wpt lat="35.018742" lon="135.681308"><name>Сага-Арасияма</name></wpt>
+<trk><name>🚆 JR Sagano · Вокзал Киото → Сага-Арасияма</name><type>train</type><trkseg>
+<trkpt lat="34.9865637" lon="135.7583859"/>
+<trkpt lat="34.98574" lon="135.75869"/>
+<trkpt lat="34.98543" lon="135.75365"/>
+<trkpt lat="34.98538" lon="135.75146"/>
+<trkpt lat="34.98561" lon="135.74888"/>
+<trkpt lat="34.98571" lon="135.74651"/>
+<trkpt lat="34.98586" lon="135.7455"/>
+<trkpt lat="34.98608" lon="135.7449"/>
+<trkpt lat="34.98648" lon="135.744276"/>
+<trkpt lat="34.987164" lon="135.743636"/>
+<trkpt lat="34.98767" lon="135.74338"/>
+<trkpt lat="34.988279" lon="135.743243"/>
+<trkpt lat="35.00204" lon="135.74162"/>
+<trkpt lat="35.00636" lon="135.74163"/>
+<trkpt lat="35.01475" lon="135.74185"/>
+<trkpt lat="35.01567" lon="135.7415"/>
+<trkpt lat="35.01609" lon="135.74119"/>
+<trkpt lat="35.01663" lon="135.74044"/>
+<trkpt lat="35.0169" lon="135.73968"/>
+<trkpt lat="35.01707" lon="135.73869"/>
+<trkpt lat="35.01895" lon="135.72467"/>
+<trkpt lat="35.01914" lon="135.72237"/>
+<trkpt lat="35.01911" lon="135.72152"/>
+<trkpt lat="35.01876" lon="135.7189"/>
+<trkpt lat="35.0182" lon="135.71555"/>
+<trkpt lat="35.01688" lon="135.70636"/>
+<trkpt lat="35.01674" lon="135.70421"/>
+<trkpt lat="35.01686" lon="135.70164"/>
+<trkpt lat="35.018742" lon="135.681308"/>
+</trkseg></trk></gpx>

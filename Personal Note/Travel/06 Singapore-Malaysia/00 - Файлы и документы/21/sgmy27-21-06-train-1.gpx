@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>Маршрут по железнодорожной сети. Положение конкретного состава и номер пути могут отличаться. © OpenStreetMap contributors · https://www.openstreetmap.org/copyright · ODbL 1.0 · Geofabrik 2026-12-21</desc></metadata>
+<wpt lat="3.204892" lon="101.675584"><name>Kampung Batu</name></wpt>
+<wpt lat="3.21451" lon="101.672178"><name>Taman Wahyu</name></wpt>
+<wpt lat="3.237796" lon="101.681215"><name>Batu Caves</name></wpt>
+<trk><name>🚆 KTM Komuter · Kampung Batu → Batu Caves</name><type>train</type><trkseg>
+<trkpt lat="3.204892" lon="101.675584"/>
+<trkpt lat="3.2047778" lon="101.6756303"/>
+<trkpt lat="3.2053442" lon="101.6751456"/>
+<trkpt lat="3.2063768" lon="101.67426"/>
+<trkpt lat="3.2071602" lon="101.6736056"/>
+<trkpt lat="3.2076607" lon="101.6732002"/>
+<trkpt lat="3.2080002" lon="101.6729811"/>
+<trkpt lat="3.2084609" lon="101.6727297"/>
+<trkpt lat="3.2089675" lon="101.6725024"/>
+<trkpt lat="3.2095783" lon="101.6722782"/>
+<trkpt lat="3.2101736" lon="101.6721475"/>
+<trkpt lat="3.2107176" lon="101.6720525"/>
+<trkpt lat="3.2111279" lon="101.6720214"/>
+<trkpt lat="3.2116874" lon="101.6720229"/>
+<trkpt lat="3.2122858" lon="101.6720525"/>
+<trkpt lat="3.213052" lon="101.6720837"/>
+<trkpt lat="3.2137362" lon="101.6721394"/>
+<trkpt lat="3.2145295" lon="101.6721673"/>
+<trkpt lat="3.2152217" lon="101.6721978"/>
+<trkpt lat="3.222917" lon="101.6725569"/>
+<trkpt lat="3.2267319" lon="101.6727381"/>
+<trkpt lat="3.2271834" lon="101.672766"/>
+<trkpt lat="3.2275114" lon="101.6727925"/>
+<trkpt lat="3.2277429" lon="101.6728175"/>
+<trkpt lat="3.227978" lon="101.6728674"/>
+<trkpt lat="3.2281721" lon="101.6729205"/>
+<trkpt lat="3.2284281" lon="101.6729997"/>
+<trkpt lat="3.2286842" lon="101.6730922"/>
+<trkpt lat="3.2289181" lon="101.6731883"/>
+<trkpt lat="3.2291267" lon="101.6732839"/>
+<trkpt lat="3.2293638" lon="101.6734193"/>
+<trkpt lat="3.2296415" lon="101.6735976"/>
+<trkpt lat="3.2298877" lon="101.6737823"/>
+<trkpt lat="3.2300768" lon="101.6739497"/>
+<trkpt lat="3.230334" lon="101.6741916"/>
+<trkpt lat="3.2304749" lon="101.6743439"/>
+<trkpt lat="3.2306038" lon="101.6745002"/>
+<trkpt lat="3.2307675" lon="101.6747179"/>
+<trkpt lat="3.2309912" lon="101.675024"/>
+<trkpt lat="3.2311755" lon="101.6752667"/>
+<trkpt lat="3.2318112" lon="101.6760755"/>
+<trkpt lat="3.2325479" lon="101.677051"/>
+<trkpt lat="3.2326811" lon="101.677274"/>
+<trkpt lat="3.2331859" lon="101.6779387"/>
+<trkpt lat="3.2335232" lon="101.678383"/>
+<trkpt lat="3.2336954" lon="101.6785986"/>
+<trkpt lat="3.2340645" lon="101.6790904"/>
+<trkpt lat="3.2349036" lon="101.680131"/>
+<trkpt lat="3.2354592" lon="101.6807379"/>
+<trkpt lat="3.2357145" lon="101.6809373"/>
+<trkpt lat="3.2359262" lon="101.6810679"/>
+<trkpt lat="3.2361084" lon="101.6811463"/>
+<trkpt lat="3.2363541" lon="101.6812144"/>
+<trkpt lat="3.2365841" lon="101.6812447"/>
+<trkpt lat="3.236818" lon="101.6812437"/>
+<trkpt lat="3.2370269" lon="101.6812366"/>
+<trkpt lat="3.2375687" lon="101.6812015"/>
+<trkpt lat="3.2378206" lon="101.681192"/>
+<trkpt lat="3.237796" lon="101.681215"/>
+</trkseg></trk></gpx>

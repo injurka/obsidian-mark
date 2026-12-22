@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="35.3112923" lon="139.5358669"><name>Хасэ</name></wpt>
+<wpt lat="35.3067209" lon="139.5007098"><name>Камакуракокомаэ</name></wpt>
+<trk><name>🚆 Enoden · Хасэ → Камакуракокомаэ</name><type>train</type><trkseg>
+<trkpt lat="35.3112923" lon="139.5358669"/>
+<trkpt lat="35.31125" lon="139.53598"/>
+<trkpt lat="35.31092" lon="139.53468"/>
+<trkpt lat="35.31076" lon="139.5325"/>
+<trkpt lat="35.30989" lon="139.52968"/>
+<trkpt lat="35.30962" lon="139.52912"/>
+<trkpt lat="35.30889" lon="139.52814"/>
+<trkpt lat="35.30798" lon="139.52721"/>
+<trkpt lat="35.30753" lon="139.52691"/>
+<trkpt lat="35.30691" lon="139.52674"/>
+<trkpt lat="35.30656" lon="139.52649"/>
+<trkpt lat="35.30578" lon="139.52539"/>
+<trkpt lat="35.3048" lon="139.52433"/>
+<trkpt lat="35.30454" lon="139.52386"/>
+<trkpt lat="35.30436" lon="139.52311"/>
+<trkpt lat="35.3043" lon="139.52111"/>
+<trkpt lat="35.30398" lon="139.52004"/>
+<trkpt lat="35.304" lon="139.51794"/>
+<trkpt lat="35.30417" lon="139.51651"/>
+<trkpt lat="35.3041" lon="139.51586"/>
+<trkpt lat="35.30534" lon="139.51182"/>
+<trkpt lat="35.30555" lon="139.51147"/>
+<trkpt lat="35.3063" lon="139.51097"/>
+<trkpt lat="35.30639" lon="139.51081"/>
+<trkpt lat="35.3064" lon="139.51032"/>
+<trkpt lat="35.30611" lon="139.50949"/>
+<trkpt lat="35.30605" lon="139.50864"/>
+<trkpt lat="35.30612" lon="139.50667"/>
+<trkpt lat="35.30641" lon="139.50549"/>
+<trkpt lat="35.30642" lon="139.50435"/>
+<trkpt lat="35.30671" lon="139.50163"/>
+<trkpt lat="35.3067209" lon="139.5007098"/>
+</trkseg></trk></gpx>

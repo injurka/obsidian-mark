@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="35.2331952" lon="139.1034651"><name>Хаконэ-Юмото</name></wpt>
+<wpt lat="35.2564" lon="139.1548"><name>Одавара</name></wpt>
+<trk><name>🚆 Hakone Tozan · Хаконэ-Юмото → Одавара</name><type>train</type><trkseg>
+<trkpt lat="35.2331952" lon="139.1034651"/>
+<trkpt lat="35.23308" lon="139.1033"/>
+<trkpt lat="35.23374" lon="139.10429"/>
+<trkpt lat="35.23385" lon="139.10498"/>
+<trkpt lat="35.23411" lon="139.10747"/>
+<trkpt lat="35.23386" lon="139.11042"/>
+<trkpt lat="35.23422" lon="139.11189"/>
+<trkpt lat="35.23471" lon="139.11262"/>
+<trkpt lat="35.23665" lon="139.1144"/>
+<trkpt lat="35.23702" lon="139.1149"/>
+<trkpt lat="35.23849" lon="139.11755"/>
+<trkpt lat="35.23967" lon="139.119"/>
+<trkpt lat="35.24138" lon="139.12215"/>
+<trkpt lat="35.24238" lon="139.12377"/>
+<trkpt lat="35.24339" lon="139.12516"/>
+<trkpt lat="35.24439" lon="139.12628"/>
+<trkpt lat="35.24557" lon="139.1278"/>
+<trkpt lat="35.24617" lon="139.12876"/>
+<trkpt lat="35.24642" lon="139.13055"/>
+<trkpt lat="35.24693" lon="139.13184"/>
+<trkpt lat="35.24707" lon="139.13256"/>
+<trkpt lat="35.24672" lon="139.13485"/>
+<trkpt lat="35.24671" lon="139.13609"/>
+<trkpt lat="35.24706" lon="139.1399"/>
+<trkpt lat="35.24699" lon="139.14036"/>
+<trkpt lat="35.24626" lon="139.14174"/>
+<trkpt lat="35.24577" lon="139.14292"/>
+<trkpt lat="35.24525" lon="139.14479"/>
+<trkpt lat="35.24484" lon="139.14674"/>
+<trkpt lat="35.24484" lon="139.14725"/>
+<trkpt lat="35.245" lon="139.14779"/>
+<trkpt lat="35.24531" lon="139.14827"/>
+<trkpt lat="35.24584" lon="139.14866"/>
+<trkpt lat="35.25054" lon="139.15162"/>
+<trkpt lat="35.252" lon="139.15265"/>
+<trkpt lat="35.25328" lon="139.15327"/>
+<trkpt lat="35.25564" lon="139.15491"/>
+<trkpt lat="35.2564" lon="139.1548"/>
+</trkseg></trk></gpx>

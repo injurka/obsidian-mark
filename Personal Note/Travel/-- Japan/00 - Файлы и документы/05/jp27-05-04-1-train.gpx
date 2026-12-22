@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="35.31839" lon="139.5500883"><name>Камакура</name></wpt>
+<wpt lat="35.3112923" lon="139.5358669"><name>Хасэ</name></wpt>
+<trk><name>🚆 Enoden · Камакура → Хасэ</name><type>train</type><trkseg>
+<trkpt lat="35.31839" lon="139.5500883"/>
+<trkpt lat="35.31849" lon="139.55009"/>
+<trkpt lat="35.3181" lon="139.55009"/>
+<trkpt lat="35.31722" lon="139.55028"/>
+<trkpt lat="35.3169" lon="139.55021"/>
+<trkpt lat="35.31658" lon="139.55002"/>
+<trkpt lat="35.31449" lon="139.547"/>
+<trkpt lat="35.31401" lon="139.54617"/>
+<trkpt lat="35.31381" lon="139.54566"/>
+<trkpt lat="35.31228" lon="139.53905"/>
+<trkpt lat="35.31183" lon="139.53812"/>
+<trkpt lat="35.31125" lon="139.53598"/>
+<trkpt lat="35.3112923" lon="139.5358669"/>
+</trkseg></trk></gpx>

@@ -44,7 +44,7 @@ booking_status: planned
 
 * **08:25 - 08:45** — Пешком к KOMTAR:
     * Искать платформы под комплексом KOMTAR. Нужен 204 в сторону Bukit Bendera.
-    * _Маршрут на карте (пешком)_: [Google Maps: Capri by Fraser Penang → KOMTAR Bus Terminal Penang](https://www.google.com/maps/dir/Capri+by+Fraser+Penang/KOMTAR+Bus+Terminal+Penang/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Capri by Fraser Penang → KOMTAR Bus Terminal Penang](https://www.google.com/maps/dir/5.411945,100.332656/5.4141808,100.3303132/?travelmode=walking)
 
 ```gallery
 title: "KOMTAR · сначала вход к платформам, затем башня"
@@ -56,7 +56,7 @@ images: [
 
 * **08:45 - 10:00** — 204 → Air Itam:
     * У водителя уточнить выход у **Pejabat Pos Ayer Itam**. Ожидание включено. При опоздании сократить верхнюю часть храма.
-    * _Ссылка на локацию_: [Google Maps: Pejabat Pos Ayer Itam Penang](https://maps.google.com/?q=Pejabat+Pos+Ayer+Itam+Penang)
+    * _Маршрут на карте_: [[sgmy27-09-04-bus-1.gpx|🚌 204 · KOMTAR → Pejabat Pos Ayer Itam]]
 
 ```transport
 type: bus
@@ -72,7 +72,7 @@ routes:
 
 * **10:00 - 10:20** — Пешком через Air Itam:
     * От почты пройти через торговые ряды к лестнице на Kek Lok Si. Запомнить обратный путь.
-    * _Маршрут на карте (пешком)_: [Google Maps: Pejabat Pos Ayer Itam Penang → Air Itam Market Penang → Kek Lok Si Temple Penang](https://www.google.com/maps/dir/Pejabat+Pos+Ayer+Itam+Penang/Air+Itam+Market+Penang/Kek+Lok+Si+Temple+Penang/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Pejabat Pos Ayer Itam Penang → Air Itam Market Penang → Kek Lok Si Temple Penang](https://www.google.com/maps/dir/5.4041,100.28008/5.401216,100.2778828/5.3997214,100.2738891/?travelmode=walking)
 
 * **10:20 - 11:10** — Террасы и пагода Kek Lok Si:
     * От пруда с черепахами пройти через нижние дворы к семиярусной пагоде Ban Po Thar. Вход в пагоду ориентировочно RM2. При сильном дожде остаться на нижнем уровне.
@@ -90,7 +90,8 @@ images: [
 * **11:10 - 11:55** — Смотровая у Гуаньинь:
     * Если нет очереди, подняться на наклонном лифте к статуе и вернуться к лестнице до 11:55. Ориентир RM16 туда и обратно, проверить цену в кассе. При задержке сразу идти вниз к лестнице.
     * Снизу над крышами виден павильон, а вблизи под ним открывается бронзовая фигура Гуаньинь высотой около 30 м. От колонн оглянуться на террасы и попробовать отыскать знакомую восьмигранную пагоду среди черепичных крыш.
-    * _Ссылка на локацию_: [Google Maps: Павильон Гуаньинь](https://maps.google.com/?q=5.39808,100.27315)<iframe src="https://maps.google.com/maps?q=5.39808,100.27315&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте_: [[sgmy27-09-07-funicular-1.gpx|Наклонный лифт вверх · Кек Лок Си → Гуаньинь (схема)]]
+    * _Маршрут на карте_: [[sgmy27-09-07-funicular-2.gpx|Наклонный лифт вниз · Гуаньинь → Кек Лок Си (схема)]]<iframe src="https://maps.google.com/maps?q=5.39808,100.27315&output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
 title: "Гуаньинь · верхний павильон"
@@ -113,10 +114,11 @@ images: [
 
 * **13:15 - 13:25** — Пешком к остановке 204:
     * У почты проверить сторону посадки в направлении Jeti.
-    * _Маршрут на карте (пешком)_: [Google Maps: Sister Curry Mee Air Itam Penang → Pejabat Pos Ayer Itam Penang](https://www.google.com/maps/dir/Sister+Curry+Mee+Air+Itam+Penang/Pejabat+Pos+Ayer+Itam+Penang/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Sister Curry Mee Air Itam Penang → Pejabat Pos Ayer Itam Penang](https://www.google.com/maps/dir/5.4024184,100.2779861/5.4038,100.27982/?travelmode=walking)
 
 * **13:25 - 14:50** — 204 → Church Street Pier:
     * Время включает ожидание. Дневной интервал может достигать 45 минут. Направление — Weld Quay, выйти у Church Street Pier.
+    * _Маршрут на карте_: [[sgmy27-09-11-bus-1.gpx|🚌 204 · Pejabat Pos Ayer Itam → Church Street Pier]]
 
 ```transport
 type: bus
@@ -133,7 +135,7 @@ routes:
 * **14:50 - 15:10** — Прогулка по Church Street Pier:
     * От остановки на Weld Quay выйти к широкой лестнице [Church Street Pier](https://gtwhi.com.my/church-street-pier/). Снизу хорошо видны две арки и надпись «est. 1897». Для кадра с обеими башенками встать напротив середины лестницы.
     * Подняться под крышу и пройти вдоль колонн к воде. Сравнить вид на пролив со вчерашним у Chew Jetty. Если проход перекрыт, остаться у фасада. При задержке автобуса сократить прогулку и в 15:10 идти к особняку.
-    * _Ссылка на локацию_: [Google Maps: Church Street Pier Penang](https://maps.google.com/?q=Church+Street+Pier+Penang)
+    * _Ссылка на локацию_: [Google Maps: Church Street Pier](https://maps.google.com/?q=5.41664,100.34413)
 
 ```gallery
 title: "Church Street Pier · фасад с Weld Quay и крытая галерея"
@@ -145,7 +147,7 @@ images: [
 
 * **15:10 - 15:25** — Пешком к особняку:
     * От пирса перейти Weld Quay по переходу. Идти по Lebuh Gereja вглубь квартала до зелёного фасада по адресу 29 Church Street.
-    * _Маршрут на карте (пешком)_: [Google Maps: Church Street Pier Penang → Pinang Peranakan Mansion Penang](https://www.google.com/maps/dir/Church+Street+Pier+Penang/Pinang+Peranakan+Mansion+Penang/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Church Street Pier Penang → Pinang Peranakan Mansion Penang](https://www.google.com/maps/dir/5.41664,100.34413/5.4177917,100.3411285/?travelmode=walking)
 
 * **15:25 - 16:55** — Музей Pinang Peranakan Mansion:
     * За зелёным фасадом [дома Чун Кен Кви](https://www.pinangperanakanmansion.com.my/) собрали обстановку богатой перанаканской семьи. Сам владелец, у которого в этом доме были и жилые комнаты, и контора, к перанаканам не принадлежал.

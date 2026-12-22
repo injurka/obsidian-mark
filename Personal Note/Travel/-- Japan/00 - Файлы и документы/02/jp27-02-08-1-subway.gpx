@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="35.6681" lon="139.7725"><name>Цукидзи</name></wpt>
+<wpt lat="35.69855" lon="139.77268"><name>Акихабара</name></wpt>
+<trk><name>🚇 Hibiya · Цукидзи → Акихабара</name><type>subway</type><trkseg>
+<trkpt lat="35.6681" lon="139.7725"/>
+<trkpt lat="35.66809" lon="139.77268"/>
+<trkpt lat="35.6689" lon="139.77375"/>
+<trkpt lat="35.67026" lon="139.77512"/>
+<trkpt lat="35.67462" lon="139.7769"/>
+<trkpt lat="35.6825" lon="139.7817"/>
+<trkpt lat="35.68386" lon="139.7829"/>
+<trkpt lat="35.68473" lon="139.78318"/>
+<trkpt lat="35.6852" lon="139.78316"/>
+<trkpt lat="35.68562" lon="139.78289"/>
+<trkpt lat="35.69152" lon="139.77778"/>
+<trkpt lat="35.69258" lon="139.7771"/>
+<trkpt lat="35.69552" lon="139.776"/>
+<trkpt lat="35.69673" lon="139.77547"/>
+<trkpt lat="35.69874" lon="139.77555"/>
+<trkpt lat="35.69855" lon="139.77268"/>
+</trkseg></trk></gpx>

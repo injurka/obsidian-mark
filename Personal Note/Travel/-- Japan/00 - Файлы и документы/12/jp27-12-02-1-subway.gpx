@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="34.66539" lon="135.50028"><name>Намба, выход 10</name></wpt>
+<wpt lat="34.7340782" lon="135.5018726"><name>Син-Осака</name></wpt>
+<trk><name>🚇 Midōsuji · Намба, выход 10 → Син-Осака</name><type>subway</type><trkseg>
+<trkpt lat="34.66539" lon="135.50028"/>
+<trkpt lat="34.66535" lon="135.50025"/>
+<trkpt lat="34.66992" lon="135.50026"/>
+<trkpt lat="34.67542" lon="135.50036"/>
+<trkpt lat="34.68984" lon="135.50093"/>
+<trkpt lat="34.69277" lon="135.50097"/>
+<trkpt lat="34.69605" lon="135.50126"/>
+<trkpt lat="34.69696" lon="135.50101"/>
+<trkpt lat="34.70077" lon="135.49952"/>
+<trkpt lat="34.70117" lon="135.49925"/>
+<trkpt lat="34.70161" lon="135.49832"/>
+<trkpt lat="34.70211" lon="135.49803"/>
+<trkpt lat="34.70415" lon="135.49734"/>
+<trkpt lat="34.70588" lon="135.49689"/>
+<trkpt lat="34.70954" lon="135.49614"/>
+<trkpt lat="34.71006" lon="135.49622"/>
+<trkpt lat="34.71104" lon="135.49683"/>
+<trkpt lat="34.71388" lon="135.49928"/>
+<trkpt lat="34.71469" lon="135.49982"/>
+<trkpt lat="34.71549" lon="135.49996"/>
+<trkpt lat="34.71667" lon="135.49999"/>
+<trkpt lat="34.71758" lon="135.49988"/>
+<trkpt lat="34.72535" lon="135.49864"/>
+<trkpt lat="34.73373" lon="135.49854"/>
+<trkpt lat="34.7340782" lon="135.5018726"/>
+</trkseg></trk></gpx>

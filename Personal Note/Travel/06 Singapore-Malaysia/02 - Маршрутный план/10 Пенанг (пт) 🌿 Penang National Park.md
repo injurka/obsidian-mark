@@ -47,12 +47,12 @@ booking_status: "planned"
 
 * **07:15 - 07:30** — Пешком к KOMTAR:
     * Идти к платформе 101 в сторону Teluk Bahang.
-    * _Маршрут на карте (пешком)_: [Google Maps: Capri by Fraser Penang → KOMTAR Bus Terminal Penang](https://www.google.com/maps/dir/Capri+by+Fraser+Penang/KOMTAR+Bus+Terminal+Penang/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Capri by Fraser Penang → KOMTAR Bus Terminal Penang](https://www.google.com/maps/dir/5.411945,100.332656/5.4141808,100.3303132/?travelmode=walking)
 
 * **07:30 - 09:00** — 101 → Taman Negara:
     * При посадке спросить, идёт ли рейс к Penang National Park. По схеме после первого Hub Teluk Bahang автобус делает петлю через **Taman Negara**. При подтверждении остаться до остановки у парка.
     * Если высадили у Hub, пройти к стойке по карте из блока 15:35 в обратном направлении. Заложить 20–25 минут и сократить отдых на берегу. [Остановки рядом с парком](https://busminute.com/malaysia/penang/stops/taman-negara/)
-    * _Ссылка на локацию_: [Google Maps: Taman Negara · остановка](https://maps.google.com/?q=Taman+Negara+Teluk+Bahang+bus+stop+Penang)
+    * _Маршрут на карте_: [[sgmy27-10-04-bus-1.gpx|🚌 101 · KOMTAR → Taman Negara]]
 
 ```transport
 type: bus
@@ -75,7 +75,7 @@ images: [
 
 * **09:00 - 09:30** — Вход в национальный парк:
     * У рейнджеров показать паспорт, оплатить вход, уточнить открытие тропы в обе стороны и время выхода. Спросить о черепашьем центре. Сфотографировать схему у стойки. [Фото входа и кассы](https://onpenang.com/penang-national-park/)
-    * _Ссылка на локацию_: [Google Maps: Penang National Park · стойка](https://maps.google.com/?q=Penang+National+Park+Office+Teluk+Bahang)<iframe src="https://maps.google.com/maps?q=Penang+National+Park+Office+Teluk+Bahang&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте (пешком)_: [Google Maps: Taman Negara → Стойка рейнджеров](https://www.google.com/maps/dir/5.45899,100.20662/5.4597646,100.2060036/?travelmode=walking)<iframe src="https://maps.google.com/maps?q=5.4597646,100.2060036&output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ### Pantai Kerachut · лес и берег
 
@@ -83,7 +83,7 @@ images: [
     * После первого пляжа перейти мост. У развилки в районе Teluk Tukun идти **налево вверх по указателям Kerachut Beach**, вдоль берега уходит путь к Monkey Beach. [Фото развилки и подъёма](https://onpenang.com/penang-national-park-hike-to-turtle-beach/)
     * Около 3,5–3,8 км в одну сторону, набор около 170 м. На корнях и ступенях после дождя идти медленнее. Сверяться со схемой у стойки и указателями. [Карта троп](https://www.mypenang.gov.my/uploads/downloads/The-Other-Side-of-The-Island-Teluk-Bahang-English.pdf)
     * На подъёме шум берега постепенно стихает. Удобно делать короткие остановки там, где крупные корни расходятся от ствола плоскими стенками. На спуске попробовать угадать по звуку, когда за деревьями снова откроется море.
-    * _Ссылка на локацию_: [Google Maps: Pantai Kerachut](https://maps.google.com/?q=Pantai+Kerachut+Penang)
+    * _Маршрут на карте (пешком)_: [Google Maps: Park HQ → Мост у озера → Pantai Kerachut](https://www.google.com/maps/dir/5.4597646,100.2060036/5.4524795,100.1852627/5.4511522,100.1828342/?travelmode=walking)
 
 ```gallery
 title: "Маршрут и ориентиры · направление по указателям"
@@ -96,8 +96,7 @@ images: [
 * **11:30 - 12:10** — Прогулка к озеру и черепашьему центру:
     * На мосту у **Meromictic Lake** посмотреть на песчаную перемычку между морем и озером. Когда котловина наполняется, более плотная морская вода может остаться у дна, а пресная — поверх неё. С моста [эти два слоя](https://www.wildlife.gov.my/en/taman-negara-pulau-pinang/) почти невозможно различить. Если воды мало, зато видно, какую часть берега в другой сезон занимает озеро.
     * Если **Turtle Conservation Centre** открыт, пройти к нему вдоль берега. Возможность увидеть черепах зависит от работы центра.
-    * _Ссылка на локацию_: [Google Maps: Meromictic Lake](https://maps.google.com/?q=Meromictic+Lake+Pantai+Kerachut+Penang)
-    * _Ссылка на локацию_: [Google Maps: Turtle Conservation Centre](https://maps.google.com/?q=5.4496202,100.1825741)
+    * _Маршрут на карте (пешком)_: [Google Maps: Pantai Kerachut → Озеро → Черепаший центр → Pantai Kerachut](https://www.google.com/maps/dir/5.4511522,100.1828342/5.4524795,100.1852627/5.4496202,100.1825741/5.4511522,100.1828342/?travelmode=walking)
 
 ```gallery
 title: "Мост и озеро · табличка у берега"
@@ -123,7 +122,7 @@ images: [
 
 * **13:00 - 15:25** — Тропа обратно к рейнджерам:
     * От моста у озера вернуться по той же лесной тропе в Teluk Bahang. У развилки идти по указателям к Park HQ. На выходе отметиться до **16:30**. [Карта троп](https://www.mypenang.gov.my/uploads/downloads/The-Other-Side-of-The-Island-Teluk-Bahang-English.pdf)
-    * _Ссылка на локацию_: [Google Maps: Финиш · стойка рейнджеров](https://maps.google.com/?q=Penang+National+Park+Office+Teluk+Bahang)
+    * _Маршрут на карте (пешком)_: [Google Maps: Pantai Kerachut → Мост у озера → Park HQ](https://www.google.com/maps/dir/5.4511522,100.1828342/5.4524795,100.1852627/5.4597646,100.2060036/?travelmode=walking)
 
 ### Возвращение · через Batu Ferringhi или прямо в город
 
@@ -133,11 +132,11 @@ images: [
 
 * **15:35 - 16:00** — Пешком до Hub Teluk Bahang:
     * Пройти около километра от входа к Hub. Если у Taman Negara стоит 101, уточнить у водителя проезд до Hub и пересадку в сторону Jeti.
-    * _Маршрут на карте (пешком)_: [Google Maps: Penang National Park Office Teluk Bahang → Hub Teluk Bahang Penang](https://www.google.com/maps/dir/Penang+National+Park+Office+Teluk+Bahang/Hub+Teluk+Bahang+Penang/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Penang National Park Office Teluk Bahang → Hub Teluk Bahang Penang](https://www.google.com/maps/dir/5.4597646,100.2060036/5.45882,100.21611/?travelmode=walking)
 
 * **16:00 - 16:45** — 101 → Batu Ferringhi:
     * Если к 16:00 ещё у парка, начался дождь или устали, ехать сразу до **Komtar Utara**. Иначе сверить у водителя остановку для Ferringhi Bay. Ориентир — PARKROYAL Penang Resort.
-    * _Ссылка на локацию_: [Google Maps: PARKROYAL Penang Resort](https://maps.google.com/?q=PARKROYAL+Penang+Resort)
+    * _Маршрут на карте_: [[sgmy27-10-12-bus-1.gpx|🚌 101 · Hub Teluk Bahang → PARKROYAL]]
 
 ```transport
 type: bus
@@ -155,7 +154,7 @@ routes:
     * Пройти через гостевую зону [Ferringhi Bay](https://www.mypenang.gov.my/view_directory.php?id=SHpFamUzWWpoUkFEUndINFFnWVdqdz09) у **1 Jalan Batu Ferringhi** к морю. [Фото набережной](https://ferringhibay.com/). Повернуть обратно к 17:15. Если пеший подход займёт больше 15 минут, пропустить берег.
     * При запрете, предупреждении о медузах или отсутствии спасателей оставаться на берегу. В воду только в обозначенной зоне с разрешения спасателей. [Флаги и предупреждения](https://dosh.gov.my/wp-content/uploads/2024/10/Garis-Panduan-Keselamatan-Kesihatan-Pekerjaan-Aktiviti-Rekreasi-Air-2020.pdf#page=22)
     * Если получится выйти к воде, сравнить этот берег с утренним Kerachut. Здесь над полосой песка высятся отели. После лесной тропы даже шум с террас у воды будет в новинку. Хорошее место просто сесть и дать ногам отдохнуть.
-    * _Маршрут на карте (пешком)_: [Google Maps: PARKROYAL Penang Resort → Ferringhi Bay Jalan Batu Ferringhi Penang](https://www.google.com/maps/dir/PARKROYAL+Penang+Resort/Ferringhi+Bay+Jalan+Batu+Ferringhi+Penang/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: PARKROYAL → Ferringhi Bay → PARKROYAL](https://www.google.com/maps/dir/5.47222,100.2467/5.470236,100.242987/5.47222,100.2467/?travelmode=walking)
 
 ```gallery
 title: "Batu Ferringhi · линия берега"
@@ -168,7 +167,7 @@ images: [
 
 * **17:30 - 19:00** — 101 → Komtar Utara:
     * К 17:30 вернуться к остановке у PARKROYAL. Проверить направление Jeti. Если пропустили пляж, остаться в автобусе от Hub до Komtar Utara.
-    * _Ссылка на локацию_: [Google Maps: Komtar Utara Penang](https://maps.google.com/?q=Komtar+Utara+Penang)
+    * _Маршрут на карте_: [[sgmy27-10-14-bus-1.gpx|🚌 101 · PARKROYAL → Komtar Utara]]
 
 ```transport
 type: bus
@@ -184,11 +183,11 @@ routes:
 
 * **19:00 - 19:20** — Пешком в Capri:
     * От Komtar Utara идти к Jalan Magazine по городским переходам.
-    * _Маршрут на карте (пешком)_: [Google Maps: Komtar Utara Penang → Capri by Fraser Penang](https://www.google.com/maps/dir/Komtar+Utara+Penang/Capri+by+Fraser+Penang/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Komtar Utara Penang → Capri by Fraser Penang](https://www.google.com/maps/dir/5.41513,100.32899/5.411945,100.332656/?travelmode=walking)
 
 * **19:20 - 20:10** — Ужин на Jalan Magazine:
     * Выбрать кафе рядом с отелем или вернуться в Food Hall в 1st Avenue. Взять завтрак на ранний выезд.
-    * _Ссылка на локацию_: [Google Maps: 1st Avenue Mall Penang](https://maps.google.com/?q=1st+Avenue+Mall+Penang)
+    * _Ссылка на локацию_: [Google Maps: Jalan Magazine · у Capri](https://maps.google.com/?q=5.411945,100.332656)
 
 * **20:10 - 20:40** — Сборы в отеле:
     * Проверить билет ETS, паспорт, адрес Raja Tun Uda и время отправления из Джорджтауна. Проверить ответ mù petite о хранении чемодана, доступ на Tour 2 и расписание A34 из Medan Kidd на 12:00 и обратно. Согласовать такси от Stesen Bas Gopeng к пещере в 12:45 и от касс обратно в 15:40. Сохранить на телефоне номер брони пещеры и контакт водителя. Будильник на 05:30.

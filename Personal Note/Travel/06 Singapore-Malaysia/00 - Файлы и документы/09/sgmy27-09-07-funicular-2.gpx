@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>Схема по ориентирам, без расчёта расстояния.</desc></metadata>
+<wpt lat="5.39808" lon="100.27315"><name>Гуаньинь</name></wpt>
+<wpt lat="5.3997214" lon="100.2738891"><name>Кек Лок Си</name></wpt>
+<trk><name>Наклонный лифт вниз · Гуаньинь → Кек Лок Си (схема)</name><type>cable:schematic</type><trkseg>
+<trkpt lat="5.39808" lon="100.27315"/>
+<trkpt lat="5.3997214" lon="100.2738891"/>
+</trkseg></trk></gpx>

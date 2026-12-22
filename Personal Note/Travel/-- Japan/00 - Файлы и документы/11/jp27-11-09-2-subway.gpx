@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="34.66539" lon="135.50028"><name>Намба, выход 10</name></wpt>
+<wpt lat="34.649636" lon="135.504183"><name>Добуцуэн-маэ</name></wpt>
+<trk><name>🚇 Midōsuji · Намба, выход 10 → Добуцуэн-маэ</name><type>subway</type><trkseg>
+<trkpt lat="34.66539" lon="135.50028"/>
+<trkpt lat="34.66489" lon="135.50004"/>
+<trkpt lat="34.66257" lon="135.498"/>
+<trkpt lat="34.65941" lon="135.49784"/>
+<trkpt lat="34.65524" lon="135.49788"/>
+<trkpt lat="34.6515" lon="135.49773"/>
+<trkpt lat="34.6506" lon="135.49818"/>
+<trkpt lat="34.65023" lon="135.49863"/>
+<trkpt lat="34.64895" lon="135.50389"/>
+<trkpt lat="34.649636" lon="135.504183"/>
+</trkseg></trk></gpx>

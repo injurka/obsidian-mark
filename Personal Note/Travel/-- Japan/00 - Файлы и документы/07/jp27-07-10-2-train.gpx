@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="34.981206" lon="135.770181"><name>Тофукудзи</name></wpt>
+<wpt lat="35.003806" lon="135.772028"><name>Гион-Сидзё</name></wpt>
+<trk><name>🚆 Keihan · Тофукудзи → Гион-Сидзё</name><type>train</type><trkseg>
+<trkpt lat="34.981206" lon="135.770181"/>
+<trkpt lat="34.98095" lon="135.77012"/>
+<trkpt lat="34.98292" lon="135.76963"/>
+<trkpt lat="34.98568" lon="135.76947"/>
+<trkpt lat="34.98666" lon="135.76905"/>
+<trkpt lat="34.98813" lon="135.76783"/>
+<trkpt lat="34.98955" lon="135.76767"/>
+<trkpt lat="34.99146" lon="135.7676"/>
+<trkpt lat="34.99429" lon="135.76792"/>
+<trkpt lat="34.99597" lon="135.76845"/>
+<trkpt lat="34.99908" lon="135.76983"/>
+<trkpt lat="35.00103" lon="135.77099"/>
+<trkpt lat="35.00323" lon="135.77196"/>
+<trkpt lat="35.003806" lon="135.772028"/>
+</trkseg></trk></gpx>

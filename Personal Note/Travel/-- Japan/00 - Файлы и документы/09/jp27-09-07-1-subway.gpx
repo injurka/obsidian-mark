@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="35.00944" lon="135.77972"><name>Хигасияма</name></wpt>
+<wpt lat="35.007989" lon="135.790192"><name>Кэагэ</name></wpt>
+<trk><name>🚇 Tōzai · Хигасияма → Кэагэ</name><type>subway</type><trkseg>
+<trkpt lat="35.00944" lon="135.77972"/>
+<trkpt lat="35.00926" lon="135.78188"/>
+<trkpt lat="35.00927" lon="135.7828"/>
+<trkpt lat="35.00957" lon="135.78541"/>
+<trkpt lat="35.00956" lon="135.78594"/>
+<trkpt lat="35.00926" lon="135.78887"/>
+<trkpt lat="35.00914" lon="135.78931"/>
+<trkpt lat="35.00877" lon="135.78991"/>
+<trkpt lat="35.00773" lon="135.79056"/>
+<trkpt lat="35.007989" lon="135.790192"/>
+</trkseg></trk></gpx>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="34.3978256" lon="132.4755766"><name>Хиросима</name></wpt>
+<wpt lat="34.3961262" lon="132.454117"><name>Остановка у Купола</name></wpt>
+<trk><name>🚋 Hiroden · Хиросима → Остановка у Купола (схема)</name><type>tram:schematic</type><trkseg>
+<trkpt lat="34.3978256" lon="132.4755766"/>
+<trkpt lat="34.3935" lon="132.472"/>
+<trkpt lat="34.39269" lon="132.4724"/>
+<trkpt lat="34.39255" lon="132.47163"/>
+<trkpt lat="34.39316" lon="132.4675"/>
+<trkpt lat="34.3932" lon="132.46605"/>
+<trkpt lat="34.39331" lon="132.4651"/>
+<trkpt lat="34.39601" lon="132.45412"/>
+<trkpt lat="34.3961262" lon="132.454117"/>
+</trkseg></trk></gpx>

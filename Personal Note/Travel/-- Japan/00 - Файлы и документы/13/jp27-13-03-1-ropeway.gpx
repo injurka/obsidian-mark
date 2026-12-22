@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>Схема проезда по ориентирам.</desc></metadata>
+<wpt lat="34.41066" lon="133.20156"><name>Сэнкодзи, нижняя станция</name></wpt>
+<wpt lat="34.410583" lon="133.197611"><name>Сэнкодзи, верхняя станция</name></wpt>
+<trk><name>🚡 Канатная дорога · Сэнкодзи, нижняя станция → Сэнкодзи, верхняя станция (схема)</name><type>ropeway:schematic</type><trkseg>
+<trkpt lat="34.41066" lon="133.20156"/>
+<trkpt lat="34.410583" lon="133.197611"/>
+</trkseg></trk></gpx>

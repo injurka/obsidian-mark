@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="35.676821" lon="139.737119"><name>Акасака-Мицукэ</name></wpt>
+<wpt lat="35.712083" lon="139.798417"><name>Асакуса</name></wpt>
+<trk><name>🚇 Ginza · Акасака-Мицукэ → Асакуса</name><type>subway</type><trkseg>
+<trkpt lat="35.676821" lon="139.737119"/>
+<trkpt lat="35.67699" lon="139.73724"/>
+<trkpt lat="35.67552" lon="139.73814"/>
+<trkpt lat="35.67372" lon="139.7389"/>
+<trkpt lat="35.67339" lon="139.73914"/>
+<trkpt lat="35.67161" lon="139.74178"/>
+<trkpt lat="35.67091" lon="139.74303"/>
+<trkpt lat="35.67071" lon="139.74376"/>
+<trkpt lat="35.67025" lon="139.74677"/>
+<trkpt lat="35.67052" lon="139.74906"/>
+<trkpt lat="35.66707" lon="139.75939"/>
+<trkpt lat="35.66702" lon="139.75989"/>
+<trkpt lat="35.66716" lon="139.76055"/>
+<trkpt lat="35.66763" lon="139.76121"/>
+<trkpt lat="35.66991" lon="139.7637"/>
+<trkpt lat="35.67475" lon="139.76876"/>
+<trkpt lat="35.67539" lon="139.76929"/>
+<trkpt lat="35.67619" lon="139.7698"/>
+<trkpt lat="35.6822" lon="139.77354"/>
+<trkpt lat="35.68347" lon="139.7743"/>
+<trkpt lat="35.68378" lon="139.7744"/>
+<trkpt lat="35.68464" lon="139.77461"/>
+<trkpt lat="35.68485" lon="139.77455"/>
+<trkpt lat="35.69515" lon="139.77032"/>
+<trkpt lat="35.69581" lon="139.77047"/>
+<trkpt lat="35.69768" lon="139.7712"/>
+<trkpt lat="35.70571" lon="139.77209"/>
+<trkpt lat="35.70726" lon="139.7729"/>
+<trkpt lat="35.70961" lon="139.77347"/>
+<trkpt lat="35.71054" lon="139.77383"/>
+<trkpt lat="35.71145" lon="139.7743"/>
+<trkpt lat="35.71223" lon="139.77709"/>
+<trkpt lat="35.71225" lon="139.77743"/>
+<trkpt lat="35.71045" lon="139.7875"/>
+<trkpt lat="35.70898" lon="139.79518"/>
+<trkpt lat="35.70909" lon="139.79593"/>
+<trkpt lat="35.70928" lon="139.79646"/>
+<trkpt lat="35.70949" lon="139.79673"/>
+<trkpt lat="35.71107" lon="139.79803"/>
+<trkpt lat="35.712083" lon="139.798417"/>
+</trkseg></trk></gpx>

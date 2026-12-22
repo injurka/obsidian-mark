@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="35.0449" lon="135.7589"><name>Китаодзи</name></wpt>
+<wpt lat="34.9865637" lon="135.7583859"><name>Вокзал Киото</name></wpt>
+<trk><name>🚇 Karasuma · Китаодзи → Вокзал Киото</name><type>subway</type><trkseg>
+<trkpt lat="35.0449" lon="135.7589"/>
+<trkpt lat="35.04491" lon="135.75837"/>
+<trkpt lat="35.04435" lon="135.75838"/>
+<trkpt lat="35.04378" lon="135.75858"/>
+<trkpt lat="35.04286" lon="135.75917"/>
+<trkpt lat="35.04247" lon="135.75928"/>
+<trkpt lat="35.0187" lon="135.75939"/>
+<trkpt lat="35.01229" lon="135.75963"/>
+<trkpt lat="34.99331" lon="135.75977"/>
+<trkpt lat="34.99239" lon="135.7597"/>
+<trkpt lat="34.99006" lon="135.75971"/>
+<trkpt lat="34.98969" lon="135.75978"/>
+<trkpt lat="34.98928" lon="135.75971"/>
+<trkpt lat="34.98692" lon="135.75984"/>
+<trkpt lat="34.9865637" lon="135.7583859"/>
+</trkseg></trk></gpx>

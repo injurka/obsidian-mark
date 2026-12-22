@@ -77,8 +77,7 @@ routes:
 * **09:45 - 10:45** — Подъём на Mount Faber:
     * С Marang Road начать хайкинг по тенистым ступеням к вершине. На Faber Point сделать остановку для панорамы гавани и Сентосы.
     * У самой смотровой стоит оглянуться и на склон. Чуть ниже площадки [серия панно](https://www.nparks.gov.sg/visit/parks/park-detail/mount-faber-park/) рассказывает, как менялся Сингапур. После вчерашней Beach Road интересно сравнить старые виды побережья с портом внизу. Запомнить, куда над водой уходит вереница кабинок.
-    * _Ссылка на локацию_: [Google Maps: Faber Point](https://www.google.com/maps/search/?api=1&query=Faber+Point+Mount+Faber+Park%2C+Singapore)
-    * _Хайкинг-трек_: [Google Maps: HarbourFront → Marang Road → Faber Point](https://www.google.com/maps/dir/HarbourFront+Station+Exit+D%2C+Singapore/Marang+Road%2C+Singapore/Faber+Point+Mount+Faber+Park%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Хайкинг-трек_: [Google Maps: HarbourFront → Marang Road → Faber Point](https://www.google.com/maps/dir/1.2659055,103.8215438/1.2669739,103.8214442/1.2718234,103.8175338/?travelmode=walking)
 
 ```gallery
 title: "Mount Faber · карта и панорама"
@@ -99,8 +98,7 @@ images: [
 
 * **11:30 - 12:30** — Telok Blangah Hill Park:
     * После моста идти к Terrace Garden и Alkaff Mansion, затем к Carpark 2 на Telok Blangah Green. До 31 марта 2028 года на участке тропы запланированы работы. Следовать [оранжевому обходу NParks](https://www.nparks.gov.sg/docs/default-source/notices-docs/temporary-closure-of-telok-blangah-hill-park-path_13-jun-2025---31-mar-2028.pdf#page=1) и указателям на месте.
-    * _Хайкинг-трек_: [Google Maps: Henderson Waves → Terrace Garden → Alkaff Mansion → Carpark 2](https://www.google.com/maps/dir/Henderson+Waves%2C+Singapore/Terrace+Garden+Telok+Blangah+Hill+Park%2C+Singapore/The+Alkaff+Mansion%2C+Singapore/Telok+Blangah+Green+Carpark+2%2C+Singapore/data=!4m2!4m1!3e2)
-    * _Ссылка на локацию_: [Google Maps: Telok Blangah Green · Carpark 2](https://www.google.com/maps/search/?api=1&query=Telok+Blangah+Green+Carpark+2%2C+Singapore)
+    * _Хайкинг-трек_: [Google Maps: Henderson Waves → Terrace Garden → Alkaff Mansion → Carpark 2](https://www.google.com/maps/dir/1.2760507,103.8154142/1.278892,103.810508/1.2788927,103.813222/1.2782266,103.812331/?travelmode=walking)
 
 ```gallery
 title: "Telok Blangah Hill Park · Terrace Garden"
@@ -156,7 +154,7 @@ routes:
 * **14:00 - 14:35** — VivoCity → Sentosa Boardwalk → Resorts World:
     * Спуститься на **Level 1, Lobby F**, выйти к воде и перейти пролив по крытому настилу. На открытом участке посмотреть в сторону Mount Faber и найти над проливом кабинки канатной дороги. На острове следовать указателям Sentosa Express к Resorts World Station.
     * Пеший вход бесплатный. Посадка на монорельс на третьем этаже VivoCity платная и в план не входит.
-    * _Маршрут на карте (пешком)_: [Google Maps: VivoCity → Boardwalk → Resorts World Station](https://www.google.com/maps/dir/1.2630552,103.8233265/1.2609567,103.8235248/1.2555418,103.8209626/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Food Republic → Boardwalk → Resorts World Station](https://www.google.com/maps/dir/1.2646789,103.8223039/1.2630552,103.8233265/1.2609567,103.8235248/1.2555418,103.8209626/?travelmode=walking)
 
 ```gallery
 title: "Sentosa Boardwalk · выход к воде и переход через пролив"
@@ -168,12 +166,12 @@ images: [
 
 * **14:35 - 14:45** — Sentosa Express → Imbiah:
     * На Resorts World Station сесть в сторону Beach Station. Через одну остановку выйти на **Imbiah** и идти к Lookout Loop. Если очередь длинная, идти пешком по указателям Sensoryscape.
-    * _Ссылка на локацию_: [Google Maps: Imbiah Station](https://maps.google.com/?q=1.2539153,103.8194525)
+    * _Маршрут на карте_: [[sgmy27-06-11-train-1.gpx|🚆 Sentosa Express · Resorts World → Imbiah]]
 
 * **14:45 - 15:10** — Sensoryscape · от Lookout Loop к Glow Garden:
     * Спуститься по [садовой дорожке](https://sensoryscape.sentosa.com.sg/en/getting-here.html) от Imbiah к Beach Station. В Lookout Loop посмотреть на сады сверху, в Tactile Trellis пройти под плетёными арками, у Symphony Streams остановиться у воды. Ориентир внизу — цветы Glow Garden.
     * Сады открыты круглосуточно. Днём ищи тени от арок на дорожке. Для симметричного кадра встань по центру прохода и держи камеру ровно на 10–12 мм. Подсветка ImagiNite начинается в 19:30, её не ждём.
-    * _Ссылка на локацию_: [Google Maps: Sentosa Sensoryscape](https://maps.google.com/?q=Sentosa+Sensoryscape%2C+Singapore)<iframe src="https://maps.google.com/maps?q=Sentosa+Sensoryscape%2C+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте (пешком)_: [Google Maps: Imbiah → Sensoryscape → Beach Station](https://www.google.com/maps/dir/1.2539153,103.8194525/1.2532132,103.8188201/1.2512942,103.8177659/?travelmode=walking)<iframe src="https://maps.google.com/maps?q=1.2512942,103.8177659&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```gallery
 title: "Sensoryscape · узоры дневного света и праздничная подсветка"
@@ -190,7 +188,7 @@ images: [
 * **15:25 - 15:50** — Palawan Beach · мост и островок:
     * Перейти по подвесному мосту, подняться на открытую смотровую башню и посмотреть в обе стороны. С одной стороны видны лагуна и мост на фоне пальм, с другой — корабли в проливе. Вернуться по тому же мосту.
     * [Доступ на островок](https://www.sentosa.com.sg/en/things-to-do/attractions/southernmost-point-of-continental-asia/) в понедельник с 09:00 до 18:30. Если проход закрыт или очередь длинная, снять мост с берега и идти обратно.
-    * _Ссылка на локацию_: [Google Maps: Southernmost Point of Continental Asia](https://maps.google.com/?q=Southernmost+Point+of+Continental+Asia+Palawan+Beach+Sentosa%2C+Singapore)<iframe src="https://maps.google.com/maps?q=Southernmost+Point+of+Continental+Asia+Palawan+Beach+Sentosa%2C+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте (пешком)_: [Google Maps: Мост → Смотровая Palawan → Мост](https://www.google.com/maps/dir/1.2484953,103.8218691/1.2479367,103.8214108/1.2484953,103.8218691/?travelmode=walking)<iframe src="https://maps.google.com/maps?q=1.2479367,103.8214108&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```gallery
 title: "Palawan Beach · подвесной мост и вид на берег"
@@ -238,7 +236,8 @@ images: [
 
 * **17:10 - 17:40** — Beach Shuttle → Beach Station:
     * У Siloso Point сесть на бесплатный **Beach Shuttle** в сторону Beach Station. Уточнить у водителя, что едет к монорельсу. Заложить около 15 минут на ожидание. [Остановки и расписание](https://www.sentosa.com.sg/getting-around/). Если шаттл не ходит, вернуться по Siloso Beach Walk.
-    * _Ссылка на локацию_: [Google Maps: Siloso Point](https://maps.google.com/?q=Siloso+Point+Sentosa%2C+Singapore)
+    * _Маршрут на карте (пешком)_: [Google Maps: Fort Siloso Skywalk → Siloso Point](https://www.google.com/maps/dir/1.2581583,103.810586/1.2576866,103.8113504/?travelmode=walking)
+    * _Маршрут на карте_: [[sgmy27-06-18-bus-1.gpx|🚌 Beach Shuttle · Siloso Point → Beach Station (схема)]]
 
 ```transport
 type: bus
@@ -253,7 +252,7 @@ routes:
 
 * **17:40 - 18:00** — Sentosa Express → VivoCity:
     * На Beach Station сесть на [монорельс](https://www.sentosa.com.sg/en/things-to-do/attractions/sentosa-express/) до конечной VivoCity через Imbiah и Resorts World. Выезд с острова бесплатный. С уровня 3 по указателям MRT спуститься к Circle Line.
-    * _Ссылка на локацию_: [Google Maps: VivoCity Station](https://maps.google.com/?q=1.265099,103.8223324)
+    * _Маршрут на карте_: [[sgmy27-06-19-train-1.gpx|🚆 Sentosa Express · Beach Station → VivoCity]]
 
 * **18:00 - 19:00** — MRT HarbourFront → Nicoll Highway:
     * На HarbourFront CC29 выбрать **Anticlockwise Loop** через Keppel и Marina Bay. Пропустить состав с конечной Prince Edward Road. До Nicoll Highway CC5 семь остановок. Дойти до The Pod, оставить вещи и освежиться перед ужином.

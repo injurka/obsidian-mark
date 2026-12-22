@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>Схема проезда по ориентирам.</desc></metadata>
+<wpt lat="35.246433" lon="139.035631"><name>Соундзан</name></wpt>
+<wpt lat="35.2444182" lon="139.0195759"><name>Овакудани</name></wpt>
+<trk><name>🚡 Канатная дорога · Соундзан → Овакудани (схема)</name><type>ropeway:schematic</type><trkseg>
+<trkpt lat="35.246433" lon="139.035631"/>
+<trkpt lat="35.2444182" lon="139.0195759"/>
+</trkseg></trk></gpx>

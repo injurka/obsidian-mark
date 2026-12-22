@@ -60,13 +60,13 @@ booking_status: planned
 
 * **08:15 - 08:45** — Grab → Kek Lok Tong:
     * В приложении выбрать **Kek Lok Tong Cave Temple** в Gunung Rapat, подъезд с Persiaran Sepakat 3. Сохранить точку высадки на парковке перед входом. Время на ожидание машины включено.
-    * _Маршрут на карте (машина)_: [Google Maps: 32 Jalan Che Wan Ipoh → Kek Lok Tong Persiaran Sepakat 3 Ipoh](https://www.google.com/maps/dir/32+Jalan+Che+Wan+Ipoh/Kek+Lok+Tong+Persiaran+Sepakat+3+Ipoh/data=!4m2!4m1!3e0)
+    * _Маршрут на карте (машина)_: [Google Maps: 32 Jalan Che Wan Ipoh → Kek Lok Tong Persiaran Sepakat 3 Ipoh](https://www.google.com/maps/dir/4.5902642,101.0860456/4.558964,101.129404/?travelmode=driving)
 
 * **08:45 - 09:40** — Kek Lok Tong · сквозь гору в сад:
     * У входа задержаться там, где кончается дневной свет. Под ногами гладкий пол, над алтарями со свода свисают тяжёлые каменные складки. Вчера после каждого поворота приходилось искать огоньки следующей лестницы. Здесь через весь зал уже видна зелень.
     * Пройти к дальнему проёму. Сначала из темноты виден маленький кусочек пруда. Ещё несколько шагов, и за скалой открывается целая долина с садом. Если дорожки открыты, спуститься к воде и оглянуться оттуда на арку. На обратном пути пройти через тот же зал.
     * К 09:30 развернуться к парковке и вызвать Grab. В 09:40 закончить прогулку. Если ключ на руках, вернуться к машине на 15 минут раньше, к 09:25.
-    * _Ссылка на локацию_: [Google Maps: Kek Lok Tong Persiaran Sepakat 3 Ipoh](https://maps.google.com/?q=Kek+Lok+Tong+Persiaran+Sepakat+3+Ipoh)<iframe src="https://maps.google.com/maps?q=Kek+Lok+Tong+Persiaran+Sepakat+3+Ipoh&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Kek Lok Tong](https://maps.google.com/?q=4.558964,101.129404)<iframe src="https://maps.google.com/maps?q=4.558964,101.129404&output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
 title: "Kek Lok Tong · арка и сад"
@@ -78,13 +78,13 @@ images: [
 
 * **09:40 - 10:05** — Grab → Tasik Cermin 1:
     * Выбрать **Mirror Lake 1**. Между входами в скалах едем по дороге в объезд. Если нужно сдавать номер, проверить прибытие к кассе до заказа. В этом случае после 10:00 уже не успеем спокойно сходить к воде.
-    * _Маршрут на карте (машина)_: [Google Maps: Kek Lok Tong Persiaran Sepakat 3 Ipoh → Tasik Cermin 1 Ipoh](https://www.google.com/maps/dir/Kek+Lok+Tong+Persiaran+Sepakat+3+Ipoh/Tasik+Cermin+1+Ipoh/data=!4m2!4m1!3e0)
+    * _Маршрут на карте (машина)_: [Google Maps: Kek Lok Tong → Парковка Tasik Cermin](https://www.google.com/maps/dir/4.558964,101.129404/4.55983,101.11864/?travelmode=driving)
 
 * **10:05 - 11:00** — Смотровая Tasik Cermin 1:
     * У кассы выбрать **Entrance Ticket · Tasik Cermin 1**, без лодки. До воды ведёт [90-метровый шахтный тоннель](https://www.malaysia.travel/explore/tasik-cermin). Ориентир RM12. При онлайн-покупке обменять электронный билет на бумажный у стойки № 3.
     * В конце [тоннеля](https://www.tourismperakmalaysia.com/gunung-rapat/) сначала виден маленький светлый прямоугольник. Выйти на площадку и дать глазам привыкнуть к свету. При штиле скалы сходятся со своим отражением так плотно, что берег выдаёт только тонкая полоса зелени. Если по озеру идёт рябь, оставить в кадре край тёмного проёма.
     * Обратно через тот же тоннель. К **10:50** выйти к месту посадки и вызвать машину, крайний срок **11:00**. Если ещё нужно сдать номер, уйти с площадки в 10:20 и вызвать машину к 10:30.
-    * _Ссылка на локацию_: [Google Maps: Tasik Cermin 1 Ipoh](https://maps.google.com/?q=Tasik+Cermin+1+Ipoh)<iframe src="https://maps.google.com/maps?q=Tasik+Cermin+1+Ipoh&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте (пешком)_: [Google Maps: Парковка → Tasik Cermin 1 → Парковка](https://www.google.com/maps/dir/4.55983,101.11864/4.5589503,101.1204432/4.55983,101.11864/?travelmode=walking)<iframe src="https://maps.google.com/maps?q=4.5589503,101.1204432&output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
 title: "Tasik Cermin 1 · тоннель, берег и отражения"
@@ -97,7 +97,7 @@ images: [
 
 * **11:00 - 11:50** — Grab → mù petite:
     * С учётом ожидания машины вернуться к 11:50. При выезде в 10:30 цель — 11:30. Если номер ещё за тобой и расчётное прибытие позже 11:30, позвонить на стойку по номеру +60 5 245 7888.
-    * _Маршрут на карте (машина)_: [Google Maps: Tasik Cermin 1 Ipoh → 32 Jalan Che Wan Ipoh](https://www.google.com/maps/dir/Tasik+Cermin+1+Ipoh/32+Jalan+Che+Wan+Ipoh/data=!4m2!4m1!3e0)
+    * _Маршрут на карте (машина)_: [Google Maps: Tasik Cermin 1 Ipoh → 32 Jalan Che Wan Ipoh](https://www.google.com/maps/dir/4.55983,101.11864/4.5902642,101.0860456/?travelmode=driving)
 
 ### День · обед и прямой поезд в Куала-Лумпур
 
@@ -132,13 +132,13 @@ images: [
 
 * **15:30 - 17:55** — EP9031 · Ipoh → KL Sentral:
     * На станции Kuala Lumpur не выходить. Остаться в вагоне до **KL Sentral в 17:55**. Сохранить QR для выхода.
-    * _Ссылка на локацию_: [Google Maps: KL Sentral](https://maps.google.com/?q=KL+Sentral+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=KL+Sentral+Kuala+Lumpur&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте_: [[sgmy27-12-14-train-1.gpx|🚆 ETS EP9031 · Ipoh → KL Sentral]]<iframe src="https://maps.google.com/maps?q=3.1352656,101.6857595&output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ### Вечер · от поезда к студии
 
 * **17:55 - 18:25** — От платформы ETS к Muzium Negara:
     * На KL Sentral выйти по QR билета. По указателям MRT пройти по крытому переходу, с багажом использовать лифт. При задержке предупредить хозяина до выезда.
-    * _Маршрут на карте (пешком)_: [Google Maps: KL Sentral KTM ETS → Muzium Negara Station](https://www.google.com/maps/dir/KL+Sentral+KTM+ETS/Muzium+Negara+Station+Kuala+Lumpur/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: KL Sentral KTM ETS → Muzium Negara Station](https://www.google.com/maps/dir/3.1352656,101.6857595/3.1371006,101.6873833/?travelmode=walking)
 
 ```gallery
 title: "Крытый переход к Muzium Negara"

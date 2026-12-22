@@ -41,7 +41,7 @@ booking_status: planned
 
 * **08:45 - 08:55** — Пешком к станции:
     * Идти по Jalan Cempaka SD 12/5 к входу A.
-    * _Маршрут на карте (пешком)_: [Google Maps: ibis Styles Kuala Lumpur Sri Damansara → Sri Damansara Barat Station Pintu A](https://www.google.com/maps/dir/ibis+Styles+Kuala+Lumpur+Sri+Damansara/Sri+Damansara+Barat+Station+Pintu+A/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: ibis Styles Kuala Lumpur Sri Damansara → Sri Damansara Barat Station Pintu A](https://www.google.com/maps/dir/3.1978355,101.6076512/3.1978969,101.6082147/?travelmode=walking)
 
 * **08:55 - 09:30** — MRT до Hospital Kuala Lumpur:
     * 12 остановок в сторону Putrajaya Sentral. Выйти на PY18.
@@ -61,7 +61,7 @@ routes:
 
 * **09:30 - 09:50** — От выхода B к озеру:
     * По Jalan Kuantan пройти к светофору и перейти к парку. На обратном пути использовать тот же переход.
-    * _Маршрут на карте (пешком)_: [Google Maps: Hospital Kuala Lumpur Pintu B Jalan Kuantan → Taman Tasik Titiwangsa Jalan Kuantan](https://www.google.com/maps/dir/Hospital+Kuala+Lumpur+Pintu+B+Jalan+Kuantan/Taman+Tasik+Titiwangsa+Jalan+Kuantan+Kuala+Lumpur/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Hospital Kuala Lumpur → Jalan Kuantan → Титивангса](https://www.google.com/maps/dir/3.17405,101.70239/3.17783,101.7041/3.1792553,101.7043354/?travelmode=walking)
 
 ```gallery
 title: "Hospital Kuala Lumpur · выход B"
@@ -95,7 +95,7 @@ images: [
 
 * **11:20 - 11:40** — По Jalan Kuantan к входу B:
     * Перейти у светофора и дойти до знакомого входа.
-    * _Маршрут на карте (пешком)_: [Google Maps: Taman Tasik Titiwangsa Jalan Kuantan → Hospital Kuala Lumpur Pintu B Jalan Kuantan](https://www.google.com/maps/dir/Taman+Tasik+Titiwangsa+Jalan+Kuantan+Kuala+Lumpur/Hospital+Kuala+Lumpur+Pintu+B+Jalan+Kuantan/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Титивангса → Jalan Kuantan → Hospital Kuala Lumpur](https://www.google.com/maps/dir/3.1792553,101.7043354/3.17783,101.7041/3.17405,101.70239/?travelmode=walking)
 
 * **11:40 - 12:10** — MRT до Sri Damansara Barat:
     * 12 остановок в сторону Kwasa Damansara. На выходе искать указатель A.

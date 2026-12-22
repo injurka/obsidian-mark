@@ -43,7 +43,7 @@ booking_status: confirmed
 
 * **00:10 - 01:30** — Прилёт в Changi T2:
     * Пройти паспортный контроль и получить багаж. Держать под рукой паспорт, SGAC, билет SIN → PEN и адрес отеля для VFTF. Включить связь и сверить место встречи с водителем в T2. [Карта Changi](https://www.changiairport.com/en/at-changi/map.html) · [Багаж](https://www.changiairport.com/en/help/changi-app/baggage-tracker.html)
-    * _Ссылка на локацию_: [Google Maps: T2 · зал прилёта](https://maps.google.com/?q=Changi+Airport+Terminal+2+Arrival+Hall%2C+Singapore)<iframe src="https://maps.google.com/maps?q=Changi+Airport+Terminal+2+Arrival+Hall%2C+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Changi T2 · зал прилёта](https://maps.google.com/?q=1.3575574,103.9884812)<iframe src="https://maps.google.com/maps?q=1.3575574,103.9884812&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```gallery
 title: "Changi · дневные виды аэропорта и Jewel"
@@ -104,7 +104,7 @@ routes:
 * **11:45 - 12:15** — Набережная к Merlion:
     * От станции Downtown DT17 выйти к воде через Marina View. Идти вдоль залива мимо Fullerton Bay Hotel.
     * У Fullerton Bay поискать надпись **Clifford Pier**. В 1933 году здесь открыли [морской причал](https://www.roots.gov.sg/-/media/Roots/Images/resources/muse/issues/021-bemuse_v5_issue4.pdf#page=33). Многие переселенцы впервые ступили на землю Сингапура именно здесь. По вечерам лодочники держали курс на красные масляные фонари. Так за этим местом закрепилось имя **红灯码头**, «причал красных фонарей». Оглянуться на воду и представить, как выглядел этот берег с лодки.
-    * _Маршрут на карте (пешком)_: [Google Maps: Downtown → Fullerton Bay → Merlion Park](https://www.google.com/maps/dir/Downtown+Station%2C+Singapore/The+Fullerton+Bay+Hotel%2C+Singapore/Merlion+Park%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Downtown → Fullerton Bay → Merlion Park](https://www.google.com/maps/dir/1.279441,103.852851/1.2833389,103.8533943/1.2856852,103.8541592/?travelmode=walking)
 
 * **12:15 - 12:35** — Merlion Park:
     * Если подойти к [Мерлиону](https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/marina-bay/merlion-park/) сбоку, под львиной гривой хорошо видна чешуя. В одной фигуре соединили два рассказа об острове. Рыбий хвост отсылает к рыбацкому прошлому Темасека, голова льва обыгрывает название Сингапура — «город льва». Для общего плана отойти так, чтобы струя воды не перекрывала башни Marina Bay Sands. В жару сделать паузу в тени.
@@ -136,7 +136,7 @@ images: [
 * **13:10 - 13:50** — Helix Bridge → The Shoppes:
     * У стройки NS Square следовать [обходу по Raffles Avenue](https://www.mindef.gov.sg/news-and-events/latest-releases/06sep23_nr/). Перейти Helix Bridge к ArtScience Museum и зайти в The Shoppes. В грозу переждать под крышей.
     * В середине [Helix](https://www.coxarchitecture.com.au/project/the-helix-bridge/?discipline=architecture) посмотреть вдоль настила в сторону белых лепестков музея. Две стальные спирали, задуманные по образцу ДНК, то сходятся в кадре, то расходятся. Сбоку, с одной из площадок, хорошо виден весь изгиб моста над заливом.
-    * _Маршрут на карте (пешком)_: [Google Maps: Esplanade → Helix Bridge → Rasapura Masters](https://www.google.com/maps/dir/Esplanade+Theatres+on+the+Bay%2C+Singapore/Helix+Bridge%2C+Singapore/Rasapura+Masters+Marina+Bay+Sands%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Esplanade → Helix Bridge → Rasapura Masters](https://www.google.com/maps/dir/1.2896438,103.8559542/1.2875221,103.8606184/1.2857318,103.8596987/?travelmode=walking)
 
 ```gallery
 title: "Helix Bridge"
@@ -155,13 +155,12 @@ images: [
 
 * **14:30 - 15:00** — К садам через Bayfront:
     * Из The Shoppes идти к выходу B станции Bayfront. Пройти по подземному переходу и пересечь Dragonfly Bridge. [Схема подхода](https://www.gardensbythebay.com.sg/en/plan-your-visit/getting-here.html)
-    * _Маршрут на карте (пешком)_: [Google Maps: Rasapura Masters → Bayfront → Dragonfly Bridge](https://www.google.com/maps/dir/Rasapura+Masters+Marina+Bay+Sands%2C+Singapore/Bayfront+Station+Exit+B%2C+Singapore/Dragonfly+Bridge+Gardens+by+the+Bay%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Rasapura Masters → Bayfront → Dragonfly Bridge](https://www.google.com/maps/dir/1.2857318,103.8596987/1.281872,103.859076/1.28256,103.86201/?travelmode=walking)
 
 * **15:00 - 16:15** — Dragonfly Lake и Heritage Gardens:
     * Остановиться у кромки настила там, где из воды торчат стебли. Именно в таких зарослях удобно высматривать стрекоз. Тростник на входе и выходе из озера [фильтрует воду для сада](https://www.gardensbythebay.com.sg/en/about-us/our-gardens-story/sustainability-efforts.html), а среди корней и листьев прячется мелкая рыба.
     * От воды свернуть в **Heritage Gardens**. В индийском саду поискать баньян и проследить, как от веток к земле тянутся воздушные корни. В малайском саду отыскать знакомые по кухне пряные растения.
-    * _Маршрут на карте (пешком)_: [Google Maps: Dragonfly Bridge → Dragonfly Lake → Heritage Gardens](https://www.google.com/maps/dir/Dragonfly+Bridge+Gardens+by+the+Bay%2C+Singapore/Dragonfly+Lake+Gardens+by+the+Bay%2C+Singapore/Heritage+Gardens+Gardens+by+the+Bay%2C+Singapore/data=!4m2!4m1!3e2)
-    * _Ссылка на локацию_: [Google Maps: Heritage Gardens](https://maps.google.com/?q=Heritage+Gardens+Gardens+by+the+Bay%2C+Singapore)
+    * _Маршрут на карте (пешком)_: [Google Maps: Dragonfly Bridge → Dragonfly Lake → Heritage Gardens](https://www.google.com/maps/dir/1.28256,103.86201/1.282373,103.86241/1.2811486,103.86496/?travelmode=walking)
 
 > [!INFO]- Bay South и оранжереи
 > [Bay South](https://www.gardensbythebay.com.sg/en/about-us/media-room/2007.html) занимает 54 га из 101 га всего комплекса.

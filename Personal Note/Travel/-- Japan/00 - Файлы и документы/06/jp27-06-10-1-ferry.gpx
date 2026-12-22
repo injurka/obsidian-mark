@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>Схема проезда по ориентирам.</desc></metadata>
+<wpt lat="35.2375565" lon="138.9945727"><name>Причал Тогэндай</name></wpt>
+<wpt lat="35.2017" lon="139.031"><name>Мото-Хаконэ</name></wpt>
+<trk><name>⛴️ Корабль по озеру Аси · Причал Тогэндай → Мото-Хаконэ (схема)</name><type>ferry:schematic</type><trkseg>
+<trkpt lat="35.2375565" lon="138.9945727"/>
+<trkpt lat="35.212" lon="139.006"/>
+<trkpt lat="35.1937" lon="139.014"/>
+<trkpt lat="35.19272" lon="139.026"/>
+<trkpt lat="35.2017" lon="139.031"/>
+</trkseg></trk></gpx>

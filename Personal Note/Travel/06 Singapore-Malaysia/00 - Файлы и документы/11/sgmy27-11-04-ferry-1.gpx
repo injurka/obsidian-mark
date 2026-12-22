@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>Схема по ориентирам, без расчёта расстояния.</desc></metadata>
+<wpt lat="5.4136318" lon="100.3433783"><name>Raja Tun Uda</name></wpt>
+<wpt lat="5.3947081" lon="100.3641515"><name>Sultan Abdul Halim</name></wpt>
+<trk><name>⛴️ Паром · Raja Tun Uda → Sultan Abdul Halim (схема)</name><type>ferry:schematic</type><trkseg>
+<trkpt lat="5.4136318" lon="100.3433783"/>
+<trkpt lat="5.3947081" lon="100.3641515"/>
+</trkseg></trk></gpx>

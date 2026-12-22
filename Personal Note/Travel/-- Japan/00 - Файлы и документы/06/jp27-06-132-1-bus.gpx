@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>Схема проезда по ориентирам.</desc></metadata>
+<wpt lat="35.2338333" lon="139.0958329"><name>Hakone Yuryo</name></wpt>
+<wpt lat="35.2331952" lon="139.1034651"><name>Хаконэ-Юмото</name></wpt>
+<trk><name>🚌 Шаттл · Hakone Yuryo → Хаконэ-Юмото (схема)</name><type>bus:schematic</type><trkseg>
+<trkpt lat="35.2338333" lon="139.0958329"/>
+<trkpt lat="35.2331952" lon="139.1034651"/>
+</trkseg></trk></gpx>

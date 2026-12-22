@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="35.6492" lon="139.7593"><name>Станция Хинодэ</name></wpt>
+<wpt lat="35.6627944" lon="139.759839"><name>Сиодомэ</name></wpt>
+<trk><name>🚆 Yurikamome · Станция Хинодэ → Сиодомэ</name><type>train</type><trkseg>
+<trkpt lat="35.6492" lon="139.7593"/>
+<trkpt lat="35.64891" lon="139.759"/>
+<trkpt lat="35.65235" lon="139.76067"/>
+<trkpt lat="35.65458" lon="139.76241"/>
+<trkpt lat="35.65479" lon="139.76251"/>
+<trkpt lat="35.65515" lon="139.76254"/>
+<trkpt lat="35.65554" lon="139.76249"/>
+<trkpt lat="35.65593" lon="139.76228"/>
+<trkpt lat="35.65644" lon="139.76164"/>
+<trkpt lat="35.65729" lon="139.76014"/>
+<trkpt lat="35.65751" lon="139.75952"/>
+<trkpt lat="35.6577" lon="139.75859"/>
+<trkpt lat="35.65783" lon="139.75842"/>
+<trkpt lat="35.65833" lon="139.75847"/>
+<trkpt lat="35.66054" lon="139.759"/>
+<trkpt lat="35.66178" lon="139.75916"/>
+<trkpt lat="35.66226" lon="139.7594"/>
+<trkpt lat="35.6627944" lon="139.759839"/>
+</trkseg></trk></gpx>

@@ -34,20 +34,27 @@ transport_types:
 
 ## Маршрут
 
-* **07:30 - 08:15** — Завтрак и выход на платформу JR:
-    * Купи онигири и напиток у отеля. Дай себе 20 минут на подход к платформам Shōnan-Shinjuku.
+* **07:30 - 07:55** — Завтрак в Синдзюку:
+    * Купи онигири и напиток у отеля.
+
+* **07:55 - 08:15** — Пешком на платформу JR:
+    * Иди к западному входу и следуй указателям Shōnan-Shinjuku.
+    * _Маршрут на карте (пешком)_: [Google Maps: Nishitetsu Inn → JR Синдзюку](https://www.google.com/maps/dir/35.6943398,139.6943749/35.6905728,139.6982015/?travelmode=walking)
 
 * **08:15 - 09:35** — Поезд JR в Камакуру:
     * Проверь остановки на табло. Пересадка на Enoden в Камакуре по указателям у западной стороны станции.
-    * _Ссылка на локацию_: [Google Maps: Kamakura Station Enoden](https://maps.google.com/?q=Kamakura+Station+Enoden%2C+Japan)
+    * _Ссылка на локацию_: [Google Maps: Kamakura Station Enoden](https://maps.google.com/?q=35.31839,139.5500883)
+    * _Маршрут на карте_: [[jp27-05-03-1-train.gpx|🚆 JR Shōnan–Shinjuku · JR Синдзюку → Камакура]]
 
 * **09:35 - 10:10** — Поезд Enoden до Хасэ:
     * Пересядь на поезд в сторону Fujisawa. От Hase по улице с указателями 大仏 около десяти минут до ворот Котоку-ин.
-    * _Ссылка на локацию_: [Google Maps: Hase Station Kamakura](https://maps.google.com/?q=Hase+Station+Kamakura%2C+Japan)
+    * _Ссылка на локацию_: [Google Maps: Hase Station Kamakura](https://maps.google.com/?q=35.3112923,139.5358669)
+    * _Маршрут на карте_: [[jp27-05-04-1-train.gpx|🚆 Enoden · Камакура → Хасэ]]
 
 * **10:10 - 11:00** — Большой Будда в Котоку-ин:
     * Обойди статую. За спиной видны створки и следы соединения бронзовых секций. Внутрь заходи только при короткой очереди.
-    * _Ссылка на локацию_: [Google Maps: Kotoku-in Kamakura](https://maps.google.com/?q=Kotoku-in+Kamakura%2C+Japan)<iframe src="https://maps.google.com/maps?q=Kotoku-in+Kamakura%2C+Japan&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Kotoku-in Kamakura](https://maps.google.com/?q=35.3168356,139.5359759)<iframe src="https://maps.google.com/maps?q=35.3168356,139.5359759&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте (пешком)_: [Google Maps: Хасэ → Котоку-ин](https://www.google.com/maps/dir/35.3112923,139.5358669/35.3168356,139.5359759/?travelmode=walking)
 
 ```gallery
 title: "Большой Будда с двух сторон"
@@ -57,9 +64,10 @@ images: [
 ]
 ```
 
-* **11:00 - 12:25** — Храм Хасэ-дэра и терраса над морем:
+* **11:00 - 12:10** — Храм Хасэ-дэра и терраса над морем:
     * Вернись по той же улице и сверни к храму. Сначала поднимись к залу Каннон и террасе с видом на Юигахаму, затем спустись к прудам.
-    * _Ссылка на локацию_: [Google Maps: Hasedera Kamakura](https://maps.google.com/?q=Hasedera+Kamakura%2C+Japan)<iframe src="https://maps.google.com/maps?q=Hasedera+Kamakura%2C+Japan&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Hasedera Kamakura](https://maps.google.com/?q=35.3128184,139.5333334)<iframe src="https://maps.google.com/maps?q=35.3128184,139.5333334&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте (пешком)_: [Google Maps: Котоку-ин → Хасэ-дэра](https://www.google.com/maps/dir/35.3168356,139.5359759/35.3128184,139.5333334/?travelmode=walking)
 
 ```gallery
 title: "Хасэ-дэра и вид на берег"
@@ -69,16 +77,23 @@ images: [
 ]
 ```
 
-* **12:25 - 13:25** — Сирасу-дон в Хасэ:
+* **12:10 - 12:25** — Пешком от Хасэ-дэра к станции:
+    * Спустись по главной улице в сторону моря. Для обеда выбирай заведение у станции Hase.
+    * _Маршрут на карте (пешком)_: [Google Maps: Хасэ-дэра → Хасэ](https://www.google.com/maps/dir/35.3128184,139.5333334/35.3112923,139.5358669/?travelmode=walking)
+
+* **12:25 - 13:25** — Обед в Хасэ, сирасу-дон:
     * На пути к станции выбери миску риса с мелкой рыбой. Для отварного сирасу ищи в меню 釜揚げしらす丼.
 
 * **13:25 - 14:30** — Прогулка по Юигахаме:
     * От Hase иди к морю. Пройдись по кромке залива и вернись к той же станции. В дождь отдохни в кафе у Hase.
-    * _Ссылка на локацию_: [Google Maps: Yuigahama Beach Kamakura](https://maps.google.com/?q=Yuigahama+Beach+Kamakura%2C+Japan)
+    * _Ссылка на локацию_: [Google Maps: Yuigahama Beach Kamakura](https://maps.google.com/?q=35.3091195,139.5422113)
+    * _Маршрут на карте (пешком)_: [Google Maps: Хасэ → Юигахама → Хасэ](https://www.google.com/maps/dir/35.3112923,139.5358669/35.3091195,139.5422113/35.3112923,139.5358669/?travelmode=walking)
 
 * **14:30 - 16:00** — Побережье с поезда Enoden:
     * Садись в сторону Fujisawa, море слева. В Kamakurakōkōmae выйди через турникет и оплати обратную поездку до Kamakura. Переезд у школы оставь свободным. Если на платформе толпа, из Hase сразу возвращайся к JR.
-    * _Ссылка на локацию_: [Google Maps: Kamakurakokomae Station](https://maps.google.com/?q=Kamakurakokomae+Station%2C+Japan)<iframe src="https://maps.google.com/maps?q=Kamakurakokomae+Station%2C+Japan&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Kamakurakokomae Station](https://maps.google.com/?q=35.3067209,139.5007098)<iframe src="https://maps.google.com/maps?q=35.3067209,139.5007098&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте_: [[jp27-05-09-1-train.gpx|🚆 Enoden · Хасэ → Камакуракокомаэ]]
+    * _Маршрут на карте_: [[jp27-05-09-2-train.gpx|🚆 Enoden · Камакуракокомаэ → Камакура]]
 
 ```gallery
 title: "Enoden у океана"
@@ -89,13 +104,18 @@ images: [
 
 * **16:00 - 17:00** — Комати-дори по желанию:
     * От восточного выхода у красных ворот пройди до первой понравившейся лавки с сэмбэй. Вернись к JR до вечернего наплыва.
-    * _Ссылка на локацию_: [Google Maps: Komachi Dori Kamakura](https://maps.google.com/?q=Komachi+Dori+Kamakura%2C+Japan)
+    * _Ссылка на локацию_: [Google Maps: Komachi Dori Kamakura](https://maps.google.com/?q=35.3207763,139.5519605)
+    * _Маршрут на карте (пешком)_: [Google Maps: Камакура → Комати-дори → Камакура](https://www.google.com/maps/dir/35.31839,139.5500883/35.3207763,139.5519605/35.31839,139.5500883/?travelmode=walking)
 
 * **17:00 - 18:30** — Поезд обратно в Синдзюку:
     * Прямой Shōnan-Shinjuku или пересадка в Ōfuna. При сбое линии сравни маршрут через Tokyo и Chūō Rapid до Shinjuku.
+    * _Маршрут на карте_: [[jp27-05-11-1-train.gpx|🚆 JR Shōnan–Shinjuku · Камакура → JR Синдзюку]]
 
-* **18:30 - 20:30** — Ужин и сборы в отеле:
-    * У западного выхода поужинай соба или гёдза. Вернись пешком, отложи полотенце, смену белья и билет Odakyu отдельно от чемодана.
+* **18:30 - 20:10** — Ужин у западного выхода Синдзюку:
+    * У западного выхода поужинай соба или гёдза.
+* **20:10 - 20:30** — Пешком в отель и сборы:
+    * По Ōme Kaidō вернись в Nishitetsu Inn. Отложи полотенце, смену белья и билет Odakyu отдельно от чемодана.
+    * _Маршрут на карте (пешком)_: [Google Maps: JR Синдзюку → Nishitetsu Inn](https://www.google.com/maps/dir/35.6905728,139.6982015/35.6943398,139.6943749/?travelmode=walking)
 
 ---
 

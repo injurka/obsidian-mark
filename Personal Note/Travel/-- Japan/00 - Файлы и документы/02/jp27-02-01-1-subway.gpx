@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="35.694493" lon="139.692546"><name>Ниси-Синдзюку</name></wpt>
+<wpt lat="35.676821" lon="139.737119"><name>Акасака-Мицукэ</name></wpt>
+<trk><name>🚇 Marunouchi · Ниси-Синдзюку → Акасака-Мицукэ</name><type>subway</type><trkseg>
+<trkpt lat="35.694493" lon="139.692546"/>
+<trkpt lat="35.69475" lon="139.69192"/>
+<trkpt lat="35.69404" lon="139.69396"/>
+<trkpt lat="35.69319" lon="139.69691"/>
+<trkpt lat="35.69264" lon="139.69796"/>
+<trkpt lat="35.6924" lon="139.69821"/>
+<trkpt lat="35.69227" lon="139.69874"/>
+<trkpt lat="35.6923" lon="139.69922"/>
+<trkpt lat="35.69251" lon="139.69979"/>
+<trkpt lat="35.69246" lon="139.70068"/>
+<trkpt lat="35.69209" lon="139.70213"/>
+<trkpt lat="35.68916" lon="139.70854"/>
+<trkpt lat="35.68882" lon="139.70946"/>
+<trkpt lat="35.68763" lon="139.71524"/>
+<trkpt lat="35.68757" lon="139.71592"/>
+<trkpt lat="35.68805" lon="139.72189"/>
+<trkpt lat="35.68803" lon="139.72255"/>
+<trkpt lat="35.68787" lon="139.72343"/>
+<trkpt lat="35.68616" lon="139.72821"/>
+<trkpt lat="35.6858" lon="139.7295"/>
+<trkpt lat="35.68559" lon="139.72973"/>
+<trkpt lat="35.68488" lon="139.72997"/>
+<trkpt lat="35.68424" lon="139.73008"/>
+<trkpt lat="35.68326" lon="139.73009"/>
+<trkpt lat="35.68234" lon="139.73029"/>
+<trkpt lat="35.68145" lon="139.73074"/>
+<trkpt lat="35.68015" lon="139.73216"/>
+<trkpt lat="35.67951" lon="139.73262"/>
+<trkpt lat="35.67909" lon="139.73282"/>
+<trkpt lat="35.6787" lon="139.73325"/>
+<trkpt lat="35.6785" lon="139.7337"/>
+<trkpt lat="35.67804" lon="139.73657"/>
+<trkpt lat="35.67792" lon="139.73679"/>
+<trkpt lat="35.67768" lon="139.73697"/>
+<trkpt lat="35.67699" lon="139.73724"/>
+<trkpt lat="35.676821" lon="139.737119"/>
+</trkseg></trk></gpx>

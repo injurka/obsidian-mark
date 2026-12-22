@@ -37,10 +37,13 @@ transport_types:
 
 * **08:00 - 09:00** — Завтрак и поезд к Харадзюку:
     * Из отеля пешком на JR Shinjuku. По Yamanote до Harajuku, выход к мосту Jingū-bashi и южным воротам.
+    * _Маршрут на карте (пешком)_: [Google Maps: Nishitetsu Inn → JR Синдзюку](https://www.google.com/maps/dir/35.6943398,139.6943749/35.6905728,139.6982015/?travelmode=walking)
+    * _Маршрут на карте_: [[jp27-04-01-1-train.gpx|🚆 JR Yamanote · JR Синдзюку → Харадзюку]]
 
-* **09:00 - 10:40** — Лесная дорога к Мэйдзи-дзингу:
+* **09:00 - 10:40** — Прогулка к Мэйдзи-дзингу:
     * Иди под тории к главному двору. По пути обрати внимание на бочки саке и винные бочки напротив. Вернись к станции через южный вход.
-    * _Ссылка на локацию_: [Google Maps: Meiji Jingu Tokyo](https://maps.google.com/?q=Meiji+Jingu+Tokyo%2C+Japan)<iframe src="https://maps.google.com/maps?q=Meiji+Jingu+Tokyo%2C+Japan&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Meiji Jingu Tokyo](https://maps.google.com/?q=35.6764,139.69932)<iframe src="https://maps.google.com/maps?q=35.6764,139.69932&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте (пешком)_: [Google Maps: Харадзюку → Мэйдзи-дзингу → Харадзюку](https://www.google.com/maps/dir/35.670162,139.70269/35.6764,139.69932/35.670162,139.70269/?travelmode=walking)
 
 ```gallery
 title: "Двор Мэйдзи-дзингу"
@@ -51,15 +54,21 @@ images: [
 
 * **10:40 - 12:15** — Такэсита и переулки Харадзюку:
     * Пройди от станции к Meiji-dōri, загляни за крепом и сверни на Cat Street. Если на Такэсита тесно, сразу выходи к Омотэсандо.
-    * _Ссылка на локацию_: [Google Maps: Takeshita Street Harajuku](https://maps.google.com/?q=Takeshita+Street+Harajuku%2C+Japan)
+    * _Ссылка на локацию_: [Google Maps: Takeshita Street Harajuku](https://maps.google.com/?q=35.67145,139.70308)
+    * _Маршрут на карте (пешком)_: [Google Maps: Харадзюку → Такэсита](https://www.google.com/maps/dir/35.670162,139.70269/35.67145,139.70308/?travelmode=walking)
 
-* **12:15 - 13:45** — Омотэсандо и обед в Аояме:
-    * Поднимись мимо фасада Omotesando Hills к Maisen Aoyama. Попробуй тонкацу с нашинкованной капустой. Если очередь тянется до улицы, выбери кафе поблизости.
-    * _Ссылка на локацию_: [Google Maps: Tonkatsu Maisen Aoyama](https://maps.google.com/?q=Tonkatsu+Maisen+Aoyama%2C+Japan)
+* **12:15 - 12:45** — Пешком по Омотэсандо в Аояму:
+    * Поднимись мимо фасада Omotesando Hills к Maisen Aoyama.
+    * _Маршрут на карте (пешком)_: [Google Maps: Такэсита → Maisen](https://www.google.com/maps/dir/35.67145,139.70308/35.6679747,139.7115254/?travelmode=walking)
+
+* **12:45 - 13:45** — Обед в Аояме:
+    * Попробуй тонкацу с нашинкованной капустой. Если очередь тянется до улицы, выбери кафе поблизости.
+    * _Ссылка на локацию_: [Google Maps: Tonkatsu Maisen Aoyama](https://maps.google.com/?q=35.6679747,139.7115254)
 
 * **13:45 - 16:00** — К Сибуе по Cat Street:
     * Через переулки к югу от Омотэсандо двигайся к Miyashita Park. Оставь время посидеть за кофе. Если к 15:30 ещё в Аояме, езжай одну остановку от Omote-sandō до Shibuya.
-    * _Ссылка на локацию_: [Google Maps: Miyashita Park Shibuya](https://maps.google.com/?q=Miyashita+Park+Shibuya%2C+Japan)<iframe src="https://maps.google.com/maps?q=Miyashita+Park+Shibuya%2C+Japan&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Miyashita Park Shibuya](https://maps.google.com/?q=35.6619561,139.7019265)<iframe src="https://maps.google.com/maps?q=35.6619561,139.7019265&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте (пешком)_: [Google Maps: Maisen → Miyashita Park](https://www.google.com/maps/dir/35.6679747,139.7115254/35.66618,139.70569/35.6619561,139.7019265/?travelmode=walking)
 
 ```gallery
 title: "Переулки Харадзюку"
@@ -70,7 +79,8 @@ images: [
 
 * **16:00 - 18:00** — Смотровая Shibuya Sky:
     * Следуй к восточной башне Scramble Square, к лифтам на 14F. До сумерек найди сверху линию JR и перекрёсток. После заката сравни их с огнями высоток Синдзюку.
-    * _Ссылка на локацию_: [Google Maps: Shibuya Sky](https://maps.google.com/?q=Shibuya+Sky%2C+Japan)<iframe src="https://maps.google.com/maps?q=Shibuya+Sky%2C+Japan&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Shibuya Sky](https://maps.google.com/?q=35.6582857,139.7022617)<iframe src="https://maps.google.com/maps?q=35.6582857,139.7022617&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте (пешком)_: [Google Maps: Miyashita Park → Shibuya Sky](https://www.google.com/maps/dir/35.6619561,139.7019265/35.6582857,139.7022617/?travelmode=walking)
 
 ```gallery
 title: "Башня и смотровая Shibuya Sky"
@@ -82,10 +92,16 @@ images: [
 
 * **18:00 - 18:50** — Поезд в Синдзюку:
     * Спуск, коридоры JR и Yamanote в сторону Shinjuku. Держись западной стороны вокзала.
+    * _Маршрут на карте (пешком)_: [Google Maps: Shibuya Sky → Сибуя, выход Хатико](https://www.google.com/maps/dir/35.6582857,139.7022617/35.6594821,139.7005723/?travelmode=walking)
+    * _Маршрут на карте_: [[jp27-04-08-2-train.gpx|🚆 JR Yamanote · Сибуя, выход Хатико → JR Синдзюку]]
+    * _Маршрут на карте (пешком)_: [Google Maps: JR Синдзюку → Омоидэ Ёкотё](https://www.google.com/maps/dir/35.6905728,139.6982015/35.6930689,139.6995016/?travelmode=walking)
 
-* **18:50 - 21:15** — Ужин в Омоидэ Ёкотё:
-    * Выбери стойку с якитори, уточни плату за закуску отоси. Если остались силы, переходи к огням Кабуки-тё через подземный переход. В отель вернись пешком по Ōme Kaidō.
-    * _Ссылка на локацию_: [Google Maps: Omoide Yokocho Shinjuku](https://maps.google.com/?q=Omoide+Yokocho+Shinjuku%2C+Japan)
+* **18:50 - 21:00** — Ужин в Омоидэ Ёкотё:
+    * Выбери стойку с якитори, уточни плату за закуску отоси. Если остались силы, переходи к огням Кабуки-тё через подземный переход.
+    * _Ссылка на локацию_: [Google Maps: Omoide Yokocho Shinjuku](https://maps.google.com/?q=35.6930689,139.6995016)
+* **21:00 - 21:15** — Пешком из Омоидэ Ёкотё в отель:
+    * Иди на запад по Ōme Kaidō до Nishitetsu Inn.
+    * _Маршрут на карте (пешком)_: [Google Maps: Омоидэ Ёкотё → Nishitetsu Inn](https://www.google.com/maps/dir/35.6930689,139.6995016/35.6943398,139.6943749/?travelmode=walking)
 
 ---
 

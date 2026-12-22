@@ -67,7 +67,7 @@ routes:
 
 * **08:45 - 09:10** — Пересадка на KTM Komuter:
     * Ориентир A, Jalan 1/18B. Выйти через турникеты, по указателям пройти к KTM, проверить оплату и платформу в сторону Batu Caves.
-    * _Маршрут на карте (пешком)_: [Google Maps: Kampung Batu Station → Kampung Batu KTM Station](https://www.google.com/maps/dir/Kampung+Batu+Station/Kampung+Batu+KTM+Station/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Kampung Batu Station → Kampung Batu KTM Station](https://www.google.com/maps/dir/3.204803,101.6756412/3.204892,101.675584/?travelmode=walking)
 
 ```gallery
 title: "Вход на KTM со стороны Jalan 1/18B"
@@ -78,16 +78,16 @@ images: [
 
 * **09:10 - 09:16** — Поезд до Batu Caves:
     * Две остановки через Taman Wahyu. При опоздании следующий ориентир 09:35–09:41, время обратного выхода не менять.
-    * _Маршрут на карте (общественный транспорт)_: [Google Maps: Kampung Batu KTM Station → Batu Caves KTM Station](https://www.google.com/maps/dir/Kampung+Batu+KTM+Station/Batu+Caves+KTM+Station/data=!4m2!4m1!3e3)
+    * _Маршрут на карте_: [[sgmy27-21-06-train-1.gpx|🚆 KTM Komuter · Kampung Batu → Batu Caves]]
 
 * **09:16 - 09:25** — Пешком к статуе Муругана:
     * От станции пройти к золотой статуе и проверить доступ на лестницу.
-    * _Маршрут на карте (пешком)_: [Google Maps: Batu Caves KTM Station → Lord Murugan Statue Batu Caves](https://www.google.com/maps/dir/Batu+Caves+KTM+Station/Lord+Murugan+Statue+Batu+Caves/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Batu Caves KTM Station → Lord Murugan Statue Batu Caves](https://www.google.com/maps/dir/3.237796,101.681215/3.2374772,101.6839815/?travelmode=walking)
 
 * **09:25 - 09:45** — Площадь и лестница:
     * У подножия посмотреть на длинное копьё с наконечником в форме листа в руке Муругана. Это [**вел**](https://www.malaymail.com/amp/news/life/2021/01/27/covid-19-devotees-to-celebrate-thaipusam-with-simple-prayers-family-members/1944544). Согласно индуистскому мифу, это дар его матери, богини Парвати. С этим копьём Муруган отправился на битву с демонами. Через несколько дней на Тайпусам сюда придут люди, которые дали Муругану обет.
     * Снять лестницу снизу и начать подъём по **272 ступеням**. Останавливаться у края на площадках, оставляя проход паломникам.
-    * _Ссылка на локацию_: [Google Maps: Lord Murugan Statue Batu Caves](https://maps.google.com/?q=Lord+Murugan+Statue+Batu+Caves)<iframe src="https://maps.google.com/maps?q=Lord+Murugan+Statue+Batu+Caves&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте (пешком)_: [Google Maps: Статуя Муругана → Храмовая пещера](https://www.google.com/maps/dir/3.2374772,101.6839815/3.2371177,101.6839653/?travelmode=walking)<iframe src="https://maps.google.com/maps?q=3.2371177,101.6839653&output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
 title: "Подножие и цветные ступени"
@@ -110,19 +110,19 @@ images: [
 
 * **11:10 - 11:35** — Спуск и переход на станцию:
     * Спуститься к статуе и пройти обратно к платформе. При очереди начать спуск раньше.
-    * _Маршрут на карте (пешком)_: [Google Maps: Lord Murugan Statue Batu Caves → Batu Caves KTM Station](https://www.google.com/maps/dir/Lord+Murugan+Statue+Batu+Caves/Batu+Caves+KTM+Station/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Храмовая пещера → Статуя Муругана → KTM Batu Caves](https://www.google.com/maps/dir/3.2371177,101.6839653/3.2374772,101.6839815/3.237796,101.681215/?travelmode=walking)
 
 * **11:35 - 11:45** — Ожидание поезда KTM:
     * Проверить отправление и направление на табло. В случае отмены сравнить время следующего поезда и Grab до ibis.
-    * _Ссылка на локацию_: [Google Maps: Batu Caves KTM Station](https://maps.google.com/?q=Batu+Caves+KTM+Station)
+    * _Ссылка на локацию_: [Google Maps: KTM Batu Caves](https://maps.google.com/?q=3.237796,101.681215)
 
 * **11:45 - 11:52** — Поезд до Kampung Batu:
     * Две остановки. Следующий ориентир 12:45–12:52. При задержке взять еду с собой, к 14:15 вернуться в номер.
-    * _Маршрут на карте (общественный транспорт)_: [Google Maps: Batu Caves KTM Station → Kampung Batu KTM Station](https://www.google.com/maps/dir/Batu+Caves+KTM+Station/Kampung+Batu+KTM+Station/data=!4m2!4m1!3e3)
+    * _Маршрут на карте_: [[sgmy27-21-12-train-1.gpx|🚆 KTM Komuter · Batu Caves → Kampung Batu]]
 
 * **11:52 - 12:00** — Переход на платформу городской линии:
     * Следовать указателям к Putrajaya Line. Снова пройти турникеты.
-    * _Маршрут на карте (пешком)_: [Google Maps: Kampung Batu KTM Station → Kampung Batu Station](https://www.google.com/maps/dir/Kampung+Batu+KTM+Station/Kampung+Batu+Station/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Kampung Batu KTM Station → Kampung Batu Station](https://www.google.com/maps/dir/3.204892,101.675584/3.204803,101.6756412/?travelmode=walking)
 
 * **12:00 - 12:20** — MRT до Sri Damansara Barat:
     * Семь остановок к Kwasa Damansara. Если время ожидания дольше, сдвинуть обед.

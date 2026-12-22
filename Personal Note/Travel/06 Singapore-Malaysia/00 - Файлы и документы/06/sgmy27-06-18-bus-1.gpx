@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>Схема по ориентирам, без расчёта расстояния.</desc></metadata>
+<wpt lat="1.2576866" lon="103.8113504"><name>Siloso Point</name></wpt>
+<wpt lat="1.2512942" lon="103.8177659"><name>Beach Station</name></wpt>
+<trk><name>🚌 Beach Shuttle · Siloso Point → Beach Station (схема)</name><type>bus:schematic</type><trkseg>
+<trkpt lat="1.2576866" lon="103.8113504"/>
+<trkpt lat="1.2521121" lon="103.817529"/>
+<trkpt lat="1.2512942" lon="103.8177659"/>
+</trkseg></trk></gpx>

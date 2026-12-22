@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="35.2508461" lon="139.0482584"><name>Гора</name></wpt>
+<wpt lat="35.246433" lon="139.035631"><name>Соундзан</name></wpt>
+<trk><name>🚞 Фуникулёр Hakone Tozan · Гора → Соундзан</name><type>funicular</type><trkseg>
+<trkpt lat="35.2508461" lon="139.0482584"/>
+<trkpt lat="35.24631" lon="139.03543"/>
+<trkpt lat="35.246433" lon="139.035631"/>
+</trkseg></trk></gpx>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="34.808152" lon="135.445456"><name>Исибаси-хандай-маэ</name></wpt>
+<wpt lat="34.705" lon="135.498"><name>Ханкю Осака-Умэда</name></wpt>
+<trk><name>🚆 Hankyu Takarazuka · Исибаси-хандай-маэ → Ханкю Осака-Умэда</name><type>train</type><trkseg>
+<trkpt lat="34.808152" lon="135.445456"/>
+<trkpt lat="34.80743" lon="135.44569"/>
+<trkpt lat="34.8027" lon="135.44675"/>
+<trkpt lat="34.79795" lon="135.44748"/>
+<trkpt lat="34.79687" lon="135.44794"/>
+<trkpt lat="34.792289" lon="135.450597"/>
+<trkpt lat="34.791928" lon="135.450927"/>
+<trkpt lat="34.791569" lon="135.451551"/>
+<trkpt lat="34.78777" lon="135.46125"/>
+<trkpt lat="34.78724" lon="135.46198"/>
+<trkpt lat="34.78653" lon="135.46247"/>
+<trkpt lat="34.78543" lon="135.46296"/>
+<trkpt lat="34.77835" lon="135.46525"/>
+<trkpt lat="34.76948" lon="135.46826"/>
+<trkpt lat="34.7688" lon="135.46875"/>
+<trkpt lat="34.7684" lon="135.46927"/>
+<trkpt lat="34.7658" lon="135.47435"/>
+<trkpt lat="34.76545" lon="135.47471"/>
+<trkpt lat="34.76475" lon="135.47506"/>
+<trkpt lat="34.76374" lon="135.4752"/>
+<trkpt lat="34.75369" lon="135.47507"/>
+<trkpt lat="34.74839" lon="135.47514"/>
+<trkpt lat="34.74782" lon="135.47524"/>
+<trkpt lat="34.74689" lon="135.47575"/>
+<trkpt lat="34.74131" lon="135.48043"/>
+<trkpt lat="34.739185" lon="135.482119"/>
+<trkpt lat="34.738311" lon="135.482629"/>
+<trkpt lat="34.737499" lon="135.482967"/>
+<trkpt lat="34.7357" lon="135.48349"/>
+<trkpt lat="34.73115" lon="135.48437"/>
+<trkpt lat="34.73005" lon="135.48439"/>
+<trkpt lat="34.72951" lon="135.48428"/>
+<trkpt lat="34.72138" lon="135.48232"/>
+<trkpt lat="34.7207" lon="135.48235"/>
+<trkpt lat="34.71977" lon="135.48263"/>
+<trkpt lat="34.71836" lon="135.4835"/>
+<trkpt lat="34.71728" lon="135.48433"/>
+<trkpt lat="34.7115" lon="135.48922"/>
+<trkpt lat="34.71092" lon="135.48986"/>
+<trkpt lat="34.71046" lon="135.49078"/>
+<trkpt lat="34.71019" lon="135.49174"/>
+<trkpt lat="34.70945" lon="135.49521"/>
+<trkpt lat="34.70927" lon="135.49576"/>
+<trkpt lat="34.70883" lon="135.49665"/>
+<trkpt lat="34.70839" lon="135.49731"/>
+<trkpt lat="34.70786" lon="135.49772"/>
+<trkpt lat="34.70688" lon="135.4982"/>
+<trkpt lat="34.70476" lon="135.49881"/>
+<trkpt lat="34.705" lon="135.498"/>
+</trkseg></trk></gpx>

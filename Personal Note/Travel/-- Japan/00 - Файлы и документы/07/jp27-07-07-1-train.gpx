@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="34.9865637" lon="135.7583859"><name>Вокзал Киото</name></wpt>
+<wpt lat="34.9680452" lon="135.7704645"><name>JR Инари</name></wpt>
+<trk><name>🚆 JR Nara Local · Вокзал Киото → JR Инари</name><type>train</type><trkseg>
+<trkpt lat="34.9865637" lon="135.7583859"/>
+<trkpt lat="34.98513" lon="135.75748"/>
+<trkpt lat="34.98521" lon="135.76116"/>
+<trkpt lat="34.98537" lon="135.76218"/>
+<trkpt lat="34.98543" lon="135.76325"/>
+<trkpt lat="34.98542" lon="135.76458"/>
+<trkpt lat="34.98529" lon="135.76566"/>
+<trkpt lat="34.98497" lon="135.76625"/>
+<trkpt lat="34.98371" lon="135.76768"/>
+<trkpt lat="34.98262" lon="135.76889"/>
+<trkpt lat="34.98182" lon="135.76955"/>
+<trkpt lat="34.98147" lon="135.76972"/>
+<trkpt lat="34.98022" lon="135.77001"/>
+<trkpt lat="34.97661" lon="135.77018"/>
+<trkpt lat="34.97168" lon="135.77028"/>
+<trkpt lat="34.96786" lon="135.77054"/>
+<trkpt lat="34.9680452" lon="135.7704645"/>
+</trkseg></trk></gpx>

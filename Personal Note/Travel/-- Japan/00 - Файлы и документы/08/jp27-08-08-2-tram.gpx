@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
+<wpt lat="35.015238" lon="135.700284"><name>Катабираноцудзи</name></wpt>
+<wpt lat="35.0274161" lon="135.7308729"><name>Китано-Хакубайтё</name></wpt>
+<trk><name>🚋 Randen Kitano · Катабираноцудзи → Китано-Хакубайтё</name><type>tram</type><trkseg>
+<trkpt lat="35.015238" lon="135.700284"/>
+<trkpt lat="35.01512" lon="135.70005"/>
+<trkpt lat="35.01534" lon="135.70201"/>
+<trkpt lat="35.01583" lon="135.70292"/>
+<trkpt lat="35.01644" lon="135.70353"/>
+<trkpt lat="35.02384" lon="135.7059"/>
+<trkpt lat="35.02446" lon="135.70634"/>
+<trkpt lat="35.02565" lon="135.70748"/>
+<trkpt lat="35.02671" lon="135.70856"/>
+<trkpt lat="35.02684" lon="135.70878"/>
+<trkpt lat="35.02708" lon="135.70947"/>
+<trkpt lat="35.02679" lon="135.7124"/>
+<trkpt lat="35.02589" lon="135.71642"/>
+<trkpt lat="35.02598" lon="135.71718"/>
+<trkpt lat="35.02611" lon="135.71751"/>
+<trkpt lat="35.02645" lon="135.71819"/>
+<trkpt lat="35.02746" lon="135.71944"/>
+<trkpt lat="35.02763" lon="135.71979"/>
+<trkpt lat="35.02784" lon="135.72069"/>
+<trkpt lat="35.02773" lon="135.72698"/>
+<trkpt lat="35.02739" lon="135.7312"/>
+<trkpt lat="35.0274161" lon="135.7308729"/>
+</trkseg></trk></gpx>
