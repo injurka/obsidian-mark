@@ -202,4 +202,4 @@ routes:
 * Связь: `0 ₽`.
 * **Итого за день:** `2 157 ₽`.
 * В лимит не входят лодка, такси и [бассейн PARKROYAL](https://www.panpacific.com/en/hotels-and-resorts/pr-penang/offers/lifestyle-membership.html). Условия доступа на 8 января заранее уточнить у отеля.
-* Проживание, перелёты и страховой полис учтены отдельно в [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы]].
+* Проживание и перелёты учтены отдельно в [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы]].
