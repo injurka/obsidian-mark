@@ -6,7 +6,7 @@ weekday: "Понедельник"
 title: "🌿 Southern Ridges и Сентоса"
 location: "The Pod ➔ Nicoll Highway ➔ HarbourFront ➔ Mount Faber ➔ Henderson Waves ➔ Telok Blangah ➔ VivoCity ➔ Sentosa Boardwalk ➔ Sensoryscape ➔ Palawan Beach ➔ Siloso Beach ➔ Fort Siloso Skywalk ➔ HarbourFront ➔ Nicoll Highway ➔ The Pod"
 phase: "🌴 Отпуск"
-accommodation: "The Pod @ Beach Road Boutique Capsule Hotel, ночь 4/4 (оплачено № 1539370051408974, выезд утром 5 янв)"
+accommodation: "The Pod @ Beach Road, ночь 4 из 4, выезд утром 5 января"
 highlight: >-
   Утром с Mount Faber видно, как кабинки канатной дороги уходят через пролив к Сентосе. Если останутся силы, после обеда перейдём на остров пешком и посмотрим с высоты на тот же путь в обратную сторону.
 is_ready: false
@@ -23,7 +23,8 @@ booking_status: "planned"
 ## Перед выходом
 
 > [!SUMMARY] Фокус дня
-> * **14:00 · VivoCity** — для пешего входа на Сентосу идти на первый этаж в Lobby F. При грозе или усталости спуститься в MRT и ехать в отель.
+> * **14:00 · VivoCity** — за обедом решить, идти ли на Сентосу. Пеший вход через Lobby F на первом этаже.
+> * **При отставании на 30–40 минут** сократить Palawan Beach. Если к 16:40 ещё далеко до Siloso Point, пропустить Fort Siloso и вернуться к Beach Station. На сборы в The Pod оставить час.
 > * **17:10 · Siloso Point** — начать возвращение. Beach Shuttle до Beach Station → Sentosa Express до VivoCity → MRT HarbourFront.
 > * **Завтра в 07:00** — выйти из The Pod с багажом. Вечером сохранить документы офлайн.
 
@@ -235,16 +236,16 @@ images: [
 ### С острова в The Pod и сборы
 
 * **17:10 - 17:40** — Beach Shuttle → Beach Station:
-    * У Siloso Point сесть на бесплатный **Beach Shuttle** в сторону Beach Station. Уточнить у водителя, что едет к монорельсу. Заложить около 15 минут на ожидание. [Остановки и расписание](https://www.sentosa.com.sg/getting-around/). Если шаттл не ходит, вернуться по Siloso Beach Walk.
-    * _Маршрут на карте (пешком)_: [Google Maps: Fort Siloso Skywalk → Siloso Point](https://www.google.com/maps/dir/1.2581583,103.810586/1.2576866,103.8113504/?travelmode=walking)
-    * _Маршрут на карте_: [[sgmy27-06-18-bus-1.gpx|🚌 Beach Shuttle · Siloso Point → Beach Station (схема)]]
+    * От лифта пройти к развороту на Siloso Beach Walk и сесть на бесплатный **Beach Shuttle** в сторону Beach Station. Уточнить у водителя, что едет к монорельсу. От остановки Beach Station пройти к платформе Sentosa Express. Заложить около 15 минут на ожидание. [Остановки и расписание](https://www.sentosa.com.sg/getting-around/). Если шаттл не ходит, вернуться по Siloso Beach Walk.
+    * _Маршрут на карте (пешком)_: [Google Maps: Fort Siloso Skywalk → Siloso Point · Beach Shuttle](https://www.google.com/maps/dir/1.2581583,103.810586/1.2568784,103.8115749/?travelmode=walking)
+    * _Маршрут на карте_: [[sgmy27-06-18-bus-1.gpx|🚌 Beach Shuttle · Siloso Point → Beach Station]]
 
 ```transport
 type: bus
 title: "Beach Shuttle · Siloso Point → Beach Station"
 routes:
   - from: "Siloso Point"
-    to: "Beach Station (Transfer Hub)"
+    to: "Beach Station"
     route: "Beach Shuttle"
     operator: "Sentosa"
     direction: "Beach Station"
@@ -272,10 +273,13 @@ routes:
     stops: 7
 ```
 
-* **19:00 - 20:00** — Ужин в Golden Mile:
-    * Дойти до Golden Mile Food Centre на Beach Road. Запасной вариант — кафе на Arab Street.
-    * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Golden Mile Food Centre](https://www.google.com/maps/dir/1.300817,103.860678/1.3031546,103.8638712/data=!4m2!4m1!3e2)
-    * _Ссылка на локацию_: [Google Maps: Golden Mile Food Centre](https://www.google.com/maps/search/?api=1&query=Golden+Mile+Food+Centre%2C+Singapore)
+* **19:00 - 19:10** — Пешком до Golden Mile:
+    * От The Pod пройти по Beach Road до Golden Mile Food Centre.
+    * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Golden Mile Food Centre](https://www.google.com/maps/dir/1.300817,103.860678/1.3031546,103.8638712/?travelmode=walking)
+
+* **19:10 - 20:00** — Ужин в Golden Mile:
+    * Поужинать у лотков Golden Mile Food Centre. Запасной вариант — кафе на Arab Street.
+    * _Ссылка на локацию_: [Google Maps: Golden Mile Food Centre](https://maps.google.com/?q=1.3031546,103.8638712)
 
 * **20:00 - 21:00** — Сборы в The Pod:
     * Вернуться в отель, собрать чемодан и сверить норму багажа AK1720. Сохранить билет, MDAC и адрес Capri by Fraser Penang офлайн. К 22:00 лечь спать. Будильник на 06:20, [[07 Пенанг (вт) ✈️ Перелёт и первый вечер|выход завтра в 07:00]].
@@ -287,7 +291,4 @@ routes:
 
 * Транспорт: `389 ₽`.
 * Питание: `1 619 ₽`.
-* Входные билеты и активности: `0 ₽`.
-* Связь: `0 ₽`.
-* **Итого за день:** `2 008 ₽`.
-* Проживание и перелёты учтены отдельно в [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы]].
+* **Итого за день:** `2 008 ₽`. [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы|Финансы]]

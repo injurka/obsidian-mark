@@ -22,12 +22,12 @@ booking_status: planned
 
 > [!SUMMARY] Фокус дня
 > * **08:25** · Выйти к KOMTAR. До Air Itam ехать в сторону Bukit Bendera, обратно — к Jeti.
-> * **11:55** · Начать спуск. Если очередь к лифту, пропустить верхнюю площадку.
-> * **14:50–15:10** · Church Street Pier. К **15:25** дойти до особняка на 29 Church Street. Вечером подготовить паспорт и карту на завтра.
+> * **11:55** · Начать спуск к рынку. Если очередь к лифту, пропустить верхнюю площадку.
+> * **14:50–15:10** · Church Street Pier. При задержке 204 после 14:50 пропустить прогулку по пирсу. К **15:25** дойти до особняка на 29 Church Street. Вечером подготовить паспорт и карту на завтра.
 
 > [!IMPORTANT] Автобус 204 и время спуска
 > * Мелкие наличные без сдачи для автобуса, до RM20 на пагоду и подъёмник. [Схема 204](https://busminute.com/malaysia/penang/lines/204-rapid-penang/)
-> * [Kek Lok Si](https://mypenang.gov.my/view_directory.php?id=c2pkMG9tMEw2UUwzUk1hVTNWV3ZXZz09) · ориентир 08:30–17:30. В 11:55 начать спуск к рынку. [Фуникулёр Penang Hill](https://corporate.penanghill.gov.my/images/images/Press_Release/2026/ENG_-_PENYELENGARAAN_BERJADUAL_TAHUNAN_KALI_PERTAMA_2027.pdf#page=1) закрыт 4–10 января.
+> * [Kek Lok Si](https://mypenang.gov.my/view_directory.php?id=c2pkMG9tMEw2UUwzUk1hVTNWV3ZXZz09) · ориентир 08:30–17:30. [Фуникулёр Penang Hill](https://corporate.penanghill.gov.my/images/images/Press_Release/2026/ENG_-_PENYELENGARAAN_BERJADUAL_TAHUNAN_KALI_PERTAMA_2027.pdf#page=1) закрыт 4–10 января.
 > * [Pinang Peranakan Mansion](https://www.pinangperanakanmansion.com.my/) · 09:30–17:30, RM30. Вечером купить еду на завтра и проверить способ оплаты в парке.
 
 ---
@@ -199,9 +199,7 @@ images: [
 * Транспорт: `202 ₽`.
 * Питание: `907 ₽`.
 * Входные билеты и активности (Kek Lok Si RM20 + Pinang Peranakan Mansion RM30): `1 008 ₽`.
-* Связь: `0 ₽`.
-* **Итого за день:** `2 117 ₽`.
-* Проживание, авиабилеты и полис учтены отдельно в [[Финансы]].
+* **Итого за день:** `2 117 ₽`. [[Финансы]]
 * При выборе Blue Mansion (RM25) вместо Pinang Peranakan Mansion (RM30): экономия ~101 ₽.
 
 ---

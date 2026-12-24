@@ -6,7 +6,7 @@ weekday: "Суббота"
 title: "🛬 Прилёт и Marina Bay"
 location: "Changi T2 ➔ The Pod ➔ Marina Bay ➔ Gardens by the Bay ➔ The Pod"
 phase: "🌴 Отпуск"
-accommodation: "The Pod @ Beach Road Boutique Capsule Hotel (оплачено 1–5 янв, № 1539370051408974) · ночной заезд 2 января, см. [[Отели]]"
+accommodation: "The Pod @ Beach Road, 1–5 января, ночной заезд 2 января"
 highlight: >-
   От старой пристани с красными фонарями до сада, который загорается под музыку. По пути вокруг залива колючие купола Эспланады и спирали моста Helix окажутся совсем близко.
 is_ready: false
@@ -27,15 +27,14 @@ booking_status: confirmed
 ## Перед выходом
 
 > [!SUMMARY] Фокус дня
-> * **00:10** · 3U3919, Changi T2. Предупредить The Pod о заезде около 01:45–02:15. Водитель ждёт с 00:40 по местному времени.
+> * **00:10** · 3U3919, Changi T2. Водитель ждёт с 00:40. Заезд в The Pod около 01:45–02:15.
 > * **11:00** · На Bugis купить EZ-Link до турникетов. С работающей бесконтактной Visa/Mastercard кассу можно пропустить.
 > * **19:30** · занять место у World of Plants. С 17:30 в Supertree Grove пускают с билетом Christmas Wonderland.
 
 > [!NOTE]- Бронь и связь
-> * [Заказ Trip.com № 1539370380127377](https://ru.trip.com/airport-transfers/detail?orderid=1539370380127377&oid=1539370380127377&biztype=33&o=1539370380127377&orderId=1539370380127377&ptgroup=18&pttype=18&curr=RUB&locale=ru-RU) оплачен. По заказу ожидание без ограничения времени. Контакт поставщика +65-88973808, данные водителя ожидаются до 22:40 1 января. Поездка 19 км, ориентир 19 минут. [[Транспорт]]
-> * The Pod @ Beach Road, 289 Beach Rd, Level 3, Singapore 199552. Стойка 24/7, +65-62988505. Оплачено 1–5 января, бронь № 1539370051408974, Single Pod Side Entry Mixed. [[Отели]]
+> * [Трансфер Trip.com](https://ru.trip.com/airport-transfers/detail?orderid=1539370380127377&oid=1539370380127377&biztype=33&o=1539370380127377&orderId=1539370380127377&ptgroup=18&pttype=18&curr=RUB&locale=ru-RU) · Время ожидания не ограничено. Контакт поставщика +65-88973808, данные водителя ожидаются до 22:40 1 января. Поездка 19 км, ориентир 19 минут. [[Транспорт]]
+> * The Pod @ Beach Road, 289 Beach Rd, Level 3, Singapore 199552. Стойка 24/7, +65-62988505. Single Pod Side Entry Mixed. [[Отели]]
 > * До вылета установить eSIM, сохранить настройки офлайн. По прилёте активировать по инструкции оператора. [[Финансы]]
-> * [Схема Heritage Gardens](https://www.gardensbythebay.com.sg/en/things-to-do/attractions/heritage-gardens.html).
 
 ## Маршрут
 
@@ -59,7 +58,7 @@ images: [
     * _Маршрут на карте (авто)_: [Google Maps: Changi T2 → The Pod](https://www.google.com/maps/dir/?api=1&origin=Changi+Airport+Terminal+2+Arrival+Pick+Up%2C+Singapore&destination=1.300817,103.860678&travelmode=driving)
 
 * **02:15 - 10:00** — Заселение и сон:
-    * Подняться на третий этаж. Капсула оплачена с предыдущей ночи. Убрать багаж, зарядить телефон и поставить будильник.
+    * На третьем этаже показать бронь с 1 января. Убрать багаж, зарядить телефон и поставить будильник.
     * _Ссылка на локацию_: [Google Maps: The Pod @ Beach Road](https://maps.google.com/?q=1.300817,103.860678)<iframe src="https://maps.google.com/maps?q=1.300817,103.860678&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ### Marina Bay · от старого причала к стеклянным куполам
@@ -159,7 +158,7 @@ images: [
 
 * **15:00 - 16:15** — Dragonfly Lake и Heritage Gardens:
     * Остановиться у кромки настила там, где из воды торчат стебли. Именно в таких зарослях удобно высматривать стрекоз. Тростник на входе и выходе из озера [фильтрует воду для сада](https://www.gardensbythebay.com.sg/en/about-us/our-gardens-story/sustainability-efforts.html), а среди корней и листьев прячется мелкая рыба.
-    * От воды свернуть в **Heritage Gardens**. В индийском саду поискать баньян и проследить, как от веток к земле тянутся воздушные корни. В малайском саду отыскать знакомые по кухне пряные растения.
+    * От воды свернуть в **Heritage Gardens**. В индийском саду поискать баньян и проследить, как от веток к земле тянутся воздушные корни. В малайском саду отыскать знакомые по кухне пряные растения. [Схема Heritage Gardens](https://www.gardensbythebay.com.sg/en/things-to-do/attractions/heritage-gardens.html).
     * _Маршрут на карте (пешком)_: [Google Maps: Dragonfly Bridge → Dragonfly Lake → Heritage Gardens](https://www.google.com/maps/dir/1.28256,103.86201/1.282373,103.86241/1.2811486,103.86496/?travelmode=walking)
 
 > [!INFO]- Bay South и оранжереи
@@ -245,10 +244,8 @@ routes:
 
 ## 💰 Финансовые затраты на день
 
-* Транспорт: `4 104 ₽` (оплаченный трансфер 3 456,09 ₽, из них 1 030,58 ₽ Trip Coins, + MRT S$5 + выпуск EZ-Link S$5).
+* Транспорт: `4 104 ₽` (трансфер, MRT S$5 и выпуск EZ-Link S$5).
 * Питание: `1 619 ₽` (S$25).
-* Входные билеты и активности: `0 ₽`.
 * Связь: `500 ₽` — eSIM для Сингапура (план).
-* **Итого за день:** `6 223 ₽`.
-* Проживание и перелёты учтены отдельно в [[Финансы]].
+* **Итого за день:** `6 223 ₽`. [[Финансы]]
 * Cloud Forest в базовую сумму не входит. Прежняя оценка S$46 (+2 979 ₽) относится к двум оранжереям. Перед покупкой проверить тариф на выбранный билет.

@@ -1,10 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><desc>Схема по ориентирам, без расчёта расстояния.</desc></metadata>
-<wpt lat="1.2576866" lon="103.8113504"><name>Siloso Point</name></wpt>
-<wpt lat="1.2512942" lon="103.8177659"><name>Beach Station</name></wpt>
-<trk><name>🚌 Beach Shuttle · Siloso Point → Beach Station (схема)</name><type>bus:schematic</type><trkseg>
-<trkpt lat="1.2576866" lon="103.8113504"/>
-<trkpt lat="1.2521121" lon="103.817529"/>
-<trkpt lat="1.2512942" lon="103.8177659"/>
+<metadata><desc>Участок Sentosa Beach Tram вдоль Siloso Beach Walk до Beach Station · https://www.openstreetmap.org/relation/2353584 · © OpenStreetMap contributors · https://www.openstreetmap.org/copyright · ODbL 1.0</desc></metadata>
+<wpt lat="1.2568784" lon="103.8115749"><name>Siloso Point</name></wpt>
+<wpt lat="1.2516311" lon="103.8182891"><name>Beach Station</name></wpt>
+<trk><name>🚌 Beach Shuttle · Siloso Point → Beach Station</name><type>bus</type><trkseg>
+<trkpt lat="1.2568784" lon="103.8115749"/>
+<trkpt lat="1.2568771" lon="103.8115762"/>
+<trkpt lat="1.2568076" lon="103.8116811"/>
+<trkpt lat="1.2567222" lon="103.8117993"/>
+<trkpt lat="1.2565845" lon="103.8119665"/>
+<trkpt lat="1.2562131" lon="103.8122838"/>
+<trkpt lat="1.2560936" lon="103.8124062"/>
+<trkpt lat="1.2560644" lon="103.812442"/>
+<trkpt lat="1.2560227" lon="103.8124933"/>
+<trkpt lat="1.255943" lon="103.8125912"/>
+<trkpt lat="1.2559127" lon="103.8126478"/>
+<trkpt lat="1.2558766" lon="103.8127229"/>
+<trkpt lat="1.2558052" lon="103.812875"/>
+<trkpt lat="1.2557244" lon="103.8129934"/>
+<trkpt lat="1.2556532" lon="103.8130712"/>
+<trkpt lat="1.255507" lon="103.8132068"/>
+<trkpt lat="1.2554425" lon="103.8132622"/>
+<trkpt lat="1.2550811" lon="103.8136227"/>
+<trkpt lat="1.2547186" lon="103.8139808"/>
+<trkpt lat="1.2545426" lon="103.8142475"/>
+<trkpt lat="1.2543836" lon="103.8144608"/>
+<trkpt lat="1.2543181" lon="103.8145487"/>
+<trkpt lat="1.254213" lon="103.8146598"/>
+<trkpt lat="1.2540431" lon="103.8148168"/>
+<trkpt lat="1.2538467" lon="103.8149616"/>
+<trkpt lat="1.2534585" lon="103.815322"/>
+<trkpt lat="1.253075" lon="103.8156597"/>
+<trkpt lat="1.252916" lon="103.8157614"/>
+<trkpt lat="1.2528747" lon="103.8158051"/>
+<trkpt lat="1.2528353" lon="103.815851"/>
+<trkpt lat="1.2528019" lon="103.8159002"/>
+<trkpt lat="1.2527582" lon="103.8159646"/>
+<trkpt lat="1.2525897" lon="103.8161887"/>
+<trkpt lat="1.2523655" lon="103.8164077"/>
+<trkpt lat="1.252286" lon="103.8164677"/>
+<trkpt lat="1.2521915" lon="103.816518"/>
+<trkpt lat="1.2520293" lon="103.8165401"/>
+<trkpt lat="1.2519642" lon="103.8165629"/>
+<trkpt lat="1.251917" lon="103.8166001"/>
+<trkpt lat="1.2518644" lon="103.8166541"/>
+<trkpt lat="1.2518442" lon="103.816697"/>
+<trkpt lat="1.2518315" lon="103.8167379"/>
+<trkpt lat="1.2518248" lon="103.8167929"/>
+<trkpt lat="1.2518248" lon="103.8168747"/>
+<trkpt lat="1.2518749" lon="103.8170414"/>
+<trkpt lat="1.251885" lon="103.8171504"/>
+<trkpt lat="1.2518677" lon="103.8172616"/>
+<trkpt lat="1.2518267" lon="103.8173889"/>
+<trkpt lat="1.2517216" lon="103.8175108"/>
+<trkpt lat="1.2516976" lon="103.8175376"/>
+<trkpt lat="1.2516725" lon="103.8175742"/>
+<trkpt lat="1.2516647" lon="103.8175978"/>
+<trkpt lat="1.2516577" lon="103.81763"/>
+<trkpt lat="1.2516655" lon="103.8176532"/>
+<trkpt lat="1.2516664" lon="103.8176776"/>
+<trkpt lat="1.2516604" lon="103.8177014"/>
+<trkpt lat="1.251648" lon="103.8177225"/>
+<trkpt lat="1.2516414" lon="103.8177809"/>
+<trkpt lat="1.2516345" lon="103.8178552"/>
+<trkpt lat="1.251634" lon="103.8179233"/>
+<trkpt lat="1.2516311" lon="103.8182891"/>
 </trkseg></trk></gpx>

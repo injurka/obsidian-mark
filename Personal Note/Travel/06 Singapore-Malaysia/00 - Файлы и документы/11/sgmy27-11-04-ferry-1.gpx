@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><desc>Схема по ориентирам, без расчёта расстояния.</desc></metadata>
-<wpt lat="5.4136318" lon="100.3433783"><name>Raja Tun Uda</name></wpt>
-<wpt lat="5.3947081" lon="100.3641515"><name>Sultan Abdul Halim</name></wpt>
-<trk><name>⛴️ Паром · Raja Tun Uda → Sultan Abdul Halim (схема)</name><type>ferry:schematic</type><trkseg>
-<trkpt lat="5.4136318" lon="100.3433783"/>
-<trkpt lat="5.3947081" lon="100.3641515"/>
+<metadata><desc>George Town → Butterworth · https://www.openstreetmap.org/way/1212505372 · © OpenStreetMap contributors · https://www.openstreetmap.org/copyright · ODbL 1.0</desc></metadata>
+<wpt lat="5.4131567" lon="100.3438952"><name>Raja Tun Uda</name></wpt>
+<wpt lat="5.3947201" lon="100.363727"><name>Sultan Abdul Halim</name></wpt>
+<trk><name>⛴️ Паром · Raja Tun Uda → Sultan Abdul Halim</name><type>ferry</type><trkseg>
+<trkpt lat="5.4131567" lon="100.3438952"/>
+<trkpt lat="5.4128684" lon="100.3444119"/>
+<trkpt lat="5.411801" lon="100.3456899"/>
+<trkpt lat="5.4102894" lon="100.3463126"/>
+<trkpt lat="5.4093441" lon="100.3468892"/>
+<trkpt lat="5.4052647" lon="100.3503756"/>
+<trkpt lat="5.401855" lon="100.3535392"/>
+<trkpt lat="5.4003701" lon="100.3550653"/>
+<trkpt lat="5.3986251" lon="100.357018"/>
+<trkpt lat="5.3962906" lon="100.3597703"/>
+<trkpt lat="5.3950431" lon="100.3616846"/>
+<trkpt lat="5.3948207" lon="100.3625699"/>
+<trkpt lat="5.3948331" lon="100.3632503"/>
+<trkpt lat="5.3947201" lon="100.363727"/>
 </trkseg></trk></gpx>
