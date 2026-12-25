@@ -1,15 +1,14 @@
 ---
 day: 14
 cssclasses: activity-timeline
-date: "2027-01-12"
-weekday: "Вторник"
-title: "💻 Petronas, парк KLCC и переезд в Sri Damansara"
-location: "Residence KL City Centre ➔ KLCC ➔ ibis Styles Kuala Lumpur Sri Damansara"
-phase: "💻 Воркейшн · работа 16:00–23:00 MYT"
-accommodation: "ibis Styles Kuala Lumpur Sri Damansara, ночь 1 из 11 (12–23 янв). Утром выезд из Residence KL City Centre до 12:00."
-highlight: >-
-  Вчера башни Petronas то и дело исчезали за крышами Кампунг-Бару. Сегодня с берега озера в KLCC можно рассмотреть даже переход между ними, а после завтрака пора переезжать в Шри-Дамансару.
-is_ready: false
+date: 2027-01-12
+weekday: Вторник
+title: 💻 Petronas, парк KLCC и переезд в Sri Damansara
+location: Residence KL City Centre ➔ KLCC ➔ ibis Styles Kuala Lumpur Sri Damansara
+phase: 💻 Воркейшн · работа 16:00–23:00 MYT
+accommodation: ibis Styles Kuala Lumpur Sri Damansara, ночь 1 из 11 (12–23 янв). Утром выезд из Residence KL City Centre до 12:00.
+highlight: Вчера башни Petronas то и дело исчезали за крышами Кампунг-Бару. Сегодня с берега озера в KLCC можно рассмотреть даже переход между ними, а после завтрака пора переезжать в Шри-Дамансару.
+is_ready: true
 mode: workation
 base_city: Куала-Лумпур
 transport_types:

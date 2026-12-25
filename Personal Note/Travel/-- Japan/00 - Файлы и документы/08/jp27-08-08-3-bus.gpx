@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><desc>Схема проезда по ориентирам.</desc></metadata>
-<wpt lat="35.0274161" lon="135.7308729"><name>Китано-Хакубайтё</name></wpt>
-<wpt lat="35.0397" lon="135.7347"><name>Кинкаку-дзи-мити</name></wpt>
-<trk><name>🚌 Городской автобус · Китано-Хакубайтё → Кинкаку-дзи-мити (схема)</name><type>bus:schematic</type><trkseg>
-<trkpt lat="35.0274161" lon="135.7308729"/>
-<trkpt lat="35.0397" lon="135.7347"/>
+<metadata><desc>© OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright, 25.12.2026. Выбран и упрощён участок маршрута https://www.openstreetmap.org/relation/13361783. Порядок остановок сверен у перевозчика: https://www2.city.kyoto.lg.jp/kotsu/busdia/keitou/kto/20500.htm</desc></metadata>
+<wpt lat="35.02814780" lon="135.73135860"><name>Kitano-Hakubaicho</name></wpt>
+<wpt lat="35.03943640" lon="135.73335480"><name>Kinkakuji-michi</name></wpt>
+<trk><name>🚌 Автобус 205 · Китано-Хакубайтё → Кинкаку-дзи-мити</name><type>bus</type><trkseg>
+<trkpt lat="35.02814780" lon="135.73135860"/>
+<trkpt lat="35.03322490" lon="135.73148150"/>
+<trkpt lat="35.03583890" lon="135.73230010"/>
+<trkpt lat="35.03943640" lon="135.73335480"/>
 </trkseg></trk></gpx>

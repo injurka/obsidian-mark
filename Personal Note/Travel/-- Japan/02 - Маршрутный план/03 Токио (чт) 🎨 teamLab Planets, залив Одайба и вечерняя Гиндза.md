@@ -40,11 +40,7 @@ transport_types:
 
 * **08:10 - 09:30** — Метро до Тоёсу и вход в teamLab:
     * Marunouchi до Akasaka-mitsuke. По указателям пройди внутри узла к Nagatachō на Yūrakuchō Line, оставь 10–15 минут на переход. От выхода 7 Toyosu иди вдоль эстакады к Shin-Toyosu около 10 минут.
-    * _Ссылка на локацию_: [Google Maps: teamLab Planets TOKYO DMM Toyosu](https://maps.google.com/?q=35.64938,139.789728)<iframe src="https://maps.google.com/maps?q=35.64938,139.789728&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
     * _Маршрут на карте (пешком)_: [Google Maps: Nishitetsu Inn → Ниси-Синдзюку](https://www.google.com/maps/dir/35.6943398,139.6943749/35.694493,139.692546/?travelmode=walking)
-    * _Маршрут на карте_: [[jp27-03-02-2-subway.gpx|🚇 Marunouchi · Ниси-Синдзюку → Акасака-Мицукэ]]
-    * _Маршрут на карте (пешком)_: [Google Maps: Акасака-Мицукэ → Нагататё](https://www.google.com/maps/dir/35.676821,139.737119/35.678747,139.74026/?travelmode=walking)
-    * _Маршрут на карте_: [[jp27-03-02-3-subway.gpx|🚇 Yūrakuchō · Нагататё → Тоёсу]]
     * _Маршрут на карте (пешком)_: [Google Maps: Тоёсу → teamLab Planets](https://www.google.com/maps/dir/35.65444,139.79573/35.64938,139.789728/?travelmode=walking)
 
 ```transport
@@ -67,6 +63,10 @@ routes:
     stops: 6
 ```
 
+* **09:30 - 12:00** — teamLab Planets:
+    * Сначала убери вещи в шкафчик. В световом лабиринте попробуй сменить точку обзора, а у воды замри и посмотри, как реагирует проекция. Последние 15 минут оставь на переодевание.
+    * _Ссылка на локацию_: [Google Maps: teamLab Planets TOKYO DMM Toyosu](https://maps.google.com/?q=35.64938,139.789728)<iframe src="https://maps.google.com/maps?q=35.64938,139.789728&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+
 ```gallery
 title: "Фасад teamLab Planets"
 images: [
@@ -74,27 +74,11 @@ images: [
 ]
 ```
 
-* **09:30 - 12:00** — teamLab Planets:
-    * Сначала убери вещи в шкафчик. В световом лабиринте попробуй сменить точку обзора, а у воды замри и посмотри, как реагирует проекция. Последние 15 минут оставь на переодевание.
-
 * **12:00 - 12:35** — Поезд Yurikamome на Одайбу:
     * От Shin-Toyosu двигайся в сторону Shimbashi до Daiba. От станции следуй к Aqua City.
     * _Маршрут на карте (пешком)_: [Google Maps: teamLab Planets → Син-Тоёсу](https://www.google.com/maps/dir/35.64938,139.789728/35.6485,139.7899/?travelmode=walking)
     * _Маршрут на карте_: [[jp27-03-04-2-train.gpx|🚆 Yurikamome · Син-Тоёсу → Дайба]]
     * _Маршрут на карте (пешком)_: [Google Maps: Дайба → Aqua City](https://www.google.com/maps/dir/35.625908,139.771414/35.627763,139.7735035/?travelmode=walking)
-
-```transport
-type: metro
-title: "Yurikamome"
-routes:
-  - from: "Shin-Toyosu (U15)"
-    to: "Daiba (U07)"
-    line: "Yurikamome"
-    code: "U"
-    color: "#00A7DB"
-    direction: "Shimbashi"
-    stops: 8
-```
 
 ```gallery
 title: "Поезд над заливом"
@@ -121,12 +105,23 @@ images: [
 ```
 
 * **14:30 - 15:20** — Поезд через Радужный мост в Гиндзу:
-    * От Odaiba-kaihinkōen садись на Yurikamome до Shimbashi. Оттуда одна остановка по Toei Asakusa до Higashi-Ginza. В пути по мосту удобно сесть у переднего окна. От станции иди к Glitch, а если кофе пропускаешь, сразу к Itoya.
-    * _Ссылка на локацию_: [Google Maps: Higashi Ginza Station](https://maps.google.com/?q=35.669352,139.767532)
+    * От Odaiba-kaihinkōen садись на Yurikamome до Shimbashi. На Shimbashi перейди по указателям из Yurikamome в Toei Asakusa Line (A10), затем одна остановка до Higashi-Ginza (A11). В пути по мосту удобно сесть у переднего окна. От станции иди к Glitch, а если кофе пропускаешь, сразу к Itoya.
     * _Маршрут на карте (пешком)_: [Google Maps: Пляж Одайбы → Одайба-Кайхинкоэн](https://www.google.com/maps/dir/35.631084,139.7773535/35.6298,139.7784/?travelmode=walking)
     * _Маршрут на карте_: [[jp27-03-07-1-train.gpx|🚆 Yurikamome · Одайба-Кайхинкоэн → Симбаси]]
-    * _Маршрут на карте_: [[jp27-03-07-2-subway.gpx|🚇 Toei Asakusa · Симбаси → Хигаси-Гиндза]]
     * _Маршрут на карте (пешком)_: [Google Maps: Хигаси-Гиндза → Glitch](https://www.google.com/maps/dir/35.669352,139.767532/35.668872,139.768689/?travelmode=walking)
+
+```transport
+type: metro
+title: "Toei Subway"
+routes:
+  - from: "Shimbashi (A10)"
+    to: "Higashi-Ginza (A11)"
+    line: "Asakusa Line"
+    code: "A"
+    color: "#EC6E65"
+    direction: "Oshiage"
+    stops: 1
+```
 
 * **15:20 - 16:10** — Кофе в Glitch Ginza по желанию:
     * Попроси подобрать зерно под любимый вкус. При очереди дольше 20 минут иди пешком к Itoya и загляни за кофе позже.
@@ -150,11 +145,11 @@ images: [
 ```
 
 * **18:10 - 19:40** — Ужин в Гиндзе:
-    * Выбери сет нигири или небольшую кухню на соседней улице рядом со станцией Ginza.
+    * Выбери сет нигири или небольшую кухню на соседней улице у перекрёстка Ginza 4-chōme.
+    * _Ссылка на локацию_: [Google Maps: Гиндза, район ужина](https://maps.google.com/?q=35.67166,139.76502)
 
 * **19:40 - 20:30** — Метро из Гиндзы в Синдзюку:
     * По Marunouchi до Nishi-Shinjuku, затем пешком до гостиницы.
-    * _Маршрут на карте_: [[jp27-03-12-1-subway.gpx|🚇 Marunouchi · Гиндза → Ниси-Синдзюку]]
     * _Маршрут на карте (пешком)_: [Google Maps: Ниси-Синдзюку → Nishitetsu Inn](https://www.google.com/maps/dir/35.694493,139.692546/35.6943398,139.6943749/?travelmode=walking)
 
 ```transport

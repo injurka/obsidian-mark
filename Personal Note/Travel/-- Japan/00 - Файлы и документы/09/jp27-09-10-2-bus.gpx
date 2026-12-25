@@ -1,9 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><desc>Схема проезда по ориентирам.</desc></metadata>
-<wpt lat="35.02724" lon="135.79145"><name>Гинкаку-дзи-мити</name></wpt>
-<wpt lat="35.00375" lon="135.769306"><name>Сидзё-Каварамати</name></wpt>
-<trk><name>🚌 Городской автобус · Гинкаку-дзи-мити → Сидзё-Каварамати (схема)</name><type>bus:schematic</type><trkseg>
-<trkpt lat="35.02724" lon="135.79145"/>
-<trkpt lat="35.00375" lon="135.769306"/>
+<metadata><desc>© OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright, 25.12.2026. Выбран и упрощён участок маршрута https://www.openstreetmap.org/relation/13354091. Порядок остановок сверен у перевозчика: https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/menu103.htm</desc></metadata>
+<wpt lat="35.02686970" lon="135.79172030"><name>Ginkakuji-michi</name></wpt>
+<wpt lat="35.00370170" lon="135.76819750"><name>Shijo-Kawaramachi</name></wpt>
+<trk><name>🚌 Автобус 203 через Гион · Гинкаку-дзи-мити → Сидзё-Каварамати</name><type>bus</type><trkseg>
+<trkpt lat="35.02686970" lon="135.79172030"/>
+<trkpt lat="35.02209560" lon="135.79252240"/>
+<trkpt lat="35.01689120" lon="135.79086480"/>
+<trkpt lat="35.01674640" lon="135.79077730"/>
+<trkpt lat="35.01665680" lon="135.79033060"/>
+<trkpt lat="35.01670190" lon="135.78762770"/>
+<trkpt lat="35.01690290" lon="135.78618030"/>
+<trkpt lat="35.01725830" lon="135.78388470"/>
+<trkpt lat="35.01739530" lon="135.78181420"/>
+<trkpt lat="35.01740330" lon="135.77840510"/>
+<trkpt lat="35.01532360" lon="135.77837460"/>
+<trkpt lat="35.01179930" lon="135.77838680"/>
+<trkpt lat="35.01041090" lon="135.77823450"/>
+<trkpt lat="35.00780710" lon="135.77792710"/>
+<trkpt lat="35.00475950" lon="135.77756220"/>
+<trkpt lat="35.00374910" lon="135.77719260"/>
+<trkpt lat="35.00382896" lon="135.77253380"/>
+<trkpt lat="35.00370170" lon="135.76819750"/>
 </trkseg></trk></gpx>

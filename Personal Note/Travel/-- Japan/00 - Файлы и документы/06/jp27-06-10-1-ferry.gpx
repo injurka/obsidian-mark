@@ -1,12 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><desc>Схема проезда по ориентирам.</desc></metadata>
-<wpt lat="35.2375565" lon="138.9945727"><name>Причал Тогэндай</name></wpt>
-<wpt lat="35.2017" lon="139.031"><name>Мото-Хаконэ</name></wpt>
-<trk><name>⛴️ Корабль по озеру Аси · Причал Тогэндай → Мото-Хаконэ (схема)</name><type>ferry:schematic</type><trkseg>
-<trkpt lat="35.2375565" lon="138.9945727"/>
-<trkpt lat="35.212" lon="139.006"/>
-<trkpt lat="35.1937" lon="139.014"/>
-<trkpt lat="35.19272" lon="139.026"/>
-<trkpt lat="35.2017" lon="139.031"/>
+<metadata><desc>© OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright, 25.12.2026. Трасса https://www.openstreetmap.org/relation/16706896; порядок причалов: https://www.hakonenavi.jp/international/en/transportation/hakone-kankosen</desc></metadata>
+<wpt lat="35.23685000" lon="138.99438700"><name>Причал Тогэндай</name></wpt>
+<wpt lat="35.19032890" lon="139.02409600"><name>Причал Хаконэ-мати</name></wpt>
+<wpt lat="35.20095490" lon="139.02997250"><name>Причал Мото-Хаконэ</name></wpt>
+<trk><name>⛴️ Озеро Аси · Тогэндай → Хаконэ-мати → Мото-Хаконэ</name><type>ferry</type><trkseg>
+<trkpt lat="35.23685000" lon="138.99438700"/>
+<trkpt lat="35.23662870" lon="138.99419550"/>
+<trkpt lat="35.23472700" lon="138.99386420"/>
+<trkpt lat="35.23392900" lon="138.99376100"/>
+<trkpt lat="35.23312820" lon="138.99369960"/>
+<trkpt lat="35.23232590" lon="138.99368020"/>
+<trkpt lat="35.22932750" lon="138.99371000"/>
+<trkpt lat="35.22849520" lon="138.99376610"/>
+<trkpt lat="35.22766610" lon="138.99387210"/>
+<trkpt lat="35.22684230" lon="138.99402770"/>
+<trkpt lat="35.22602560" lon="138.99423260"/>
+<trkpt lat="35.22362400" lon="138.99509370"/>
+<trkpt lat="35.22299230" lon="138.99535260"/>
+<trkpt lat="35.22237230" lon="138.99565130"/>
+<trkpt lat="35.22176590" lon="138.99598900"/>
+<trkpt lat="35.21047870" lon="139.00318280"/>
+<trkpt lat="35.20898460" lon="139.00418810"/>
+<trkpt lat="35.20753200" lon="139.00528080"/>
+<trkpt lat="35.20612420" lon="139.00645820"/>
+<trkpt lat="35.20476470" lon="139.00771760"/>
+<trkpt lat="35.20345640" lon="139.00905590"/>
+<trkpt lat="35.19032890" lon="139.02409600"/>
+<trkpt lat="35.19259220" lon="139.02188260"/>
+<trkpt lat="35.19284120" lon="139.02162840"/>
+<trkpt lat="35.19310820" lon="139.02140290"/>
+<trkpt lat="35.19339080" lon="139.02120820"/>
+<trkpt lat="35.19368680" lon="139.02104580"/>
+<trkpt lat="35.19399360" lon="139.02091700"/>
+<trkpt lat="35.19430870" lon="139.02082300"/>
+<trkpt lat="35.19462950" lon="139.02076460"/>
+<trkpt lat="35.19495330" lon="139.02074210"/>
+<trkpt lat="35.19527750" lon="139.02075590"/>
+<trkpt lat="35.19559920" lon="139.02080570"/>
+<trkpt lat="35.19591600" lon="139.02089120"/>
+<trkpt lat="35.19622500" lon="139.02101170"/>
+<trkpt lat="35.19652380" lon="139.02116610"/>
+<trkpt lat="35.19680980" lon="139.02135320"/>
+<trkpt lat="35.19708070" lon="139.02157140"/>
+<trkpt lat="35.19733430" lon="139.02181890"/>
+<trkpt lat="35.19756830" lon="139.02209360"/>
+<trkpt lat="35.19876090" lon="139.02359530"/>
+<trkpt lat="35.19900010" lon="139.02393930"/>
+<trkpt lat="35.19922600" lon="139.02429660"/>
+<trkpt lat="35.19943800" lon="139.02466630"/>
+<trkpt lat="35.19963580" lon="139.02504780"/>
+<trkpt lat="35.19981880" lon="139.02544000"/>
+<trkpt lat="35.19998670" lon="139.02584230"/>
+<trkpt lat="35.20013920" lon="139.02625360"/>
+<trkpt lat="35.20027590" lon="139.02667320"/>
+<trkpt lat="35.20039640" lon="139.02710020"/>
+<trkpt lat="35.20050060" lon="139.02753350"/>
+<trkpt lat="35.20058830" lon="139.02797230"/>
+<trkpt lat="35.20067230" lon="139.02837800"/>
+<trkpt lat="35.20095490" lon="139.02997250"/>
 </trkseg></trk></gpx>

@@ -1,11 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><desc>Схема проезда по ориентирам.</desc></metadata>
-<wpt lat="35.2444182" lon="139.0195759"><name>Овакудани</name></wpt>
-<wpt lat="35.2445" lon="139.006"><name>Убако</name></wpt>
-<wpt lat="35.237861" lon="138.994583"><name>Станция Тогэндай</name></wpt>
-<trk><name>🚡 Канатная дорога через Убако · Овакудани → Станция Тогэндай (схема)</name><type>ropeway:schematic</type><trkseg>
-<trkpt lat="35.2444182" lon="139.0195759"/>
-<trkpt lat="35.2445" lon="139.006"/>
-<trkpt lat="35.237861" lon="138.994583"/>
+<metadata><desc>© OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright, 25.12.2026. Геометрия линии https://www.openstreetmap.org/way/33077826. Станции сверены у перевозчика: https://www.hakonenavi.jp/international/en/transportation/hakone-ropeway</desc></metadata>
+<wpt lat="35.24437420" lon="139.01906730"><name>Овакудани (OH63)</name></wpt>
+<wpt lat="35.24457970" lon="139.00606060"><name>Убако (OH64)</name></wpt>
+<wpt lat="35.23796650" lon="138.99459260"><name>Тогэндай (OH65)</name></wpt>
+<trk><name>🚡 Канатная дорога · Овакудани → Убако → Тогэндай</name><type>cable</type><trkseg>
+<trkpt lat="35.24437420" lon="139.01906730"/>
+<trkpt lat="35.24438970" lon="139.01832930"/>
+<trkpt lat="35.24441740" lon="139.01669230"/>
+<trkpt lat="35.24443990" lon="139.01515770"/>
+<trkpt lat="35.24448450" lon="139.01228710"/>
+<trkpt lat="35.24449700" lon="139.01142730"/>
+<trkpt lat="35.24454320" lon="139.00745630"/>
+<trkpt lat="35.24457210" lon="139.00657050"/>
+<trkpt lat="35.24457970" lon="139.00606060"/>
+<trkpt lat="35.24416520" lon="139.00534210"/>
+<trkpt lat="35.24345620" lon="139.00415990"/>
+<trkpt lat="35.24264050" lon="139.00271060"/>
+<trkpt lat="35.24098400" lon="138.99992260"/>
+<trkpt lat="35.24013170" lon="138.99841790"/>
+<trkpt lat="35.23908140" lon="138.99653970"/>
+<trkpt lat="35.23808720" lon="138.99480340"/>
+<trkpt lat="35.23796650" lon="138.99459260"/>
 </trkseg></trk></gpx>

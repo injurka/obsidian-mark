@@ -92,7 +92,8 @@ images: [
 ```gallery
 title: "Подножие и цветные ступени"
 images: [
-"sgmy-20-batu-caves-steps.jpg"
+"sgmy-20-batu-caves-steps.jpg",
+"sgmy27-21-batu-caves-colourful-stairs.png"
 ]
 ```
 
@@ -104,7 +105,8 @@ images: [
 ```gallery
 title: "Внутри храмовой пещеры"
 images: [
-"sgmy-20-batu-caves-interior.jpg"
+"sgmy27-21-batu-caves-temple-interior.png",
+"sgmy27-21-batu-caves-cavern-stairs.png"
 ]
 ```
 

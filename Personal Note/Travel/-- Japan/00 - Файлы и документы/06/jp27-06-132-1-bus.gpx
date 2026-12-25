@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><desc>Схема проезда по ориентирам.</desc></metadata>
-<wpt lat="35.2338333" lon="139.0958329"><name>Hakone Yuryo</name></wpt>
-<wpt lat="35.2331952" lon="139.1034651"><name>Хаконэ-Юмото</name></wpt>
-<trk><name>🚌 Шаттл · Hakone Yuryo → Хаконэ-Юмото (схема)</name><type>bus:schematic</type><trkseg>
-<trkpt lat="35.2338333" lon="139.0958329"/>
-<trkpt lat="35.2331952" lon="139.1034651"/>
+<metadata><desc>© OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright, 25.12.2026. Расчёт по дорогам OpenStreetMap; посадка и режим работы: https://www.hakoneyuryo.jp/english/access/</desc></metadata>
+<wpt lat="35.23373134" lon="139.09548304"><name>Подъезд к Hakone Yuryo</name></wpt>
+<wpt lat="35.23283310" lon="139.10318570"><name>Шаттл у Хаконэ-Юмото</name></wpt>
+<trk><name>🚌 Шаттл · Подъезд к Hakone Yuryo → Шаттл у Хаконэ-Юмото (расчёт по дорогам)</name><type>bus</type><trkseg>
+<trkpt lat="35.23373134" lon="139.09548304"/>
+<trkpt lat="35.23360690" lon="139.09542380"/>
+<trkpt lat="35.23374820" lon="139.09514720"/>
+<trkpt lat="35.23451690" lon="139.09544260"/>
+<trkpt lat="35.23421830" lon="139.09657510"/>
+<trkpt lat="35.23379020" lon="139.09688010"/>
+<trkpt lat="35.23357440" lon="139.09730400"/>
+<trkpt lat="35.23350270" lon="139.09874760"/>
+<trkpt lat="35.23351200" lon="139.09914300"/>
+<trkpt lat="35.23281920" lon="139.09984620"/>
+<trkpt lat="35.23250390" lon="139.10104770"/>
+<trkpt lat="35.23248390" lon="139.10150420"/>
+<trkpt lat="35.23271480" lon="139.10245140"/>
+<trkpt lat="35.23267700" lon="139.10298110"/>
+<trkpt lat="35.23283310" lon="139.10318570"/>
 </trkseg></trk></gpx>

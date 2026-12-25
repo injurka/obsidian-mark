@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><desc>Схема проезда по ориентирам.</desc></metadata>
-<wpt lat="35.246433" lon="139.035631"><name>Соундзан</name></wpt>
-<wpt lat="35.2444182" lon="139.0195759"><name>Овакудани</name></wpt>
-<trk><name>🚡 Канатная дорога · Соундзан → Овакудани (схема)</name><type>ropeway:schematic</type><trkseg>
-<trkpt lat="35.246433" lon="139.035631"/>
-<trkpt lat="35.2444182" lon="139.0195759"/>
+<metadata><desc>© OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright, 25.12.2026. Геометрия линии https://www.openstreetmap.org/way/26776732. Станции сверены у перевозчика: https://www.hakonenavi.jp/international/en/transportation/hakone-ropeway</desc></metadata>
+<wpt lat="35.24667210" lon="139.03565870"><name>Соундзан (OH62)</name></wpt>
+<wpt lat="35.24455110" lon="139.01986390"><name>Овакудани (OH63)</name></wpt>
+<trk><name>🚡 Канатная дорога · Соундзан → Овакудани</name><type>cable</type><trkseg>
+<trkpt lat="35.24667210" lon="139.03565870"/>
+<trkpt lat="35.24653010" lon="139.03458600"/>
+<trkpt lat="35.24632970" lon="139.03309720"/>
+<trkpt lat="35.24588420" lon="139.02978880"/>
+<trkpt lat="35.24534810" lon="139.02580780"/>
+<trkpt lat="35.24459230" lon="139.02019470"/>
+<trkpt lat="35.24455110" lon="139.01986390"/>
 </trkseg></trk></gpx>

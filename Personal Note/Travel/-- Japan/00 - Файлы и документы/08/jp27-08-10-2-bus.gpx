@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><desc>Схема проезда по ориентирам.</desc></metadata>
-<wpt lat="35.0397" lon="135.7347"><name>Кинкаку-дзи-мити</name></wpt>
-<wpt lat="35.0449" lon="135.7589"><name>Китаодзи</name></wpt>
-<trk><name>🚌 Городской автобус · Кинкаку-дзи-мити → Китаодзи (схема)</name><type>bus:schematic</type><trkseg>
-<trkpt lat="35.0397" lon="135.7347"/>
-<trkpt lat="35.0449" lon="135.7589"/>
+<metadata><desc>© OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright, 25.12.2026. Выбран и упрощён участок маршрута https://www.openstreetmap.org/relation/13361783. Порядок остановок сверен у перевозчика: https://www2.city.kyoto.lg.jp/kotsu/busdia/keitou/kto/20500.htm</desc></metadata>
+<wpt lat="35.03943640" lon="135.73335480"><name>Kinkakuji-michi</name></wpt>
+<wpt lat="35.04473860" lon="135.75844820"><name>Kitaoji Bus Terminal</name></wpt>
+<trk><name>🚌 Автобус 205 · Кинкаку-дзи-мити → Китаодзи</name><type>bus</type><trkseg>
+<trkpt lat="35.03943640" lon="135.73335480"/>
+<trkpt lat="35.04019700" lon="135.73367210"/>
+<trkpt lat="35.04041490" lon="135.73397980"/>
+<trkpt lat="35.04092590" lon="135.73847620"/>
+<trkpt lat="35.04128180" lon="135.74219150"/>
+<trkpt lat="35.04080630" lon="135.74520120"/>
+<trkpt lat="35.04071360" lon="135.74578040"/>
+<trkpt lat="35.04075700" lon="135.74941180"/>
+<trkpt lat="35.04080670" lon="135.75202260"/>
+<trkpt lat="35.04213410" lon="135.75444510"/>
+<trkpt lat="35.04354940" lon="135.75697250"/>
+<trkpt lat="35.04367380" lon="135.75824700"/>
+<trkpt lat="35.04421310" lon="135.75824440"/>
+<trkpt lat="35.04473860" lon="135.75844820"/>
 </trkseg></trk></gpx>

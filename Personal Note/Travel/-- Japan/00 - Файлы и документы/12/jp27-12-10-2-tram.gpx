@@ -1,15 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
-<wpt lat="34.3951" lon="132.4595"><name>Камиятё-хигаси</name></wpt>
-<wpt lat="34.3978256" lon="132.4755766"><name>Хиросима</name></wpt>
-<trk><name>🚋 Hiroden · Камиятё-хигаси → Хиросима (схема)</name><type>tram:schematic</type><trkseg>
-<trkpt lat="34.3951" lon="132.4595"/>
-<trkpt lat="34.39491" lon="132.45857"/>
-<trkpt lat="34.39331" lon="132.4651"/>
-<trkpt lat="34.3932" lon="132.46605"/>
-<trkpt lat="34.39316" lon="132.4675"/>
-<trkpt lat="34.39255" lon="132.47163"/>
-<trkpt lat="34.39269" lon="132.4724"/>
-<trkpt lat="34.3978256" lon="132.4755766"/>
+<metadata><desc>国土交通省「国土数値情報（鉄道データ 2025）」N02-25, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html · выбраны участки линии между станциями, геометрия упрощена. Сверено со схемой Hiroden от 2026: https://www.hiroden.co.jp/train/route-guide/pdf/map-english.pdf</desc></metadata>
+<wpt lat="34.39497500" lon="132.45830500"><name>Kamiya-cho-higashi (M07)</name></wpt>
+<wpt lat="34.39675526" lon="132.47508375"><name>Hiroden Hiroshima Station (M01)</name></wpt>
+<trk><name>🚋 Hiroden 2/6 · Камиятё-хигаси → Хиросима, трамвайная станция</name><type>tram</type><trkseg>
+<trkpt lat="34.39497500" lon="132.45830500"/>
+<trkpt lat="34.39504000" lon="132.45804000"/>
+<trkpt lat="34.39491000" lon="132.45857000"/>
+<trkpt lat="34.39448000" lon="132.46033000"/>
+<trkpt lat="34.39440000" lon="132.46067000"/>
+<trkpt lat="34.39425000" lon="132.46128000"/>
+<trkpt lat="34.39388000" lon="132.46283000"/>
+<trkpt lat="34.39375000" lon="132.46337000"/>
+<trkpt lat="34.39339000" lon="132.46478000"/>
+<trkpt lat="34.39334000" lon="132.46498000"/>
+<trkpt lat="34.39331000" lon="132.46510000"/>
+<trkpt lat="34.39324000" lon="132.46552000"/>
+<trkpt lat="34.39320000" lon="132.46605000"/>
+<trkpt lat="34.39317000" lon="132.46670000"/>
+<trkpt lat="34.39317000" lon="132.46698000"/>
+<trkpt lat="34.39316000" lon="132.46722000"/>
+<trkpt lat="34.39316000" lon="132.46750000"/>
+<trkpt lat="34.39285000" lon="132.46957000"/>
+<trkpt lat="34.39275000" lon="132.47023000"/>
+<trkpt lat="34.39268000" lon="132.47081000"/>
+<trkpt lat="34.39267000" lon="132.47089000"/>
+<trkpt lat="34.39258000" lon="132.47137000"/>
+<trkpt lat="34.39258055" lon="132.47152010"/>
+<trkpt lat="34.39259245" lon="132.47158554"/>
+<trkpt lat="34.39262219" lon="132.47167180"/>
+<trkpt lat="34.39269655" lon="132.47178185"/>
+<trkpt lat="34.39279173" lon="132.47186513"/>
+<trkpt lat="34.39289541" lon="132.47195523"/>
+<trkpt lat="34.39340938" lon="132.47238353"/>
+<trkpt lat="34.39501831" lon="132.47366043"/>
+<trkpt lat="34.39659643" lon="132.47495882"/>
+<trkpt lat="34.39691408" lon="132.47520867"/>
+<trkpt lat="34.39675526" lon="132.47508375"/>
 </trkseg></trk></gpx>

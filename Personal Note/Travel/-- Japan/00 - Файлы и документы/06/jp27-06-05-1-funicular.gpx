@@ -1,10 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><desc>国土数値情報（鉄道データ 2024）国土交通省, N02-24, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html · фрагменты линий упрощены и привязаны к станциям.</desc></metadata>
-<wpt lat="35.2508461" lon="139.0482584"><name>Гора</name></wpt>
-<wpt lat="35.246433" lon="139.035631"><name>Соундзан</name></wpt>
-<trk><name>🚞 Фуникулёр Hakone Tozan · Гора → Соундзан</name><type>funicular</type><trkseg>
-<trkpt lat="35.2508461" lon="139.0482584"/>
-<trkpt lat="35.24631" lon="139.03543"/>
-<trkpt lat="35.246433" lon="139.035631"/>
+<metadata><desc>国土交通省「国土数値情報（鉄道データ 2025）」N02-25, CC BY 4.0, https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html · выбраны участки линии между станциями, геометрия упрощена.</desc></metadata>
+<wpt lat="35.25073500" lon="139.04794000"><name>Гора (OH57)</name></wpt>
+<wpt lat="35.25007500" lon="139.04603500"><name>Коэн-Сита (OH58)</name></wpt>
+<wpt lat="35.24913500" lon="139.04333000"><name>Коэн-Ками (OH59)</name></wpt>
+<wpt lat="35.24808000" lon="139.04032000"><name>Нака-Гора (OH60)</name></wpt>
+<wpt lat="35.24714000" lon="139.03772500"><name>Ками-Гора (OH61)</name></wpt>
+<wpt lat="35.24646000" lon="139.03582500"><name>Соундзан (OH62)</name></wpt>
+<trk><name>🚡 Фуникулёр Hakone Tozan · Гора → Соундзан</name><type>cable</type><trkseg>
+<trkpt lat="35.25073500" lon="139.04794000"/>
+<trkpt lat="35.25087000" lon="139.04826000"/>
+<trkpt lat="35.25060000" lon="139.04762000"/>
+<trkpt lat="35.25019000" lon="139.04639000"/>
+<trkpt lat="35.25007500" lon="139.04603500"/>
+<trkpt lat="35.24996000" lon="139.04568000"/>
+<trkpt lat="35.24994000" lon="139.04561000"/>
+<trkpt lat="35.24987000" lon="139.04542000"/>
+<trkpt lat="35.24925000" lon="139.04365000"/>
+<trkpt lat="35.24910000" lon="139.04323000"/>
+<trkpt lat="35.24913500" lon="139.04333000"/>
+<trkpt lat="35.24902000" lon="139.04301000"/>
+<trkpt lat="35.24821000" lon="139.04067000"/>
+<trkpt lat="35.24808000" lon="139.04032000"/>
+<trkpt lat="35.24795000" lon="139.03997000"/>
+<trkpt lat="35.24727000" lon="139.03810000"/>
+<trkpt lat="35.24714000" lon="139.03772500"/>
+<trkpt lat="35.24701000" lon="139.03735000"/>
+<trkpt lat="35.24679000" lon="139.03675000"/>
+<trkpt lat="35.24668000" lon="139.03644000"/>
+<trkpt lat="35.24661000" lon="139.03622000"/>
+<trkpt lat="35.24646000" lon="139.03582500"/>
 </trkseg></trk></gpx>

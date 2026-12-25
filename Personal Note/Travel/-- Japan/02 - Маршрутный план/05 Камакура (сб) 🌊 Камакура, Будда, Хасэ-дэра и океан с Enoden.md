@@ -90,7 +90,7 @@ images: [
     * _Маршрут на карте (пешком)_: [Google Maps: Хасэ → Юигахама → Хасэ](https://www.google.com/maps/dir/35.3112923,139.5358669/35.3091195,139.5422113/35.3112923,139.5358669/?travelmode=walking)
 
 * **14:30 - 16:00** — Побережье с поезда Enoden:
-    * Садись в сторону Fujisawa, море слева. В Kamakurakōkōmae выйди через турникет и оплати обратную поездку до Kamakura. Переезд у школы оставь свободным. Если на платформе толпа, из Hase сразу возвращайся к JR.
+    * Садись в сторону Fujisawa, море слева. Выйди в Kamakurakōkōmae. Для возвращения сядь с этой же станции уже в направлении Kamakura. При оплате IC-картой отметь выход и новый вход. Переезд у школы оставь свободным. Если на платформе толпа, из Hase сразу возвращайся к JR.
     * _Ссылка на локацию_: [Google Maps: Kamakurakokomae Station](https://maps.google.com/?q=35.3067209,139.5007098)<iframe src="https://maps.google.com/maps?q=35.3067209,139.5007098&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
     * _Маршрут на карте_: [[jp27-05-09-1-train.gpx|🚆 Enoden · Хасэ → Камакуракокомаэ]]
     * _Маршрут на карте_: [[jp27-05-09-2-train.gpx|🚆 Enoden · Камакуракокомаэ → Камакура]]

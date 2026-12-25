@@ -58,7 +58,7 @@ booking_status: "planned"
 title: "FRIM · касса и схема Skywalk"
 images: [
 "sgmy-21-forest-skywalk-ticket-counter.jpg",
-"sgmy-21-forest-skywalk-map.jpg"
+"sgmy27-22-frim-skywalk-map.png"
 ]
 ```
 
@@ -70,9 +70,8 @@ images: [
 ```gallery
 title: "Мостки, башня и просветы в кронах"
 images: [
-"sgmy-21-forest-skywalk-tower.jpg",
-"sgmy-21-forest-skywalk-bridge.jpg",
-"sgmy-21-frim-canopy.jpg"
+"sgmy27-22-frim-skywalk-canopy.png",
+"sgmy27-22-frim-suspension-bridge.png"
 ]
 ```
 
