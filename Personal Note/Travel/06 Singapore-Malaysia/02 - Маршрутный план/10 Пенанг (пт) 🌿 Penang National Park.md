@@ -52,7 +52,7 @@ booking_status: "planned"
 * **07:30 - 09:00** — 101 → Taman Negara:
     * При посадке спросить, идёт ли рейс к Penang National Park. По схеме после первого Hub Teluk Bahang автобус делает петлю через **Taman Negara**. При подтверждении остаться до остановки у парка.
     * Если высадили у Hub, пройти к стойке по карте из блока 15:35 в обратном направлении. Заложить 20–25 минут и сократить отдых на берегу. [Остановки рядом с парком](https://busminute.com/malaysia/penang/stops/taman-negara/)
-    * _Маршрут на карте_: [[sgmy27-10-04-bus-1.gpx|🚌 101 · KOMTAR → Taman Negara]]
+    * _Маршрут на карте_: [[sgmy27-10-04-bus-1.gpx|101 · KOMTAR → Taman Negara]]
 
 ```transport
 type: bus
@@ -136,7 +136,7 @@ images: [
 
 * **16:00 - 16:45** — 101 → Batu Ferringhi:
     * Если к 16:00 ещё у парка, начался дождь или устали, ехать сразу до **Komtar Utara**. Иначе сверить у водителя остановку для Ferringhi Bay. Ориентир — PARKROYAL Penang Resort.
-    * _Маршрут на карте_: [[sgmy27-10-12-bus-1.gpx|🚌 101 · Hub Teluk Bahang → PARKROYAL]]
+    * _Маршрут на карте_: [[sgmy27-10-12-bus-1.gpx|101 · Hub Teluk Bahang → PARKROYAL]]
 
 ```transport
 type: bus
@@ -167,7 +167,7 @@ images: [
 
 * **17:30 - 19:00** — 101 → Komtar Utara:
     * К 17:30 вернуться к остановке у PARKROYAL. Проверить направление Jeti. Если пропустили пляж, остаться в автобусе от Hub до Komtar Utara.
-    * _Маршрут на карте_: [[sgmy27-10-14-bus-1.gpx|🚌 101 · PARKROYAL → Komtar Utara]]
+    * _Маршрут на карте_: [[sgmy27-10-14-bus-1.gpx|101 · PARKROYAL → Komtar Utara]]
 
 ```transport
 type: bus

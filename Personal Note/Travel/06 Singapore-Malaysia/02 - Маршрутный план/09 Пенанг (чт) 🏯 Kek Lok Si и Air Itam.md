@@ -56,7 +56,7 @@ images: [
 
 * **08:45 - 10:00** — 204 → Air Itam:
     * У водителя уточнить выход у **Pejabat Pos Ayer Itam**. Ожидание включено. При опоздании сократить верхнюю часть храма.
-    * _Маршрут на карте_: [[sgmy27-09-04-bus-1.gpx|🚌 204 · KOMTAR → Pejabat Pos Ayer Itam]]
+    * _Маршрут на карте_: [[sgmy27-09-04-bus-1.gpx|204 · KOMTAR → Pejabat Pos Ayer Itam]]
 
 ```transport
 type: bus
@@ -118,7 +118,7 @@ images: [
 
 * **13:25 - 14:50** — 204 → Church Street Pier:
     * Время включает ожидание. Дневной интервал может достигать 45 минут. Направление — Weld Quay, выйти у Church Street Pier.
-    * _Маршрут на карте_: [[sgmy27-09-11-bus-1.gpx|🚌 204 · Pejabat Pos Ayer Itam → Church Street Pier]]
+    * _Маршрут на карте_: [[sgmy27-09-11-bus-1.gpx|204 · Pejabat Pos Ayer Itam → Church Street Pier]]
 
 ```transport
 type: bus

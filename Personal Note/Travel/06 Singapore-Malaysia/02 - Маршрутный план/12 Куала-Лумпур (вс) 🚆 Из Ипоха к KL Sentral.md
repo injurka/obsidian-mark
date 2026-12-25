@@ -135,7 +135,7 @@ images: [
 
 * **15:30 - 17:55** — EP9031 · Ipoh → KL Sentral:
     * На станции Kuala Lumpur не выходить. Остаться в вагоне до **KL Sentral в 17:55**. Сохранить QR для выхода.
-    * _Маршрут на карте_: [[sgmy27-12-14-train-1.gpx|🚆 ETS EP9031 · Ipoh → KL Sentral]]<iframe src="https://maps.google.com/maps?q=3.1352656,101.6857595&output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте_: [[sgmy27-12-14-train-1.gpx|ETS EP9031 · Ipoh → KL Sentral]]<iframe src="https://maps.google.com/maps?q=3.1352656,101.6857595&output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ### Вечер · от поезда к студии
 
@@ -189,9 +189,12 @@ routes:
     * Если хочется самому выбрать гарниры, подойдёт **nasi campur**. Мост Saloma оставить на завтра.
     * _Ссылка на локацию_: [Google Maps: Jalan Raja Muda Musa Kampung Baru](https://maps.google.com/?q=Jalan+Raja+Muda+Musa+Kampung+Baru)<iframe src="https://maps.google.com/maps?q=Jalan+Raja+Muda+Musa+Kampung+Baru&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
-* **21:05 - 21:35** — В студию и проверка связи:
-    * Вернуться по знакомому пути. Проверить видеозвонок с VPN через Wi-Fi и мобильный интернет.
+* **21:05 - 21:20** — Пешком от Кампунг-Бару до Armani Residence:
+    * Вернуться от Jalan Raja Muda Musa в студию на Lorong Raja Uda.
     * _Маршрут на карте (пешком)_: [Google Maps: Jalan Raja Muda Musa Kampung Baru → Armani Residence Lorong Raja Uda 1](https://www.google.com/maps/dir/Jalan+Raja+Muda+Musa+Kampung+Baru/Armani+Residence+Lorong+Raja+Uda+1+Kuala+Lumpur/data=!4m2!4m1!3e2)
+
+* **21:20 - 21:35** — Проверка связи в студии:
+    * Проверить видеозвонок с VPN через Wi-Fi и мобильный интернет.
 
 ---
 

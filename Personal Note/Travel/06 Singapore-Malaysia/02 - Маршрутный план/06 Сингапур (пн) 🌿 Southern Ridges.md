@@ -52,12 +52,12 @@ booking_status: "planned"
 * **08:30 - 08:45** — Лёгкий завтрак:
     * Позавтракать в отеле или взять перекус на Beach Road до выхода на станцию.
 
-* **08:45 - 09:45** — MRT Nicoll Highway → HarbourFront:
-    * От The Pod дойти до Nicoll Highway CC5. Платформа B, **Clockwise Loop** через Promenade и Bayfront. Проверить, что состав идёт через Bayfront без поворота к Dhoby Ghaut. Через семь остановок выйти на HarbourFront CC29, выход D к Marang Road и началу Marang Trail. [Выход D и начало тропы](https://www.nparks.gov.sg/docs/default-source/parks-docs/shared/hortpark-southern-ridges-diy-walk.pdf#page=3)
-    * _Ссылка на локацию_: [Google Maps: Начало Marang Trail](https://maps.google.com/?q=Marang+Trail+Marang+Road%2C+Singapore)
-    * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Nicoll Highway](https://www.google.com/maps/dir/1.300817,103.860678/1.2997277,103.8634922/data=!4m2!4m1!3e2)
-    * _Ссылка на локацию_: [Google Maps: HarbourFront · выход D](https://maps.google.com/?q=HarbourFront+MRT+Exit+D+Marang+Road%2C+Singapore)<iframe src="https://maps.google.com/maps?q=HarbourFront+MRT+Exit+D+Marang+Road%2C+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+* **08:45 - 08:55** — Пешком от The Pod до Nicoll Highway:
+    * От The Pod на Beach Road дойти до входа на станцию Nicoll Highway CC5.
+    * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Nicoll Highway](https://www.google.com/maps/dir/1.300817,103.860678/1.2997277,103.8634922/?travelmode=walking)
 
+* **08:55 - 09:45** — MRT Nicoll Highway → HarbourFront:
+    * Платформа B, **Clockwise Loop** через Promenade и Bayfront. Проверить, что состав идёт через Bayfront без поворота к Dhoby Ghaut. Через семь остановок выйти на HarbourFront CC29.
 
 ```transport
 type: metro
@@ -76,7 +76,7 @@ routes:
 ### Southern Ridges · из гавани на холмы и мост Henderson Waves
 
 * **09:45 - 10:45** — Подъём на Mount Faber:
-    * С Marang Road начать хайкинг по тенистым ступеням к вершине. На Faber Point сделать остановку для панорамы гавани и Сентосы.
+    * От HarbourFront [выйти через D к Marang Road и началу тропы](https://www.nparks.gov.sg/docs/default-source/parks-docs/shared/hortpark-southern-ridges-diy-walk.pdf#page=3). Подняться по тенистым ступеням к вершине. На Faber Point сделать остановку для панорамы гавани и Сентосы.
     * У самой смотровой стоит оглянуться и на склон. Чуть ниже площадки [серия панно](https://www.nparks.gov.sg/visit/parks/park-detail/mount-faber-park/) рассказывает, как менялся Сингапур. После вчерашней Beach Road интересно сравнить старые виды побережья с портом внизу. Запомнить, куда над водой уходит вереница кабинок.
     * _Хайкинг-трек_: [Google Maps: HarbourFront → Marang Road → Faber Point](https://www.google.com/maps/dir/1.2659055,103.8215438/1.2669739,103.8214442/1.2718234,103.8175338/?travelmode=walking)
 
@@ -167,7 +167,7 @@ images: [
 
 * **14:35 - 14:45** — Sentosa Express → Imbiah:
     * На Resorts World Station сесть в сторону Beach Station. Через одну остановку выйти на **Imbiah** и идти к Lookout Loop. Если очередь длинная, идти пешком по указателям Sensoryscape.
-    * _Маршрут на карте_: [[sgmy27-06-11-train-1.gpx|🚆 Sentosa Express · Resorts World → Imbiah]]
+    * _Маршрут на карте_: [[sgmy27-06-11-train-1.gpx|Sentosa Express · Resorts World → Imbiah]]
 
 * **14:45 - 15:10** — Sensoryscape · от Lookout Loop к Glow Garden:
     * Спуститься по [садовой дорожке](https://sensoryscape.sentosa.com.sg/en/getting-here.html) от Imbiah к Beach Station. В Lookout Loop посмотреть на сады сверху, в Tactile Trellis пройти под плетёными арками, у Symphony Streams остановиться у воды. Ориентир внизу — цветы Glow Garden.
@@ -235,10 +235,13 @@ images: [
 
 ### С острова в The Pod и сборы
 
-* **17:10 - 17:40** — Beach Shuttle → Beach Station:
-    * От лифта пройти к развороту на Siloso Beach Walk и сесть на бесплатный **Beach Shuttle** в сторону Beach Station. Уточнить у водителя, что едет к монорельсу. От остановки Beach Station пройти к платформе Sentosa Express. Заложить около 15 минут на ожидание. [Остановки и расписание](https://www.sentosa.com.sg/getting-around/). Если шаттл не ходит, вернуться по Siloso Beach Walk.
+* **17:10 - 17:15** — Пешком от Fort Siloso Skywalk до Siloso Point:
+    * От лифта пройти к остановке Beach Shuttle у разворота на Siloso Beach Walk.
     * _Маршрут на карте (пешком)_: [Google Maps: Fort Siloso Skywalk → Siloso Point · Beach Shuttle](https://www.google.com/maps/dir/1.2581583,103.810586/1.2568784,103.8115749/?travelmode=walking)
-    * _Маршрут на карте_: [[sgmy27-06-18-bus-1.gpx|🚌 Beach Shuttle · Siloso Point → Beach Station]]
+
+* **17:15 - 17:40** — Beach Shuttle → Beach Station:
+    * Сесть на бесплатный **Beach Shuttle** в сторону Beach Station. Уточнить у водителя, что едет к монорельсу. От остановки Beach Station пройти к платформе Sentosa Express. Заложить около 15 минут на ожидание. [Остановки и расписание](https://www.sentosa.com.sg/getting-around/). Если шаттл не ходит, вернуться по Siloso Beach Walk.
+    * _Маршрут на карте_: [[sgmy27-06-18-bus-1.gpx|Beach Shuttle · Siloso Point → Beach Station]]
 
 ```transport
 type: bus
@@ -253,11 +256,10 @@ routes:
 
 * **17:40 - 18:00** — Sentosa Express → VivoCity:
     * На Beach Station сесть на [монорельс](https://www.sentosa.com.sg/en/things-to-do/attractions/sentosa-express/) до конечной VivoCity через Imbiah и Resorts World. Выезд с острова бесплатный. С уровня 3 по указателям MRT спуститься к Circle Line.
-    * _Маршрут на карте_: [[sgmy27-06-19-train-1.gpx|🚆 Sentosa Express · Beach Station → VivoCity]]
+    * _Маршрут на карте_: [[sgmy27-06-19-train-1.gpx|Sentosa Express · Beach Station → VivoCity]]
 
-* **18:00 - 19:00** — MRT HarbourFront → Nicoll Highway:
-    * На HarbourFront CC29 выбрать **Anticlockwise Loop** через Keppel и Marina Bay. Пропустить состав с конечной Prince Edward Road. До Nicoll Highway CC5 семь остановок. Дойти до The Pod, оставить вещи и освежиться перед ужином.
-    * _Маршрут на карте (пешком)_: [Google Maps: Nicoll Highway → The Pod](https://www.google.com/maps/dir/1.2997277,103.8634922/1.300817,103.860678/data=!4m2!4m1!3e2)
+* **18:00 - 18:45** — MRT HarbourFront → Nicoll Highway:
+    * На HarbourFront CC29 выбрать **Anticlockwise Loop** через Keppel и Marina Bay. Пропустить состав с конечной Prince Edward Road. До Nicoll Highway CC5 семь остановок.
 
 ```transport
 type: metro
@@ -273,6 +275,10 @@ routes:
     stops: 7
 ```
 
+* **18:45 - 19:00** — Пешком от Nicoll Highway до The Pod:
+    * Дойти до The Pod на Beach Road, оставить вещи и освежиться перед ужином.
+    * _Маршрут на карте (пешком)_: [Google Maps: Nicoll Highway → The Pod](https://www.google.com/maps/dir/1.2997277,103.8634922/1.300817,103.860678/?travelmode=walking)
+
 * **19:00 - 19:10** — Пешком до Golden Mile:
     * От The Pod пройти по Beach Road до Golden Mile Food Centre.
     * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Golden Mile Food Centre](https://www.google.com/maps/dir/1.300817,103.860678/1.3031546,103.8638712/?travelmode=walking)
@@ -281,9 +287,12 @@ routes:
     * Поужинать у лотков Golden Mile Food Centre. Запасной вариант — кафе на Arab Street.
     * _Ссылка на локацию_: [Google Maps: Golden Mile Food Centre](https://maps.google.com/?q=1.3031546,103.8638712)
 
-* **20:00 - 21:00** — Сборы в The Pod:
-    * Вернуться в отель, собрать чемодан и сверить норму багажа AK1720. Сохранить билет, MDAC и адрес Capri by Fraser Penang офлайн. К 22:00 лечь спать. Будильник на 06:20, [[07 Пенанг (вт) ✈️ Перелёт и первый вечер|выход завтра в 07:00]].
+* **20:00 - 20:12** — Пешком от Golden Mile до The Pod:
+    * От Golden Mile Food Centre вернуться в отель по Beach Road.
     * _Маршрут на карте (пешком)_: [Google Maps: Golden Mile Food Centre → The Pod](https://www.google.com/maps/dir/1.3031546,103.8638712/1.300817,103.860678/data=!4m2!4m1!3e2)
+
+* **20:12 - 21:00** — Сборы в The Pod:
+    * Собрать чемодан и сверить норму багажа AK1720. Сохранить билет, MDAC и адрес Capri by Fraser Penang офлайн. К 22:00 лечь спать. Будильник на 06:20, [[07 Пенанг (вт) ✈️ Перелёт и первый вечер|выход завтра в 07:00]].
 
 ---
 

@@ -70,9 +70,12 @@ images: [
     * Заказать **kaya toast**. Между тонкими ломтиками горячего хлеба — холодное масло и густой крем из кокосового молока и яиц. К сладкой начинке хорошо взять [kopi O kosong](https://www.visitsingapore.com/things-to-do/dining/local-food-and-drinks/order-coffee-like-a-local/), чёрный кофе без сахара. Если хочется кофе со сгущёнкой, достаточно сказать **kopi**.
     * Проверить в письме ICA последний разрешённый день пребывания. [Получение e-Pass](https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/short-term-visit-pass/electronic-visit-pass-%28e-pass%29-retrieval-for-short-term-visitors)
 
-* **11:00 - 11:25** — EZ-Link на станции Bugis:
-    * От The Pod идти около 12 минут до входа E. До турникетов найти [SimplyGo Ticket Office](https://www.simplygo.com.sg/locations/simplygo-ticket-offices) (10:00–21:00). Искать надпись **SimplyGo EZ-Link**, взрослый тариф.
+* **11:00 - 11:12** — Пешком от The Pod до Bugis:
+    * От The Pod идти около 12 минут до входа E.
     * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Bugis](https://www.google.com/maps/dir/1.300817,103.860678/1.3001271,103.8551797/data=!4m2!4m1!3e2)
+
+* **11:12 - 11:25** — EZ-Link на станции Bugis:
+    * До турникетов найти [SimplyGo Ticket Office](https://www.simplygo.com.sg/locations/simplygo-ticket-offices) (10:00–21:00). Искать надпись **SimplyGo EZ-Link**, взрослый тариф.
     * Показать кассиру фразу «One adult SimplyGo EZ-Link card, please. Could you top it up with another ten dollars?» Из S$10 за карту S$5 уже на балансе. После пополнения проверить остаток S$15. [Тариф SimplyGo](https://simplygo.com.sg/travel-cards)
     * Если касса закрыта, спросить EZ-Link в 7-Eleven и уточнить баланс. Если платишь банковской картой, приложить одну и ту же карту на входе и выходе.
 
@@ -218,10 +221,12 @@ images: [
 ]
 ```
 
-* **20:05 - 20:45** — MRT Bayfront → Bugis:
-    * Выйти к Bayfront DT16. В сторону Bukit Panjang две остановки до Bugis DT14, затем через выход E пешком в отель. При толпе возвращение может занять больше времени.
+* **20:05 - 20:17** — Пешком от World of Plants до Bayfront:
+    * После шоу выйти к станции Bayfront DT16 через вход B. При толпе дорога может занять больше времени.
     * _Маршрут на карте (пешком)_: [Google Maps: World of Plants → Bayfront](https://www.google.com/maps/dir/World+of+Plants+Gardens+by+the+Bay%2C+Singapore/Bayfront+MRT+Station+Exit+B%2C+Singapore/data=!4m2!4m1!3e2)
-    * _Маршрут на карте (пешком)_: [Google Maps: Bugis → The Pod](https://www.google.com/maps/dir/1.3001271,103.8551797/1.300817,103.860678/data=!4m2!4m1!3e2)
+
+* **20:17 - 20:30** — MRT Bayfront → Bugis:
+    * В сторону Bukit Panjang проехать две остановки до Bugis DT14.
 
 ```transport
 type: metro
@@ -236,6 +241,10 @@ routes:
     direction: "Bukit Panjang"
     stops: 2
 ```
+
+* **20:30 - 20:45** — Пешком от Bugis до The Pod:
+    * Выйти через E и дойти до The Pod на Beach Road.
+    * _Маршрут на карте (пешком)_: [Google Maps: Bugis → The Pod](https://www.google.com/maps/dir/1.3001271,103.8551797/1.300817,103.860678/data=!4m2!4m1!3e2)
 
 * **20:45+** — Отдых в The Pod:
     * Зарядить камеру и проверить прогноз на утро.
