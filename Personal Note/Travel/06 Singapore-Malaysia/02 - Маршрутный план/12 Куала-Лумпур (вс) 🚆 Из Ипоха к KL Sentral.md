@@ -176,7 +176,7 @@ routes:
     * Пройти около 280 м до Lorong Raja Uda 1. Вход сверить по фотографии из инструкции Dion Homestay.
     * _Маршрут на карте (пешком)_: [Google Maps: Raja Uda Station → Armani Residence Lorong Raja Uda 1](https://www.google.com/maps/dir/Raja+Uda+Station+Kuala+Lumpur/Armani+Residence+Lorong+Raja+Uda+1+Kuala+Lumpur/data=!4m2!4m1!3e2)
 
-* **19:15 - 19:55** — Заселение в студию:
+* **19:15 - 19:55** — Заселение в студию Residence KL City Centre:
     * Получить ключи до 21:00, уточнить возврат залога, проверить стол, розетки и Wi-Fi. При позднем приезде взять еду с собой.
     * _Ссылка на локацию_: [Google Maps: Armani Residence · Lorong Raja Uda 1](https://maps.google.com/?q=3.16718,101.71225)
 

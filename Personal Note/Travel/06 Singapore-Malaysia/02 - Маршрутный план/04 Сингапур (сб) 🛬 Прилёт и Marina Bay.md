@@ -27,7 +27,7 @@ booking_status: confirmed
 ## Перед выходом
 
 > [!SUMMARY] Фокус дня
-> * **00:10** · 3U3919, Changi T2. Водитель ждёт с 00:40. Заезд в The Pod около 01:45–02:15.
+> * **00:10** · 3U3919, Changi T2. Водитель ждёт с 00:40. Заселение в The Pod после трансфера, около 02:15.
 > * **11:00** · На Bugis купить EZ-Link до турникетов. С работающей бесконтактной Visa/Mastercard кассу можно пропустить.
 > * **19:30** · занять место у World of Plants. С 17:30 в Supertree Grove пускают с билетом Christmas Wonderland.
 
@@ -53,11 +53,11 @@ images: [
 ]
 ```
 
-* **01:30 - 02:15** — Трансфер в The Pod:
+* **01:30 - 02:15** — Трансфер Trip.com из Changi T2 в The Pod:
     * Встретиться с водителем у двери из заказа. Уезжать сразу после получения багажа, 01:30 — ориентир. В Jewel идти не нужно. Если трансфер сорвётся, взять Grab или официальное такси.
     * _Маршрут на карте (авто)_: [Google Maps: Changi T2 → The Pod](https://www.google.com/maps/dir/?api=1&origin=Changi+Airport+Terminal+2+Arrival+Pick+Up%2C+Singapore&destination=1.300817,103.860678&travelmode=driving)
 
-* **02:15 - 10:00** — Заселение и сон:
+* **02:15 - 10:00** — Заселение в отель The Pod @ Beach Road и сон:
     * На третьем этаже показать бронь с 1 января. Убрать багаж, зарядить телефон и поставить будильник.
     * _Ссылка на локацию_: [Google Maps: The Pod @ Beach Road](https://maps.google.com/?q=1.300817,103.860678)<iframe src="https://maps.google.com/maps?q=1.300817,103.860678&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
