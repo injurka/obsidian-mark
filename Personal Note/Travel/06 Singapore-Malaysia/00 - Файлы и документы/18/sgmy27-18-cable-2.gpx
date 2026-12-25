@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <desc>© OpenStreetMap contributors, ODbL 1.0 · https://www.openstreetmap.org/copyright · https://www.openstreetmap.org/way/175769603</desc>
+  </metadata>
+  <wpt lat="3.4143517" lon="101.7881512">
+    <name>Chin Swee</name>
+  </wpt>
+  <wpt lat="3.4240253" lon="101.7957409">
+    <name>Genting Highlands Station</name>
+  </wpt>
+  <trk>
+    <name>Awana SkyWay · Chin Swee → Genting Highlands Station</name>
+    <type>cable</type>
+    <trkseg>
+      <trkpt lat="3.4143517" lon="101.7881512" />
+      <trkpt lat="3.4154155" lon="101.7886872" />
+      <trkpt lat="3.4168828" lon="101.7894622" />
+      <trkpt lat="3.4187691" lon="101.7904434" />
+      <trkpt lat="3.4200163" lon="101.7912663" />
+      <trkpt lat="3.4205224" lon="101.7916002" />
+      <trkpt lat="3.4212858" lon="101.7923384" />
+      <trkpt lat="3.4221387" lon="101.7932429" />
+      <trkpt lat="3.4229206" lon="101.7941925" />
+      <trkpt lat="3.4240253" lon="101.7957409" />
+    </trkseg>
+  </trk>
+</gpx>

@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <desc>© OpenStreetMap contributors, ODbL 1.0 · https://www.openstreetmap.org/copyright · https://www.openstreetmap.org/way/175769603</desc>
+  </metadata>
+  <wpt lat="3.4048527" lon="101.7827590">
+    <name>Sky Sentral</name>
+  </wpt>
+  <wpt lat="3.4143517" lon="101.7881512">
+    <name>Chin Swee</name>
+  </wpt>
+  <trk>
+    <name>Awana SkyWay · Sky Sentral → Chin Swee</name>
+    <type>cable</type>
+    <trkseg>
+      <trkpt lat="3.4048527" lon="101.7827590" />
+      <trkpt lat="3.4057736" lon="101.7832703" />
+      <trkpt lat="3.4067549" lon="101.7838151" />
+      <trkpt lat="3.4081284" lon="101.7845959" />
+      <trkpt lat="3.4095018" lon="101.7853766" />
+      <trkpt lat="3.4107654" lon="101.7860962" />
+      <trkpt lat="3.4122282" lon="101.7869293" />
+      <trkpt lat="3.4131192" lon="101.7874367" />
+      <trkpt lat="3.4135326" lon="101.7876722" />
+      <trkpt lat="3.4143517" lon="101.7881512" />
+    </trkseg>
+  </trk>
+</gpx>

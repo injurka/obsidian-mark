@@ -105,8 +105,8 @@
 - [ ] **Gua Tempurung** · 9 января подняться к пятой площадке, на обратном пути остановиться в Wind Tunnel. [Сухой Tour 2](https://gua-tempurung.com/book?package=TOW) · RM50.
 - [ ] **Kek Lok Tong и Tasik Cermin 1** · 10 января выйти из [грота в сад](https://maps.google.com/?q=Kek+Lok+Tong+Ipoh), а из шахтного тоннеля к озеру. Ориентир RM12 без лодки.
   - *Локация:* [Tasik Cermin 1](https://maps.google.com/?q=Tasik+Cermin+1+Ipoh).
-- [ ] **Мангры Куала-Селангора и светлячки Kampung Kuantan** — днём высмотреть илистых прыгунов с настила, вечером с лодки дождаться одновременной вспышки на ветвях берёмбанга (16 января, при подтверждённом трансфере и подходящей погоде). *(💰 110 MYR)*.
-  - *Локация:* [Kampung Kuantan Fireflies Park](https://www.google.com/maps/search/?api=1&query=Kampung+Kuantan+Firefly+Sanctuary+Kuala+Selangor)
+- [ ] **Awana SkyWay и Chin Swee** · 16 января найти пагоду с высоты и выйти на промежуточной станции к Sky Terrace. RM19 за канатную дорогу туда и обратно.
+  - *Локация:* [Пагода Chin Swee](https://maps.google.com/?q=3.4123567,101.7879295)
 - [ ] **FRIM Forest Skywalk** — прогулка над кронами восстановленного тропического леса ЮНЕСКО (20 января, онлайн-слот заранее). *(💰 45 MYR)*.
   - *Локация:* [Kepong Botanic Gardens FRIM](https://www.google.com/maps/search/?api=1&query=Kepong+Botanic+Gardens+FRIM)
 
