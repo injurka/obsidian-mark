@@ -153,9 +153,9 @@ routes:
 ### Сентоса · по желанию после трека
 
 * **14:00 - 14:35** — VivoCity → Sentosa Boardwalk → Resorts World:
-    * Спуститься на **Level 1, Lobby F**, выйти к воде и перейти пролив по крытому настилу. На открытом участке посмотреть в сторону Mount Faber и найти над проливом кабинки канатной дороги. На острове следовать указателям Sentosa Express к Resorts World Station.
+    * Из Food Republic спуститься на **Level 1, Lobby F**, выйти к воде и перейти пролив по крытому настилу. На открытом участке посмотреть в сторону Mount Faber и найти над проливом кабинки канатной дороги. На острове идти к [пешеходному входу Resorts World](https://www.rwsentosa.com/en/about/getting-here), спуститься на эскалаторе или лифте на **B1** и следовать указателям **Sentosa Express / Resorts World Station**. На карте отрезок от конца настила до станции показан схематично.
     * Пеший вход бесплатный. Посадка на монорельс на третьем этаже VivoCity платная и в план не входит.
-    * _Маршрут на карте (пешком)_: [Google Maps: Food Republic → Boardwalk → Resorts World Station](https://www.google.com/maps/dir/1.2646789,103.8223039/1.2630552,103.8233265/1.2609567,103.8235248/1.2555418,103.8209626/?travelmode=walking)
+    * _Маршрут на карте (пешком)_: [[sgmy27-06-10-boardwalk.gpx|VivoCity Lobby F → Sentosa Boardwalk → Resorts World Station]]
 
 ```gallery
 title: "Sentosa Boardwalk · выход к воде и переход через пролив"

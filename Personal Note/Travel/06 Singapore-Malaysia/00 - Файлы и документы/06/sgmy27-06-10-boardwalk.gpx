@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>VivoCity Lobby F → Sentosa Boardwalk → Resorts World Station</name>
+    <desc>Пешеходный маршрут. Настил по OpenStreetMap. Подход от настила и проход через B1 показаны ориентировочно по схеме Resorts World Sentosa. Сверено 2026-12-26.</desc>
+    <copyright author="OpenStreetMap contributors">
+      <license>https://www.openstreetmap.org/copyright</license>
+    </copyright>
+    <link href="https://www.openstreetmap.org/way/428878459"><text>Sentosa Boardwalk</text></link>
+    <link href="https://www.rwsentosa.com/en/about/getting-here"><text>Пешеходный вход Resorts World через B1</text></link>
+  </metadata>
+  <wpt lat="1.2630574" lon="103.8234119"><name>VivoCity Lobby F · выход к Boardwalk</name></wpt>
+  <wpt lat="1.2589198" lon="103.8233914"><name>Sentosa Boardwalk · сторона острова</name></wpt>
+  <wpt lat="1.2565598" lon="103.8229732"><name>Resorts World · проход через B1</name></wpt>
+  <wpt lat="1.2555418" lon="103.8209626"><name>Resorts World Station</name></wpt>
+  <trk>
+    <name>VivoCity Lobby F → Sentosa Boardwalk → Resorts World Station</name>
+    <type>walk</type>
+    <trkseg>
+      <trkpt lat="1.2630574" lon="103.8234119"/>
+      <trkpt lat="1.2628973" lon="103.8235073"/>
+      <trkpt lat="1.2626805" lon="103.8235202"/>
+      <trkpt lat="1.2621669" lon="103.8235004"/>
+      <trkpt lat="1.26177" lon="103.8234991"/>
+      <trkpt lat="1.2613745" lon="103.8234884"/>
+      <trkpt lat="1.2609204" lon="103.8234694"/>
+      <trkpt lat="1.2607256" lon="103.8234804"/>
+      <trkpt lat="1.26019" lon="103.823515"/>
+      <trkpt lat="1.2600162" lon="103.8235135"/>
+      <trkpt lat="1.259974" lon="103.8235136"/>
+      <trkpt lat="1.2598301" lon="103.8234979"/>
+      <trkpt lat="1.2596248" lon="103.8234763"/>
+      <trkpt lat="1.2593188" lon="103.8234375"/>
+      <trkpt lat="1.2589198" lon="103.8233914"/>
+      <trkpt lat="1.258588" lon="103.82333"/>
+      <trkpt lat="1.258117" lon="103.82328"/>
+      <trkpt lat="1.257747" lon="103.82322"/>
+      <trkpt lat="1.257489" lon="103.82315"/>
+      <trkpt lat="1.257085" lon="103.82323"/>
+      <trkpt lat="1.256746" lon="103.82335"/>
+      <trkpt lat="1.256603" lon="103.82315"/>
+      <trkpt lat="1.2565598" lon="103.8229732"/>
+      <trkpt lat="1.25645" lon="103.82258"/>
+      <trkpt lat="1.25635" lon="103.82207"/>
+      <trkpt lat="1.2562015" lon="103.8216696"/>
+      <trkpt lat="1.25604" lon="103.82139"/>
+      <trkpt lat="1.25585" lon="103.82113"/>
+      <trkpt lat="1.2555942" lon="103.8209122"/>
+      <trkpt lat="1.2555418" lon="103.8209626"/>
+    </trkseg>
+  </trk>
+</gpx>

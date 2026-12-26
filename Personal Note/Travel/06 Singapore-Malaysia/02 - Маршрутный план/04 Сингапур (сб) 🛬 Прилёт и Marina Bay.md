@@ -1,14 +1,13 @@
 ---
 day: 4
 cssclasses: activity-timeline
-date: "2027-01-02"
-weekday: "Суббота"
-title: "🛬 Прилёт и Marina Bay"
-location: "Changi T2 ➔ The Pod ➔ Marina Bay ➔ Gardens by the Bay ➔ The Pod"
-phase: "🌴 Отпуск"
-accommodation: "The Pod @ Beach Road, 1–5 января, ночной заезд 2 января"
-highlight: >-
-  От старой пристани с красными фонарями до сада, который загорается под музыку. По пути вокруг залива колючие купола Эспланады и спирали моста Helix окажутся совсем близко.
+date: 2027-01-02
+weekday: Суббота
+title: 🛬 Прилёт и Marina Bay
+location: Changi T2 ➔ The Pod ➔ Marina Bay ➔ Gardens by the Bay ➔ The Pod
+phase: 🌴 Отпуск
+accommodation: The Pod @ Beach Road, 1–5 января, ночной заезд 2 января
+highlight: От старой пристани с красными фонарями до сада, который загорается под музыку. По пути вокруг залива колючие купола Эспланады и спирали моста Helix окажутся совсем близко.
 is_ready: false
 mode: vacation
 base_city: Сингапур
@@ -115,7 +114,8 @@ routes:
 ```gallery
 title: "Merlion Park"
 images: [
-"sgmy-03-merlion-01.png"
+"sgmy-03-merlion-01.png",
+"sgmy-03-merlion-02.png"
 ]
 ```
 
@@ -155,35 +155,17 @@ images: [
 
 ### Gardens by the Bay · стрекозы у воды и огни над садом
 
-* **14:30 - 15:00** — К садам через Bayfront:
-    * Из The Shoppes идти к выходу B станции Bayfront. Пройти по подземному переходу и пересечь Dragonfly Bridge. [Схема подхода](https://www.gardensbythebay.com.sg/en/plan-your-visit/getting-here.html)
-    * _Маршрут на карте (пешком)_: [Google Maps: Rasapura Masters → Bayfront → Dragonfly Bridge](https://www.google.com/maps/dir/1.2857318,103.8596987/1.281872,103.859076/1.28256,103.86201/?travelmode=walking)
+* **14:30 - 15:00** — По набережной к Active Garden:
+    * Из The Shoppes выйти к ArtScience Museum. У начала Helix Bridge спуститься на [дорожку под мостом](https://www.marinabaysands.com/guides/around-mbs/gardens-by-the-bay.html) и пройти под эстакадой ECP. Дальше идти вдоль воды к **Active Garden**, оставляя залив слева. У стройки следовать [указателям пешеходного обхода](https://www.gardensbythebay.com.sg/en/plan-your-visit/getting-here.html).
+    * _Маршрут на карте (пешком)_: [Google Maps: Rasapura Masters → Active Garden](https://www.google.com/maps/dir/1.2857318,103.8596987/Active+Garden+Gardens+by+the+Bay%2C+Singapore/?travelmode=walking)
 
-* **15:00 - 16:15** — Dragonfly Lake и Heritage Gardens:
-    * Остановиться у кромки настила там, где из воды торчат стебли. Именно в таких зарослях удобно высматривать стрекоз. Тростник на входе и выходе из озера [фильтрует воду для сада](https://www.gardensbythebay.com.sg/en/about-us/our-gardens-story/sustainability-efforts.html), а среди корней и листьев прячется мелкая рыба.
-    * От воды свернуть в **Heritage Gardens**. В индийском саду поискать баньян и проследить, как от веток к земле тянутся воздушные корни. В малайском саду отыскать знакомые по кухне пряные растения. [Схема Heritage Gardens](https://www.gardensbythebay.com.sg/en/things-to-do/attractions/heritage-gardens.html).
-    * _Маршрут на карте (пешком)_: [Google Maps: Dragonfly Bridge → Dragonfly Lake → Heritage Gardens](https://www.google.com/maps/dir/1.28256,103.86201/1.282373,103.86241/1.2811486,103.86496/?travelmode=walking)
+* **15:00 - 16:25** — Отдых в Active Garden:
+    * Выбрать скамейку у воды и дать ногам отдохнуть. У самого моря здесь целое пресное водохранилище. От приливов его отделяет плотина. Если захочется почитать в тени, самое время открыть [[Куда ушло море с Beach Road|историю двух Пляжных улиц]].
+    * _Ссылка на локацию_: [Google Maps: Active Garden](https://maps.google.com/?q=Active+Garden+Gardens+by+the+Bay%2C+Singapore)
 
 > [!INFO]- Bay South и оранжереи
 > [Bay South](https://www.gardensbythebay.com.sg/en/about-us/media-room/2007.html) занимает 54 га из 101 га всего комплекса.
-> Вместо отдыха в Active Garden можно выбрать Cloud Forest. С 16:15 до 16:40 дойти до The Canopy и пройти на вход, с 16:40 до 17:45 осмотреть оранжерею. К 18:15 выйти к Golden Garden. Взять лёгкую кофту. Проверить [билеты](https://www.gardensbythebay.com.sg/en/frequently-asked-questions/general.html) и [закрытия](https://www.gardensbythebay.com.sg/en/plan-your-visit/opening-hours.html).
-
-```gallery
-title: "Dragonfly Lake и Heritage Gardens"
-images: [
-"sgmy-03-heritage-gardens.jpg",
-"sgmy-03-heritage-gardens-01.png",
-"sgmy-03-heritage-gardens-02.png"
-]
-```
-
-* **16:15 - 16:30** — К Active Garden:
-    * Пройти по садовым дорожкам к зоне отдыха у воды.
-    * _Маршрут на карте (пешком)_: [Google Maps: Heritage Gardens → Active Garden](https://www.google.com/maps/dir/Heritage+Gardens+Gardens+by+the+Bay%2C+Singapore/Active+Garden+Gardens+by+the+Bay%2C+Singapore/data=!4m2!4m1!3e2)
-
-* **16:30 - 17:55** — Отдых в Active Garden:
-    * Выбрать скамейку у воды и дать ногам отдохнуть. У самого моря здесь целое пресное водохранилище. От приливов его отделяет плотина. Если захочется почитать в тени, самое время открыть [[Куда ушло море с Beach Road|историю двух Пляжных улиц]].
-    * _Ссылка на локацию_: [Google Maps: Active Garden](https://maps.google.com/?q=Active+Garden+Gardens+by+the+Bay%2C+Singapore)
+> Если вместо отдыха хочется в Cloud Forest, в 15:00 продолжить путь по набережной к The Canopy. С 15:20 до 16:25 осмотреть оранжерею и к 16:40 выйти к Dragonfly Bridge. Если задержаться, сократить прогулку по Heritage Gardens. Взять лёгкую кофту. Проверить [билеты](https://www.gardensbythebay.com.sg/en/frequently-asked-questions/general.html) и [закрытия](https://www.gardensbythebay.com.sg/en/plan-your-visit/opening-hours.html).
 
 ```gallery
 title: "Active Garden · схема и ориентиры"
@@ -194,10 +176,28 @@ images: [
 ]
 ```
 
+* **16:25 - 16:40** — От Active Garden к Dragonfly Bridge:
+    * С набережной свернуть вглубь сада и идти вдоль западного берега Dragonfly Lake до красного моста.
+    * _Маршрут на карте (пешком)_: [Google Maps: Active Garden → Dragonfly Bridge](https://www.google.com/maps/dir/Active+Garden+Gardens+by+the+Bay%2C+Singapore/1.28256,103.86201/?travelmode=walking)
+
+* **16:40 - 17:55** — Dragonfly Lake и Heritage Gardens:
+    * Перейти Dragonfly Bridge и остановиться у кромки настила там, где из воды торчат стебли. Именно в таких зарослях удобно высматривать стрекоз. Тростник на входе и выходе из озера [фильтрует воду для сада](https://www.gardensbythebay.com.sg/en/about-us/our-gardens-story/sustainability-efforts.html), а среди корней и листьев прячется мелкая рыба.
+    * От воды свернуть в **Heritage Gardens**. В индийском саду поискать баньян и проследить, как от веток к земле тянутся воздушные корни. В малайском саду отыскать знакомые по кухне пряные растения. [Схема Heritage Gardens](https://www.gardensbythebay.com.sg/en/things-to-do/attractions/heritage-gardens.html).
+    * _Маршрут на карте (пешком)_: [Google Maps: Dragonfly Bridge → Dragonfly Lake → Heritage Gardens](https://www.google.com/maps/dir/1.28256,103.86201/1.282373,103.86241/1.2811486,103.86496/?travelmode=walking)
+
+```gallery
+title: "Dragonfly Lake и Heritage Gardens"
+images: [
+"sgmy-03-heritage-gardens.jpg",
+"sgmy-03-heritage-gardens-01.png",
+"sgmy-03-heritage-gardens-02.png"
+]
+```
+
 * **17:55 - 18:15** — К Golden Garden:
-    * Идти по указателям на главный вход к McDonald’s.
+    * Из Heritage Gardens выйти к главному входу по указателям Golden Garden и McDonald’s.
     * Пока светло, рассмотреть ближайший **Supertree** снизу вверх. На стволе закреплены [панели с живыми растениями](https://www.gardensbythebay.com.sg/en/learn-with-us/explore-resources/articles/supertree-grove-and-supertree-observatory.html). Ближе всего к земле проще различить розетки бромелий и свисающие листья папоротников. Через пару часов отсюда будут видны в основном светящиеся ветви.
-    * _Маршрут на карте (пешком)_: [Google Maps: Active Garden → Golden Garden](https://www.google.com/maps/dir/Active+Garden+Gardens+by+the+Bay%2C+Singapore/McDonald%27s+Gardens+by+the+Bay%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Heritage Gardens → Golden Garden](https://www.google.com/maps/dir/1.2811486,103.86496/McDonald%27s+Gardens+by+the+Bay%2C+Singapore/data=!4m2!4m1!3e2)
 
 * **18:15 - 19:00** — Ужин у Golden Garden:
     * Поужинать в [McDonald’s у входа](https://www.gardensbythebay.com.sg/en/things-to-do/dine-and-shop/mcdonalds.html). В 19:00 выйти к месту просмотра.
