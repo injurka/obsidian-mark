@@ -1,51 +1,39 @@
-# Nuxt Architecture
+# Архитектура Nuxt
 
-## Что это и какую боль решаем
-Nuxt — это мощный метафреймворк для Vue.js. Он решает те же задачи, что и Next.js для React: SEO, файловый роутинг, Server-Side Rendering (SSR) и генерация статических сайтов (SSG). В Nuxt 3 была представлена архитектура на базе движка **Nitro**, который абстрагирует серверную часть, позволяя деплоить приложение куда угодно: от Node.js до Edge Workers (Cloudflare, Vercel).
+В Nuxt 4 с обычной структурой приложения Vue-страницы находятся в `app/pages/`, а Nitro-маршруты — в `server/api/` и `server/routes/`. Правила маршрутов позволяют выбрать предварительную генерацию, SSR, CSR и варианты кеширования. Проверяй реализацию правил на используемом preset, особенно для ISR и edge-платформ. [Nuxt 4 Rendering Modes](https://nuxt.com/docs/4.x/guide/concepts/rendering)
 
-## Как это работает
-Nuxt разделяет приложение на две среды: серверную (Nitro) и клиентскую (Vue). Универсальный (Isomorphic) код рендерится на сервере, отправляется в виде HTML, а затем гидрируется на клиенте.
-Nitro — это серверный движок, который умеет отдавать API, кэшировать запросы и рендерить страницы, будучи при этом невероятно легковесным (основан на h3).
+```ts
+export default defineNuxtConfig({
+  routeRules: {
+    '/': { prerender: true },
+    '/reader/**': { ssr: false },
+  },
+})
+```
+
+Например, лендинг заранее формируется в HTML, публичный каталог получает HTML от сервера, а читалка загружает локальные данные в браузере. Маршрут читалки всё ещё использует серверные проверки на API записи прогресса.
+
+## Первая загрузка и мутации
+
+- `useFetch` подходит для SSR-загрузки HTTP-данных маршрута, `useAsyncData` — когда нужно вызвать произвольную асинхронную функцию. При подходящем ключе и настройках клиент переиспользует payload при гидратации.
+- Для мутации по действию пользователя используй `$fetch`. Вызов голого `$fetch` в setup универсальной страницы может привести к повторной загрузке при гидратации.
+- На сервере `useFetch` на относительный маршрут передаёт контекст запроса через `useRequestFetch` с фильтрацией заголовков. Для внешнего API явно выбери пропускаемые данные. Секреты храни в серверной конфигурации, `runtimeConfig.public` доступен клиенту.
+- Route middleware управляет переходом и UX. Авторизацию защищённых данных и действий выполняй в серверном обработчике. Для SSR-персонализации проверь изоляцию контекста и кеша для разных аккаунтов.
+
+[Nuxt 4 Data Fetching](https://nuxt.com/docs/4.x/getting-started/data-fetching) · [useRequestFetch](https://nuxt.com/docs/4.x/api/composables/use-request-fetch)
+
+[[Rendering Strategy Selection]] · [[Pinia и Pinia Colada]] · [[BFF Backend For Frontend]]
+
+## Последовательность первого запроса
 
 ```mermaid
-graph TD
-    Browser[Client Browser] -->|HTTP Request| Nitro[Nitro Server Engine]
-    Nitro -->|API Routes /server/api| API[Backend APIs]
-    Nitro -->|Vue SSR| VueApp[Vue Application]
-    VueApp -->|Render to HTML| HTML[Static HTML + State]
-    Nitro -->|Response| Browser
-    Browser -->|Hydration| BrowserApp[Vue Client Application]
-    
-    subgraph Isomorphic Code
-        VueApp
-        BrowserApp
-    end
+sequenceDiagram
+    participant B as Браузер
+    participant N as Nuxt SSR
+    participant A as API
+    B->>N: GET страницы
+    N->>A: Загрузка данных через useFetch
+    A-->>N: Ответ для текущего запроса
+    N-->>B: HTML и payload
+    Note over B: Гидратация с данными payload
 ```
-
-## Пример кода: Data Fetching (Универсальный)
-
-```vue
-<!-- pages/users.vue -->
-<script setup>
-// useAsyncData гарантирует, что запрос выполнится на сервере во время SSR,
-// стейт сериализуется и передастся клиенту. 
-// На клиенте запрос не будет дублироваться при гидратации.
-const { data: users, pending, error } = await useAsyncData('users', () => {
-  return $fetch('/api/users') // $fetch работает и на сервере, и на клиенте
-})
-</script>
-
-<template>
-  <div v-if="pending">Loading...</div>
-  <div v-else-if="error">Error loading users</div>
-  <ul v-else>
-    <li v-for="user in users" :key="user.id">{{ user.name }}</li>
-  </ul>
-</template>
-```
-
-## Неочевидные нюансы и трейдоффы
-- **Утечки памяти на сервере (Cross-Request State Pollution):** Использование глобальных переменных в Nuxt может привести к тому, что данные одного пользователя будут отданы другому, так как Node.js процесс шарится между запросами. Нужно всегда использовать `useState` или предоставляемые контексты фреймворка.
-- **Ограничения Composition API в SSR:** Нельзя использовать браузерные API (window, document) прямо в `setup()`, если они не обернуты в `onMounted`, так как `setup()` выполняется на сервере.
-- **Nitro Edge:** Деплой на Edge Workers (например, Cloudflare) накладывает жесткие ограничения на размер бандла и доступные Node.js API (нет полноценного `fs` или `path`).
-- **Автоимпорты (Auto-imports):** Nuxt делает магию, автоматически импортируя компоненты и хуки. Это ускоряет разработку, но может усложнить понимание зависимостей и поддержку IDE, если не настроен TS-плагин.

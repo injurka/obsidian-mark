@@ -19,7 +19,7 @@ graph LR
     Malicious -.->|Инжектит код| Builder
     
     Builder --> Bundle[bundle.js]
-    Bundle --> User[Браузер пользователя (Взломан!)]
+    Bundle --> User["Браузер · выполняет опубликованный бандл"]
     
     style Malicious fill:#e74c3c,color:#fff
     style Hacker fill:#000,color:#fff

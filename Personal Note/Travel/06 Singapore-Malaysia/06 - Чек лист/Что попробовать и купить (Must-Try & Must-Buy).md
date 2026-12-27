@@ -4,6 +4,8 @@
 
 ## 🍜 Must-Try · Гастрономия
 
+[[Где поесть — меню и адреса|Где поесть · фотографии входов, меню и цены]] · [[Где поесть — меню и адреса#Сингапур|Сингапур]] · [[Где поесть — меню и адреса#Пенанг|Пенанг]] · [[Где поесть — меню и адреса#Ипох|Ипох]] · [[Где поесть — меню и адреса#Куала-Лумпур|Куала-Лумпур]]
+
 > [!TIP] Что попробовать без отдельной поездки за едой
 > **Сингапур** · [[04 Сингапур (сб) 🛬 Прилёт и Marina Bay|Кая и кофе у The Pod]], рис с курицей в Rasapura Masters, [[05 Сингапур (вс) 🌺 Орхидеи и Чайнатаун|муртабак у мечети Султана]]. Если в Chinatown Complex попадётся лакса, запомнить вкус бульона для Пенанга.
 >
@@ -22,19 +24,19 @@
 - [ ] **Hainanese chicken rice** — сначала попробовать рис отдельно. Затем добавить ломтик нежной курицы, имбирь и совсем немного чили. Сравнить с ужином у Lou Wong в Ипохе. *(💰 5–9 SGD)*.
   - *Локация:* [Albert Centre Market & Food Centre](https://www.google.com/maps/search/?api=1&query=Albert+Centre+Market+Food+Centre)
 - [ ] **Murtabak** — слоёный конверт из обжаренного теста с яйцом и мясной начинкой. Обмакнуть хрустящий край в карри после прогулки по Kampong Gelam. *(💰 8–12 SGD)*.
-  - *Локация:* [North Bridge Road у Sultan Mosque](https://www.google.com/maps/search/?api=1&query=North+Bridge+Road+Sultan+Mosque+Singapore+murtabak)
+  - *Локация:* [Singapore Zam Zam · 697–699 North Bridge Road](https://maps.google.com/?q=Singapore+Zam+Zam+697+699+North+Bridge+Road) · [меню муртабака](https://zamzam.sg/menu-src/menu-002.jpg?260904)
 - [ ] **Laksa** — рисовая лапша в остром кокосовом бульоне. Уточнить состав, если важны морепродукты и рыбная паста. *(💰 6–10 SGD)*.
   - *Локация:* [Chinatown Complex Food Centre](https://www.google.com/maps/search/?api=1&query=Chinatown+Complex+Food+Centre+Singapore)
 - [ ] **Satay** — шашлычки с арахисовым соусом. Перед заказом сверить минимальное число шпажек. *(💰 12–20 SGD)*.
   - *Локация:* [Satay Street у Lau Pa Sat](https://maps.google.com/?q=Satay+Street+Boon+Tat+Street+Singapore) вечером по желанию. После шоу учитывать усталость и дорогу до отеля.
-- [ ] **Chili crab** — краб в густом остром томатно-яичном соусе, культовое блюдо сингапурских морепродуктовых ресторанов. *(💰 25–40 SGD)*.
-  - *Локация:* [Jumbo Seafood, East Coast](https://www.google.com/maps/search/?api=1&query=Jumbo+Seafood+East+Coast+Singapore)
+- [ ] **Chili crab** — за целого краба **Mud Crab** платят по весу. До 1 кг — S$10,80 за 100 г, свыше 1 кг — S$11,80. За 800 г получится S$86,40 до сборов. [Меню, позиция 902 A](https://jumbogroup.sg/eMenus/JS/JR_ALCMenu.pdf#page=30).
+  - *Локация:* [JUMBO Seafood, Riverside Point · 30 Merchant Road](https://www.google.com/maps/search/?api=1&query=JUMBO+Seafood+Riverside+Point+Singapore) · [[Где поесть — меню и адреса#JUMBO Seafood Riverside Point|вход и вариант с маньтоу за S$20]].
 - [ ] **Bak kut teh** — свиные рёбрышки в перечном бульоне с чесноком, подаются с рисом и youtiao. *(💰 8–12 SGD)*.
   - *Локация:* [Founder Bak Kut Teh, Balestier](https://www.google.com/maps/search/?api=1&query=Founder+Bak+Kut+Teh+Balestier+Singapore)
 - [ ] **Char kway teow** — плоская рисовая лапша с креветками, яйцом и тёмным соусом. *(💰 5–8 SGD)*.
-  - *Локация:* [Hill Street Fried Kway Teow, Chinatown Complex](https://www.google.com/maps/search/?api=1&query=Hill+Street+Fried+Kway+Teow+Chinatown+Complex)
+  - *Локация:* [Hill Street Fried Kway Teow, Chinatown Complex](https://www.google.com/maps/search/?api=1&query=Hill+Street+Fried+Kway+Teow+Chinatown+Complex) · [[Где поесть — меню и адреса#Chinatown Complex и Maxwell|проверить день работы]].
 - [ ] **Rojak** — фруктово-овощной салат с креветочной пастой, арахисом и тамариндом. *(💰 5–8 SGD)*.
-  - *Локация:* [Toa Payoh Rojak](https://www.google.com/maps/search/?api=1&query=Toa+Payoh+Rojak+Singapore)
+  - *Локация:* [Toa Payoh Rojak · 51 Old Airport Road, #01-108](https://www.google.com/maps/search/?api=1&query=Toa+Payoh+Rojak+Old+Airport+Road+Singapore)
 
 [Описание блюд от Singapore Tourism Board](https://www.visitsingapore.com/things-to-do/dining/local-food-and-drinks/) · [Точки по маршруту и хокеры](https://www.visitsingapore.com/travel-tips/travelling-to-singapore/itineraries/24-hours-in-singapore/).
 
@@ -49,7 +51,7 @@
 - [ ] **Teochew chendul** — ледяной десерт с кокосовым молоком, пальмовым сахаром и рисовой лапшой. Ориентир RM5–10. *(💰 101–202 ₽)*.
   - *Локация:* [Penang Road Famous Teochew Chendul](https://www.google.com/maps/search/?api=1&query=Penang+Road+Famous+Teochew+Chendul)
 - [ ] **Hokkien mee** — на Пенанге это креветочный суп с лапшой и жареным шалотом. В Куала-Лумпуре под тем же названием искать толстую лапшу в тёмном соевом соусе. Ориентир RM8–12. *(💰 161–242 ₽)*.
-  - *Локация:* [Presgrave Street Hawker Centre](https://www.google.com/maps/search/?api=1&query=Presgrave+Street+Hawker+Centre+Penang)
+  - *Локация:* [Presgrave Street Hawker Centre](https://www.google.com/maps/search/?api=1&query=Presgrave+Street+Hawker+Centre+Penang) · [[Где поесть — меню и адреса#888 Hokkien Mee на Presgrave Street|лоток 888, в четверг закрыт]].
 - [ ] **Oh chien** — устричный омлет с рисовой мукой, хрустящий по краям. Ориентир RM10–15. *(💰 202–302 ₽)*.
   - *Локация:* [Chulia Street Hawker Stalls](https://www.google.com/maps/search/?api=1&query=Chulia+Street+Hawker+Stalls+George+Town)
 - [ ] **Nutmeg juice** — прохладный напиток из мускатного ореха, местная альтернатива газировке. Ориентир RM4–6. *(💰 81–121 ₽)*.
@@ -60,18 +62,18 @@
 ### Ипох · Old Town
 
 - [ ] **Ipoh white coffee** — взять горячий kopi putih. За меньшую сладость в заказе отвечают слова «kurang manis». Вечером после пещеры зайти в кофейню у поля Padang. *(💰 RM5–10, ориентир)*.
-  - *Локация:* [OldTown Ipoh Padang · 3 Jalan Tun Sambanthan](https://maps.google.com/?q=OldTown+White+Coffee+Ipoh+Padang).
+  - *Локация:* [OldTown Ipoh Padang · 3 Jalan Tun Sambanthan](https://maps.google.com/?q=OldTown+White+Coffee+Ipoh+Padang) · [WC1 в меню](https://www.oldtownmy.com/wp-content/uploads/2025/09/Menu.pdf#page=46).
 - [ ] **Nga choy gai** — нежная курица, рис или лапша и щедрая порция ростков маша. Самые толстые звонко хрустят, стоит попробовать их отдельно. *(💰 RM12–25, ориентир)*.
-  - *Локация:* [Lou Wong · 29–31 Jalan Yau Tet Shin](https://maps.google.com/?q=Restoran+Tauge+Ayam+Lou+Wong+29-31+Jalan+Yau+Tet+Shin+Ipoh).
+  - *Локация:* [Lou Wong · 29–31 Jalan Yau Tet Shin](https://maps.google.com/?q=Restoran+Tauge+Ayam+Lou+Wong+29-31+Jalan+Yau+Tet+Shin+Ipoh) · [[Где поесть — меню и адреса#Onn Kee|запасной адрес у дома 48]].
 - [ ] **Kai si hor fun** — рисовая лапша в бульоне с курицей. Уточнить состав бульона, если важны морепродукты. *(💰 RM8–15, ориентир)*.
-  - *Локация:* [Kong Heng Square](https://maps.google.com/?q=Kong+Heng+Square+Ipoh).
+  - *Локация:* [Kedai Kopi Kong Heng](https://maps.google.com/?q=Kedai+Kopi+Kong+Heng+Ipoh) · [[Где поесть — меню и адреса#Kedai Kopi Kong Heng|только днём]]. В 18:40 по плану прогулка во дворе, кофейня обычно уже закрыта.
 
 ### Куала-Лумпур · Брикфилдс и городские рынки
 
 - [ ] **Thosai** — тонкая лепёшка с кислинкой и хрустящим краем. Отрывать понемногу и пробовать с разными чатни и далом, если окажемся в Брикфилдсе. Ориентир RM6–12. *(💰 121–242 ₽)*.
-  - *Локация:* [Little India, Brickfields](https://www.google.com/maps/search/?api=1&query=Little+India+Brickfields+Kuala+Lumpur)
+  - *Локация:* [Little India, Brickfields](https://www.google.com/maps/search/?api=1&query=Little+India+Brickfields+Kuala+Lumpur) · [[Где поесть — меню и адреса#Vishal Food & Catering|Vishal на Jalan Scott]].
 - [ ] **Banana leaf rice** — рис, овощи и карри, поданные на банановом листе. Мясное дополнение обычно считают отдельно. Ориентир RM12–25. *(💰 242–504 ₽)*.
-  - *Локация:* [Little India, Brickfields](https://www.google.com/maps/search/?api=1&query=Little+India+Brickfields+Kuala+Lumpur)
+  - *Локация:* [Little India, Brickfields](https://www.google.com/maps/search/?api=1&query=Little+India+Brickfields+Kuala+Lumpur) · [[Где поесть — меню и адреса#Vishal Food & Catering|Vishal на Jalan Scott]].
 - [ ] **Nasi lemak** — пахнущий панданом кокосовый рис, острый самбал, яйцо, арахис и мелкие сушёные анчоусы. Начать можно прямо в Кампунг-Бару. Ориентир RM6–15. *(💰 121–302 ₽)*.
   - *Локация:* [Брикфилдс возле KL Sentral](https://www.google.com/maps/search/?api=1&query=nasi+lemak+Brickfields+Kuala+Lumpur)
 - [ ] **Air Mata Kucing** — сладкий напиток с сушёным лонганом. Ориентир RM4–8. *(💰 81–161 ₽)*.
@@ -81,7 +83,7 @@
 - [ ] **Cendol** — ледяной десерт с зелёной рисовой лапшой, кокосовым молоком и пальмовым сахаром. Ориентир RM5–8. *(💰 101–161 ₽)*.
   - *Локация:* [Lot 10 Hutong](https://www.google.com/maps/search/?api=1&query=Lot+10+Hutong+Kuala+Lumpur)
 - [ ] **Apam balik** — толстая лепёшка с арахисом, кукурузой и сахаром, которую жарят на уличных лотках. Ориентир RM5–8. *(💰 101–161 ₽)*.
-  - *Локация:* [Jalan Alor](https://www.google.com/maps/search/?api=1&query=Jalan+Alor+Kuala+Lumpur)
+  - *Локация:* [Jalan Alor](https://www.google.com/maps/search/?api=1&query=Jalan+Alor+Kuala+Lumpur) · [[Где поесть — меню и адреса#Petaling Street и Jalan Alor|как узнать лоток]].
 
 [Гастрономические районы Куала-Лумпура от Tourism Malaysia](https://ebrochures.malaysia.travel/en/malaysia-travel-guide/kuala-lumpur/).
 
@@ -116,9 +118,9 @@
   - *Локация:* [Bugis Junction](https://www.google.com/maps/search/?api=1&query=Bugis+Junction+Singapore)
 - [ ] **Листовой чай BOH (Cameron Highlands)** — небольшая закрытая пачка на подарок; удобно купить в супермаркете Джорджтауна или NU Sentral. Ориентир RM15–45. *(💰 302–907 ₽)*.
   - *Локация:* [Супермаркет в NU Sentral](https://www.google.com/maps/search/?api=1&query=NU+Sentral+Kuala+Lumpur)
-- [ ] **Tau sar pneah** — круглое печенье с бобовой начинкой, удобнее везти в коробке. Ориентир RM15–40. *(💰 302–806 ₽)*.
-  - *Локация:* [Ghee Hiang, George Town](https://www.google.com/maps/search/?api=1&query=Ghee+Hiang+George+Town)
-  - [Каталог Ghee Hiang](https://gheehiang.com/)
+- [ ] **Tau sar pneah** — круглые пирожки с бобовой начинкой. Коробка в каталоге Ghee Hiang от RM12,90. Бюджет на покупку RM15–40. *(💰 302–806 ₽)*.
+  - *Локация:* [Ghee Hiang · 95 Beach Street](https://maps.google.com/?q=Ghee+Hiang+95+Beach+Street+Penang) · [[Где поесть — меню и адреса#Пекарня Ghee Hiang|коробки по 12 и 16 штук]]
+  - [Каталог Ghee Hiang с ценами](https://ghee-hiang.justorder.today/v2/product/small-tau-sar-pneah-16pcs)
 - [ ] **Платок или сумка из батика** — рассмотреть два соседних цветка и спросить, как нанесён восковой рисунок. Canting — свободная линия от руки, cap — повторный оттиск штампа. Ориентир RM40–120. *(💰 806–2 419 ₽)*.
   - *Локация:* [Central Market Kuala Lumpur](https://www.google.com/maps/search/?api=1&query=Central+Market+Kuala+Lumpur)
   - [Central Market](https://centralmarket.com.my/)

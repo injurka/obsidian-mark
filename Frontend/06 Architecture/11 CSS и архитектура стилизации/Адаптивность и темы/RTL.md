@@ -10,11 +10,11 @@ RTL (Right-to-Left) — это адаптация пользовательско
 
 ```mermaid
 graph LR
-    A[dir="ltr"] --> B[Text reads left to right]
-    A --> C[Margin-left pushes from left]
+    A["LTR"] --> B["Начало строки слева"]
+    A --> C["margin-inline-start отступает слева"]
     
-    D[dir="rtl"] --> E[Text reads right to left]
-    D --> F[Margin-inline-start pushes from RIGHT]
+    D["RTL"] --> E["Начало строки справа"]
+    D --> F["margin-inline-start отступает справа"]
 ```
 Браузер делает большую часть работы сам, если на теге `<html>` установлен атрибут `dir="rtl"`. Он автоматически инвертирует поведение блоков с текстом и Flex/Grid контейнеров.
 

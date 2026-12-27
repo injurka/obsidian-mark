@@ -1,17 +1,20 @@
 # Frontend Architecture MOC
 
-> [!info] Карта знаний
-> Добро пожаловать в полную карту знаний (Map of Content) по Frontend архитектуре. Здесь собраны все разделы и материалы для навигации.
+[[Frontend-Architecture-Map|Карта решений]] · [[Roadmap изучения|Маршрут изучения]] · [[Учебный кейс — читалка с офлайн-синхронизацией|Сквозной кейс]] · [[Чеклист архитектурного ревью]]
 
+## Связанные материалы
 
+- [[Проверка поведения по рискам|Архитектура тестирования]] · [[README - Тестирование|Справочник по тестированию]]
+- [[Frontend/08 Testing/Unit (Vitest, Jest)|Модульные тесты]] · [[Frontend/08 Testing/E2E (Playwright, Cypress)|Браузерные тесты]] · [[Frontend/08 Testing/Contract (Контрактное тестирование)/Pact (Синхронизация API фронта и бэка)|Pact]]
 
 ## 00. Навигация и мета
 
 - [[README - Навигация и мета]]
+- [[Frontend-Architecture-Map]]
 - [[Roadmap изучения]]
 - [[Антипаттерны]]
-- [[Глоссарий]]
-- [[Карта знаний]]
+- [[Глоссарий (Архитектура)]]
+- [[Карта знаний (Навигация и мета)]]
 - [[Матрица архитектурных решений]]
 - [[Термины и сокращения]]
 - [[Чеклист архитектурного ревью]]
@@ -19,6 +22,7 @@
 
 ## 01. Фундаментальные принципы
 
+- [[README - Фундаментальные принципы]]
 
 ### Качество дизайна
 
@@ -41,6 +45,18 @@
 
 ### Принципы проектирования
 
+- [[Composition over Inheritance]]
+- [[Convention over Configuration]]
+- [[DRY (Принципы проектирования)]]
+- [[Explicit over Implicit]]
+- [[GRASP (Architecture Full)]]
+- [[KISS (Принципы проектирования)]]
+- [[Law of Demeter]]
+- [[Principle of Least Knowledge]]
+- [[Separation of Concerns]]
+- [[Single Source of Truth (Принцип проектирования)]]
+- [[YAGNI (Принципы проектирования)]]
+- [[Фрактальный подход рефакторинга 7±2]]
 
 #### SOLID
 
@@ -50,27 +66,16 @@
 - [[Open Closed Principle]]
 - [[Single Responsibility Principle]]
 - [[SOLID во Frontend]]
-- [[Composition over Inheritance]]
-- [[Convention over Configuration]]
-- [[DRY]]
-- [[Explicit over Implicit]]
-- [[GRASP]]
-- [[KISS]]
-- [[Law of Demeter]]
-- [[Principle of Least Knowledge]]
-- [[Separation of Concerns]]
-- [[Single Source of Truth (Принцип проектирования)]]
-- [[YAGNI]]
-- [[README - Фундаментальные принципы]]
 
 ## 02. Архитектурные стили и подходы
 
+- [[README - Архитектурные стили]]
 
 ### Clean Architecture семейство
 
 - [[Clean Architecture]]
 - [[Dependency Rule]]
-- [[Hexagonal Architecture]]
+- [[Hexagonal Architecture (Architecture Full)]]
 - [[Inbound Ports]]
 - [[Onion Architecture]]
 - [[Outbound Ports]]
@@ -103,9 +108,11 @@
 
 ### Модульные подходы
 
+- [[Dynamic ESM Plugins]]
+- [[Extension Points Pattern]]
 - [[Microkernel Architecture]]
 - [[Modular Architecture]]
-- [[Plugin Architecture]]
+- [[Plugin Architecture (Architecture Full)]]
 - [[Screaming Architecture]]
 - [[Self Contained Systems]]
 - [[Vertical Slice Architecture]]
@@ -113,10 +120,10 @@
 ### Потоковые и событийные подходы
 
 - [[Actor Model (Конкурентность и события)]]
-- [[CQRS]]
+- [[CQRS (Потоковые и событийные подходы)]]
 - [[Event Bus]]
 - [[Event Driven Architecture]]
-- [[Event Sourcing]]
+- [[Event Sourcing (Потоковые и событийные подходы)]]
 - [[Observer Pattern]]
 - [[Pub Sub]]
 - [[Reactive Architecture]]
@@ -128,10 +135,10 @@
 - [[Presentation Application Domain Infrastructure]]
 - [[Нарушения слоистой архитектуры]]
 - [[Правила зависимостей между слоями]]
-- [[README - Архитектурные стили]]
 
 ## 03. Границы приложения и модульность
 
+- [[README - Границы и модульность]]
 
 ### Границы и декомпозиция
 
@@ -171,42 +178,32 @@
 - [[Dependency Constraints (Слои и модули)]]
 - [[Dependency Graph]]
 - [[Dependency Injection]]
-- [[Dependency Inversion]]
+- [[Dependency Inversion (Управление зависимостями)]]
 - [[Path Aliases]]
 - [[Service Locator]]
 - [[Направление зависимостей]]
 - [[Циклические зависимости]]
-- [[README - Границы и модульность]]
 
 ## 04. Методологии организации Frontend-кода
 
+- [[README - Методологии]]
 
 ### Atomic Design
 
+- [[README - Atomic Design]]
 - [[Atomic Design и Design System]]
 - [[Atoms]]
 - [[Molecules]]
 - [[Organisms]]
 - [[Pages (Atomic Design)]]
-- [[README - Методологии]]
 - [[Templates]]
 - [[Ограничения Atomic Design]]
 
 ### Feature Sliced Design
 
-
-#### Слои.md
-
-- [[App]]
-- [[Entities]]
-- [[Features]]
-- [[Pages (FSD)]]
-- [[Processes]]
-- [[Shared]]
-- [[Widgets]]
+- [[README - FSD]]
 - [[Cross Imports]]
 - [[Public API]]
-- [[README - FSD]]
 - [[Антипаттерны FSD]]
 - [[Миграция на FSD]]
 - [[Обзор FSD]]
@@ -215,12 +212,23 @@
 - [[Сегменты]]
 - [[Слайсы]]
 
+#### Слои
+
+- [[App]]
+- [[Entities]]
+- [[Features]]
+- [[Pages (FSD)]]
+- [[Processes]]
+- [[Shared (FSD)]]
+- [[Widgets]]
+
 ### Альтернативные подходы
 
 - [[Bulletproof React]]
 - [[Colocation]]
 - [[Ducks Pattern]]
 - [[Feature Folders]]
+- [[FEOD]]
 - [[Package by Feature]]
 - [[Package by Layer]]
 - [[Pragmatic Architecture]]
@@ -231,10 +239,10 @@
 - [[FSD против DDD]]
 - [[Layer First против Feature First]]
 - [[Выбор структуры проекта]]
-- [[README - Atomic Design]]
 
 ## 05. Компонентная архитектура
 
+- [[README - Компонентная архитектура]]
 
 ### React архитектура
 
@@ -262,7 +270,7 @@
 ### Паттерны композиции
 
 - [[Composition over Configuration]]
-- [[Compound Components]]
+- [[Compound Components (Архитектура)]]
 - [[Controlled Props Pattern]]
 - [[Flexible Compound Components]]
 - [[Headless Components]]
@@ -286,10 +294,10 @@
 - [[Ответственность компонента]]
 - [[Полиморфные компоненты]]
 - [[Универсальные и предметные компоненты]]
-- [[README - Компонентная архитектура]]
 
 ## 06. Design System и UI Platform
 
+- [[README - Design System]]
 
 ### Инструменты
 
@@ -301,7 +309,7 @@
 
 ### Система компонентов
 
-- [[Components]]
+- [[Components (Design System)]]
 - [[Form System]]
 - [[Foundations]]
 - [[Icons System]]
@@ -333,21 +341,22 @@
 
 - [[Component Tokens]]
 - [[Design Token Formats]]
-- [[Design Tokens]]
+- [[Design Tokens (Токены)]]
 - [[Primitive Tokens]]
 - [[Semantic Tokens]]
 - [[Token Naming]]
 - [[Token Transformations]]
-- [[README - Design System]]
 
 ## 07. Данные, состояние и бизнес-логика
 
+- [[README - Данные и состояние]]
 
 ### Библиотеки
 
 - [[Effector]]
 - [[Jotai]]
 - [[MobX]]
+- [[Pinia и Pinia Colada]]
 - [[Recoil]]
 - [[Redux Toolkit]]
 - [[Redux]]
@@ -380,7 +389,7 @@
 - [[Flux Architecture]]
 - [[Reactive State]]
 - [[Redux Architecture]]
-- [[Signals]]
+- [[Frontend/06 Architecture/07 Данные, состояние и бизнес-логика/Подходы к управлению состоянием/Signals|Signals]]
 - [[State Machines]]
 
 ### Синхронизация состояния
@@ -409,10 +418,10 @@
 - [[Local Storage vs Session Storage vs Cookies]]
 - [[ORM для IndexedDB]]
 - [[Управление квотами браузера]]
-- [[README - Данные и состояние]]
 
 ## 08. API, сетевой слой и интеграции
 
+- [[README - API и интеграции]]
 
 ### AI и интеграция с LLM
 
@@ -424,12 +433,12 @@
 
 - [[GraphQL]]
 - [[gRPC Web]]
-- [[REST]]
+- [[Frontend/06 Architecture/08 API, сетевой слой и интеграции/API стили/REST|REST]]
 - [[RPC]]
-- [[Server Sent Events]]
+- [[Server Sent Events (Архитектура)]]
 - [[Webhooks]]
 - [[WebRTC Architecture]]
-- [[WebSocket]]
+- [[WebSocket (Архитектура)]]
 
 ### Контракты и модели
 
@@ -458,10 +467,10 @@
 ### Сетевой слой
 
 - [[Axios]]
-- [[Fetch]]
+- [[Fetch (Архитектура)]]
 - [[HTTP Client Abstraction]]
-- [[Interceptors]]
-- [[Rate Limiting]]
+- [[Frontend/06 Architecture/08 API, сетевой слой и интеграции/Сетевой слой/Interceptors|Interceptors]]
+- [[Rate Limiting (Сетевой слой)]]
 - [[Request Cancellation]]
 - [[Request Deduplication]]
 - [[Request Middleware]]
@@ -480,10 +489,10 @@
 - [[Polling]]
 - [[Real Time Updates]]
 - [[Streaming]]
-- [[README - API и интеграции]]
 
 ## 09. Кэширование и офлайн-архитектура
 
+- [[README - Кэширование]]
 
 ### Offline First
 
@@ -491,17 +500,18 @@
 - [[Cache Storage]]
 - [[Conflict Resolution (Offline First)]]
 - [[CRDT (Offline и P2P)]]
-- [[IndexedDB]]
-- [[Offline First Architecture]]
+- [[IndexedDB (Offline First)]]
 - [[Offline First (Архитектура)]]
+- [[Offline First Architecture]]
 - [[Offline Mutations]]
-- [[Service Workers]]
+- [[Plugin Offline Persistence]]
+- [[Service Workers (Архитектура)]]
 - [[Sync Queue]]
 
 ### PWA и Мобильный Web
 
+- [[PWA (PWA и Мобильный Web)]]
 - [[PWA Architecture]]
-- [[PWA]]
 - [[Web Push Notifications]]
 - [[Разделение Web и WebView]]
 
@@ -538,10 +548,10 @@
 - [[Server State Cache]]
 - [[Service Worker Cache]]
 - [[Уровни кэширования]]
-- [[README - Кэширование]]
 
 ## 10. Роутинг, rendering и доставка UI
 
+- [[README - Роутинг и rendering]]
 
 ### Framework-specific архитектура
 
@@ -555,18 +565,18 @@
 ### Rendering стратегии
 
 - [[CSR]]
-- [[Edge Rendering]]
-- [[Hydration]]
-- [[Islands Architecture]]
+- [[Edge Rendering (Rendering стратегии)]]
+- [[Hydration (Архитектура)]]
+- [[Islands Architecture (Архитектура)]]
 - [[ISR]]
-- [[Partial Hydration]]
-- [[Progressive Hydration]]
-- [[Resumability]]
+- [[Partial Hydration (Rendering стратегии)]]
+- [[Progressive Hydration (Rendering стратегии)]]
+- [[Resumability (Rendering стратегии)]]
 - [[Server Actions (Rendering)]]
 - [[Server Components (Rendering)]]
 - [[SSG]]
 - [[SSR]]
-- [[Streaming SSR]]
+- [[Streaming SSR (Архитектура)]]
 
 ### Выбор стратегии
 
@@ -578,43 +588,43 @@
 
 ### Роутинг
 
-- [[404 Routes]]
+- [[404 Routes (Роутинг)]]
 - [[Configuration Based Routing]]
-- [[Data Loaders]]
-- [[Deep Linking]]
-- [[Dynamic Routes]]
-- [[Error Routes]]
+- [[Data Loaders (Роутинг)]]
+- [[Deep Linking (Роутинг)]]
+- [[Dynamic Routes (Роутинг)]]
+- [[Error Routes (Роутинг)]]
 - [[File Based Routing]]
-- [[Layout Routes]]
-- [[Nested Routes]]
-- [[Redirects]]
-- [[Route Guards]]
+- [[Layout Routes (Роутинг)]]
+- [[Nested Routes (Роутинг)]]
+- [[Redirects (Роутинг)]]
+- [[Route Guards (Роутинг)]]
 - [[Route Level Code Splitting]]
-- [[Архитектура роутинга]]
-- [[README - Роутинг и rendering]]
+- [[Архитектура роутинга (Роутинг)]]
 
 ## 11. CSS и архитектура стилизации
 
+- [[README - CSS архитектура]]
 
 ### Адаптивность и темы
 
 - [[Container Queries]]
 - [[CSS Custom Properties]]
 - [[Dark Mode (CSS-архитектура)]]
-- [[Logical Properties]]
+- [[Logical Properties (Адаптивность и темы)]]
 - [[Mobile First]]
-- [[Responsive Design]]
+- [[Responsive Design (Адаптивность и темы)]]
 - [[RTL]]
 - [[Theming (CSS-архитектура)]]
 
 ### Методологии
 
-- [[BEM]]
-- [[CUBE CSS]]
-- [[ITCSS]]
-- [[OOCSS]]
+- [[BEM (Архитектура)]]
+- [[CUBE CSS (Методологии)]]
+- [[ITCSS (Архитектура)]]
+- [[OOCSS (Архитектура)]]
 - [[RSCSS]]
-- [[SMACSS]]
+- [[SMACSS (Архитектура)]]
 - [[Utility First CSS]]
 
 ### Основы CSS-архитектуры
@@ -630,30 +640,18 @@
 - [[Z-Index и Stacking Contexts]]
 - [[Глобальные стили]]
 
-### Способы стилизации
-
-- [[CSS in JS]]
-- [[CSS Modules]]
-- [[Emotion]]
-- [[PostCSS]]
-- [[Sass Architecture]]
-- [[Styled Components]]
-- [[Tailwind CSS]]
-- [[Vanilla Extract]]
-- [[Zero Runtime CSS]]
-- [[README - CSS архитектура]]
-
 ## 12. Производительность
 
+- [[README - Производительность]]
 
 ### JavaScript и сборка
 
 - [[Bundle Analysis]]
 - [[Chunking Strategy]]
-- [[Code Splitting]]
+- [[Code Splitting (JavaScript и сборка)]]
 - [[Dynamic Imports]]
 - [[JavaScript Cost]]
-- [[Lazy Loading]]
+- [[Lazy Loading (JavaScript и сборка)]]
 - [[Third Party Scripts]]
 - [[Tree Shaking]]
 
@@ -661,7 +659,7 @@
 
 - [[Concurrent Rendering]]
 - [[Critical Rendering Path]]
-- [[Long Tasks]]
+- [[Long Tasks (Rendering)]]
 - [[Memoization]]
 - [[Reflows и Repaints]]
 - [[Rendering Waterfalls]]
@@ -669,21 +667,12 @@
 
 ### Метрики и бюджеты
 
-- [[Core Web Vitals]]
-- [[Lighthouse]]
+- [[Core Web Vitals (Метрики и бюджеты)]]
+- [[Lighthouse (Архитектура)]]
 - [[Performance Budget]]
 - [[RAIL Model]]
 - [[Real User Monitoring]]
 - [[WebPageTest]]
-
-### Платформенные возможности
-
-- [[OffscreenCanvas]]
-- [[Service Workers]]
-- [[Shared Workers]]
-- [[Web Workers]]
-- [[WebAssembly]]
-- [[WebGPU]]
 
 ### Ресурсы
 
@@ -694,10 +683,10 @@
 - [[prefetch]]
 - [[preload]]
 - [[Resource Hints]]
-- [[README - Производительность]]
 
 ## 13. Microfrontends и Frontend Platform
 
+- [[README - Microfrontends]]
 
 ### Delivery и эксплуатация
 
@@ -750,10 +739,10 @@
 - [[Run Time Integration]]
 - [[Server Side Composition]]
 - [[Web Components]]
-- [[README - Microfrontends]]
 
 ## 14. Monorepo, пакеты и Build System
 
+- [[README - Monorepo]]
 
 ### Build System
 
@@ -789,7 +778,7 @@
 - [[Monorepo против Polyrepo]]
 - [[Package Boundaries]]
 - [[Remote Cache]]
-- [[Shared Libraries]]
+- [[Shared Libraries (Monorepo)]]
 - [[Workspace Structure]]
 
 ### Версионирование и публикация
@@ -799,10 +788,11 @@
 - [[Independent Versioning (Monorepo)]]
 - [[Package Publishing]]
 - [[Private Packages]]
-- [[Semantic Versioning]]
+- [[Semantic Versioning (Версионирование и публикация)]]
 
 ### Инструменты Monorepo
 
+- [[Bun Workspaces]]
 - [[Lerna]]
 - [[npm Workspaces]]
 - [[Nx]]
@@ -810,18 +800,18 @@
 - [[Rush]]
 - [[Turborepo]]
 - [[Yarn Workspaces]]
-- [[README - Monorepo]]
 
 ## 15. TypeScript как архитектурный инструмент
 
+- [[README - TypeScript]]
 
 ### Безопасность типов
 
-- [[Assertion Functions]]
+- [[Assertion Functions (Architecture)]]
 - [[io-ts]]
 - [[Runtime Validation (TypeScript)]]
 - [[Strict Mode]]
-- [[Type Guards]]
+- [[Type Guards (Architecture)]]
 - [[unknown против any]]
 - [[Valibot]]
 - [[Zod]]
@@ -838,37 +828,37 @@
 
 - [[Algebraic Data Types]]
 - [[Branded Types]]
-- [[Discriminated Unions]]
+- [[Discriminated Unions (Architecture)]]
 - [[Domain Types]]
-- [[Exhaustiveness Checking]]
+- [[Exhaustiveness Checking (Architecture)]]
 - [[Option Maybe Type]]
 - [[Result Type]]
 - [[Value Objects]]
 
 ### Продвинутые типы
 
-- [[Conditional Types]]
-- [[Generics]]
-- [[Mapped Types]]
-- [[Template Literal Types]]
+- [[Conditional Types (Architecture)]]
+- [[Generics (Architecture)]]
+- [[Mapped Types (Architecture)]]
+- [[Template Literal Types (Architecture)]]
 - [[Type Level Programming]]
 - [[Utility Types]]
-- [[README - TypeScript]]
 
 ## 16. Безопасность и надежность
 
+- [[README - Безопасность]]
 
 ### Identity и Access
 
-- [[ABAC]]
+- [[ABAC (Identity и Access)]]
 - [[Authentication Architecture]]
 - [[Authorization Architecture]]
-- [[JWT]]
-- [[OAuth 2.0]]
-- [[OpenID Connect]]
+- [[JWT (Архитектура)]]
+- [[OAuth 2.0 (Архитектура)]]
+- [[OpenID Connect (Архитектура)]]
 - [[Permission Based UI]]
 - [[PKCE]]
-- [[RBAC]]
+- [[RBAC (Identity и Access)]]
 - [[Session Based Authentication]]
 - [[Token Based Authentication]]
 - [[Token Storage]]
@@ -893,73 +883,38 @@
 - [[Dependency Auditing]]
 - [[Lockfiles]]
 - [[Package Integrity]]
-- [[Secrets Management]]
+- [[Frontend/06 Architecture/16 Безопасность и надежность/Supply Chain Security/Secrets Management|Secrets Management]]
 
 ### Web Security
 
-- [[Clickjacking]]
+- [[Clickjacking (Web Security)]]
 - [[Content Security Policy]]
-- [[CORS]]
-- [[CSRF]]
+- [[CORS (Web Security)]]
+- [[CSRF (Web Security)]]
+- [[Plugin Security and Isolation]]
 - [[Security Headers]]
 - [[Subresource Integrity]]
 - [[Threat Modeling]]
 - [[Trusted Types]]
-- [[XSS]]
-- [[README - Безопасность]]
+- [[XSS (Web Security)]]
 
-## 17. Тестирование и качество
+### Архитектура обработки ошибок
 
+- [[00 Обзор и таксономия ошибок]]
+- [[01 Подход на исключениях (Throw & Catch)]]
+- [[02 Result-контейнеры и Error-first]]
+- [[03 Railway Oriented Programming (ROP)]]
+- [[04 Гибридная архитектура обработки]]
 
-### Виды тестов
+## 17. Observability, аналитика и эксплуатация
 
-- [[Accessibility Testing]]
-- [[Component Testing]]
-- [[Contract Testing]]
-- [[End to End Testing]]
-- [[Integration Testing]]
-- [[Load Testing]]
-- [[Mutation Testing]]
-- [[Performance Testing]]
-- [[Unit Testing]]
-- [[Visual Regression Testing]]
-
-### Инструменты
-
-- [[Cypress]]
-- [[Jest]]
-- [[Playwright]]
-- [[Storybook Tests]]
-- [[Testing Library]]
-- [[Vitest]]
-
-### Стратегия тестирования
-
-- [[Quality Gates]]
-- [[Shift Left Testing]]
-- [[Testability by Design]]
-- [[Testing Pyramid]]
-- [[Testing Trophy]]
-
-### Тестовые данные и окружение
-
-- [[API Mocking]]
-- [[Deterministic Tests]]
-- [[Factories]]
-- [[Fixtures]]
-- [[Mock Service Worker]]
-- [[Test Data Management]]
-- [[Test Environments]]
-- [[README - Тестирование]]
-
-## 18. Observability, аналитика и эксплуатация
-
+- [[README - Observability]]
 
 ### Feature Management
 
 - [[A B Testing]]
 - [[Canary Releases]]
-- [[Feature Flags]]
+- [[Feature Flags (Feature Management)]]
 - [[Feature Toggle Patterns]]
 - [[Kill Switch]]
 - [[Remote Configuration]]
@@ -986,14 +941,14 @@
 - [[Event Taxonomy]]
 - [[Experiment Analytics]]
 - [[Privacy Friendly Analytics]]
-- [[README - Observability]]
 
-## 19. CI CD, инфраструктура и delivery
+## 18. CI CD, инфраструктура и delivery
 
+- [[README - CI CD]]
 
 ### CD
 
-- [[Artifact Management]]
+- [[Artifact Management (CI CD, инфраструктура и delivery)]]
 - [[Blue Green Deployment]]
 - [[Canary Deployment]]
 - [[CD Architecture]]
@@ -1009,8 +964,8 @@
 - [[Build Cache]]
 - [[CI Architecture]]
 - [[CI Quality Gates]]
-- [[GitHub Actions]]
-- [[GitLab CI]]
+- [[Frontend/06 Architecture/18 CI CD, инфраструктура и delivery/CI/GitHub Actions|GitHub Actions]]
+- [[Frontend/06 Architecture/18 CI CD, инфраструктура и delivery/CI/GitLab CI|GitLab CI]]
 - [[Parallelization]]
 - [[Pipeline Stages]]
 
@@ -1027,13 +982,13 @@
 
 - [[Infrastructure as Code]]
 - [[Kubernetes для Frontend]]
-- [[Pulumi]]
+- [[Pulumi (Infrastructure as Code)]]
 - [[Secrets in Infrastructure]]
-- [[Terraform]]
-- [[README - CI CD]]
+- [[Frontend/06 Architecture/18 CI CD, инфраструктура и delivery/Infrastructure as Code/Terraform|Terraform]]
 
-## 20. System Design для Frontend
+## 19. System Design для Frontend
 
+- [[README - System Design]]
 
 ### Документирование
 
@@ -1065,6 +1020,7 @@
 - [[Нефункциональные требования]]
 - [[Ограничения]]
 - [[План эволюции]]
+- [[Проверка поведения по рискам]]
 - [[Сбор требований]]
 - [[Функциональные требования]]
 
@@ -1079,10 +1035,11 @@
 - [[Архитектура редактора]]
 - [[Архитектура социальной сети]]
 - [[Архитектура чата]]
-- [[README - System Design]]
+- [[Учебный кейс — читалка с офлайн-синхронизацией]]
 
-## 21. Доступность и интернационализация
+## 20. Доступность и интернационализация
 
+- [[README - Доступность и i18n]]
 
 ### Accessibility
 
@@ -1096,7 +1053,7 @@
 - [[Screen Readers]]
 - [[Semantic HTML]]
 - [[WAI ARIA]]
-- [[WCAG]]
+- [[WCAG (Accessibility)]]
 
 ### Internationalization
 
@@ -1104,27 +1061,26 @@
 - [[ICU Message Format]]
 - [[Internationalization Architecture]]
 - [[Locale Routing]]
-- [[Localization]]
+- [[Localization (Internationalization)]]
 - [[Pluralization]]
 - [[RTL Layout]]
 - [[Translation Management]]
-- [[README - Доступность и i18n]]
 
-## 22. Архитектурное управление
+## 21. Архитектурное управление
 
+- [[README - Архитектурное управление]]
 
 ### Документация
 
 - [[ADR]]
 - [[Documentation as Code (Архитектурная документация)]]
-- [[README Driven Development]]
 - [[RFC Process]]
 - [[Технические стандарты]]
 
 ### Командные практики
 
 - [[Code Ownership]]
-- [[CODEOWNERS]]
+- [[Frontend/06 Architecture/21 Архитектурное управление/Командные практики/CODEOWNERS|CODEOWNERS]]
 - [[Frontend Platform Team]]
 - [[Knowledge Sharing]]
 - [[Onboarding]]
@@ -1147,4 +1103,11 @@
 - [[Strangler Fig Pattern (Frontend миграция)]]
 - [[Измерение качества архитектуры]]
 - [[Управление техническим долгом]]
-- [[README - Архитектурное управление]]
+
+## 22. WebCAD и прикладные заметки
+
+- [[Data Flow]]
+- [[Deep Архитектура WebCAD]]
+- [[glow]]
+- [[Архитектура WebCAD]]
+- [[Стек WebCAD]]

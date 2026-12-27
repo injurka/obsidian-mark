@@ -50,7 +50,7 @@ booking_status: "planned"
     * Сверить прогноз перед выходом.
 
 * **08:30 - 08:45** — Лёгкий завтрак:
-    * Позавтракать в отеле или взять перекус на Beach Road до выхода на станцию.
+    * Позавтракать в отеле или взять перекус на Beach Road до выхода на станцию. [[04 Сингапур (сб) 🛬 Прилёт и Marina Bay#Marina Bay · от старого причала к стеклянным куполам|Как заказать тосты и кофе]].
 
 * **08:45 - 08:55** — Пешком от The Pod до Nicoll Highway:
     * От The Pod на Beach Road дойти до входа на станцию Nicoll Highway CC5.
@@ -155,8 +155,16 @@ routes:
 ```
 
 * **13:15 - 14:00** — Обед в Food Republic · VivoCity:
-    * [Food Republic](https://www.vivocity.com.sg/stores/food-republic/) на уровне 3, № 03-01, ежедневно 10:00–22:00. Взять chicken rice или суп с лапшой. Перед выходом передохнуть в прохладе и пополнить запас воды.
+    * [Food Republic](https://www.vivocity.com.sg/stores/food-republic/) на уровне 3, № 03-01, ежедневно 10:00–22:00. Внутри искать [Sergeant Chicken Rice](https://foodrepublic.com.sg/our-brands/). Заказать **Signature Chicken Rice** или взять суп с лапшой у соседей. [В меню для самовывоза](https://www.foodpanda.sg/restaurant/s8kr/sergeant-chicken-rice-food-republic-vivo-city?opening_type=pickup) рис с курицей от S$9. Сверить цену на стойке. Перед выходом передохнуть в прохладе и пополнить запас воды.
     * _Ссылка на локацию_: [Google Maps: Food Republic](https://maps.google.com/?q=1.2646789,103.8223039)
+
+```gallery
+title: "VivoCity · Food Republic на третьем этаже и заказ в Sergeant"
+images: [
+"sgmy27-06-vivocity-food-republic.jpg",
+"sgmy27-06-vivocity-sergeant-order.png"
+]
+```
 
 > [!TIP] Решение в 14:00
 > Если ноги устали или над проливом гроза, из VivoCity спуститься на HarbourFront MRT и сразу ехать к The Pod по вечернему маршруту. До ужина останется время на душ и сон. Если хочется только к морю, после Palawan вернуться на Beach Station и уехать на монорельсе.
@@ -317,8 +325,18 @@ routes:
     * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Golden Mile Food Centre](https://www.google.com/maps/dir/1.300817,103.860678/1.3031546,103.8638712/?travelmode=walking)
 
 * **19:10 - 20:00** — Ужин в Golden Mile:
-    * Поужинать у лотков Golden Mile Food Centre. Запасной вариант — кафе на Arab Street.
+    * У дома **505 Beach Road** спуститься на B1 к [Liang Seah Street Prawn Noodles](https://sethlui.com/liang-seah-street-prawn-noodles-singapore/), **#B1-54**. Заказать **prawn noodles soup** с креветками или **dry** с соусом. В обзоре миска от S$5, с рёбрышками от S$6. Если лоток закрылся, выбрать соседний. Запасной вариант — кафе на Arab Street.
     * _Ссылка на локацию_: [Google Maps: Golden Mile Food Centre](https://maps.google.com/?q=1.3031546,103.8638712)
+
+```gallery
+title: "Golden Mile · вход с Beach Road, зал, заказ и пример лапши с креветками в 2012 году"
+images: [
+"sgmy27-06-golden-mile-front.jpg",
+"sgmy27-06-golden-mile-food-centre.jpg",
+"sgmy27-06-golden-mile-order.png",
+"sgmy27-06-golden-mile-prawn-noodles.jpg"
+]
+```
 
 * **20:00 - 20:12** — Пешком от Golden Mile до The Pod:
     * От Golden Mile Food Centre вернуться в отель по Beach Road.

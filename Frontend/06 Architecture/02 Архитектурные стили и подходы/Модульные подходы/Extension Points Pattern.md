@@ -13,7 +13,7 @@ flowchart TD
     end
 
     subgraph "Plugin Manager Registry"
-        PMR[Registry: Map<Position, Widget[]>]
+        PMR["Реестр виджетов по точке расширения"]
     end
 
     subgraph "Dynamic Plugins"
@@ -22,7 +22,7 @@ flowchart TD
     end
 
     PMR -- "provides active widgets" --> EP
-    EP -- "renders dynamic components" --> DynamicUI[Vue <component :is="widget.component" />]
+    EP -- "renders dynamic components" --> DynamicUI["Динамический компонент Vue"]
 ```
 
 ## Как это работает на практике

@@ -169,7 +169,7 @@ routes:
     * _Маршрут на карте (пешком)_: [Google Maps: Sri Damansara Barat Station Pintu A → ibis Styles Kuala Lumpur Sri Damansara](https://www.google.com/maps/dir/Sri+Damansara+Barat+Station+Pintu+A/ibis+Styles+Kuala+Lumpur+Sri+Damansara/data=!4m2!4m1!3e2)
 
 * **12:30 - 13:20** — Обед рядом с гостиницей:
-    * Обед на Jalan Cempaka SD 12/5. Если времени мало, взять еду в номер.
+    * Обед на Jalan Cempaka SD 12/5. [[Где поесть — меню и адреса#Рядом с ibis|У лавок взять nasi campur с курицей или жареный рис nasi goreng]]. Если времени мало, взять еду в номер.
 
 ### Работа в ibis
 

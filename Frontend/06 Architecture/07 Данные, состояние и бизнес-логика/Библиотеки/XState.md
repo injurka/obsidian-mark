@@ -1,90 +1,35 @@
 # XState
 
-## Инженерная история: Конечные автоматы на клиенте
+XState v5 описывает состояние через statecharts и акторы. Для процесса с одним набором состояний достаточно обычного автомата. Statechart также может содержать вложенные и параллельные состояния. Начать можно с [[Finite State Machines|модели импорта книги]] и зафиксировать ожидаемые переходы. [Stately Actors](https://stately.ai/docs/actors)
 
-Сколько раз вы видели в коде что-то вроде: `if (isLoading && !isError && data)`? Управление сложным состоянием с помощью множества булевых флагов быстро приводит к "невозможным состояниям" (impossible states). Например, когда `isLoading: true` и `isError: true` одновременно. Как такое отображать? 
+## Пример вызова, привязанного к состоянию
 
-XState решает эту проблему через строгую математическую концепцию — **Конечные Автоматы (Finite State Machines, FSM)** и **Statecharts** (диаграммы состояний). В автомате система всегда находится ровно в *одном* из конечных состояний (например, "idle", "loading", "success", "error"). Переход между состояниями возможен только через явно определенные события. Невозможно перейти из "error" в "success", не пройдя через "loading".
+```ts
+import { fromPromise, setup } from 'xstate'
 
-## Как это работает на практике
-
-Вы описываете всю логику как JSON-объект конфигурации машины. Автомат реагирует на события (events), вызывает побочные эффекты (actions), запускает асинхронные задачи (services) и хранит дополнительные данные контекста (context).
-
-```mermaid
-stateDiagram-v2
-    [*] --> Idle
-    Idle --> Loading : FETCH
-    Loading --> Success : RESOLVE
-    Loading --> Error : REJECT
-    Error --> Loading : RETRY
-    Success --> [*]
-```
-
-## Примеры кода
-
-### ❌ Антипаттерн: Суп из булевых флагов
-
-Легко допустить ошибку и оказаться в непредсказуемом состоянии.
-
-```javascript
-function VideoPlayer() {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isBuffering, setIsBuffering] = useState(false);
-  const [hasError, setHasError] = useState(false);
-
-  const play = () => {
-    // А если hasError? А если isBuffering? Нужно всё проверять.
-    setIsPlaying(true);
-  };
-}
-```
-
-### ✅ Правильное решение: Машина состояний XState
-
-Машина строго регламентирует, какие события доступны в текущем состоянии.
-
-```javascript
-import { createMachine } from 'xstate';
-import { useMachine } from '@xstate/react';
-
-// 1. Описание автомата
-const fetchMachine = createMachine({
-  id: 'fetch',
+const bookMachine = setup({
+  actors: {
+    loadBook: fromPromise(async ({ signal }) => {
+      const response = await fetch('/api/book', { signal })
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      const payload: unknown = await response.json()
+      return payload
+    }),
+  },
+}).createMachine({
   initial: 'idle',
   states: {
-    idle: {
-      on: { FETCH: 'loading' } // Из idle можно только в loading
-    },
+    idle: { on: { START: 'loading' } },
     loading: {
-      on: {
-        RESOLVE: 'success',
-        REJECT: 'error'
-      }
+      invoke: { src: 'loadBook', onDone: 'ready', onError: 'failed' },
+      on: { CANCEL: 'idle' },
     },
-    success: {
-      type: 'final' // Конечное состояние, выходов нет
-    },
-    error: {
-      on: { RETRY: 'loading' }
-    }
-  }
-});
-
-// 2. Использование в UI
-function DataComponent() {
-  const [state, send] = useMachine(fetchMachine);
-
-  // state.value содержит текущее состояние (строку 'idle', 'loading' и т.д.)
-  if (state.matches('loading')) return <Spinner />;
-  if (state.matches('error')) return <button onClick={() => send({ type: 'RETRY' })}>Retry</button>;
-  
-  return <button onClick={() => send({ type: 'FETCH' })}>Load Data</button>;
-}
+    failed: { on: { RETRY: 'loading' } },
+    ready: { on: { CLOSE: 'idle' } },
+  },
+})
 ```
 
-## Неочевидные нюансы и границы применимости
+Здесь `ready` обозначает получение ответа. В прикладном коде проверь payload в акторе и передай результат перехода в context. Invoked-актор останавливается при выходе из состояния, а переданный `signal` позволяет запросу прерваться. Такой переход проверяется отдельно от Vue- или React-адаптера. [Promise actors](https://stately.ai/docs/promise-actors)
 
-- **Огромный порог входа:** Написание стейтчартов требует изменения мышления. Код машины получается весьма объемным и вербозным.
-- **Визуализатор:** Главная суперсила XState — это возможность скопировать код вашей машины, вставить его в [XState Visualizer](https://stately.ai/viz) и увидеть интерактивный граф. Это потрясающе работает как живая документация для бизнеса и QA.
-- **Интеграция:** XState полностью независим от фреймворка, логику можно перенести из React в Vue или даже на бэкенд (Node.js).
-- **Сфера применения:** Это оверхед для простых формочек. Но для сложных, многошаговых процессов (визард оплаты, корзина покупок, медиаплеер, сложные формы авторизации, IoT-интерфейсы) XState — это абсолютный спаситель, который гарантирует, что вы никогда не окажетесь в баганутом состоянии.
+[[Finite State Machines]] · [[Runtime Validation (API контракты)]] · [[Проверка поведения по рискам]]

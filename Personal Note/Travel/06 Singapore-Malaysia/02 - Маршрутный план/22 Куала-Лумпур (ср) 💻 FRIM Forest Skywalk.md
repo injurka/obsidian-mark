@@ -100,7 +100,7 @@ images: [
     * _Маршрут на карте (такси)_: [Google Maps: Kepong Botanic Gardens → ibis Styles Sri Damansara](https://www.google.com/maps/dir/?api=1&origin=3.2248955,101.6231833&destination=3.1978355,101.6076512&travelmode=driving)
 
 * **12:00 - 12:50** — Обед рядом с гостиницей:
-    * Обед на Jalan Cempaka SD 12/5. Если времени мало, взять еду в номер.
+    * Обед на Jalan Cempaka SD 12/5. [[Где поесть — меню и адреса#Рядом с ibis|У лавок взять nasi campur с курицей или жареный рис nasi goreng]]. Если времени мало, взять еду в номер.
 
 ### Работа в ibis
 

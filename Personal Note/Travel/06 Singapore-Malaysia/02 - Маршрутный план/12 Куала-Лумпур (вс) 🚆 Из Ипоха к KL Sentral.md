@@ -128,9 +128,20 @@ images: [
     * _Маршрут на карте (пешком)_: [Google Maps: mù petite → Yong Suan](https://www.google.com/maps/dir/4.5902642,101.0860456/4.5926845,101.084727/?travelmode=walking)
 
 * **12:00 - 12:45** — Обед в Taman Jubilee:
-    * В Yong Suan попробовать nasi kandar с ayam merah. При длинной очереди выбрать кафе поблизости. Если задержались с выездом, взять еду навынос.
+    * На углу у дома **2 Jalan Yang Kalsom** зайди в [Kedai Kopi Yong Suan](https://where2go.com.my/ipoh/hawker-food/nasi-ganja/). Внутри ищи лоток **Nasi Kandar Ayam Merah**. В [июле 2026 года](https://pixietail78.blogspot.com/2026/07/malaysia-road-trip-day-19-ipoh.html) порция риса с курицей и солёным яйцом обошлась в **RM12,50**. Мясные добавки считают отдельно. При длинной очереди выбрать кафе поблизости. Если задержались с выездом, взять еду навынос.
     * У **nasi kandar** в названии сохранилось коромысло уличного торговца. На одном конце он нёс корзину с рисом, на другом — с добавками к нему. Сегодня у прилавка можно выбрать курицу и попросить полить рис понемногу разными карри.
     * _Ссылка на локацию_: [Google Maps: Yong Suan · 2 Jalan Yang Kalsom](https://maps.google.com/?q=4.5926845,101.084727)
+
+```gallery
+title: "Yong Suan · вход, стойка, заказ, пример nasi ganja в Ипохе и зал"
+images: [
+"sgmy27-12-yong-suan-shopfront.jpg",
+"sgmy27-12-yong-suan-counter.jpg",
+"sgmy27-12-yong-suan-order.png",
+"sgmy27-12-ipoh-nasi-ganja.jpg",
+"sgmy27-12-yong-suan-inside.jpg"
+]
+```
 
 * **12:45 - 13:10** — Пешком за багажом:
     * К 13:00 вернуться в mù petite, показать бирку и получить чемодан. Если вещи уже с собой, можно вызвать машину прямо к Yong Suan.
@@ -207,9 +218,17 @@ routes:
     * _Маршрут на карте (пешком)_: [Google Maps: Armani Residence Lorong Raja Uda 1 → Jalan Raja Muda Musa Kampung Baru](https://www.google.com/maps/dir/Armani+Residence+Lorong+Raja+Uda+1+Kuala+Lumpur/Jalan+Raja+Muda+Musa+Kampung+Baru/data=!4m2!4m1!3e2)
 
 * **20:05 - 21:05** — Ужин в Кампунг-Бару:
-    * На Jalan Raja Muda Musa присмотреть место, куда захочется вернуться утром. На ужин взять **nasi lemak**. Сначала попробовать тёплый рис с кокосовым молоком, потом собрать в ложке понемногу самбала, хрустящих анчоусов и арахиса. Огурец оставить на случай, если перца окажется много.
+    * На Jalan Raja Muda Musa присмотреть место, куда захочется вернуться утром. Если по пути попадётся [синяя вывеска Wanjo у дома 8](https://kltheguide.com.my/assets/pdf/ebook/kltg/KLTG_49_EBOOK_2025.pdf#page=62), здесь подают **nasi lemak**. В [меню Wanjo](https://ayampanas.com/spot/nasi-lemak-wanjo-kampung-baru) порция с яйцом стоит около RM5,50, с жареной курицей или рендангом — RM11,50. Сначала попробовать тёплый рис с кокосовым молоком, потом собрать в ложке понемногу самбала, хрустящих анчоусов и арахиса. Огурец оставить на случай, если перца окажется много.
     * Если хочется самому выбрать гарниры, подойдёт **nasi campur**. Мост Saloma оставить на завтра.
     * _Ссылка на локацию_: [Google Maps: Jalan Raja Muda Musa Kampung Baru](https://maps.google.com/?q=Jalan+Raja+Muda+Musa+Kampung+Baru)<iframe src="https://maps.google.com/maps?q=Jalan+Raja+Muda+Musa+Kampung+Baru&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+
+```gallery
+title: "Кампунг-Бару · заказ в Wanjo и пример подачи nasi lemak с курицей"
+images: [
+"sgmy27-12-wanjo-menu.png",
+"sgmy27-12-nasi-lemak-ayam.jpg"
+]
+```
 
 * **21:05 - 21:20** — Пешком от Кампунг-Бару до Armani Residence:
     * Вернуться от Jalan Raja Muda Musa в студию на Lorong Raja Uda.

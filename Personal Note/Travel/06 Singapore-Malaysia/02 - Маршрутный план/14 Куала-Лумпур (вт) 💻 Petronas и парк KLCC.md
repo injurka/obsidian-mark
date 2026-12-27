@@ -93,8 +93,17 @@ images: [
 ```
 
 * **10:15 - 10:40** — Завтрак в Suria KLCC:
-    * Взять кофе и перекус у входа со стороны парка. При очереди взять с собой.
+    * Зайти с набережной у фонтанов. Если хочется сесть у парка, на уровне **G** есть [DÔME Café, G45A-ES](https://www.suriaklcc.com.my/tenants/dome-cafe). В [обзоре меню сети](https://sgmyfoodie.com/dome-cafe-menu-malaysia/) **long black** стоит около RM12, **flat white** около RM14. Это только кофе. При очереди взять перекус с собой по пути.
     * _Ссылка на локацию_: [Google Maps: Suria KLCC Kuala Lumpur](https://maps.google.com/?q=Suria+KLCC+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Suria+KLCC+Kuala+Lumpur&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+
+```gallery
+title: "Suria KLCC · вход со стороны парка, зал DÔME в 2007 году и кофе"
+images: [
+"sgmy27-14-suria-klcc-park.jpg",
+"sgmy27-14-dome-klcc-hall.jpg",
+"sgmy27-14-dome-coffee.png"
+]
+```
 
 * **10:40 - 10:55** — Пешком к Persiaran KLCC:
     * Вернуться к станции через парк. При задержке выйти не позже 10:50.
@@ -159,8 +168,16 @@ images: [
 ```
 
 * **13:00 - 14:00** — Обед рядом с ibis:
-    * Оставить багаж на стойке, взять бирку и узнать, где можно работать при задержке номера. Поесть рядом.
+    * Оставить багаж на стойке, взять бирку и узнать, где можно работать при задержке номера. У лавок на Jalan Cempaka SD 12/5 спросить **nasi goreng**. [Средняя цена в городе](https://storage.dosm.gov.my/cpi/cpi_2026-11.pdf#page=52) около RM6,50. Если хочется остаться с багажом, на втором этаже отеля есть [Streats Cafe](https://all.accor.com/hotel/9216/index.en.shtml). Обед и ужин там по меню, цену уточнить до заказа.
     * _Ссылка на локацию_: [Google Maps: ibis Styles Sri Damansara](https://maps.google.com/?q=3.1978355,101.6076512)
+
+```gallery
+title: "Обед у ibis · заказ и пример жареного риса nasi goreng kampung из Сабаха в 2013 году"
+images: [
+"sgmy27-14-sri-damansara-orders.png",
+"sgmy27-14-nasi-goreng-kampung.jpg"
+]
+```
 
 * **14:00 - 14:30** — Заселение в отель ibis Styles:
     * Получить ключ, забрать вещи, попросить тихий номер со столом. Взять квитанцию за залог.

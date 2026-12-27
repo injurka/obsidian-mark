@@ -1,57 +1,17 @@
-# Слой Pages (Страницы) в FSD
+# Слой Pages в Feature-Sliced Design
 
-## Суть: Сборка экранов
-Слой `pages` (Страницы) — это композиционный слой, который собирает воедино кусочки из нижележащих слоев (Widgets, Features, Entities, Shared) для отображения конкретного экрана (маршрута) приложения.
+Page slice отвечает за конкретный экран или небольшой набор тесно связанных экранов. В FSD 2.1 страницы — отправная точка декомпозиции. Внутри страницы можно держать запросы и мутации, схему фильтра, модели, разметку и локальные тесты. [Pages First](https://feature-sliced.design/docs/guides/migration/from-v2-0) · [FSD Layers](https://feature-sliced.design/docs/reference/layers#pages)
 
-Мы решаем боль "раздутых контроллеров". Страница не должна содержать сложной бизнес-логики. Её задача — маппинг данных (роутинга) и грамотная компоновка UI-блоков.
-
-## Как это работает на практике
-Каждый слайс в слое `pages` соответствует одной странице или группе связанных страниц (например, `pages/Profile`, `pages/Catalog`).
-
-```mermaid
-graph TD
-    P[Page: ArticlePage] --> W[Widget: Header]
-    P --> W2[Widget: ArticleContent]
-    P --> F[Feature: ScrollToTop]
-    
-    W2 --> E[Entity: Article]
-    W2 --> F2[Feature: AddComment]
+```text
+pages/catalog/
+  index.ts
+  api/read-catalog.ts
+  model/catalog-filters.ts
+  ui/CatalogPage.vue
 ```
 
-## Примеры кода
+Перенеси часть на нижний слой, когда у неё появился самостоятельный смысл или несколько экранов делят устойчивое поведение. Например, карточка книги может перейти в `entities/book`, большой переиспользуемый блок — в `widgets`, а примитив диалога — в `shared/ui`.
 
-**Антипаттерн: Страница с бизнес-логикой**
-```tsx
-// ❌ Плохо: Страница сама ходит в API и фильтрует данные
-export const UserPage = () => {
-  const [users, setUsers] = useState([]);
-  
-  useEffect(() => {
-    fetch('/api/users').then(res => setUsers(res.data.filter(u => u.active)));
-  }, []);
+Объявление маршрута зависит от фреймворка. Адаптер маршрута может использовать публичный API страницы из `app` или файлового роутинга. Общий код для двух страниц выноси на нижний слой.
 
-  return <div className="grid">...</div>;
-};
-```
-
-**Правильное решение: Страница-компоновщик**
-```tsx
-// ✅ Хорошо: Страница просто использует готовые виджеты и фичи
-import { UserGrid } from 'widgets/UserGrid';
-import { SearchUsers } from 'features/SearchUsers';
-
-export const UserPage = () => {
-  return (
-    <main>
-      <header>
-        <SearchUsers />
-      </header>
-      <UserGrid />
-    </main>
-  );
-};
-```
-
-## Неочевидные нюансы
-- **Кросс-импорты между страницами:** Иногда одной странице нужен кусочек другой (например, контент страницы "Товар" нужно отрендерить в модалке на странице "Каталог"). В FSD импортировать страницу в страницу **строго запрещено**. Общий код нужно вынести в слой `Widgets`.
-- **Роутинг:** Сами пути (URL) и объявление роутера обычно находятся в слое `app/providers/router`, а `pages/` экспортирует лишь React-компоненты (часто через `lazy` для code splitting).
+[[Обзор FSD]] · [[Правило импортов]] · [[File Based Routing]]

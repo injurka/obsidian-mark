@@ -69,6 +69,15 @@ images: [
     * Заказать **kaya toast**. Между тонкими ломтиками горячего хлеба — холодное масло и густой крем из кокосового молока и яиц. К сладкой начинке хорошо взять [kopi O kosong](https://www.visitsingapore.com/things-to-do/dining/local-food-and-drinks/order-coffee-like-a-local/), чёрный кофе без сахара. Если хочется кофе со сгущёнкой, достаточно сказать **kopi**.
     * Проверить в письме ICA последний разрешённый день пребывания. [Получение e-Pass](https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/short-term-visit-pass/electronic-visit-pass-%28e-pass%29-retrieval-for-short-term-visitors)
 
+```gallery
+title: "Завтрак в Сингапуре · кайя, яйца и заказ кофе"
+images: [
+"sgmy27-04-kaya-breakfast.jpg",
+"sgmy27-04-kaya-dip.jpg",
+"sgmy27-04-beach-road-kopi.png"
+]
+```
+
 * **11:00 - 11:12** — Пешком от The Pod до Bugis:
     * От The Pod идти около 12 минут до входа E.
     * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Bugis](https://www.google.com/maps/dir/1.300817,103.860678/1.3001271,103.8551797/data=!4m2!4m1!3e2)
@@ -182,9 +191,19 @@ images: [
 ```
 
 * **13:50 - 14:30** — Обед в Rasapura Masters:
-    * Спуститься на B2, место № B2-50. Взять chicken rice и отдохнуть в прохладе. [Фуд-корт](https://www.marinabaysands.com/restaurants/rasapura-masters.html)
+    * Спуститься на B2 к **B2-50**. Найти прилавок с надписью **Chicken Rice**. В [подборке цен фуд-корта](https://threebestrated.sg/food-courts/rasapura-masters-marina-bay-203728275) крыло с рисом стоит S$8, бедро с рисом S$9. Для курицы на пару спросить «Steamed chicken rice, please» и сверить цену на табло. [Фуд-корт](https://www.marinabaysands.com/restaurants/rasapura-masters.html)
     * У **chicken rice** сначала попробовать ложку риса без добавок, а затем понемногу подмешать имбирь и чили. В Ипохе будет с чем сравнить — там к курице закажем целую тарелку хрустящих ростков.
     * _Ссылка на локацию_: [Google Maps: Rasapura Masters](https://maps.google.com/?q=Rasapura+Masters+Marina+Bay+Sands%2C+Singapore)
+
+```gallery
+title: "Rasapura Masters · прилавки, зал, цены и пример подачи chicken rice"
+images: [
+"sgmy27-04-rasapura-stands.jpg",
+"sgmy27-04-rasapura-hall.jpg",
+"sgmy27-04-rasapura-order.png",
+"sgmy27-04-chicken-rice-example.jpg"
+]
+```
 
 ### Gardens by the Bay · стрекозы у воды и огни над садом
 
@@ -233,8 +252,18 @@ images: [
     * _Маршрут на карте (пешком)_: [Google Maps: Heritage Gardens → Golden Garden](https://www.google.com/maps/dir/1.2811486,103.86496/McDonald%27s+Gardens+by+the+Bay%2C+Singapore/data=!4m2!4m1!3e2)
 
 * **18:15 - 19:00** — Ужин у Golden Garden:
-    * Поужинать в [McDonald’s у входа](https://www.gardensbythebay.com.sg/en/things-to-do/dine-and-shop/mcdonalds.html). В 19:00 выйти к месту просмотра.
+    * В [McDonald’s у входа](https://www.gardensbythebay.com.sg/en/things-to-do/dine-and-shop/mcdonalds.html) можно взять [McSpicy](https://www.mcdonalds.com.sg/index.php/food-menu/mcspicy). Один бургер — **à la carte**, набор с картофелем и напитком — **meal**. [Цены в садах могут отличаться](https://custcare.mcdonalds.com.sg/hc/en-us/articles/57903326106265-Is-the-pricing-the-same-across-all-restaurants), проверь сумму на экране. В 19:00 выйти к месту просмотра.
     * _Ссылка на локацию_: [Google Maps: McDonald’s · Gardens by the Bay](https://maps.google.com/?q=McDonald's+Gardens+by+the+Bay%2C+Singapore)
+
+```gallery
+title: "Golden Garden · вход, выдача, заказ и пример McSpicy в Сингапуре в 2012 году"
+images: [
+"sgmy27-04-golden-garden-mcdonalds.jpg",
+"sgmy27-04-golden-garden-collect.jpg",
+"sgmy27-04-golden-garden-order.png",
+"sgmy27-04-mcspicy-singapore.jpg"
+]
+```
 
 * **19:00 - 19:30** — К World of Plants:
     * Идти по открытым дорожкам. У ограждений уточнить у сотрудников проход к бесплатной зоне.

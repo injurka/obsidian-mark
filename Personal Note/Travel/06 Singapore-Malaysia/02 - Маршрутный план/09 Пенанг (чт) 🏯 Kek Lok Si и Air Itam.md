@@ -23,7 +23,7 @@ booking_status: planned
 > [!SUMMARY] Фокус дня
 > * **08:25** · Выйти к KOMTAR. До Air Itam ехать в сторону Bukit Bendera, обратно — к Jeti.
 > * **11:55** · Начать спуск к рынку. Если очередь к лифту, пропустить верхнюю площадку.
-> * **14:50–15:10** · Church Street Pier. При задержке 204 после 14:50 пропустить прогулку по пирсу. К **15:25** дойти до особняка на 29 Church Street. Вечером подготовить паспорт и карту на завтра.
+> * **14:50–15:10** · Church Street Pier. При задержке 204 после 14:50 пропустить прогулку по пирсу. К **15:25** дойти до особняка на 29 Church Street. Вечером подготовиться к тропе и согласовать такси на 9 января.
 
 > [!IMPORTANT] Автобус 204 и время спуска
 > * Мелкие наличные без сдачи для автобуса, до RM20 на пагоду и подъёмник. [Схема 204](https://busminute.com/malaysia/penang/lines/204-rapid-penang/)
@@ -152,9 +152,19 @@ images: [
     * _Маршрут на карте (пешком)_: [Google Maps: Kek Lok Si Temple Penang → Air Itam Market Penang → Sister Curry Mee Air Itam Penang](https://www.google.com/maps/dir/Kek+Lok+Si+Temple+Penang/Air+Itam+Market+Penang/Sister+Curry+Mee+Air+Itam+Penang/data=!4m2!4m1!3e2)
 
 * **12:15 - 13:15** — Обед в Air Itam:
-    * [Sister Curry Mee](https://guide.michelin.com/my/en/pulau-pinang/my-george-town/restaurant/air-itam-sister-curry-mee) · 612 T Jalan Air Itam. В четверг открыто до 13:00, лапша может закончиться раньше. Запасной вариант — ряды на Jalan Pasar. В конце обеда проверить ближайший 204.
+    * [Sister Curry Mee](https://guide.michelin.com/my/en/pulau-pinang/my-george-town/restaurant/air-itam-sister-curry-mee) у моста, **612 T Jalan Air Itam**. Заказать **curry mee**. В [июне 2025 года](https://sethlui.com/air-itam-sister-curry-mee-co-founder-passes-away-penang-malaysia-jun-2025/) миска стоила RM8. В четверг открыто до 13:00, лапша может закончиться раньше. Запасной вариант — ряды на Jalan Pasar. В конце обеда проверить ближайший 204.
     * Сёстры, давшие имя [этому лотку](https://guide.michelin.com/my/en/pulau-pinang/my-george-town/restaurant/air-itam-sister-curry-mee), начали готовить здесь в 1946 году. Теперь у плиты уже третье поколение семьи. Попробовать ложку кокосового бульона, пока в нём ещё не разошлась вся паста чили. Пористый жареный тофу впитывает суп, а полоски кальмара остаются упругими.
     * _Ссылка на локацию_: [Google Maps: Sister Curry Mee Air Itam Penang](https://maps.google.com/?q=Sister+Curry+Mee+Air+Itam+Penang)<iframe src="https://maps.google.com/maps?q=Sister+Curry+Mee+Air+Itam+Penang&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+
+```gallery
+title: "Sister Curry Mee · вывеска в 2016 году, миска лапши, заказ и сёстры за работой"
+images: [
+"sgmy27-09-sister-curry-mee-front.jpg",
+"sgmy27-09-sister-curry-mee.jpg",
+"sgmy27-09-sister-curry-order.png",
+"sgmy27-09-sister-curry-mee-2016.jpg"
+]
+```
 
 * **13:15 - 13:25** — Пешком к остановке 204:
     * У почты проверить сторону посадки в направлении Jeti.
@@ -237,26 +247,34 @@ images: [
 
 * **17:25 - 18:15** — Отдых и сборы в Capri:
     * Купить воду и еду на утро и на тропу. Проверить погоду, скачать схему и приготовить паспорт. Для входа взять банковскую карту, работающую в Малайзии, для проезда — наличные. Сверить развилку на Kerachut Beach.
+    * Согласовать [[Транспорт#9 января · Пенанг → Ипох|обе поездки в Гопенге на 9 января]] и общую цену. От Stesen Bas Gopeng к Gua Tempurung в 12:45, от касс обратно в 15:40. Уточнить время последнего входа на Tour 2 и проверить ответ mù petite о хранении чемодана с 11:05.
 
 * **18:15 - 18:45** — Пешком на New Lane:
     * Идти к лоткам на Lorong Baru.
     * _Маршрут на карте (пешком)_: [Google Maps: Capri by Fraser Penang → New Lane Hawker Centre Lorong Baru Penang](https://www.google.com/maps/dir/Capri+by+Fraser+Penang/New+Lane+Hawker+Centre+Lorong+Baru+Penang/data=!4m2!4m1!3e2)
 
 * **18:45 - 20:00** — Ужин на New Lane:
-    * Сегодня можно выбрать рис по звуку. Если на сковороде шипят кубики рисового пирога с яйцом, это **char koay kak**. Если на тарелку нарезают мягкие рулеты, это [**chee cheong fun**](https://mypenang.gov.my/uploads/downloads/SFA_Penang-Street-Food_V04Sep24-EN.pdf#page=1). На Пенанге к ним часто добавляют густую креветочную пасту **hae ko**. Если льёт, выбрать крытое кафе поблизости.
+    * Ориентир — [оранжевая стена 118 Hotel с рисунком мальчика](https://idealmagazine.co.uk/ideal-eats-new-lane-george-town-penang/). Сегодня можно выбрать рис по звуку. Если на сковороде шипят кубики рисового пирога с яйцом, это **char koay kak**, [около RM5–7](https://www.visitpenang.com/food/price-index). Если на тарелку нарезают мягкие рулеты, это [**chee cheong fun**](https://mypenang.gov.my/uploads/downloads/SFA_Penang-Street-Food_V04Sep24-EN.pdf#page=1). На Пенанге к ним часто добавляют густую креветочную пасту **hae ko**. Если льёт, выбрать крытое кафе поблизости.
     * _Ссылка на локацию_: [Google Maps: New Lane Hawker Centre Lorong Baru Penang](https://maps.google.com/?q=New+Lane+Hawker+Centre+Lorong+Baru+Penang)<iframe src="https://maps.google.com/maps?q=New+Lane+Hawker+Centre+Lorong+Baru+Penang&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
-title: "New Lane · уличные столики"
+title: "New Lane · фасад 118 Hotel, лоток, цены и пример chee cheong fun на Пенанге"
 images: [
 "sgmy-08-hawker-centres-02.png",
-"sgmy-08-hawker-centres-01.png"
+"sgmy27-09-new-lane-lorong-baru.jpg",
+"sgmy27-09-new-lane-order.png",
+"sgmy27-09-chee-cheong-fun.jpg",
+"sgmy27-09-new-lane-tables.jpg"
 ]
 ```
 
 * **20:00 - 20:30** — Пешком в Capri:
-    * Вернуться на Jalan Magazine. Будильник на 06:15.
+    * Вернуться на Jalan Magazine.
     * _Маршрут на карте (пешком)_: [Google Maps: New Lane Hawker Centre Lorong Baru Penang → Capri by Fraser Penang](https://www.google.com/maps/dir/New+Lane+Hawker+Centre+Lorong+Baru+Penang/Capri+by+Fraser+Penang/data=!4m2!4m1!3e2)
+
+* **20:30 - 20:50** — Сборы в Capri перед выездом в Ипох:
+    * Если вносили залог сами, уточнить на стойке, как получить его до выхода в 06:15 **9 января**. Сохранить офлайн билет ETS, адрес Raja Tun Uda, номер брони пещеры и контакт водителя.
+    * Убрать в чемодан всё, что не понадобится завтра. Рюкзак для нацпарка оставить отдельно. Будильник на **06:00**, выход из Capri в **06:45**.
 
 ---
 

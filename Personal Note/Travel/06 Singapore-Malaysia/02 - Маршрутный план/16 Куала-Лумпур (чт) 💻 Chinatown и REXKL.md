@@ -151,8 +151,15 @@ images: [
     * _Маршрут на карте (пешком)_: [Google Maps: REXKL → Lai Foong Lala Noodles](https://www.google.com/maps/dir/REXKL+Kuala+Lumpur/Lai+Foong+Lala+Noodles+Kuala+Lumpur/data=!4m2!4m1!3e2)
 
 * **11:40 - 12:20** — Обед в Lai Foong:
-    * На вывеске **lala** означает моллюсков. В [Lai Foong](https://guide.michelin.com/my/en/kuala-lumpur-region/kuala-lumpur/restaurant/lai-fong-lala-noodles) их подают с лапшой в бульоне с имбирём и китайским жёлтым вином. Сначала попробовать сам бульон, затем выловить из него тонкую лапшу. При аллергии выбрать другое блюдо в REXKL. Если к полудню ещё нет столика, сменить место.
+    * У дома **99 Jalan Sultan** ищи [неоновую миску над белой вывеской](https://www.kl-lifestyle.com.my/wp-content/uploads/2025/11/KL-Lifestyle-Nov-2025-Issue-Free-e-copy.pdf#page=22). **Lala** означает моллюсков. В [Lai Foong](https://guide.michelin.com/my/en/kuala-lumpur-region/kuala-lumpur/restaurant/lai-fong-lala-noodles) их подают с лапшой в бульоне с имбирём и китайским жёлтым вином. Закажи **Lala Noodle Soup**. В [фотообзоре этого филиала](https://danielfooddiary.com/2024/02/03/laifoonglalanoodles/) в 2024 году суп и жареная лапша стоили по RM17. Сначала попробуй бульон, затем вылови из него тонкую лапшу. При аллергии выбрать другое блюдо в [REXKL](https://rexkl.com/). Если к полудню ещё нет столика, сменить место.
     * _Ссылка на локацию_: [Google Maps: Lai Foong Lala Noodles Kuala Lumpur](https://maps.google.com/?q=Lai+Foong+Lala+Noodles+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Lai+Foong+Lala+Noodles+Kuala+Lumpur&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+
+```gallery
+title: "Lai Foong на Jalan Sultan · суп с моллюсками и жареная лапша"
+images: [
+"sgmy27-16-lai-foong-lala-order.png"
+]
+```
 
 * **12:20 - 12:30** — Пешком до Pasar Seni:
     * Вернуться к входу со стороны Chinatown.

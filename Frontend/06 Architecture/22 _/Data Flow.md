@@ -19,7 +19,7 @@
 
 **Почему не Redux?**
 Раньше серверные данные хранили в Redux (через Thunk/Saga). Это требовало писать тонны бойлерплейта: экшены для старта загрузки, успеха, ошибки. 
-Современный подход — использование **TanStack Query** (или RTK Query / SWR). Они относятся к серверным данным как к **асинхронному кэшу**.
+Современный подход — использование **TanStack Query** (или RTK Query, SWR, Pinia Colada для Vue). Они относятся к серверным данным как к **асинхронному кэшу**.
 
 **Детальный пример с мутацией и инвалидацией:**
 ```typescript
@@ -162,8 +162,9 @@ React вообще не должен знать о промежуточных к
 ```typescript
 // Слой API (только тут мы знаем про DTO)
 const fetchProject = async (): Promise<Project> => {
-  const dto: ProjectDto = await api.get('/project');
-  return mapProjectToDomain(dto); // Превращаем мусор в красивую доменную модель
+  const payload: unknown = await api.get('/project');
+  const dto = projectDtoSchema.parse(payload);
+  return mapProjectToDomain(dto);
 };
 ```
 
@@ -194,3 +195,5 @@ const fetchProject = async (): Promise<Project> => {
    * Редко (тема) -> LocalStorage.
    * Нормально (данные) -> TanStack Query / Zustand.
    * Экстремально быстро (скролл) -> `useRef` + Vanilla JS.
+
+Для перекрывающихся оптимистичных мутаций откат всего snapshot способен отменить результат соседней операции. Применяй откат в области конкретной операции или храни подтверждённый снимок и накладывай ожидающие изменения по порядку. Для офлайн-режима отдельно сохраняй долговечную очередь и переживай потерю подтверждения. [[Pinia и Pinia Colada]] · [[Offline Mutations]]

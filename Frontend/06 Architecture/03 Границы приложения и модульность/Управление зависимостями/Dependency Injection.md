@@ -70,3 +70,30 @@ const UserProfile = () => {
 1. **Prop Drilling.** Если не использовать Контекст или DI-контейнеры, вам придется прокидывать зависимости через параметры функций (или React props) на 10 уровней вниз. Это ад.
 2. **Оверхед на абстракции.** Во фронтенде DI часто считают "оверинжинирингом". Для простого приложения импортировать `axios` напрямую в `useEffect` — нормально. DI нужен там, где есть сложная бизнес-логика (Domain Layer), которая должна быть покрыта юнит-тестами на 100%.
 3. **Невидимые зависимости.** При использовании React Context (как формы DI) зависимости становятся неявными. Если вы забудете обернуть компонент в Provider, приложение упадет в рантайме (а не во время сборки).
+
+## Vue 3 — зависимость поддерева
+
+Репозиторий выбирается в точке сборки приложения. Чистые функции получают зависимость параметром. Компоненты, которым она нужна на разных уровнях дерева, обращаются к типизированному ключу. [Vue Provide / Inject](https://vuejs.org/guide/components/provide-inject.html)
+
+```ts
+import { inject, type InjectionKey } from 'vue'
+
+interface BookRepository {
+  getTitle(bookId: string): Promise<string>
+}
+
+export const bookRepositoryKey: InjectionKey<BookRepository> =
+  Symbol('BookRepository')
+
+export function useBookRepository(): BookRepository {
+  const repository = inject(bookRepositoryKey)
+  if (!repository) {
+    throw new Error('BookRepository provider is missing')
+  }
+  return repository
+}
+```
+
+В точке сборки вызови `app.provide(bookRepositoryKey, repository)`. В тесте передай репозиторий с контролируемым результатом. При SSR создай адаптеры с сессионным состоянием в контексте запроса. Для отсутствующего провайдера отдельно проверь сообщение об ошибке. [Vue SSR](https://vuejs.org/guide/scaling-up/ssr#cross-request-state-pollution)
+
+[[Dependency Inversion Principle]] · [[Pinia и Pinia Colada]]

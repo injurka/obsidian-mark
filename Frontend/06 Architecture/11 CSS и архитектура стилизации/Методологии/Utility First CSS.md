@@ -15,11 +15,11 @@ Utility-First убивает эти проблемы. Вы не пишете CSS
 
 ```mermaid
 graph LR
-    A[Traditional CSS] --> B[HTML: class='card']
-    A --> C[CSS: .card { display: flex; padding: 1rem; ... }]
+    A[Traditional CSS] --> B["HTML · класс card"]
+    A --> C["CSS · свойства карточки"]
     
-    D[Utility First] --> E[HTML: class='flex p-4 bg-white shadow rounded']
-    D --> F[No custom CSS written by developer]
+    D[Utility First] --> E["HTML · flex p-4 bg-white shadow rounded"]
+    D --> F["CSS · готовые utility-классы"]
 ```
 
 ## Примеры кода

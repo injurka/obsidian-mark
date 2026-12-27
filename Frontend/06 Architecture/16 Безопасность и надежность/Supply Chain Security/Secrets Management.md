@@ -17,10 +17,10 @@
 ```mermaid
 graph TD
     Dev[Локальная разработка] -->|Читает локальный .env| App
-    CI[CI/CD Pipeline] -->|Читает GitHub Secrets| Build[Сборка (Webpack)]
+    CI[CI/CD Pipeline] -->|Читает GitHub Secrets| Build["Сборка клиентского артефакта"]
     
-    Build -->|Вшивает ТОЛЬКО PUBLIC ключи| Bundle[bundle.js (Client)]
-    Build -->|Прокидывает PRIVATE ключи| Server[Node.js / Next.js Server]
+    Build -->|Вшивает ТОЛЬКО PUBLIC ключи| Bundle["Клиентский бандл"]
+    SecretStore["Секреты окружения"] -->|В рантайме сервера| Server["Сервер"]
     
     Server -->|Аутентифицируется| DB[(Database)]
     Bundle -->|Отправляет только Public Key| Stripe(Stripe API)

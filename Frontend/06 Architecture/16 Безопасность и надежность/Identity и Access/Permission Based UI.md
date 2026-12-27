@@ -14,15 +14,15 @@
 
 ```mermaid
 graph TD
-    API[Backend API] -->|Отдает: ['article:edit', 'comment:delete']| Store((Permissions Store))
-    Store --> Hook(usePermissions)
+    API[Backend API] -->|Доступные действия| Store((Permissions Store))
+    Store --> Hook["usePermissions"]
     
     subgraph Frontend Components
-    Hook --> Guard1{Can 'article:edit'?}
+    Hook --> Guard1{"Есть право редактирования?"}
     Guard1 -->|Yes| Btn1[Кнопка 'Редактировать']
     Guard1 -->|No| Null1[Ничего не рендерим]
     
-    Hook --> Guard2{Can 'system:settings'?}
+    Hook --> Guard2{"Есть доступ к настройкам?"}
     Guard2 -->|No| Null2[Скрываем пункт меню]
     end
 ```
