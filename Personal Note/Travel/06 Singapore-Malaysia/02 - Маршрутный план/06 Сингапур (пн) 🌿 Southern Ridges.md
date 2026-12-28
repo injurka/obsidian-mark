@@ -9,7 +9,7 @@ phase: "🌴 Отпуск"
 accommodation: "The Pod @ Beach Road, ночь 4 из 4, выезд утром 5 января"
 highlight: >-
   Утром с Mount Faber видно, как кабинки канатной дороги уходят через пролив к Сентосе. Если останутся силы, после обеда перейдём на остров пешком и посмотрим с высоты на тот же путь в обратную сторону.
-is_ready: false
+is_ready: true
 mode: "vacation"
 base_city: "Сингапур"
 transport_types: ["metro", "walk", "bus", "train"]

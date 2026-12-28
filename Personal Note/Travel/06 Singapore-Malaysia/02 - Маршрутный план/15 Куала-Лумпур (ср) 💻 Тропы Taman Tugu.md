@@ -12,7 +12,7 @@ highlight: >-
 is_ready: false
 mode: "workation"
 base_city: "Куала-Лумпур"
-transport_types: ["taxi", "walk"]
+transport_types: ["metro", "taxi", "walk"]
 booking_status: "planned"
 ---
 
@@ -25,8 +25,8 @@ booking_status: "planned"
 ## Перед выходом
 
 > [!SUMMARY] Фокус дня
-> * **E1** · Высадка и посадка у Nursery Parking. В грозу отменить тропы.
-> * **10:45** · Идти к выходу Nursery, в 11:15 вызвать машину. К 14:15 быть в номере.
+> * **08:30** · Выйти к MRT Sri Damansara Barat. На Titiwangsa пересесть в Grab до Nursery E1.
+> * **10:45** · Идти к выходу Nursery, в 11:15 вызвать Grab до MRT Titiwangsa. К 14:15 быть в номере.
 
 > [!IMPORTANT] Вход E1 · Taman Tugu Nursery
 > Ехать к Nursery Parking на Persiaran Sultan Salahuddin. Вход свободный, парк открыт с 07:00. Сверить [схему троп](https://tamantugu.my/location-map/) со стендом на месте.
@@ -38,32 +38,46 @@ booking_status: "planned"
 
 ### Утро в лесу на месте старого квартала
 
-* **07:55 - 08:25** — Подъём и сборы:
+* **07:40 - 08:10** — Подъём и сборы:
     * Проверить прогноз гроз и надеть обувь для лесных троп.
 
-* **08:25 - 08:45** — Завтрак:
+* **08:10 - 08:30** — Завтрак:
     * Кофе и перекус в номере или рядом с отелем. Взять воду.
 
-* **08:45 - 09:25** — Grab к Nursery E1:
-    * Время включает подачу и утренний трафик. Сохранить место высадки.
-    * _Маршрут на карте (такси)_: [Google Maps: ibis Styles Sri Damansara → Taman Tugu Nursery Kuala Lumpur](https://www.google.com/maps/dir/3.1978355,101.6076512/3.151466,101.683714/?travelmode=driving)
+* **08:30 - 08:35** — Пешком к MRT Sri Damansara Barat:
+    * По Jalan Cempaka SD 12/5 дойти до входа A.
+    * _Маршрут на карте (пешком)_: [Google Maps: ibis Styles Sri Damansara → Sri Damansara Barat · вход A](https://www.google.com/maps/dir/3.1978355,101.6076512/3.1978429,101.6083453/?travelmode=walking)
+
+* **08:35 - 09:00** — MRT до Titiwangsa:
+    * Сесть на поезд в сторону **Putrajaya Sentral**. Через 11 остановок выйти на **Titiwangsa** и идти к выходу **A** на Jalan Pahang Barat.
+
+```transport
+type: metro
+title: "Rapid KL"
+showMap: true
+routes:
+  - from: "Sri Damansara Barat (PY06)"
+    to: "Titiwangsa (PY17)"
+    line: "Putrajaya Line"
+    code: "PY"
+    direction: "Putrajaya Sentral"
+    stops: 11
+```
+
+* **09:00 - 09:25** — Grab от Titiwangsa к Nursery E1:
+    * У выхода A сверить место подачи в Grab. Для высадки выбрать **Taman Tugu Nursery Parking (E1)**. Сохранить точку для обратной поездки.
+    * _Маршрут на карте (такси)_: [Google Maps: MRT Titiwangsa · выход A → Taman Tugu Nursery Parking E1](https://www.google.com/maps/dir/3.173643,101.695877/3.151466,101.683714/?travelmode=driving)
 
 * **09:25 - 09:35** — Схема у входа E1:
     * Сфотографировать открытые петли и сверить отметку своего входа. При задержке выбрать короткий вариант у стенда.
     * _Ссылка на локацию_: [Google Maps: Taman Tugu · E1](https://maps.google.com/?q=3.1518878,101.6834612)<iframe src="https://maps.google.com/maps?q=Taman+Tugu+Nursery+Kuala+Lumpur&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
-```gallery
-title: "Taman Tugu · карта цветных петель и входов"
-images: [
-"sgmy-14-taman-tugu-map.webp"
-]
-```
-
 Схема — [Taman Tugu](https://tamantugu.my/location-map/)
 
 ```gallery
-title: "Стенд с правилами у входа"
+title: "Taman Tugu · схема троп и стенд с правилами у входа E1"
 images: [
+"sgmy-14-taman-tugu-map.webp",
 "sgmy-14-taman-tugu-board.webp"
 ]
 ```
@@ -96,11 +110,31 @@ images: [
     * Тропа заканчивается у подъездной дороги с другой стороны парковки. Выйти к месту утренней высадки, сверить точку подачи в Grab.
     * _Ссылка на локацию_: [Google Maps: Taman Tugu · Nursery Parking](https://maps.google.com/?q=3.151466,101.683714)
 
-* **11:15 - 12:05** — Grab обратно в ibis:
-    * Вызвать машину к месту высадки. Если путь затянется, поесть в гостинице.
-    * _Маршрут на карте (такси)_: [Google Maps: Taman Tugu Nursery Kuala Lumpur → ibis Styles Sri Damansara](https://www.google.com/maps/dir/3.151466,101.683714/3.1978355,101.6076512/?travelmode=driving)
+* **11:15 - 11:40** — Grab от Nursery E1 до MRT Titiwangsa:
+    * Вызвать машину к месту утренней высадки. Ехать к **MRT Titiwangsa, Pintu A** на Jalan Pahang Barat.
+    * _Маршрут на карте (такси)_: [Google Maps: Taman Tugu Nursery Parking E1 → MRT Titiwangsa · вход A](https://www.google.com/maps/dir/3.151466,101.683714/3.173643,101.695877/?travelmode=driving)
 
-* **12:05 - 13:00** — Обед рядом с гостиницей:
+* **11:40 - 12:10** — MRT до Sri Damansara Barat:
+    * По указателям MRT выйти на платформу в сторону **Kwasa Damansara**. Ехать 11 остановок без пересадок до **Sri Damansara Barat**.
+
+```transport
+type: metro
+title: "Rapid KL"
+showMap: true
+routes:
+  - from: "Titiwangsa (PY17)"
+    to: "Sri Damansara Barat (PY06)"
+    line: "Putrajaya Line"
+    code: "PY"
+    direction: "Kwasa Damansara"
+    stops: 11
+```
+
+* **12:10 - 12:15** — Пешком от станции к ibis:
+    * От выхода A по Jalan Cempaka SD 12/5 вернуться к гостинице.
+    * _Маршрут на карте (пешком)_: [Google Maps: Sri Damansara Barat · выход A → ibis Styles Sri Damansara](https://www.google.com/maps/dir/3.1978429,101.6083453/3.1978355,101.6076512/?travelmode=walking)
+
+* **12:15 - 13:00** — Обед рядом с гостиницей:
     * Обед на Jalan Cempaka SD 12/5. [[Где поесть — меню и адреса#Рядом с ibis|У лавок взять nasi campur с курицей или жареный рис nasi goreng]]. Если времени мало, взять еду в номер.
 
 ### Работа в ibis
@@ -121,7 +155,7 @@ images: [
 
 ## 💰 Финансовые затраты на день
 
-* Транспорт: `1 210 ₽` (RM60, две поездки Grab).
+* Транспорт: `1 210 ₽` (лимит RM60 на MRT и Grab в обе стороны).
 * Питание: `907 ₽`.
 * **Итого за день:** `2 117 ₽`. [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы|Финансы]]
 
@@ -130,3 +164,5 @@ images: [
 ## Источники
 
 Проверено 19 декабря 2026 года. [Доступ и часы](https://tamantugu.my/visitor-information/) · [Цветные петли и километраж](https://tamantugu.my/things-to-do/).
+
+Проверено 28 декабря 2026 года. [Станция у ibis](https://all.accor.com/hotel/9216/index.en.shtml) · [MRT до Titiwangsa](https://www.rome2rio.com/Train/Sri-Damansara-Barat-MRT-Station/Titiwangsa-Station) · [Выходы Titiwangsa](https://www.mrt.com.my/ssp/Titiwangsa_Station.htm) · [Ориентир у выхода A](https://commons.wikimedia.org/wiki/File:PY17_Titiwangsa_MRT_Entrance_A_20221215_122923.jpg).

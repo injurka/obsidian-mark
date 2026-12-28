@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>28.12.2026 · © OpenStreetMap contributors · https://www.openstreetmap.org/copyright · ODbL. Пешеходная схема через переход 7417346941 и светофор 7259895523. Положение тротуаров условно. Не запись GPS.</desc></metadata>
+<wpt lat="4.594224" lon="101.07236"><name>Stesen Bas Medan Kidd</name></wpt>
+<wpt lat="4.5949407" lon="101.0738325"><name>Светофор у Medan Kidd</name></wpt>
+<wpt lat="4.59536" lon="101.0768153"><name>Jalan Sultan Iskandar</name></wpt>
+<wpt lat="4.5971588" lon="101.076902"><name>Brick Box Hotel</name></wpt>
+<trk><name>Stesen Bas Medan Kidd → Brick Box Hotel · схема</name><type>walking</type><trkseg>
+<trkpt lat="4.594224" lon="101.07236"/>
+<trkpt lat="4.594142" lon="101.072275"/>
+<trkpt lat="4.5938298" lon="101.0725788"/>
+<trkpt lat="4.5937215" lon="101.0726845"/>
+<trkpt lat="4.5936768" lon="101.0726672"/>
+<trkpt lat="4.5935588" lon="101.0728529"/>
+<trkpt lat="4.5935195" lon="101.0729269"/>
+<trkpt lat="4.5935121" lon="101.0730033"/>
+<trkpt lat="4.593533" lon="101.0730994"/>
+<trkpt lat="4.5935788" lon="101.0731954"/>
+<trkpt lat="4.5936482" lon="101.0732847"/>
+<trkpt lat="4.5937309" lon="101.0733397"/>
+<trkpt lat="4.5938125" lon="101.0733867"/>
+<trkpt lat="4.5938265" lon="101.0733932"/>
+<trkpt lat="4.5939024" lon="101.073426"/>
+<trkpt lat="4.5939732" lon="101.0734462"/>
+<trkpt lat="4.5943095" lon="101.0735342"/>
+<trkpt lat="4.5943609" lon="101.0735263"/>
+<trkpt lat="4.5944222" lon="101.0735523"/>
+<trkpt lat="4.5944716" lon="101.0735734"/>
+<trkpt lat="4.5945531" lon="101.0736031"/>
+<trkpt lat="4.59499" lon="101.07373"/>
+<trkpt lat="4.594965" lon="101.0737742"/>
+<trkpt lat="4.5949407" lon="101.0738325"/>
+<trkpt lat="4.59492" lon="101.07391"/>
+<trkpt lat="4.59504" lon="101.07394"/>
+<trkpt lat="4.5959" lon="101.07419"/>
+<trkpt lat="4.59595" lon="101.07426"/>
+<trkpt lat="4.59596" lon="101.07438"/>
+<trkpt lat="4.59593" lon="101.0745"/>
+<trkpt lat="4.59583" lon="101.07484"/>
+<trkpt lat="4.59564" lon="101.0755"/>
+<trkpt lat="4.59543" lon="101.07627"/>
+<trkpt lat="4.595276" lon="101.07679"/>
+<trkpt lat="4.59536" lon="101.0768153"/>
+<trkpt lat="4.59542" lon="101.07683"/>
+<trkpt lat="4.59545" lon="101.07687"/>
+<trkpt lat="4.59573" lon="101.07695"/>
+<trkpt lat="4.59621" lon="101.07708"/>
+<trkpt lat="4.59654" lon="101.07718"/>
+<trkpt lat="4.5969" lon="101.077271"/>
+<trkpt lat="4.59696" lon="101.07725"/>
+<trkpt lat="4.597071" lon="101.076877"/>
+<trkpt lat="4.5971588" lon="101.076902"/>
+</trkseg></trk></gpx>

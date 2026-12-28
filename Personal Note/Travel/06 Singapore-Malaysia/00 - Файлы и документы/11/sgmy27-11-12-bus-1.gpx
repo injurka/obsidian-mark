@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><desc>GTFS · BAS.MY Ipoh · https://developer.data.gov.my/realtime-api/gtfs-static.en · Выбран участок маршрута, линия упрощена.</desc></metadata>
-<wpt lat="4.594224" lon="101.07236"><name>Medan Kidd</name></wpt>
-<wpt lat="4.474362" lon="101.1677"><name>Gopeng</name></wpt>
-<trk><name>🚌 A34 · Medan Kidd → Gopeng</name><type>bus</type><trkseg>
+<metadata><desc>BAS.MY Ipoh · GTFS R2402015 · 28.12.2026 · https://api.data.gov.my/gtfs-static/mybas-ipoh · Упрощённая линия перевозчика между остановками.</desc></metadata>
+<wpt lat="4.594224" lon="101.07236"><name>Stesen Bas Medan Kidd</name></wpt>
+<wpt lat="4.474362" lon="101.1677"><name>Stesen Bas Gopeng</name></wpt>
+<trk><name>🚌 A34 · Stesen Bas Medan Kidd → Stesen Bas Gopeng</name><type>bus</type><trkseg>
 <trkpt lat="4.594224" lon="101.07236"/>
 <trkpt lat="4.5899691" lon="101.0774983"/>
 <trkpt lat="4.5893422" lon="101.0814245"/>

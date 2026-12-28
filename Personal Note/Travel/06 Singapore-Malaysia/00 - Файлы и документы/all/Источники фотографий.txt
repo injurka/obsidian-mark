@@ -688,3 +688,8 @@ ibis_styles_sri_damansara_bedroom_2.jpg, ibis_styles_sri_damansara_shower.jpg, i
 mu_petite_ipoh_exterior.jpg, mu_petite_ipoh_queen_room.jpg, mu_petite_ipoh_queen_room_alt.jpg, residence_kl_city_centre_bedroom.jpg
 residence_kl_city_centre_living_dining.jpg, residence_kl_city_centre_living_tv.jpg, the_pod_beach_road_1.webp, the_pod_beach_road_2.jpg
 the_pod_beach_road_3.jpg
+
+Brick Box Hotel @ Oldtown Ipoh · 28.12.2026
+hotels/brick_box_ipoh_exterior.png · фасад · предоставлено пользователем из Trip.com · https://ru.trip.com/hotels/ipoh-hotel-detail-6337297/brick-box-hotel-oldtown-ipoh/ · автор и открытая лицензия не указаны, без изменений, для личного просмотра. Перед публикацией заменить ссылкой.
+hotels/brick_box_ipoh_deluxe.png · номер · предоставлено пользователем из Trip.com · https://ru.trip.com/hotels/ipoh-hotel-detail-6337297/brick-box-hotel-oldtown-ipoh/ · автор и открытая лицензия не указаны, без изменений, для личного просмотра. Перед публикацией заменить ссылкой.
+hotels/brick_box_ipoh_bathroom.png · санузел · предоставлено пользователем из Trip.com · https://ru.trip.com/hotels/ipoh-hotel-detail-6337297/brick-box-hotel-oldtown-ipoh/ · автор и открытая лицензия не указаны, без изменений, для личного просмотра. Перед публикацией заменить ссылкой.

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>28.12.2026 · © OpenStreetMap contributors · https://www.openstreetmap.org/copyright · ODbL. Пешеходная схема по площади и улицам, светофоры 6564453510 и 7153074293. Положение тротуаров условно. Не запись GPS.</desc></metadata>
+<wpt lat="4.5971588" lon="101.076902"><name>Brick Box Hotel</name></wpt>
+<wpt lat="4.5985775" lon="101.0747634"><name>Переход у Mahkamah Tinggi Ipoh</name></wpt>
+<wpt lat="4.5970418" lon="101.0735662"><name>Ipoh Railway Station</name></wpt>
+<trk><name>Brick Box → вокзал · схема через светофор</name><type>walking</type><trkseg>
+<trkpt lat="4.5971588" lon="101.076902"/>
+<trkpt lat="4.5971395" lon="101.0766331"/>
+<trkpt lat="4.5971621" lon="101.076552"/>
+<trkpt lat="4.5972694" lon="101.0761682"/>
+<trkpt lat="4.5974158" lon="101.0756761"/>
+<trkpt lat="4.5974659" lon="101.0755021"/>
+<trkpt lat="4.5976378" lon="101.0748774"/>
+<trkpt lat="4.597728" lon="101.07475"/>
+<trkpt lat="4.597812" lon="101.07469"/>
+<trkpt lat="4.597902" lon="101.07467"/>
+<trkpt lat="4.598178" lon="101.07474"/>
+<trkpt lat="4.598237" lon="101.07476"/>
+<trkpt lat="4.598449" lon="101.074811"/>
+<trkpt lat="4.5985527" lon="101.0748408"/>
+<trkpt lat="4.5985775" lon="101.0747634"/>
+<trkpt lat="4.5984226" lon="101.0747221"/>
+<trkpt lat="4.5986245" lon="101.0740072"/>
+<trkpt lat="4.5981561" lon="101.0737829"/>
+<trkpt lat="4.5980772" lon="101.0737722"/>
+<trkpt lat="4.5980169" lon="101.0737784"/>
+<trkpt lat="4.5979355" lon="101.0738111"/>
+<trkpt lat="4.5978785" lon="101.0739695"/>
+<trkpt lat="4.5977337" lon="101.0738446"/>
+<trkpt lat="4.5976762" lon="101.0738111"/>
+<trkpt lat="4.597492" lon="101.0737145"/>
+<trkpt lat="4.5972815" lon="101.0736083"/>
+<trkpt lat="4.5970418" lon="101.0735662"/>
+</trkseg></trk></gpx>

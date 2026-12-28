@@ -8,7 +8,7 @@ location: Changi T2 ➔ The Pod ➔ Marina Bay ➔ Gardens by the Bay ➔ The Po
 phase: 🌴 Отпуск
 accommodation: The Pod @ Beach Road, 1–5 января, ночной заезд 2 января
 highlight: От старой пристани с красными фонарями до сада, который загорается под музыку. По пути вокруг залива колючие купола Эспланады и спирали моста Helix окажутся совсем близко.
-is_ready: false
+is_ready: true
 mode: vacation
 base_city: Сингапур
 transport_types:
