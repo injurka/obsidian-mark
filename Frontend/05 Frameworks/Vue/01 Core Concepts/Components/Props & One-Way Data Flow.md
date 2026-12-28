@@ -252,31 +252,6 @@ Props с типом `Boolean` ведут себя как нативные boolea
 
 `v-bind="$props"` пробрасывает объявленные props дочернему компоненту — иногда полезно в обёртках, но чаще обёртке нужен `$attrs`.
 
-## Практика
-
-**Упражнение.** Собрать `ProgressBar.vue` на типизированных props с дефолтами и `SyncStatus.vue` с runtime-валидацией, попутно поймав потерю реактивности при деструктуризации и мутацию props. 35–40 минут.
-
-- **Шаги:**
-    1. Объяви props `value`, `variant`, `labels`, `animate` через `defineProps<...>()` и `withDefaults`, где `labels` — фабрика `() => []`.
-    2. Переведи объявление на деструктуринг 3.5+ с дефолтами (`const { value = 0, variant = 'line' } = defineProps<...>()`). Проверь, что `watchEffect(() => value)` видит изменения, а `watch(value, ...)` — нет, и почини геттером.
-    3. В `SyncStatus.vue` объяви prop `status` с runtime-валидатором по списку значений и передай невалидное — поймай warning в консоли.
-    4. Проверь Boolean-кастинг: `<ProgressBar animate />`, `<ProgressBar />`, `<ProgressBar :animate="false" />` — сравни значения в DevTools.
-    5. Смутируй props: `props.value = 50` (warning) и `props.labels.push('x')` (сработает, родитель не узнает). Замени на emit и копию массива.
-
-- **Критерий готовности:**
-    - Warning о невалидном `status` появляется в dev-сборке.
-    - `watch(() => value, ...)` срабатывает при смене prop; присваиваний в `props.*` в компоненте не осталось.
-    - `<ProgressBar animate />` даёт true, `<ProgressBar :animate="false" />` — false.
-
-**Вопросы для самопроверки.**
-
-1. Почему `props.title = 'x'` не работает, а `props.config.theme = 'dark'` работает?
-   <details><summary>Ответ</summary>Объект props — поверхностный readonly-прокси: защищены только корневые ключи. Вложенный объект остаётся тем же объектом, что у родителя, поэтому его мутация проходит молча и разъезжается с состоянием родителя.</details>
-2. Почему `watch(foo, ...)` после `const { foo } = defineProps()` не срабатывает, а `watchEffect` — срабатывает?
-   <details><summary>Ответ</summary>Компилятор переписывает обращения к foo на props.foo, поэтому в watchEffect чтение остаётся реактивным. В watch передаётся уже вычисленное значение, а не источник — нужен геттер вида () => foo.</details>
-3. Объявлено `[String, Boolean]`, в шаблоне использовано `<Comp flag />`. Что придёт в prop?
-   <details><summary>Ответ</summary>Пустая строка: String стоит раньше Boolean, поэтому пустой атрибут кастуется в строку, и булев каст не применяется. Флаг «иногда строка» почти всегда ошибка дизайна пропа.</details>
-
 ## Связанное
 
 - [[defineProps (Destructure & Defaults)]]

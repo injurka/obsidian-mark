@@ -25,7 +25,7 @@ vue_version: "3.5.47"
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/internals AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/internals AND -#vue/moc AND -#vue/decision
 SORT level ASC, file.name ASC
 ```
 

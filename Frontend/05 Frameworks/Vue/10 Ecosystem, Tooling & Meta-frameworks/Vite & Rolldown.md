@@ -183,41 +183,6 @@ export default defineConfig({
 
 [[MOC 10 Ecosystem]] — все заметки раздела запросами Dataview: уровень, статус, дата проверки.
 
-## Практика
-
-**Упражнение.** Миграция конфига на Vite 8 с замером до и после — 30–40 минут.
-
-- Шаги:
-  1. Зафиксировать baseline: время `vite build`, размер `dist` и список чанков; поднять Node до 22.12+ и поставить `vite@^8`.
-  2. Переименовать ключи: `build.rollupOptions` → `rolldownOptions`, `esbuild` → `oxc`, `optimizeDeps.esbuildOptions` → `optimizeDeps.rolldownOptions`.
-  3. Объектный `output.manualChunks` заменить на `output.codeSplitting` и проверить, что vendor-чанк на месте.
-  4. Прогнать `vite build`, прочитать предупреждения конвертации и сверить итог в `configResolved` (`config.oxc`, `config.optimizeDeps.rolldownOptions`).
-  5. Сбросить CI-кеш и сравнить время сборки и размер бандла с baseline.
-- Критерий готовности:
-  - [ ] `vite build` проходит без предупреждений о deprecated-ключах.
-  - [ ] Состав чанков тот же, размер в пределах ±10% от baseline.
-  - [ ] Dev-сервер стартует, HMR на `.vue` работает, тесты зелёные.
-
-**Вопросы для самопроверки.**
-
-1. **Базовый.** Что в Vite 8 отвечает за бандлинг, пре-бандлинг зависимостей и минификацию?
-   <details><summary>Ответ</summary>
-
-   Бандлинг и пре-бандлинг — Rolldown, трансформация TS/JSX и минификация JS — Oxc, минификация CSS — Lightning CSS. esbuild и Rollup из пайплайна убраны целиком, поэтому dev и build идут через один тулчейн.
-   </details>
-
-2. **Средний.** Почему единый пайплайн dev и build убирает класс багов «в dev работает, в prod нет»?
-   <details><summary>Ответ</summary>
-
-   Раньше dev трансформировал esbuild, а продакшен собирал Rollup: код по-разному обрабатывался, и расхождение проявлялось только после сборки. Теперь обе фазы используют Rolldown и Oxc, поэтому семантика модулей и трансформации совпадает.
-   </details>
-
-3. **Сложный.** Что делать с плагином, который полагался на параллельные хуки или присваивал `bundle[foo]`?
-   <details><summary>Ответ</summary>
-
-   Переписать: «параллельные» хуки Rolldown выполняет последовательно, а общий `bundle` в `generateBundle` больше не разделяется между хуками — файлы добавляют только через `this.emitFile()`. Если правка невозможна, плагин ищут замену или форкают; `shouldTransformCachedModule`, `resolveImportMeta` и форматы `system`/`amd` не поддерживаются вовсе.
-   </details>
-
 ## Связанное
 
 [[Vite Plugins (unplugin-auto-import, unplugin-vue-components)]]

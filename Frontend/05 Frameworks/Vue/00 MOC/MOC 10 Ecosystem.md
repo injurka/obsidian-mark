@@ -25,7 +25,7 @@ Vite, Nuxt, VueUse, DevTools, TypeScript, документация, кроссп
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/ecosystem AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/ecosystem AND -#vue/moc AND -#vue/decision
 SORT level ASC, file.name ASC
 ```
 
@@ -35,7 +35,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/ecosystem AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/ecosystem AND -#vue/moc AND -#vue/decision
 WHERE level = "basic"
 SORT level ASC, file.name ASC
 ```
@@ -44,7 +44,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/ecosystem AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/ecosystem AND -#vue/moc AND -#vue/decision
 WHERE level = "middle"
 SORT level ASC, file.name ASC
 ```
@@ -53,7 +53,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/ecosystem AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/ecosystem AND -#vue/moc AND -#vue/decision
 WHERE level = "senior"
 SORT level ASC, file.name ASC
 ```

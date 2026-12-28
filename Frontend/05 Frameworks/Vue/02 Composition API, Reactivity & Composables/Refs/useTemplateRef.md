@@ -219,27 +219,6 @@ import { useTemplateRef } from 'vue'
 const el = useTemplateRef<HTMLInputElement>('el')
 ```
 
-## Практика
-
-**Упражнение.** Перевести компонент с `ref(null)` на `useTemplateRef`, добавить коллекцию и SSR-безопасное измерение — 30 минут.
-
-1. Замените `const input = ref<HTMLInputElement | null>(null)` на `const input = useTemplateRef<HTMLInputElement>('input')`, уберите ручное присваивание и проверьте, что `vue-tsc` не требует generic — тип выводится из `ref="input"`.
-2. Добавьте ref на дочерний компонент: `useTemplateRef<InstanceType<typeof Modal>>('modal')`, вызовите exposed-метод в `onMounted`. Проверьте, что без `defineExpose` метод недоступен.
-3. Для списка строк сделайте `:ref="setRowRef(row.id)"` и `Map<string, HTMLElement>`; убедитесь, что при удалении строки элемент исчезает из `Map` — колбэк вызван с `null`.
-4. Отрендерите компонент через `renderToString`: обращения к `.value` в `onMounted` не выполняются, ошибок нет. Добавьте `watchPostEffect` для скролла после обновления списка.
-
-**Критерий готовности:**
-- `Map` заполнена после `mount()` и очищается при удалении строки; `useTemplateRef` не используется для `v-for` с динамическими ключами.
-- `renderToString` проходит без `Cannot read properties of null`, скролл срабатывает после патча DOM.
-
-**Вопросы для самопроверки.**
-1. Чем `useTemplateRef` отличается от `ref(null)` по имени?
-   <details><summary>Ответ</summary>Имя задаётся строкой независимо от имени переменной, тип выводится из шаблона, а сам ref — shallow и только для чтения.</details>
-2. Почему ключ фиксируется при вызове и почему ref доступен только для чтения?
-   <details><summary>Ответ</summary>Аргумент — обычная строка, прочитанная один раз, поэтому смена ключа на лету не отслеживается. Значение ставит рендерер при монтировании и удалении; ручная запись рассинхронизировала бы ref с реальным DOM.</details>
-3. Что лежит в `.value` у `useTemplateRef` внутри `v-for` и `v-if`?
-   <details><summary>Ответ</summary>В `v-for` значение — массив элементов (как у ref по имени), поэтому generic — `T[]`; при динамических ключах надёжнее `:ref`-колбэк с `Map`. Внутри `v-if` — `null` до появления элемента и после его удаления.</details>
-
 ## Связанное
 
 - [[Template Refs]] — базовый механизм, `$refs`, функция-ref

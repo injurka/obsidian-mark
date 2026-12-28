@@ -25,7 +25,7 @@ Vitest, VTU, Testing Library, MSW, E2E, визуальные тесты. **9 з�
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/testing AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/testing AND -#vue/moc AND -#vue/decision
 SORT level ASC, file.name ASC
 ```
 
@@ -35,7 +35,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/testing AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/testing AND -#vue/moc AND -#vue/decision
 WHERE level = "basic"
 SORT level ASC, file.name ASC
 ```
@@ -44,7 +44,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/testing AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/testing AND -#vue/moc AND -#vue/decision
 WHERE level = "middle"
 SORT level ASC, file.name ASC
 ```
@@ -53,7 +53,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/testing AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/testing AND -#vue/moc AND -#vue/decision
 WHERE level = "senior"
 SORT level ASC, file.name ASC
 ```

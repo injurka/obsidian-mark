@@ -253,40 +253,6 @@ test('показывает валюту из пропса', () => {
 })
 ```
 
-## Практика
-
-**Упражнение.** Написать спеку на `PriceInput` без обращения к внутренностям — 20–30 минут.
-
-- Шаги:
-  1. Смонтировать компонент с `props: { modelValue: 0 }`, ввести `12,5` через `setValue` и проверить `emitted<[number]>('update:modelValue')`.
-  2. Добавить кейс «нечисло»: `setValue('abc')` — `update:modelValue` отсутствует, `invalid` равен `[['not-a-number']]`.
-  3. Проверить императивный API (`defineExpose`): смонтировать с `attachTo: document.body`, вызвать метод и сверить `document.activeElement`, затем обязательно `unmount()`.
-  4. Заменить заглушку ссылки на `RouterLinkStub`, смонтировать родителя с `renderStubDefaultSlot: true` и достать `props('to')`.
-- Критерий готовности:
-  - [ ] Три теста зелёные; в спеке нет `wrapper.vm` там, где компонент не отдаёт API через `defineExpose`.
-  - [ ] Нет `setTimeout` и ручных задержек — только `await trigger`/`setValue` и `flushPromises()`.
-  - [ ] Каждый `mount` с `attachTo` завершается `wrapper.unmount()`.
-
-**Вопросы для самопроверки.**
-
-1. **Базовый.** Почему `await wrapper.get('input').setValue('12,5')` хватает для проверки `v-model`, а после ответа API — нет?
-   <details><summary>Ответ</summary>
-
-   `setValue` диспатчит `input` и возвращает `nextTick()`, поэтому синхронная реакция `v-model` уже применена. Ответ API разрешается позже и тянет за собой цепочку промисов; до `flushPromises()` DOM ещё не обновлён, и ассершен увидит старое состояние.
-   </details>
-
-2. **Средний.** Чем `global.mocks` отличается от `global.provide` и что из этого видит `inject`?
-   <details><summary>Ответ</summary>
-
-   `global.mocks` подменяет свойства экземпляра, которые ставят плагины (`$t`, `$router`), — это доступ через `this`. `global.provide` наполняет тот же реестр, что и `app.provide`, поэтому его видят `inject` и композаблы. Мок `$t` через `mocks` не спасёт компонент, который вызывает `inject(I18nKey)`.
-   </details>
-
-3. **Сложный.** Почему строковая заглушка слота не получает slot-props и как проверить компонент, который их отдаёт?
-   <details><summary>Ответ</summary>
-
-   Строка в `slots` — это текст, а не функция: Vue рендерит его как содержимое по умолчанию и не вызывает с аргументами. Чтобы проверить scoped-слот, нужен компонент-harness в отдельном `.vue`-файле, который объявляет `<template #default="{ item, index }">` и выводит полученные значения в разметку.
-   </details>
-
 ## Связанное
 
 - [[Component Testing]]

@@ -11,7 +11,7 @@ vue_version: "3.5.47"
 
 # 00 MOC: карта базы Vue
 
-В базе **411 Markdown-файлов**, включая карты, практику и служебные страницы. Из них 160 разборов исходников.
+В базе **403 Markdown-файла**, включая карты и служебные страницы. Из них 160 разборов исходников.
 Карты разделов собирают заметки запросами Dataview по тегам; структура папок остаётся для навигации.
 
 ## Карты разделов
@@ -39,13 +39,12 @@ vue_version: "3.5.47"
 | Таксономия тегов | — | [[TAXONOMY]] |
 | Каноны тем | — | [[Canonical Map]] |
 | Решения по стеку | 11 | [[MOC Decisions]] |
-| Практика | 8 | [[Practice]] |
 
 ## Вся база
 
 ```dataview
 LIST
-FROM #vue AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue AND -#vue/moc AND -#vue/decision
 SORT level ASC, file.name ASC
 ```
 
@@ -55,7 +54,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue AND -#vue/moc AND -#vue/decision
 WHERE status = "experimental"
 SORT level ASC, file.name ASC
 ```
@@ -64,7 +63,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue AND -#vue/moc AND -#vue/decision
 WHERE status = "legacy"
 SORT level ASC, file.name ASC
 ```
@@ -73,7 +72,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue AND -#vue/moc AND -#vue/decision
 WHERE date(today) - verified > dur(180 days)
 SORT level ASC, file.name ASC
 ```

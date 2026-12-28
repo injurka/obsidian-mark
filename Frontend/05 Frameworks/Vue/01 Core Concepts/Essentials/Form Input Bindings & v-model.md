@@ -223,31 +223,6 @@ async function onSubmit() {
 
 Показ ошибок по `touched` убирает красную форму сразу после открытия. Для сложных форм смотрите [[Forms & Validation (VeeValidate, FormKit, Zod)]].
 
-## Практика
-
-**Упражнение.** Собрать `ProfileForm.vue`: email с `.trim`, возраст с `.number`, стек технологий чекбоксами-массивом, тариф радио, менеджер через select с объектом и bio на `.lazy`. 30–40 минут.
-
-- **Шаги:**
-    1. Поставь `v-model.trim` на email и `v-model.number` на возраст. Введи `12abc` и `abc`, выводя `typeof age` — в первом случае число, во втором остаётся строка.
-    2. Группа чекбоксов `langs: string[]` через `value` и одиночный чекбокс с `true-value` / `false-value`. Проверь в Elements, что HTML-атрибут value у чекбокса не изменился.
-    3. `<select v-model="manager">` с `:value="u"`: выбери менеджера и проверь, что в ref лежит ссылка на объект из массива (`manager === users[1]`), а не его имя.
-    4. Переведи textarea на `v-model.lazy`: при вводе ref не меняется, после blur — меняется.
-    5. Показывай ошибки только после `@blur` через объект `touched`, чтобы форма не краснела при открытии.
-
-- **Критерий готовности:**
-    - `typeof age === 'number'` после цифр и `'string'` после `abc` (выведено в шаблоне).
-    - `manager` — ссылка на элемент `users`, а не строка.
-    - Ошибка email не появляется до первого blur.
-
-**Вопросы для самопроверки.**
-
-1. Почему `<textarea>{{ bio }}</textarea>` показывает текст, но не связывает его с состоянием?
-   <details><summary>Ответ</summary>Интерполяция только записывает текст в DOM при первом рендере. Значение не читается обратно, а v-model вообще игнорирует начальное содержимое и берёт источник истины из ref.</details>
-2. Почему `.number` не считается валидацией?
-   <details><summary>Ответ</summary>Модификатор приводит значение через parseFloat: из строки 12abc получится 12, а из abc — NaN, и Vue сохранит исходную строку. Проверку диапазона и формата делают отдельно — Zod, Valibot или собственный validator.</details>
-3. У чекбокса стоит `true-value="yes"`, но в DOM `input.value` равно `on`. Почему, и откуда тогда брать выбранное значение?
-   <details><summary>Ответ</summary>true-value и false-value не меняют HTML-атрибут value, они работают только внутри v-model. Читать нужно связанный ref (там будет строка yes или no), а не значение DOM-узла.</details>
-
 ## Связанное
 
 [[Component v-model]] · [[defineModel]] · [[Event Handling]] · [[Forms & Validation (VeeValidate, FormKit, Zod)]] · [[defineProps (Destructure & Defaults)]]

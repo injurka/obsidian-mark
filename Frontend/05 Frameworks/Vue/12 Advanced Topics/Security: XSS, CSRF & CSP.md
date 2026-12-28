@@ -200,40 +200,6 @@ flowchart TD
 | Нет секретов в бандле | `grep -r "VITE_" dist` и ревью env |
 | Зависимости без критичных advisory | `npm audit --omit=dev` + `osv-scanner` |
 
-## Практика
-
-**Упражнение.** XSS-аудит компонента с rich-text — 30–40 минут.
-
-- Шаги:
-  1. Включить `vue/no-v-html` и найти все точки вставки HTML: `grep -rn "v-html" src`.
-  2. Прогнать три payload'а — `<img src=x onerror=alert(1)>`, `<a href="javascript:alert(1)">x</a>`, `<svg onload=alert(1)>` — через компонент до и после DOMPurify.
-  3. Добавить `safeHref` и тест: `javascript:` превращается в `#`, `https:` сохраняется.
-  4. Включить CSP в `report-only` с nonce и `strict-dynamic`, собрать отчёты и проверить, что `unsafe-eval` не требуется.
-- Критерий готовности:
-  - [ ] Тест подтверждает: `onerror` и `javascript:` не выживают санитайз.
-  - [ ] В консоли нет CSP-отчётов об `unsafe-eval`; `v-html` остался в одном месте.
-  - [ ] Внешние ссылки после санитайза несут `rel="noopener noreferrer"`.
-
-**Вопросы для самопроверки.**
-
-1. **Базовый.** Почему `{{ }}` безопасен, а `v-html` — нет?
-   <details><summary>Ответ</summary>
-
-   Интерполяция пишется через `textContent`: браузер получает текст и не разбирает его как разметку. `v-html` присваивает строку в `innerHTML`, и всё, что похоже на тег или обработчик (`<img onerror>`, `<svg onload>`), исполняется в контексте страницы.
-   </details>
-
-2. **Средний.** Почему для SFC `unsafe-eval` не нужен, а для шаблона строкой — нужен?
-   <details><summary>Ответ</summary>
-
-   Шаблон SFC компилируется на этапе сборки в render-функцию, в рантайме `eval`/`new Function` не вызываются. Runtime-компилятор (шаблон в `template`, in-DOM шаблоны, `vue.esm-bundler.js`) собирает функцию из строки через `new Function`, и без `unsafe-eval` приложение падает — такие шаблоны переписывают в SFC, а политику не ослабляют.
-   </details>
-
-3. **Сложный.** Зачем Trusted Types, если уже есть DOMPurify и CSP?
-   <details><summary>Ответ</summary>
-
-   CSP ограничивает источники и inline-скрипты, но не мешает присвоить строку в `innerHTML`, если санитайзер где-то забыли. Trusted Types делает сам `innerHTML` типизированным: строка туда не проходит, нужен `TrustedHTML` из зарегистрированной политики. Это защищает от новых мест вставки, которые появились после аудита.
-   </details>
-
 ## Связанное
 
 - [[Authentication & Authorization]] — где хранить токены и почему XSS отменяет любую схему.

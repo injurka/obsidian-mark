@@ -27,7 +27,7 @@ Scoped-стили, Tailwind, transitions, UI-библиотеки. **14 заме
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/styling AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/styling AND -#vue/moc AND -#vue/decision
 SORT level ASC, file.name ASC
 ```
 
@@ -37,7 +37,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/styling AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/styling AND -#vue/moc AND -#vue/decision
 WHERE level = "basic"
 SORT level ASC, file.name ASC
 ```
@@ -46,7 +46,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/styling AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/styling AND -#vue/moc AND -#vue/decision
 WHERE level = "middle"
 SORT level ASC, file.name ASC
 ```
@@ -55,7 +55,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/styling AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/styling AND -#vue/moc AND -#vue/decision
 WHERE level = "senior"
 SORT level ASC, file.name ASC
 ```

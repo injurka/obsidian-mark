@@ -25,7 +25,7 @@ vue_version: "3.5.47"
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/performance AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/performance AND -#vue/moc AND -#vue/decision
 SORT level ASC, file.name ASC
 ```
 
@@ -35,7 +35,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/performance AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/performance AND -#vue/moc AND -#vue/decision
 WHERE level = "basic"
 SORT level ASC, file.name ASC
 ```
@@ -44,7 +44,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/performance AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/performance AND -#vue/moc AND -#vue/decision
 WHERE level = "middle"
 SORT level ASC, file.name ASC
 ```
@@ -53,7 +53,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/performance AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/performance AND -#vue/moc AND -#vue/decision
 WHERE level = "senior"
 SORT level ASC, file.name ASC
 ```
@@ -62,7 +62,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/performance AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/performance AND -#vue/moc AND -#vue/decision
 WHERE status = "experimental"
 SORT level ASC, file.name ASC
 ```

@@ -25,7 +25,7 @@ a11y, i18n, auth, формы, безопасность, PWA, workers, realtime, 
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/advanced AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/advanced AND -#vue/moc AND -#vue/decision
 SORT level ASC, file.name ASC
 ```
 
@@ -35,7 +35,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/advanced AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/advanced AND -#vue/moc AND -#vue/decision
 WHERE level = "basic"
 SORT level ASC, file.name ASC
 ```
@@ -44,7 +44,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/advanced AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/advanced AND -#vue/moc AND -#vue/decision
 WHERE level = "middle"
 SORT level ASC, file.name ASC
 ```
@@ -53,7 +53,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/advanced AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/advanced AND -#vue/moc AND -#vue/decision
 WHERE level = "senior"
 SORT level ASC, file.name ASC
 ```

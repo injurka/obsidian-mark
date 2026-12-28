@@ -17,7 +17,7 @@ vue_version: "3.5.47"
 
 ```yaml
 ---
-type: note          # note | hub | internal | meta | moc | decision | practice
+type: note          # note | hub | internal | meta | moc | decision
 tags:               # 1–3 тега из TAXONOMY.md, первый — раздел
   - vue/router
 level: middle       # basic | middle | senior | internals | meta
@@ -29,7 +29,7 @@ vue_version: "3.5.47"
 
 | Поле | Значения | Смысл |
 |---|---|---|
-| `type` | `note`, `hub`, `internal`, `meta`, `moc`, `decision`, `practice` | Что это за файл. `hub` — индекс раздела, `internal` — разбор исходников, `moc` — карта, `decision` — сравнение вариантов, `practice` — упражнение |
+| `type` | `note`, `hub`, `internal`, `meta`, `moc`, `decision` | Что это за файл. `hub` — индекс раздела, `internal` — разбор исходников, `moc` — карта, `decision` — сравнение вариантов |
 | `tags` | см. [[TAXONOMY]] | Первый тег — раздел (`vue/router`), второй — подраздел (`vue/state/pinia`), третий — сквозная тема при необходимости |
 | `level` | `basic`, `middle`, `senior`, `internals`, `meta` | Для кого заметка. `internals` — только для тех, кто читает исходники |
 | `status` | `stable`, `experimental`, `legacy`, `meta` | Стабильность описанного API. `experimental` — Suspense, RSC, Vapor, typed routes, data loaders; `legacy` — Vuex, mixins, миграция с Vue 2 |
@@ -53,7 +53,7 @@ canonical: "[[Reactivity in Depth]]"   # для 99 Internals: где канон�
 
 ```dataview
 TABLE level AS "Уровень", status AS "Статус", verified AS "Проверено"
-FROM #vue/router AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue/router AND -#vue/moc AND -#vue/decision
 SORT level ASC, file.name ASC
 ```
 
@@ -61,7 +61,7 @@ SORT level ASC, file.name ASC
 
 ```dataview
 LIST
-FROM #vue AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue AND -#vue/moc AND -#vue/decision
 WHERE status = "experimental"
 SORT file.name ASC
 ```
@@ -70,7 +70,7 @@ SORT file.name ASC
 
 ```dataview
 TABLE verified AS "Проверено", level AS "Уровень"
-FROM #vue AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue AND -#vue/moc AND -#vue/decision
 WHERE date(today) - verified > dur(180 days)
 SORT verified ASC
 ```
@@ -79,7 +79,7 @@ SORT verified ASC
 
 ```dataview
 LIST
-FROM #vue AND -#vue/moc AND -#vue/decision AND -#vue/practice
+FROM #vue AND -#vue/moc AND -#vue/decision
 WHERE level = "senior" OR level = "internals"
 SORT file.name ASC
 ```
