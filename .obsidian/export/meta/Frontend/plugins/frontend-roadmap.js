@@ -4,6 +4,7 @@ var He="Frontend/Маршрут Frontend",he=["Основа","Полезно","�
   overflow: hidden;
   height: 100%;
 }
+.plugin-page-wrapper:has(> .fr-wander > .fr-app) { max-width: none; }
 .fr-wander { height: calc(100dvh - 50px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
 @media (max-width: 959px) {
   .plugin-page-wrapper:has(.fr-wander) { min-height: 0; }
