@@ -9,6 +9,7 @@ import { createAtlas, ATLAS, LEVELS, USAGE } from './atlas.mjs'
 import { analyze, coverage, inspectPlan, prerequisiteCycles } from './audit.mjs'
 import { summarize, noteStore } from './notes.mjs'
 import { zoomLayer } from './canvas.mjs'
+import { branchLayout } from './graph.mjs'
 
 const root = resolve(import.meta.dirname, '../..')
 const source = path => readFileSync(resolve(root, path + '.md'), 'utf8')
@@ -250,6 +251,32 @@ test('Порядок Vue → Nuxt остаётся явным при мобил�
   const row = rowsFor(topics).find(r => r.nodes[0].title === 'Компоненты')
   assert.deepEqual(row.nodes.map(n => n.title), ['Компоненты', 'Vue 3', 'Nuxt', 'React'])
   assert.deepEqual(row.cells, [[1,1],[0,1],[0,2],[2,1]])
+})
+
+test('Боковые разделы архитектора занимают свободные колонки рядом с основным маршрутом', () => {
+  const { nodes } = atlas.routes.find(r => r.title === 'Frontend Architect')
+  const id = title => nodes.find(n => n.title === title).id
+  const opened = ['Структура проекта', 'Дизайн-система', 'Компоненты и UI']
+  const slots = branchLayout(rowsFor(nodes), new Set(opened.map(id)))
+  const [right, left, center] = opened.map(title => slots.get(id(title)))
+  assert.deepEqual([left.col, center.col, right.col], [0, 1, 2])
+  assert.equal(left.start, center.start)
+  assert.equal(left.start, left.line + 1)
+  assert.equal(right.start, slots.get(id('Архитектурные стили')).line)
+  assert.equal(right.end, slots.get(id('Офлайн и кэш')).line)
+  assert.equal(center.end, slots.get(id('Данные и состояние')).line)
+})
+
+test('Ветки освобождают место перед соседней карточкой, широкой панелью и заголовком этапа', () => {
+  const layout = (...titles) => branchLayout(rowsFor(topics), new Set(titles.map(t => byTitle(t).id)))
+  const slots = layout('Vue 3', 'Nuxt', 'React', 'Тестирование')
+  const get = title => slots.get(byTitle(title).id)
+  assert.equal(get('Vue 3').end, get('Nuxt').line)
+  assert.ok(get('Vue 3').start < get('Vue 3').end)
+  assert.equal(get('Nuxt').end, get('Быстродействие').line)
+  assert.equal(get('React').end, get('Тестирование').start)
+  const css = layout('Движение в UI')
+  assert.equal(css.get(byTitle('Движение в UI').id).end, css.get(byTitle('JavaScript').id).line - 1)
 })
 
 test('Дополнительные карты из MOC существуют и переживают конвертацию ссылок', () => {

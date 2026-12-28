@@ -27,7 +27,53 @@ export function marker(tier) {
   return mark
 }
 
-function draw(board, edges, targets) {
+// A side panel can share vertical space with the next steps, up to the
+// next card in its column. Phase headings and full-width panels stop all spans.
+export function branchLayout(rows, expanded, headings = true) {
+  const slots = new Map(), pending = new Map()
+  let line = 1
+  function close(columns) {
+    // Reserve a track when two consecutive cards occupy the same column.
+    if (columns.some(col => pending.get(col)?.start === line)) line++
+    for (const col of columns) {
+      const slot = pending.get(col)
+      if (slot) slot.end = line
+      pending.delete(col)
+    }
+  }
+  for (const row of rows) {
+    if (headings && row.group) {
+      close([0,1,2])
+      line++
+    }
+    const wide = expanded.has(row.nodes[0].id) && !row.nodes.slice(1).some(n => expanded.has(n.id))
+    const lines = []
+    row.cells.forEach(([col, pos], i) => {
+      lines[pos - 1] ??= []
+      lines[pos - 1].push([col, row.nodes[i].id])
+    })
+    for (const cells of lines) {
+      close(cells.map(([col]) => col))
+      for (const [col, id] of cells) {
+        const slot = { line, col }
+        slots.set(id, slot)
+        if (!wide && expanded.has(id)) {
+          slot.start = line + 1
+          pending.set(col, slot)
+        }
+      }
+      line++
+    }
+    if (wide) {
+      close([0,1,2])
+      slots.get(row.nodes[0].id).start = line++
+    }
+  }
+  close([0,1,2])
+  return slots
+}
+
+function draw(board, edges, targets, branches) {
   const svg = board.querySelector('svg.fr-lines')
   const base = board.getBoundingClientRect()
   if (!base.width) return
@@ -54,6 +100,14 @@ function draw(board, edges, targets) {
   }
   for (const { id, parent, tier } of edges) {
     destination = id
+    const panel = branches.get(id)?.panel
+    if (panel) {
+      const card = boxes.get(id)
+      const rect = panel.getBoundingClientRect()
+      if (Math.abs(rect.x - base.x + rect.width / 2 - card.cx) < 1) {
+        line('M' + card.cx + ' ' + card.bottom + ' V' + (rect.top - base.top), tier, true)
+      }
+    }
     const a = boxes.get(parent), b = boxes.get(id)
     if (!a || !b) continue
     if (Math.abs(a.cx - b.cx) < 1) {
@@ -84,12 +138,30 @@ export function graph(board, nodes, choose, activate, options = {}) {
   board.replaceChildren(svg)
   const targets = new Map()
   const branches = new Map()
+  const rows = rowsFor(nodes)
+  const headings = new Map()
+  const nested = board.classList.contains('fr-branch-body')
+  function arrange() {
+    const spread = [...branches.values()].some(({ panel }) => panel.dataset.col !== '1')
+    board.classList.toggle('fr-spread', spread)
+    if (!spread) return
+    for (const [id, slot] of branchLayout(rows, branches, !nested)) {
+      targets.get(id).parentElement.style.setProperty('--track', slot.line)
+      headings.get(id)?.style.setProperty('--track', slot.line - 1)
+      const panel = branches.get(id)?.panel
+      if (!panel) continue
+      panel.style.setProperty('--track', slot.end ? slot.start + ' / ' + slot.end : slot.start)
+      panel.style.setProperty('--column', slot.end ? slot.col + 1 : '1 / -1')
+    }
+  }
+  board.classList.remove('fr-spread')
   let group = 0, order = 0
-  for (const row of rowsFor(nodes)) {
+  for (const row of rows) {
     if (row.group) {
       const heading = el('div', 'phase')
       heading.append(el('span', 'phase-id', String(++group).padStart(2, '0')), row.group)
       board.append(heading)
+      headings.set(row.nodes[0].id, heading)
     }
     const grid = el('div', 'row')
     board.append(grid)
@@ -145,14 +217,19 @@ export function graph(board, nodes, choose, activate, options = {}) {
               branches.delete(node.id)
             } else {
               const panel = el('div', 'branch')
+              panel.dataset.col = column
+              panel.dataset.tier = node.tier
               const caption = button('branch-title', node.title, toggle, 'minus')
+              caption.setAttribute('aria-label', 'Свернуть раздел «' + node.title + '»')
               const inside = el('div','branch-body')
               panel.append(caption, inside)
-              grid.after(panel)
+              cell.after(panel)
               const inner = options.branch(inside, node, card)
-              branches.set(node.id, { destroy() { inner.destroy(); panel.remove() } })
+              branches.set(node.id, { panel, destroy() { inner.destroy(); panel.remove() } })
             }
             label(!branch)
+            arrange()
+            redraw()
             options.changed(card, before, !branch, event.isTrusted)
           }
           label(false)
@@ -164,7 +241,7 @@ export function graph(board, nodes, choose, activate, options = {}) {
       targets.set(node.id, card)
     }
   }
-  const redraw = () => draw(board, nodes, targets)
+  const redraw = () => draw(board, nodes, targets, branches)
   const observer = new ResizeObserver(redraw)
   observer.observe(board)
   for (const card of targets.values()) observer.observe(card)
