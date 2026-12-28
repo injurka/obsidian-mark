@@ -12,6 +12,8 @@ canonical: "[[Rendering Mechanism]]"
 
 # 04. DOM Директивы: v-show и v-model
 
+> Версия исходников · [Vue 3.5.47 · vShow.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/directives/vShow.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
 > Здесь — устройство `runtime-dom` и ссылки на исходники.
@@ -32,14 +34,14 @@ canonical: "[[Rendering Mechanism]]"
 stateDiagram-v2
     [*] --> Bind: Хук beforeMount
     Bind --> SaveOriginal: Сохранение исходного display (el._vod)
-    
+
     SaveOriginal --> Update: Хук updated / mounted
     Update --> CheckTrue: v-show === true
     Update --> CheckFalse: v-show === false
-    
+
     CheckTrue --> SetOriginal: el.style.display = el._vod (восстановление)
     SetOriginal --> Update
-    
+
     CheckFalse --> SetNone: el.style.display = 'none'
     SetNone --> Update
 ```
@@ -62,8 +64,8 @@ sequenceDiagram
 ```
 
 ## Ссылки на исходный код
-- `v-show`: `packages/runtime-dom/src/directives/vShow.ts`
-- `v-model` абстракции: `packages/runtime-dom/src/directives/vModel.ts`
+- `v-show`: [`packages/runtime-dom/src/directives/vShow.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/directives/vShow.ts)
+- `v-model` абстракции: [`packages/runtime-dom/src/directives/vModel.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/directives/vModel.ts)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -135,13 +137,13 @@ export const vModelText: ObjectDirective<
     // Если указан модификатор .lazy, слушаем change (срабатывает при потере фокуса), иначе input (на каждое нажатие)
     el._assign = getModelAssigner(vnode)
     const castToNumber = number || (vnode.props && vnode.props.type === 'number')
-    
+
     // Внутренняя функция-обработчик (listener)
     addEventListener(el, lazy ? 'change' : 'input', e => {
-      // Обработка IME (Input Method Editor) - ввода иероглифов. 
+      // Обработка IME (Input Method Editor) - ввода иероглифов.
       // Не обновляем стейт, пока пользователь не закончит композицию слова
       if ((e.target as any).composing) return
-      
+
       let domValue: string | number = el.value
       // Применяем модификаторы .trim и .number
       if (trim) {
@@ -149,11 +151,11 @@ export const vModelText: ObjectDirective<
       } else if (castToNumber) {
         domValue = looseToNumber(domValue)
       }
-      
+
       // Вызываем обновление реактивной переменной! (Вызывает state.value = domValue под капотом)
       el._assign(domValue)
     })
-    
+
     // Модификатор .trim на потере фокуса очищает само поле ввода
     if (trim) {
       addEventListener(el, 'change', () => {
@@ -161,7 +163,7 @@ export const vModelText: ObjectDirective<
       })
     }
   },
-  
+
   // При обновлении компонента (когда стейт прилетел обратно из Vue)
   // Мы должны обновить значение в самом инпуте
   mounted(el, { value }) {
@@ -169,9 +171,9 @@ export const vModelText: ObjectDirective<
   },
   updated(el, { value, modifiers: { lazy, trim, number } }) {
     el._assign = getModelAssigner(vnode)
-    
+
     if ((el as any).composing) return
-    
+
     // ИЗБЕЖАНИЕ "CURSOR JUMP" (Прыжка каретки)
     // Проверяем, действительно ли значение из стейта отличается от того, что в DOM
     if (document.activeElement === el && el.type !== 'range') {
@@ -179,7 +181,7 @@ export const vModelText: ObjectDirective<
       if (trim && el.value.trim() === value) return
       if ((number || el.type === 'number') && looseToNumber(el.value) === value) return
     }
-    
+
     const newValue = value == null ? '' : value
     if (el.value !== newValue) {
       el.value = newValue
@@ -190,13 +192,13 @@ export const vModelText: ObjectDirective<
 
 ## Оптимизации и Edge Cases (Подводные камни)
 
-1. **`el._vod` (Vue Original Display)**: 
+1. **`el._vod` (Vue Original Display)**:
    Сохранение оригинального `display` в `v-show` критически важно. Если вы скроете элемент `<span style="display: flex" v-show="false">`, а затем покажете его, он должен снова стать `flex`, а не дефолтным для span `inline`. Vue кэширует это на самом DOM-элементе в свойстве `_vod`.
 
-2. **IME Composition (Иероглифы)**: 
+2. **IME Composition (Иероглифы)**:
    В Азии (Японский, Китайский) набор символов происходит через IME (Input Method Editor). Пользователь набирает латиницу, она подчеркивается, и по нажатию Enter превращается в иероглиф. Событие `input` стреляет на каждое нажатие латиницы. Vue прослушивает события `compositionstart` и `compositionend` (настраиваются глобально), чтобы устанавливать флаг `el.composing = true`. Директива `v-model` блокирует синхронизацию стейта, пока этот флаг активен, предотвращая мусорные обновления и сломанный ввод.
 
-3. **Борьба с прыгающей кареткой**: 
+3. **Борьба с прыгающей кареткой**:
    В `v-model` огромный блок логики в хуке `updated` посвящен тому, чтобы не перезаписать `el.value`, если пользователь сейчас находится в фокусе (`document.activeElement === el`) и вводит данные (например, `2.0` для поля `.number` — строка в стейте будет `2`, но в DOM должно остаться `2.0`, пока фокус не уйдет). Любое безусловное присвоение `el.value = ...` немедленно отбросит курсор пользователя в конец строки.
 
 ## Связанное

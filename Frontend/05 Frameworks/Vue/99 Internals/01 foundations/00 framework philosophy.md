@@ -14,13 +14,13 @@ canonical: "[[Reactivity in Depth]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · compile.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/compile.ts). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
 - **Push на уровне компонента:** у инстанса один `ReactiveEffect`; `trigger` не рендерит, а вызывает `scheduler` → `queueJob(update)`, поэтому обновления батчатся в пределах микротаска.
 - **Pull внутри компонента:** `componentUpdateFn` вызывает `renderComponentRoot(instance)` и сравнивает `prevTree`/`nextTree` через `patch()`; адресной перерисовки поддерева нет.
-- **Compiler-Informed:** компилятор проставляет `patchFlag` (битовая маска: `TEXT = 1`, `CLASS = 2`, `PROPS = 8`, `HOISTED = -1`) и поднимает статику в `_hoisted_N`; `patchElement` проверяет один бит вместо перебора пропсов.
+- **Compiler-Informed:** компилятор проставляет `patchFlag` (битовая маска: `TEXT = 1`, `CLASS = 2`, `PROPS = 8`, `CACHED = -1`) и поднимает статику в `_hoisted_N`; `patchElement` проверяет один бит вместо перебора пропсов.
 - **Block Tree:** `openBlock()`/`createBlock()` собирают `dynamicChildren` — плоский массив динамических потомков; апдейт идёт по нему, статика не обходится.
 - **Vapor:** тот же push-путь без VNode — шаблон компилируется в прямые `host*`-операции, эффект вызывает их напрямую, стык с VDOM-компонентами сохраняется.
 
@@ -38,17 +38,17 @@ graph TD
 
     subgraph Runtime Phase["Browser - @vue/runtime-core"]
         R -->|"Execute"| VNode["VNode Tree\n+ Block Tree"]
-        
+
         subgraph Reactivity System["@vue/reactivity"]
             State["Reactive State\nProxies"] -->|"Track"| RenderEffect
             RenderEffect -->|"Trigger"| JobQueue["Scheduler Queue"]
             JobQueue -->|"Run"| ComponentUpdate
         end
-        
+
         ComponentUpdate -->|"Calls"| R
         VNode -->|"Fast Path Diffing"| Patching
     end
-    
+
     subgraph DOM Phase["@vue/runtime-dom"]
         Patching -->|"DOM Ops"| DOM["Real DOM"]
     end
@@ -56,9 +56,9 @@ graph TD
 
 ## 3. Ссылки на исходный код (Source Code References)
 
-* **Точка входа компилятора:** `packages/compiler-core/src/compile.ts` — оркестрация парсинга, трансформации и кодогенерации.
-* **Связка Реактивности и Рендерера:** `packages/runtime-core/src/renderer.ts` — функция `setupRenderEffect` внутри `mountComponent`.
-* **Флаги оптимизации:** `packages/shared/src/patchFlags.ts` и `packages/shared/src/shapeFlags.ts` — битовые маски для ускорения рантайма.
+* **Точка входа компилятора:** [`packages/compiler-core/src/compile.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/compile.ts) — оркестрация парсинга, трансформации и кодогенерации.
+* **Связка Реактивности и Рендерера:** [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts) — функция `setupRenderEffect` внутри `mountComponent`.
+* **Флаги оптимизации:** [`packages/shared/src/patchFlags.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/shared/src/patchFlags.ts) и [`packages/shared/src/shapeFlags.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/shared/src/shapeFlags.ts) — битовые маски для ускорения рантайма.
 * Канон темы: [[Reactivity in Depth]]
 
 ## 4. Разбор реализации (Code Deep Dive)
@@ -90,8 +90,8 @@ const setupRenderEffect = (
       const nextTree = renderComponentRoot(instance)
       const prevTree = instance.subTree
       instance.subTree = nextTree
-      
-      // Диффаем старое и новое дерево. 
+
+      // Диффаем старое и новое дерево.
       patch(prevTree, nextTree, hostParent, anchor)
     }
   }
@@ -149,3 +149,6 @@ export function render(_ctx, _cache) {
 Каждая внутренняя сущность, будь то `keep-alive`, директивы `v-model` или специфичные хуки (например, `onMounted`), экспортируется как отдельная функция в ES-модуле (ESM).
 * Ядро Vue спроектировано так, чтобы не иметь глобального объекта состояния `Vue`, в который "зашито" всё.
 * Благодаря этому современные сборщики (Vite, Rollup, webpack) могут применять *Dead Code Elimination* (Tree-shaking). Если приложение не использует `<transition>`, код стейт-машины транзишенов вообще не попадет в финальный бандл.
+
+
+Вариант с выносом VNode выше иллюстрирует идею повторного использования. Точный вывод Vue 3.5.47 с разделением объекта атрибутов и кэша экземпляра приведён в [[static hoisting analysis]].

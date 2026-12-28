@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx version="1.1" creator="Altai travel notes" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Козья тропа · Патмос → берег у ГЭС</name>
+    <desc>По данным OpenStreetMap · 28.12.2026 · © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</desc>
+    <link href="https://www.openstreetmap.org/copyright" />
+  </metadata>
+  <wpt lat="51.3978945" lon="86.0013820">
+    <name>Берег у Патмоса</name>
+  </wpt>
+  <wpt lat="51.3969325" lon="86.0027151">
+    <name>Начало Козьей тропы</name>
+  </wpt>
+  <wpt lat="51.3913880" lon="86.0066472">
+    <name>Берег у ГЭС · разворот</name>
+  </wpt>
+  <trk>
+    <name>Козья тропа · Патмос → берег у ГЭС</name>
+    <type>foot</type>
+    <trkseg>
+      <trkpt lat="51.3978945" lon="86.0013820" />
+      <trkpt lat="51.3977942" lon="86.0016768" />
+      <trkpt lat="51.3977995" lon="86.0020247" />
+      <trkpt lat="51.3978079" lon="86.0021622" />
+      <trkpt lat="51.3978418" lon="86.0026087" />
+      <trkpt lat="51.3978435" lon="86.0027279" />
+      <trkpt lat="51.3978335" lon="86.0028843" />
+      <trkpt lat="51.3977984" lon="86.0028841" />
+      <trkpt lat="51.3974770" lon="86.0028970" />
+      <trkpt lat="51.3971607" lon="86.0028192" />
+      <trkpt lat="51.3969325" lon="86.0027151" />
+      <trkpt lat="51.3968555" lon="86.0025999" />
+      <trkpt lat="51.3967808" lon="86.0024089" />
+      <trkpt lat="51.3966972" lon="86.0020575" />
+      <trkpt lat="51.3966285" lon="86.0018671" />
+      <trkpt lat="51.3965424" lon="86.0017759" />
+      <trkpt lat="51.3964394" lon="86.0017195" />
+      <trkpt lat="51.3962706" lon="86.0016946" />
+      <trkpt lat="51.3960746" lon="86.0016284" />
+      <trkpt lat="51.3959257" lon="86.0016149" />
+      <trkpt lat="51.3958370" lon="86.0016471" />
+      <trkpt lat="51.3957449" lon="86.0017303" />
+      <trkpt lat="51.3955977" lon="86.0019395" />
+      <trkpt lat="51.3953399" lon="86.0021916" />
+      <trkpt lat="51.3951776" lon="86.0023230" />
+      <trkpt lat="51.3950062" lon="86.0024094" />
+      <trkpt lat="51.3946648" lon="86.0025597" />
+      <trkpt lat="51.3941868" lon="86.0025430" />
+      <trkpt lat="51.3938789" lon="86.0026181" />
+      <trkpt lat="51.3937233" lon="86.0027173" />
+      <trkpt lat="51.3935558" lon="86.0027549" />
+      <trkpt lat="51.3933835" lon="86.0027709" />
+      <trkpt lat="51.3933068" lon="86.0027490" />
+      <trkpt lat="51.3931959" lon="86.0027173" />
+      <trkpt lat="51.3930061" lon="86.0027741" />
+      <trkpt lat="51.3928007" lon="86.0029343" />
+      <trkpt lat="51.3927204" lon="86.0030014" />
+      <trkpt lat="51.3926233" lon="86.0031408" />
+      <trkpt lat="51.3925234" lon="86.0032316" />
+      <trkpt lat="51.3920488" lon="86.0036853" />
+      <trkpt lat="51.3919651" lon="86.0038404" />
+      <trkpt lat="51.3918301" lon="86.0039631" />
+      <trkpt lat="51.3917544" lon="86.0042293" />
+      <trkpt lat="51.3916969" lon="86.0045193" />
+      <trkpt lat="51.3915573" lon="86.0051576" />
+      <trkpt lat="51.3916254" lon="86.0057030" />
+      <trkpt lat="51.3916230" lon="86.0058012" />
+      <trkpt lat="51.3916073" lon="86.0059032" />
+      <trkpt lat="51.3913880" lon="86.0066472" />
+    </trkseg>
+  </trk>
+</gpx>

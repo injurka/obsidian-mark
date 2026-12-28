@@ -12,6 +12,8 @@ canonical: "[[SFC]]"
 
 # SFC Dev Tooling & HMR (Hot Module Replacement)
 
+> Версия исходников · [Vue 3.5.47 · compileTemplate.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/compileTemplate.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[SFC]].
 > Здесь — устройство `@vue/compiler-sfc` и ссылки на исходники.
@@ -48,9 +50,9 @@ sequenceDiagram
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- `packages/compiler-sfc/src/compileTemplate.ts` — инъекция HMR ID.
-- `packages/compiler-sfc/src/parse.ts` — вычисление `shouldForceReload`.
-- `packages/runtime-core/src/hmr.ts` — HMR Runtime (клиентская часть).
+- [`packages/compiler-sfc/src/compileTemplate.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/compileTemplate.ts) — инъекция HMR ID.
+- [`packages/compiler-sfc/src/parse.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/parse.ts) — вычисление `shouldForceReload`.
+- [`packages/runtime-core/src/hmr.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/hmr.ts) — HMR Runtime (клиентская часть).
 
 ## 4. Разбор реализации (Code Deep Dive)
 Каждому компоненту присваивается хеш на основе пути к файлу: `const id = hash(filename)`.

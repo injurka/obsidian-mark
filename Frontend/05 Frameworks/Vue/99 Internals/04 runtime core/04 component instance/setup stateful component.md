@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · component.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/component.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -34,18 +34,18 @@ flowchart TD
     C --> D["setCurrentInstance(instance)"]
     D --> E["Вызов: setupResult = setup(props, setupContext)"]
     E --> F["unsetCurrentInstance()"]
-    
+
     F --> G{"Что вернул setup()?"}
     G -->|Promise| H["Пометить как Async Component <br/> (для Suspense)"]
     G -->|Function| I["Сохранить как render-функцию: <br/> instance.render = setupResult"]
     G -->|Object| J["Обернуть в proxyRefs <br/> Сохранить в instance.setupState"]
-    
+
     I --> K[finishComponentSetup]
     J --> K
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Точка выполнения setup:** `packages/runtime-core/src/component.ts` (функции `setupStatefulComponent`, `handleSetupResult`)
+- **Точка выполнения setup:** [`packages/runtime-core/src/component.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/component.ts) (функции `setupStatefulComponent`, `handleSetupResult`)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -60,7 +60,7 @@ export function setupStatefulComponent(
   isSSR: boolean
 ) {
   const Component = instance.type as ComponentOptions
-  
+
   // 1. Создание Public Proxy (см. Public Instance Proxy)
   instance.proxy = new Proxy(instance.ctx, PublicInstanceProxyHandlers)
 
@@ -74,7 +74,7 @@ export function setupStatefulComponent(
     // 3. Устанавливаем глобальную переменную для Composition API
     setCurrentInstance(instance)
     pauseTracking() // Важно: останавливаем сбор зависимостей реактивности!
-    
+
     // 4. Безопасный вызов setup
     const setupResult = callWithErrorHandling(
       setup,
@@ -82,7 +82,7 @@ export function setupStatefulComponent(
       ErrorCodes.SETUP_FUNCTION,
       [__DEV__ ? shallowReadonly(instance.props) : instance.props, setupContext]
     )
-    
+
     resetTracking()
     unsetCurrentInstance()
 
@@ -113,7 +113,7 @@ export function handleSetupResult(
     // proxyRefs АВТОМАТИЧЕСКИ разворачивает .value для ref!
     instance.setupState = proxyRefs(setupResult)
   }
-  
+
   finishComponentSetup(instance, isSSR)
 }
 ```

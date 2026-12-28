@@ -22,5 +22,5 @@ Wei'ai Self-service Baihui Buffet, расположенный в Hongyi Internat
 
 ## Картинки
 
-![[20250505114859.png]]
-![[20250505114903.png]]
+![[20250505114859.webp]]
+![[20250505114903.webp]]

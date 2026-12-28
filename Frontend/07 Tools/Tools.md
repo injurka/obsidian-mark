@@ -1,17 +1,30 @@
-# Tools
+# Инструменты фронтенд-разработчика
 
-- ### [[Frontend/Tools/API Testing Tools|API Testing Tools]]
-- ### [[Frontend/Tools/DevTools/Application Tab|Application Tab]]
-- ### [[Frontend/Tools/DevTools/Console Tab|Console Tab]]
-- ### [[Frontend/Tools/DevTools/CSS Overview|CSS Overview]]
-- ### [[Frontend/Tools/DevTools/Elements Tab|Elements Tab]]
-- ### [[Frontend/Tools/DevTools/Memory Tab|Memory Tab]]
-- ### [[Frontend/Tools/DevTools/Network Tab|Network Tab]]
-- ### [[Frontend/Tools/DevTools/Performance Tab|Performance Tab]]
-- ### [[Frontend/Tools/DevTools/Rendering Tab|Rendering Tab]]
-- ### [[Frontend/Tools/DevTools/Security Tab|Security Tab]]
-- ### [[Frontend/Tools/DevTools/Sources Tab|Sources Tab]]
-- ### [[Frontend/Tools/Figma (Design Handoff)|Figma (Design Handoff)]]
-- ### [[Frontend/Tools/Lighthouse|Lighthouse]]
-- ### [[Frontend/Tools/ngrok (Туннелирование)|ngrok (Туннелирование)]]
-- ### [[Frontend/Tools/Node Version Managers (NVM, Volta)|Node Version Managers (NVM, Volta)]]
+Если экран ведёт себя неожиданно, сначала воспроизведи проблему и зафиксируй входные данные. Открой панель, которая покажет причину. После изменения повтори тот же сценарий.
+
+## Один каталог в нескольких панелях
+
+- **Что передал сервер и что прочитало приложение.** [[Network Tab]] показывает проверку ETag и 304, [[Console Tab]] — готовые данные и 200.
+- **Почему интерфейс на мгновение застыл.** В [[Performance Tab]] выделен обработчик длительностью 241 мс. В [[Sources Tab]] видно, где он тратит время.
+- **Почему список не исчез из памяти.** В [[Memory Tab]] есть путь до массива, а в исходнике — строка, которая добавила туда объект.
+- **Как браузер выбрал оформление.** В [[CSS Overview]] найдите итоговый цвет цены, а в [[Elements Tab]] посмотрите, какое правило проиграло.
+
+Снимки сделаны в Chrome 159 на локальных данных. Адреса и номера объектов меняются между запусками. Ориентируйтесь на названия полей и порядок действий.
+
+## Найти причину в DevTools
+
+- **Кнопка не там, где ожидалось.** [[Elements Tab]] показывает итоговые стили элемента и размеры блока. Для обзора палитры и шрифтов всей страницы пригодится [[CSS Overview]].
+- **Вкладка показывает старые данные.** В [[Network Tab]] проверь ответ и кэширование. В [[Application Tab]] найди данные приложения, кэш и зарегистрированные сервис-воркеры.
+- **Событие сработало дважды.** Найди сообщение в [[Console Tab]], затем проверь стек и поставь точку останова в [[Sources Tab]].
+- **Интерфейс тормозит.** Запиши один клик в [[Performance Tab]]. Для проверки перерисовок открой [[Rendering Tab]]. Если после каждого повторения растёт объём удерживаемых объектов, сравни снимки в [[Memory Tab]].
+- **Страница загружает ресурсы по разным протоколам.** Начни с [[Security Tab]], затем сверь адреса запросов в [[Network Tab]].
+- **Нужен общий аудит страницы.** [[Lighthouse (Tools)|Lighthouse]] поможет выбрать проблему для дальнейшего разбора.
+
+## Подготовить окружение и воспроизвести сценарий
+
+- [[Node Version Managers (NVM, Volta)]] — согласовать версию Node.js с проектом.
+- [[API Testing Tools]] — проверить ответ сервера отдельно от кода страницы.
+- [[ngrok (Туннелирование)]] — открыть локальную разработку для временного внешнего доступа.
+- [[Figma (Design Handoff)]] — сопоставить макет и результат в браузере.
+
+[[Testing (Раздел)|Проверка поведения приложения]] · [[Infrastructure|Сборка и доставка]]

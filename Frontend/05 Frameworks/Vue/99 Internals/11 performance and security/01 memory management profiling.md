@@ -14,7 +14,7 @@ canonical: "[[Performance Optimization]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Performance Optimization]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · reactive.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/reactive.ts). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
@@ -32,12 +32,12 @@ stateDiagram-v2
     state "Map (depsMap)" as DepsMap
     state "Dep (Set / LinkedList)" as Dep
     state "ReactiveEffect" as Effect
-    
+
     Target --> TargetMap : Ключ
     TargetMap --> DepsMap : Значение
     DepsMap --> Dep : Ключ - свойство объекта
     Dep --> Effect : Содержит подписчиков
-    
+
     note right of TargetMap
         Если Target больше нигде не используется,
         WeakMap автоматически удалит запись,
@@ -46,13 +46,13 @@ stateDiagram-v2
 ```
 
 ## 3. Ссылки на исходный код
-- `packages/reactivity/src/reactive.ts` (targetMap)
-- `packages/reactivity/src/effect.ts` (ReactiveEffect)
-- `packages/reactivity/src/dep.ts` (Link structures in 3.5+)
+- [`packages/reactivity/src/reactive.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/reactive.ts) (targetMap)
+- [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts) (ReactiveEffect)
+- [`packages/reactivity/src/dep.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/dep.ts) (Link structures in 3.5+)
 
 ## 4. Разбор реализации (Code Deep Dive)
 
-В основе управления памятью реактивности лежит глобальный `targetMap`. Это `WeakMap`, ключами в котором выступают сами целевые объекты (target). 
+В основе управления памятью реактивности лежит глобальный `targetMap`. Это `WeakMap`, ключами в котором выступают сами целевые объекты (target).
 
 ```typescript
 // packages/reactivity/src/reactive.ts
@@ -60,7 +60,7 @@ stateDiagram-v2
 type KeyToDepMap = Map<any, Dep>
 const targetMap = new WeakMap<object, KeyToDepMap>()
 
-// Если объект перестанет существовать в пользовательском коде, 
+// Если объект перестанет существовать в пользовательском коде,
 // WeakMap не удержит его от сборки мусора.
 
 export function track(target: object, type: TrackOpTypes, key: unknown) {
@@ -86,7 +86,7 @@ export class ReactiveEffect<T = any> {
   // Указатели для двусвязного списка подписок
   deps: Link | undefined = undefined
   depsTail: Link | undefined = undefined
-  
+
   stop() {
     // Очистка графа без дорогих операций Array.splice или Set.delete
     cleanupEffect(this)

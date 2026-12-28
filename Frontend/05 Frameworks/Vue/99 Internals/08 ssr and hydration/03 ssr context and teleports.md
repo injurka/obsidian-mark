@@ -14,7 +14,7 @@ canonical: "[[Server-Side Rendering (SSR)]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Server-Side Rendering (SSR)]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · render.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/server-renderer/src/render.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
 
 ## Концепция и Архитектура (Mental Model)
 
@@ -50,8 +50,8 @@ classDiagram
 
 ## Списки исходного кода
 
-- `packages/server-renderer/src/render.ts` (Создание SSRContext)
-- `packages/runtime-core/src/components/Teleport.ts` (SSR имплементация Телепорта)
+- [`packages/server-renderer/src/render.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/server-renderer/src/render.ts) (Создание SSRContext)
+- [`packages/runtime-core/src/components/Teleport.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/components/Teleport.ts) (SSR имплементация Телепорта)
 
 ## Разбор реализации
 
@@ -72,9 +72,9 @@ finalHtml = finalHtml.replace('<!--modal-root-->', ctx.teleports['#modal-root'])
 // packages/runtime-core/src/components/Teleport.ts (SSR ветка)
 export const TeleportImpl = {
   __isTeleport: true,
-  
+
   process(n1, n2, container, ...) { /* Клиентский рендеринг */ },
-  
+
   ssrRender(
     vnode: VNode,
     push: (item: any) => void,
@@ -95,7 +95,7 @@ export const TeleportImpl = {
 
     // Создаем отдельный буфер для этого телепорта
     const teleportBuffer = createBuffer()
-    
+
     // Рендерим дочерние элементы телепорта в ЕГО буфер, а не в основной push!
     renderChildren(vnode, teleportBuffer.push, parentComponent)
 

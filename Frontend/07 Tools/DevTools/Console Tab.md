@@ -1,5 +1,23 @@
 # Вкладка Console (Chrome DevTools)
 
+## Два одинаковых результата из разных сетевых ответов
+
+![[fe-console.png]]
+
+*Chrome DevTools 159 · локальный каталог.* Вызвали загрузку каталога дважды. Обе таблицы содержат товары 28 и 35. Под каждой видно `JS status 200`. Лог фиксирует ответ, доступный приложению. Для повторного запроса в [[Network Tab]] виден статус 304.
+
+```js
+async function inspectProducts() {
+  const response = await fetch('/api/products')
+  if (!response.ok) throw new Error('HTTP ' + response.status)
+  const rows = await response.json()
+  console.table(rows, ['id', 'name', 'qty'])
+  console.log('JS status', response.status)
+}
+```
+
+Ссылка справа ведёт к месту вывода в [[Sources Tab]]. Для сравнения меняющихся объектов снимайте копию нужных полей на момент события. При раскрытии сохранённой ссылки в консоли свойства объекта могли уже измениться.
+
 Вкладка **Console** (Консоль) используется для вывода логов сообщений, ошибок и предупреждений, а также для выполнения JavaScript-кода в контексте текущей страницы.
 
 ## Основные возможности:

@@ -40,4 +40,4 @@ type ProfileOrId = User["profile" | "id"];
 - **Не работает с точечной нотацией**: Вы не можете использовать `User.profile` на уровне типов, только синтаксис квадратных скобок `User["profile"]`.
 
 ## Связанные темы
-- [[Карта знаний TypeScript]]
+[[Indexed Access Types]] · [[keyof в ограничениях]] · [[Карта знаний TypeScript]]

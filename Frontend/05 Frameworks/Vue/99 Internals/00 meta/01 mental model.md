@@ -14,7 +14,7 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · renderer.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts).
 
 Этот документ описывает высокоуровневые концепции того, как "мыслит" и работает фреймворк Vue.js.
 

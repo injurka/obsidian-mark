@@ -74,7 +74,7 @@ flowchart TD
 
 ```js
 // шаблон: <div><p>static</p><p>{{ msg }}</p></div>
-const _hoisted_1 = createElementVNode('p', null, 'static', -1 /* HOISTED */)
+const _hoisted_1 = createElementVNode('p', null, 'static', -1 /* CACHED */)
 
 function render(_ctx) {
   return createElementVNode('div', null, [
@@ -229,3 +229,6 @@ watchEffect(() => {
 ## Связанное
 
 [[Rendering Mechanism]] · [[Reactivity vs Virtual DOM Lifecycle]] · [[VNodes & Template Compilation]] · [[Compiler Optimizations & Static Hoisting]] · [[nextTick()]] · [[Vapor Mode (No Virtual DOM)]]
+
+
+Вариант с выносом VNode выше иллюстрирует идею повторного использования. Точный вывод Vue 3.5.47 с разделением объекта атрибутов и кэша экземпляра приведён в [[static hoisting analysis]].

@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · componentPublicInstance.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/componentPublicInstance.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -31,12 +31,12 @@ canonical: "[[Rendering Mechanism]]"
 flowchart TD
     A["Доступ к this.msg <br/> или шаблон: {{ msg }}"] --> B{"Proxy Handler (get)"}
     B --> C{"Ключ начинается с '$'?"}
-    
+
     C -- Нет --> D{"Есть в accessCache?"}
     D -- Да --> E["Вернуть закэшированное <br/> (setup, data, props, ctx)"]
     D -- Нет --> F["Поиск по приоритетам: <br/> 1. setupState <br/> 2. data <br/> 3. props <br/> 4. ctx"]
     F --> G["Записать в accessCache <br/> и вернуть значение"]
-    
+
     C -- Да --> H{"Это Public API? <br/> ($el, $parent, etc.)"}
     H -- Да --> I["Вернуть из publicPropertiesMap"]
     H -- Нет --> J{"В globalProperties?"}
@@ -45,7 +45,7 @@ flowchart TD
 
 
 ## Ссылки на исходный код (Source Code References)
-- **Обработчики Proxy:** `packages/runtime-core/src/componentPublicInstance.ts` (объект `PublicInstanceProxyHandlers`)
+- **Обработчики Proxy:** [`packages/runtime-core/src/componentPublicInstance.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/componentPublicInstance.ts) (объект `PublicInstanceProxyHandlers`)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -109,13 +109,13 @@ export const PublicInstanceProxyHandlers: ProxyHandler<any> = {
 
   set({ _: instance }: ComponentRenderContext, key: string, value: any): boolean {
     const { data, setupState, ctx } = instance
-    
+
     // Запрет мутации props
     if (instance.propsOptions[0] && hasOwn(instance.propsOptions[0], key)) {
       __DEV__ && warn(`Attempting to mutate prop "${key}". Props are readonly.`)
       return false
     }
-    
+
     // Маршрутизация сеттера по приоритету (setupState -> data)
     if (setupState !== EMPTY_OBJ && hasOwn(setupState, key)) {
       setupState[key] = value

@@ -1,204 +1,107 @@
 # Детекция остановок (Stop Detection) и сегментация поездок
 
-> [!info] Навигация
-> Родительский раздел: [[GPS & Tracking MOC]]
+[[GPS & Tracking MOC]]
 
-## Что такое сегментация трека и зачем она нужна
-
-Сплошной сырой лог GPS-трекера за неделю представляет собой хаотичный массив из полумиллиона точек. В реальной жизни перемещение любого объекта (курьера, грузовика, шерингового электросамоката, туриста) дискретно и состоит из двух принципиально разных состояний:
-1. **Поездка / Движение (Trip / Move):** Целенаправленное перемещение в пространстве из точки А в точку Б.
-2. **Остановка / Стоянка (Stop / Stay / Dwell):** Нахождение в ограниченной области радиусом 10–50 метров в течение времени (разгрузка товара у клиента, ожидание светофора, ночная парковка, обед в кафе).
-
-Если не выделять остановки, возникают классические проблемы телематики:
-- **«Звездная болезнь» на стоянках:** Когда машина стоит на парковке 8 часов, GPS-приемник продолжает шуметь. На карте вокруг машины вырастает гигантский спутанный клубок линий, накручивая 3–5 километров фиктивного пробега («дрейф неподвижного приемника»).
-- **Невозможность бизнес-аналитики:** Нельзя автоматически рассчитать KPI водителя: время в пути, среднюю скорость в движении, время простоя у клиента и расход топлива на холостом ходу.
+Две точки на одной парковке с интервалом десять минут ещё не доказывают, что автомобиль всё это время стоял. Приёмник мог не передавать данные. Разделим три состояния — движение, наблюдаемая остановка и отсутствие измерений.
 
 ```mermaid
-stateDiagram-v2
-    [*] --> Idle: Трекер включен
-    
-    Idle --> InMotion: Скорость > v_порог (5 км/ч)<br/>Смещение > R_порог
-    InMotion --> InMotion: Непрерывное движение
-    
-    InMotion --> PotentialStop: Скорость < v_порог<br/>Точки концентрируются в радиусе R
-    
-    PotentialStop --> InMotion: Возобновил движение до истечения T_порог (Светофор / Пробка)
-    PotentialStop --> ConfirmedStop: Время в радиусе R >= T_порог (e.g. >= 5 минут)
-    
-    ConfirmedStop --> InMotion: Выехал за пределы радиуса R -> Завершить стоянку, начать новую поездку
+flowchart TD
+  T["Упорядоченные измерения"] --> G{"Пауза больше порога?"}
+  G -->|Да| B["Закрыть текущий сегмент"]
+  G -->|Нет| R["Собрать соседние точки в радиусе"]
+  R --> D{"Достаточная длительность?"}
+  D -->|Да| S["Сохранить интервал стоянки"]
+  D -->|Нет| M["Оставить точки для анализа движения"]
+  B --> E["Проверить последний незакрытый интервал"]
 ```
 
----
+## Договор о данных
 
-## Алгоритмы обнаружения остановок
+В примере поступают координаты в градусах и время фикса `tMs` в миллисекундах. Соседние точки могут отстоять друг от друга не более чем на 15 с. Стоянкой считаем непрерывный интервал не менее 300 с, в течение которого все точки лежат не дальше 30 м от первой точки кандидата. Пороги выбраны для демонстрации. Для трекера с периодом отправки раз в минуту нужен другой предел разрыва.
 
-Существуют два основных подхода к детекции остановок:
+Расстояние от первой точки и максимальное расстояние между любыми двумя точками задают разные критерии. Две крайние точки могут отстоять друг от друга на 60 м. Медленное движение внутри круга может выглядеть как остановка, а один выброс разрушит окно. Примените [[Борьба с выбросами (Outlier Detection) по скорости и ускорению|проверку выбросов]] до поиска стоянок.
 
-### 1. Пространственно-временное окно (Time-Window Spatial Clustering)
-Классический алгоритм Харихарана и Крамма (**Hariharan & Krumm, 2004**).
-Остановка детектируется, если последовательность точек $P_i, \dots, P_j$ удовлетворяет двум условиям:
-1. Временной интервал: $\Delta t = t_j - t_i \ge T_{\min}$ (например, не менее 300 секунд / 5 минут).
-2. Пространственный разброс: диаметр охватывающего круга точек $\le 2 \cdot R_{\max}$ (например, не более 35 метров):
-   $$\max_{k, m \in [i, j]} \text{Distance}(P_k, P_m) \le 2 \cdot R_{\max}$$
+## Сегментация и среднее у антимеридиана
 
-Все промежуточные точки схлопываются в одну точку стоянки с координатами центроида:
-$$C = \left( \frac{1}{N}\sum \text{lat}_k, \, \frac{1}{N}\sum \text{lon}_k \right)$$
-
-### 2. Плотность точек во времени: DBSCAN / ST-DBSCAN
-Для оффлайн-аналитики исторических треков применяется алгоритм пространственно-временной кластеризации **ST-DBSCAN** (Spatio-Temporal DBSCAN). Он автоматически находит кластеры высокой плотности точек, учитывая как географическое расстояние ($\varepsilon_1$), так и разницу во времени ($\varepsilon_2$).
-
----
-
-## Различие между светофором и реальной стоянкой
-
-Критическая ошибка начинающих инженеров — считать остановкой любое падение скорости до нуля:
-- **Задержка на светофоре или в заторе (Traffic Jam Delay):** Длится от 30 секунд до 2–3 минут. Автомобиль остается в фазе активного маршрута.
-- **Бизнес-стоянка (True Stop):** Длится $\ge 5..10$ минут, двигатель часто глушится, координаты центроида стабильны.
-
-| Тип события | Типичная длительность | Радиус дрейфа | Статус зажигания (ACC) | Действие алгоритма |
-| :--- | :--- | :--- | :--- | :--- |
-| **Светофор** | 30 – 120 сек | 5 – 15 м | Двигатель включен | Входит в состав текущей поездки (Trip) |
-| **Погрузка / Разгрузка** | 5 – 30 минут | 20 – 40 м | Включен / Выключен | Создается маркер промежуточной стоянки |
-| **Ночная стоянка** | > 2 часов | 10 – 30 м | Выключен | Трек закрывается, создается рубеж сегментации |
-
----
-
-## Production-реализация детектора остановок на TypeScript
-
-Потоковый класс, разделяющий сырой GPS-трек на массив поездок (Trips) и стоянок (Stops):
-
-```typescript
-export interface TrackPoint {
-  lat: number;
-  lon: number;
-  timeMs: number;
-  speedKmh?: number;
+```js
+const wrapLon = n => ((n + 180) % 360 + 360) % 360 - 180;
+function distance(a, b) {
+  const rad = Math.PI / 180;
+  const h = Math.sin((b.lat - a.lat) * rad / 2) ** 2 +
+    Math.cos(a.lat * rad) * Math.cos(b.lat * rad) *
+    Math.sin(wrapLon(b.lon - a.lon) * rad / 2) ** 2;
+  return 2 * 6371008.8 * Math.asin(Math.sqrt(Math.min(1, h)));
 }
 
-export interface StopEvent {
-  centroid: [number, number]; // [lat, lon]
-  startTimeMs: number;
-  endTimeMs: number;
-  durationSeconds: number;
-  pointCount: number;
-}
-
-export interface TripSegment {
-  points: TrackPoint[];
-  distanceMeters: number;
-  durationSeconds: number;
-  avgSpeedKmh: number;
-}
-
-export class TrackSegmenter {
-  private minStopDurationMs: number;
-  private maxStopRadiusMeters: number;
-
-  constructor(minStopDurationMinutes: number = 5, maxStopRadiusMeters: number = 30) {
-    this.minStopDurationMs = minStopDurationMinutes * 60 * 1000;
-    this.maxStopRadiusMeters = maxStopRadiusMeters;
+export function segment(points, { maxGapS = 15, minStopS = 300, radiusM = 30 } = {}) {
+  if (![maxGapS, minStopS, radiusM].every(n => Number.isFinite(n) && n > 0)) {
+    throw new RangeError("Порог должен быть положительным");
   }
-
-  private distanceMeters(p1: TrackPoint, p2: TrackPoint): number {
-    const R = 6371000;
-    const dLat = (p2.lat - p1.lat) * (Math.PI / 180);
-    const dLon = (p2.lon - p1.lon) * (Math.PI / 180);
-    const a =
-      Math.sin(dLat / 2) ** 2 +
-      Math.cos(p1.lat * (Math.PI / 180)) * Math.cos(p2.lat * (Math.PI / 180)) * Math.sin(dLon / 2) ** 2;
-    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  const fixes = [], trips = [], stops = [], gaps = [];
+  let group = -1;
+  for (const p of points) {
+    if (![p.lon, p.lat, p.tMs].every(Number.isFinite) ||
+        Math.abs(p.lat) > 90 || Math.abs(p.lon) > 180) throw new RangeError("Точка");
+    const prev = fixes.at(-1);
+    if (prev && p.tMs <= prev.tMs) continue;
+    if (!prev || p.tMs - prev.tMs > maxGapS * 1000) {
+      if (prev) gaps.push([prev.tMs, p.tMs]);
+      group++;
+    }
+    fixes.push({ ...p, group, stopped: false });
   }
-
-  /**
-   * Сегментация массива сырых точек на упорядоченные отрезки поездок и стоянок
-   */
-  public segment(rawPoints: TrackPoint[]): { trips: TripSegment[]; stops: StopEvent[] } {
-    const stops: StopEvent[] = [];
-    const trips: TripSegment[] = [];
-
-    if (rawPoints.length === 0) return { trips, stops };
-
-    let i = 0;
-    let currentTripPoints: TrackPoint[] = [];
-
-    while (i < rawPoints.length) {
+  function trip(start, end) {
+    if (end <= start) return;
+    let meters = 0;
+    for (let k = start + 1; k <= end; k++) meters += distance(fixes[k-1], fixes[k]);
+    const seconds = (fixes[end].tMs - fixes[start].tMs) / 1000;
+    trips.push({ start, end, meters, seconds, avgKmh: 3.6 * meters / seconds });
+  }
+  for (let first = 0; first < fixes.length;) {
+    let end = first + 1;
+    while (end < fixes.length && fixes[end].group === fixes[first].group) end++;
+    let moving = first;
+    for (let i = first; i < end;) {
+      const start = fixes[i];
       let j = i + 1;
-      let isStopFound = false;
-
-      while (j < rawPoints.length) {
-        const dist = this.distanceMeters(rawPoints[i], rawPoints[j]);
-
-        // Если точка вышла за радиус стоянки
-        if (dist > this.maxStopRadiusMeters) {
-          const duration = rawPoints[j - 1].timeMs - rawPoints[i].timeMs;
-          // Если мы провели в радиусе достаточно времени — это подтвержденная стоянка
-          if (duration >= this.minStopDurationMs) {
-            isStopFound = true;
-          }
-          break;
-        }
-        j++;
+      while (j < end && distance(start, fixes[j]) <= radiusM) j++;
+      const seconds = (fixes[j - 1].tMs - start.tMs) / 1000;
+      if (seconds < minStopS) { i++; continue; }
+      trip(moving, i);
+      let east = 0, north = 0;
+      for (let k = i; k < j; k++) {
+        fixes[k].stopped = true;
+        east += wrapLon(fixes[k].lon - start.lon);
+        north += fixes[k].lat;
       }
-
-      if (isStopFound) {
-        // Завершаем текущую поездку, если в ней были точки
-        if (currentTripPoints.length > 1) {
-          trips.push(this.buildTrip(currentTripPoints));
-          currentTripPoints = [];
-        }
-
-        // Вычисляем центроид стоянки
-        const cluster = rawPoints.slice(i, j);
-        const avgLat = cluster.reduce((sum, p) => sum + p.lat, 0) / cluster.length;
-        const avgLon = cluster.reduce((sum, p) => sum + p.lon, 0) / cluster.length;
-        const startTime = cluster[0].timeMs;
-        const endTime = cluster[cluster.length - 1].timeMs;
-
-        stops.push({
-          centroid: [avgLat, avgLon],
-          startTimeMs: startTime,
-          endTimeMs: endTime,
-          durationSeconds: Math.round((endTime - startTime) / 1000),
-          pointCount: cluster.length,
-        });
-
-        // Перемещаем указатель за пределы стоянки
-        i = j;
-      } else {
-        // Точка принадлежит движению
-        currentTripPoints.push(rawPoints[i]);
-        i++;
-      }
+      stops.push({ start: i, end: j - 1, seconds,
+        lon: wrapLon(start.lon + east / (j - i)), lat: north / (j - i) });
+      moving = j - 1;
+      i = j;
     }
-
-    if (currentTripPoints.length > 1) {
-      trips.push(this.buildTrip(currentTripPoints));
-    }
-
-    return { trips, stops };
+    trip(moving, end - 1);
+    first = end;
   }
-
-  private buildTrip(points: TrackPoint[]): TripSegment {
-    let totalDist = 0;
-    for (let k = 1; k < points.length; k++) {
-      totalDist += this.distanceMeters(points[k - 1], points[k]);
-    }
-
-    const durationSec = Math.max(1, (points[points.length - 1].timeMs - points[0].timeMs) / 1000);
-    const avgSpeed = (totalDist / durationSec) * 3.6;
-
-    return {
-      points,
-      distanceMeters: Math.round(totalDist),
-      durationSeconds: Math.round(durationSec),
-      avgSpeedKmh: parseFloat(avgSpeed.toFixed(1)),
-    };
-  }
+  return { fixes, trips, stops, gaps };
 }
 ```
 
----
+Индексы в результате относятся к `fixes` после исключения повторных и запоздалых пакетов. Точка прибытия заканчивает поездку, точка выезда начинает следующую. Внутренние отрезки стоянки не добавляют пробег. Когда файл заканчивается стоянкой, условие длительности проверяется и без следующего движения.
 
-## Архитектурная ценность для интерфейса Web GIS
-1. **Интерактивные маркеры остановок:** Вместо гигантского клубка дрожащих линий на карте отображается аккуратная иконка парковки `[P]` с бейджем продолжительности: «Стоянка: 42 мин».
-2. **Палитра скорости трека:** Поездки раскрашиваются градиентом скорости (зеленый -> желтый -> красный), а участки остановок визуально скрываются.
+Среднее 179,99995° и −179,99995° по обычной формуле равно 0°. Здесь долготы сначала переводятся в короткие смещения относительно начала. Центр малого кластера остаётся около 180°. Если интервалы измерений неодинаковы, среднее по точкам сильнее учитывает периоды частой записи.
+
+## Проверка на двух похожих файлах
+
+```js
+const parking = Array.from({ length: 31 }, (_, i) => ({
+  tMs: i * 10000, lat: 0, lon: i % 2 ? 179.99995 : -179.99995
+}));
+console.log(segment(parking).stops[0].seconds); // 300
+console.log(segment([parking[0], parking[30]]).gaps); // один интервал от 0 до 300000 мс
+```
+
+В первом случае есть наблюдаемая стоянка без поездок. Во втором случае две изолированные точки, нет ни стоянки, ни измеренного пути между ними. Для передачи в [[Фильтр Калмана (Kalman Filter, EKF) для сглаживания координат|фильтр Калмана]] добавьте к входным точкам `sigmaM` и передайте полученные `fixes` с тем же порогом разрыва.
+
+Этот пакетный алгоритм может повторно просматривать длинное окно и в худшем случае требует квадратичного времени. В потоке сначала показывайте «возможная остановка», подтверждайте событие после накопления данных и ограничивайте размер окна. Для поиска повторных посещений одного места полезна пространственная кластеризация. Разные визиты при этом всё равно нужно отделять по времени.
+
+[[Воспроизведение трека (Playback Controller со слайдером и перемоткой)|Воспроизведение трека]] · [Расстояния на сфере](https://www.movable-type.co.uk/scripts/latlong.html)

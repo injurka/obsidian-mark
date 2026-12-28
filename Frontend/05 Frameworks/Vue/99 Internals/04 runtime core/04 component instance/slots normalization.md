@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · componentSlots.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/componentSlots.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -30,25 +30,25 @@ canonical: "[[Rendering Mechanism]]"
 ```mermaid
 flowchart TD
     A[Родительский VNode <br/> vnode.children] --> B{Тип children?}
-    
+
     B -->|Object| C["Компилированные слоты (Compiled)"]
     C --> D[Нормализация в instance.slots]
-    
+
     B -->|Array/String| E["Raw контент (Например, h('div', 'text'))"]
     E --> F["Оборачивание в функцию <br/> instance.slots.default = () => children"]
-    
+
     B -->|Function| G["Single Function (default slot)"]
     G --> H[instance.slots.default = fn]
-    
+
     D --> I[Component Render Phase]
     F --> I
     H --> I
-    
+
     I -->|"Вызов slots.default()"| J[Создание VNodes контента]
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Нормализация слотов:** `packages/runtime-core/src/componentSlots.ts` (функции `initSlots`, `normalizeObjectSlots`)
+- **Нормализация слотов:** [`packages/runtime-core/src/componentSlots.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/componentSlots.ts) (функции `initSlots`, `normalizeObjectSlots`)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -83,7 +83,7 @@ export function initSlots(
       normalizeVNodeSlots(instance, children)
     }
   }
-  
+
   // Защита для Public API, чтобы слоты всегда возвращали Proxy
   def(instance.slots, InternalObjectKey, 1)
 }

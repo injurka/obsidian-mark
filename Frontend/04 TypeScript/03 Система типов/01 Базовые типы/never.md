@@ -1,51 +1,42 @@
-# never
+# never — когда вариантов не осталось
 
-## Описание
+У `never` нет возможных значений. Он появляется после исчерпывающего разбора объединения и в сигнатуре функции, которая никогда не возвращает управление обычным способом, например всегда выбрасывает исключение.
 
-> [!info] 
-> `never` — это тип, представляющий значения, которые *никогда* не должны возникнуть. Это "нижний тип" (bottom type) в TypeScript, который означает отсутствие любой возможности.
+## Как заметить новый вариант
 
-Тип `never` обычно появляется в качестве возвращаемого значения функций, которые всегда выбрасывают исключения или содержат бесконечный цикл и никогда не завершаются. Также `never` возникает, когда TypeScript с помощью анализа потока управления определяет, что переменная не может иметь никакого возможного типа (например, после исчерпывающих проверок в объединениях).
+```ts
+type Status = 'available' | 'sold'
 
-## Примеры использования
-
-```typescript
-// Функция, которая выбрасывает ошибку, никогда не возвращает значение
-function throwError(message: string): never {
-    throw new Error(message);
+function assertNever(value: never): never {
+  throw new Error('Неизвестное состояние ' + value)
 }
 
-// Функция с бесконечным циклом
-function infiniteLoop(): never {
-    while (true) {
-        // Делаем что-то вечно
-    }
-}
-
-// Исчерпывающая проверка типов (Exhaustiveness checking)
-type Shape = "circle" | "square";
-
-function getArea(shape: Shape) {
-    switch (shape) {
-        case "circle":
-            return Math.PI * 2;
-        case "square":
-            return 4;
-        default:
-            // Если мы добавим "triangle" в Shape, но не обработаем его,
-            // TypeScript выдаст ошибку здесь, так как shape будет иметь тип "triangle", 
-            // а не never.
-            const _exhaustiveCheck: never = shape;
-            return _exhaustiveCheck;
-    }
+function label(status: Status): string {
+  switch (status) {
+    case 'available': return 'В наличии'
+    case 'sold': return 'Продано'
+    default: return assertNever(status)
+  }
 }
 ```
 
-## Особенности и нюансы
+После двух `case` в ветке `default` не остаётся допустимого значения. Если добавить `'reserved'` в `Status`, компилятор укажет на передачу этого варианта в `assertNever`. Само исключение полезно, если во время выполнения пришли данные, нарушающие контракт.
 
-- **Присваиваемость**: Значение типа `never` можно присвоить переменной любого другого типа, но переменной типа `never` нельзя присвоить ничего, кроме самого `never` (даже `any` нельзя присвоить `never`).
-- **Разница между `void` и `never`**: `void` означает, что функция возвращается, но не возвращает полезного значения (возвращает `undefined`). `never` означает, что функция *вообще никогда не завершает свое выполнение* нормальным образом (либо зависает, либо крашится).
-- **Использование в условных типах**: `never` очень полезен при создании сложных условных типов (Conditional Types) для фильтрации или исключения нежелательных типов. Например, `Exclude<T, U>` из стандартной библиотеки использует `never` для удаления свойств.
+## Почему never исчезает из объединения
 
-## Связанные темы
-- [[Карта знаний TypeScript]]
+```ts
+type WithoutNumbers<T> = T extends number ? never : T
+type Label = WithoutNumbers<string | number> // string
+
+declare const loose: any
+// @ts-expect-error Даже any нельзя присвоить never
+const impossible: never = loose
+```
+
+При распределении условного типа числовой вариант даёт `never`. Объединение `string | never` сводится к `string`, потому что пустое множество ничего не добавляет.
+
+Функция с результатом [[void (TS)|void]] может успешно завершиться. Функция с результатом `never` до обычного возврата не доходит.
+
+[[Иерархия типов|Таблица присваиваемости]] · [[Exhaustiveness Checking]] · [[Union Distribution]] · [[Exclude]]
+
+[TypeScript Handbook о never](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#the-never-type)

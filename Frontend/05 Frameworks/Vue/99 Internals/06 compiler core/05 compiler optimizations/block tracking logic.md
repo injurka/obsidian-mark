@@ -12,6 +12,8 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 
 # Block Tracking & Block Tree (Блоки)
 
+> Версия исходников · [Vue 3.5.47 · vnode.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/vnode.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
 > Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
@@ -19,7 +21,7 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 ## Концепция и Архитектура (Mental Model)
 
 - **Глобальный стек:** `blockStack: (VNode[] | null)[]` и `currentBlock` в `runtime-core/vnode.ts`; `openBlock()` пушит новый массив, `closeBlock()` восстанавливает предыдущий.
-- **Регистрация:** внутри `createVNode` узел с `patchFlag > 0 && patchFlag !== HOISTED` делает `currentBlock.push(vnode)` — так собирается плоский список динамики.
+- **Регистрация.** В `createBaseVNode` учитываются активность трекинга, текущий блок и тип узла. В список могут попасть компоненты и узлы с положительным флагом. Отдельно исключается случай, когда нужен только `NEED_HYDRATION`.
 - **`createBlock`** создаёт VNode, присваивает `vnode.dynamicChildren = currentBlock` и закрывает блок; корень компонента, ветка `v-if` и итерация `v-for` — самостоятельные блоки.
 - **Comma-operator `(openBlock(), createElementBlock(...))`:** `openBlock` вычисляется до аргументов, поэтому вложенные `createVNode` успевают зарегистрироваться в нужном массиве.
 - **Рантайм:** `patchBlockChildren` идёт по `dynamicChildren` и не заходит в статические поддеревья — сложность O(динамических узлов), а не O(всех).
@@ -52,8 +54,8 @@ flowchart TD
 
 ## Ссылки на исходный код
 
-- **Рантайм-трекинг:** `packages/runtime-core/src/vnode.ts` (функции `openBlock`, `createBlock`, `setupBlock`)
-- **Компилятор генерация:** `packages/compiler-core/src/codegen.ts` (Инжектирование `openBlock()`)
+- **Рантайм-трекинг:** [`packages/runtime-core/src/vnode.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/vnode.ts) (функции `openBlock`, `createBlock`, `setupBlock`)
+- **Компилятор генерация:** [`packages/compiler-core/src/codegen.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/codegen.ts) (Инжектирование `openBlock()`)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -74,13 +76,12 @@ export function closeBlock() {
   currentBlock = blockStack[blockStack.length - 1] || null
 }
 
-// Любой createVNode вызывает это внутри:
+// Схема отбора в createBaseVNode. Корень блока обрабатывает setupBlock.
 if (
-  currentBlock && 
-  patchFlag > 0 && 
-  patchFlag !== PatchFlags.HOISTED
+  isBlockTreeEnabled > 0 && !isBlockNode && currentBlock &&
+  (vnode.patchFlag > 0 || (vnode.shapeFlag & ShapeFlags.COMPONENT)) &&
+  vnode.patchFlag !== PatchFlags.NEED_HYDRATION
 ) {
-  // Динамический узел добавляет сам себя в плоский массив текущего блока!
   currentBlock.push(vnode)
 }
 
@@ -88,7 +89,7 @@ if (
 export function createBlock(type, props, children, patchFlag, dynamicProps) {
   const vnode = createVNode(type, props, children, patchFlag, dynamicProps)
   // Сохраняем собранный плоский массив в свойство vnode
-  vnode.dynamicChildren = currentBlock 
+  vnode.dynamicChildren = currentBlock
   closeBlock()
   return vnode
 }

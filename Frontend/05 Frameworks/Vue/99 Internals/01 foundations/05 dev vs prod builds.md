@@ -14,7 +14,7 @@ canonical: "[[Reactivity in Depth]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · global.d.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/global.d.ts). Листинги упрощены для разбора.
 
 **Концепция и Архитектура (Mental Model)**
 
@@ -29,27 +29,27 @@ canonical: "[[Reactivity in Depth]]"
 ```mermaid
 flowchart TD
     Source["Vue Source Code<br/>(contains if (__DEV__) { warn() })"] --> Bundler["Vite / Rollup Build Pipeline"]
-    
+
     subgraph Bundler [Build Pipeline]
         Direction[DefinePlugin / Replace]
         Direction -->|npm run dev| DevPath["__DEV__ = true"]
         Direction -->|npm run build| ProdPath["__DEV__ = false"]
-        
+
         DevPath --> DevCode["if (true) { warn() }"]
         ProdPath --> ProdCode["if (false) { warn() }"]
-        
+
         ProdCode --> Minifier["Minifier (Terser/esbuild)<br/>Dead Code Elimination"]
     end
-    
+
     DevCode --> ResultDev["Development Bundle<br/>(Large, Helpful Warnings)"]
     Minifier --> ResultProd["Production Bundle<br/>(Small, Fast, No Warnings)"]
 ```
 
 **Ссылки на исходный код**
 
-- `packages/shared/src/environment.ts` (или глобальные декларации в TypeScript: `declare var __DEV__: boolean`)
-- `packages/runtime-core/src/warning.ts` (Система логирования)
-- `packages/runtime-core/src/componentProps.ts` (Проверка типов пропсов в рантайме)
+- [`packages/global.d.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/global.d.ts) (или глобальные декларации в TypeScript: `declare var __DEV__: boolean`)
+- [`packages/runtime-core/src/warning.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/warning.ts) (Система логирования)
+- [`packages/runtime-core/src/componentProps.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/componentProps.ts) (Проверка типов пропсов в рантайме)
 - `scripts/build.js` (Настройки Rollup, генерирующие `.global.js`, `.esm-browser.js`, `.prod.js` сборки)
 - Канон темы: [[Reactivity in Depth]]
 
@@ -72,7 +72,7 @@ export function createVNode(type, props, children, patchFlag) {
     vnode.__v_isVNode = true
     Object.preventExtensions(vnode) // Защита от мутаций VNode пользователем
   }
-  
+
   return vnode
 }
 ```

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Кваналли → К кафе на набережной</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="35.1518009" lon="129.1171127"><name>Кваналли</name></wpt>
+<wpt lat="35.1536069" lon="129.1243272"><name>В сторону Миллака</name></wpt>
+<wpt lat="35.1518009" lon="129.1171127"><name>К кафе на набережной</name></wpt>
+<trk><name>Кваналли → К кафе на набережной</name><type>walk</type><trkseg>
+<trkpt lat="35.1518009" lon="129.1171127"/>
+<trkpt lat="35.1524619" lon="129.1176321"/>
+<trkpt lat="35.1528034" lon="129.1179338"/>
+<trkpt lat="35.1533411" lon="129.1183325"/>
+<trkpt lat="35.1535566" lon="129.1185453"/>
+<trkpt lat="35.1539389" lon="129.1190862"/>
+<trkpt lat="35.1540621" lon="129.1192848"/>
+<trkpt lat="35.1542344" lon="129.1195622"/>
+<trkpt lat="35.1543085" lon="129.1197196"/>
+<trkpt lat="35.1543165" lon="129.1197362"/>
+<trkpt lat="35.1544513" lon="129.1200060"/>
+<trkpt lat="35.1546224" lon="129.1203519"/>
+<trkpt lat="35.1548349" lon="129.1209458"/>
+<trkpt lat="35.1550731" lon="129.1215878"/>
+<trkpt lat="35.1553023" lon="129.1222243"/>
+<trkpt lat="35.1555251" lon="129.1228703"/>
+<trkpt lat="35.1555554" lon="129.1229856"/>
+<trkpt lat="35.1555613" lon="129.1230086"/>
+<trkpt lat="35.1556374" lon="129.1234089"/>
+<trkpt lat="35.1556224" lon="129.1234588"/>
+<trkpt lat="35.1555887" lon="129.1234926"/>
+<trkpt lat="35.1555526" lon="129.1235230"/>
+<trkpt lat="35.1554121" lon="129.1235692"/>
+<trkpt lat="35.1553382" lon="129.1235953"/>
+<trkpt lat="35.1551607" lon="129.1236529"/>
+<trkpt lat="35.1549816" lon="129.1237112"/>
+<trkpt lat="35.1549611" lon="129.1237182"/>
+<trkpt lat="35.1548967" lon="129.1237431"/>
+<trkpt lat="35.1548758" lon="129.1236769"/>
+<trkpt lat="35.1545676" lon="129.1238492"/>
+<trkpt lat="35.1544951" lon="129.1237921"/>
+<trkpt lat="35.1542786" lon="129.1238632"/>
+<trkpt lat="35.1541531" lon="129.1240382"/>
+<trkpt lat="35.1541713" lon="129.1241296"/>
+<trkpt lat="35.1536069" lon="129.1243272"/>
+<trkpt lat="35.1541713" lon="129.1241296"/>
+<trkpt lat="35.1541531" lon="129.1240382"/>
+<trkpt lat="35.1542786" lon="129.1238632"/>
+<trkpt lat="35.1544951" lon="129.1237921"/>
+<trkpt lat="35.1545676" lon="129.1238492"/>
+<trkpt lat="35.1548758" lon="129.1236769"/>
+<trkpt lat="35.1548967" lon="129.1237431"/>
+<trkpt lat="35.1549611" lon="129.1237182"/>
+<trkpt lat="35.1549816" lon="129.1237112"/>
+<trkpt lat="35.1551607" lon="129.1236529"/>
+<trkpt lat="35.1553382" lon="129.1235953"/>
+<trkpt lat="35.1554121" lon="129.1235692"/>
+<trkpt lat="35.1555526" lon="129.1235230"/>
+<trkpt lat="35.1555887" lon="129.1234926"/>
+<trkpt lat="35.1556224" lon="129.1234588"/>
+<trkpt lat="35.1556374" lon="129.1234089"/>
+<trkpt lat="35.1555613" lon="129.1230086"/>
+<trkpt lat="35.1555554" lon="129.1229856"/>
+<trkpt lat="35.1555251" lon="129.1228703"/>
+<trkpt lat="35.1553023" lon="129.1222243"/>
+<trkpt lat="35.1550731" lon="129.1215878"/>
+<trkpt lat="35.1548349" lon="129.1209458"/>
+<trkpt lat="35.1546224" lon="129.1203519"/>
+<trkpt lat="35.1544513" lon="129.1200060"/>
+<trkpt lat="35.1543165" lon="129.1197362"/>
+<trkpt lat="35.1543085" lon="129.1197196"/>
+<trkpt lat="35.1542344" lon="129.1195622"/>
+<trkpt lat="35.1540621" lon="129.1192848"/>
+<trkpt lat="35.1539389" lon="129.1190862"/>
+<trkpt lat="35.1535566" lon="129.1185453"/>
+<trkpt lat="35.1533411" lon="129.1183325"/>
+<trkpt lat="35.1528034" lon="129.1179338"/>
+<trkpt lat="35.1524619" lon="129.1176321"/>
+<trkpt lat="35.1518009" lon="129.1171127"/>
+</trkseg></trk>
+</gpx>

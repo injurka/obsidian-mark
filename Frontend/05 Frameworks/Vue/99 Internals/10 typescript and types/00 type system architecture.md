@@ -14,7 +14,7 @@ canonical: "[[TypeScript with Vue]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[TypeScript with Vue]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · apiDefineComponent.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiDefineComponent.ts). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
@@ -30,7 +30,7 @@ graph TD
     subgraph UserSpace["User Space (DX)"]
         A[SFC / Vue Components] --> B(Public APIs: defineComponent, ref, reactive)
     end
-    
+
     subgraph TypeDefinitions [Type Definitions]
         B --> C{Public Types}
         C --> D[ExtractPropTypes]
@@ -43,16 +43,16 @@ graph TD
         E -.-> |Type Erased / as any| H(Reactivity System)
         F -.-> |Internal Proxy| I(Component Instance)
     end
-    
+
     style UserSpace fill:#2c3e50,stroke:#42b983,stroke-width:2px,color:#fff
     style InternalSpace fill:#1a1a1a,stroke:#d35400,stroke-width:2px,color:#fff
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
 
-- `packages/runtime-core/src/apiDefineComponent.ts` — Публичные API для определения компонентов.
-- `packages/reactivity/src/ref.ts` — Сложные типы развертывания (`UnwrapRef`).
-- `packages/runtime-core/src/componentPublicInstance.ts` — Типы для `this` в компонентах.
+- [`packages/runtime-core/src/apiDefineComponent.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiDefineComponent.ts) — Публичные API для определения компонентов.
+- [`packages/reactivity/src/ref.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/ref.ts) — Сложные типы развертывания (`UnwrapRef`).
+- [`packages/runtime-core/src/componentPublicInstance.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/componentPublicInstance.ts) — Типы для `this` в компонентах.
 
 ## 4. Разбор реализации (Code Deep Dive)
 

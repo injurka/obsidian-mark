@@ -44,7 +44,7 @@
 ### [[peer-connection]]
 
 - **Описание**: Содержит статистику о самом peer connection.
-- **Поля**: `dataChannelsOpened`, `dataChannelsClosed`, `dataChannelsRequested`, `dataChannelsAccepted`.
+- **Поля**: `dataChannelsOpened`, `dataChannelsClosed`. Их разность даёт число открытых каналов.
 
 ### [[remote-candidate]]
 
@@ -146,9 +146,7 @@
   },
   "peer-connection": {
     "dataChannelsOpened": 2,
-    "dataChannelsClosed": 1,
-    "dataChannelsRequested": 3,
-    "dataChannelsAccepted": 2
+    "dataChannelsClosed": 1
   },
   "remote-candidate": {
     "id": "remote-candidate-1",

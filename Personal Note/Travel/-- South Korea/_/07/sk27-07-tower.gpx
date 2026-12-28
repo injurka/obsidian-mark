@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Нампо → К ужину у Nampo</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="35.0988759" lon="129.0324070"><name>Нампо</name></wpt>
+<wpt lat="35.1012213" lon="129.0323720"><name>Башня Пусана</name></wpt>
+<wpt lat="35.0981099" lon="129.0351945"><name>К ужину у Nampo</name></wpt>
+<trk><name>Нампо → К ужину у Nampo</name><type>walk</type><trkseg>
+<trkpt lat="35.0988759" lon="129.0324070"/>
+<trkpt lat="35.0988431" lon="129.0324911"/>
+<trkpt lat="35.0986031" lon="129.0331386"/>
+<trkpt lat="35.0985281" lon="129.0334516"/>
+<trkpt lat="35.0989334" lon="129.0335395"/>
+<trkpt lat="35.0991185" lon="129.0335262"/>
+<trkpt lat="35.0992760" lon="129.0335192"/>
+<trkpt lat="35.0994899" lon="129.0334872"/>
+<trkpt lat="35.0996117" lon="129.0334220"/>
+<trkpt lat="35.0996387" lon="129.0334013"/>
+<trkpt lat="35.0997879" lon="129.0333094"/>
+<trkpt lat="35.0999297" lon="129.0332279"/>
+<trkpt lat="35.1000865" lon="129.0333433"/>
+<trkpt lat="35.1002094" lon="129.0334034"/>
+<trkpt lat="35.1004477" lon="129.0333099"/>
+<trkpt lat="35.1007220" lon="129.0330873"/>
+<trkpt lat="35.1008213" lon="129.0330199"/>
+<trkpt lat="35.1010475" lon="129.0328521"/>
+<trkpt lat="35.1011254" lon="129.0327407"/>
+<trkpt lat="35.1011177" lon="129.0326898"/>
+<trkpt lat="35.1010555" lon="129.0324693"/>
+<trkpt lat="35.1011656" lon="129.0324067"/>
+<trkpt lat="35.1012213" lon="129.0323720"/>
+<trkpt lat="35.1011656" lon="129.0324067"/>
+<trkpt lat="35.1010555" lon="129.0324693"/>
+<trkpt lat="35.1011177" lon="129.0326898"/>
+<trkpt lat="35.1011254" lon="129.0327407"/>
+<trkpt lat="35.1010475" lon="129.0328521"/>
+<trkpt lat="35.1008213" lon="129.0330199"/>
+<trkpt lat="35.1007220" lon="129.0330873"/>
+<trkpt lat="35.1004477" lon="129.0333099"/>
+<trkpt lat="35.1002094" lon="129.0334034"/>
+<trkpt lat="35.1000865" lon="129.0333433"/>
+<trkpt lat="35.0999297" lon="129.0332279"/>
+<trkpt lat="35.0997879" lon="129.0333094"/>
+<trkpt lat="35.0996387" lon="129.0334013"/>
+<trkpt lat="35.0996117" lon="129.0334220"/>
+<trkpt lat="35.0994899" lon="129.0334872"/>
+<trkpt lat="35.0992760" lon="129.0335192"/>
+<trkpt lat="35.0991185" lon="129.0335262"/>
+<trkpt lat="35.0989334" lon="129.0335395"/>
+<trkpt lat="35.0990170" lon="129.0342414"/>
+<trkpt lat="35.0985793" lon="129.0343080"/>
+<trkpt lat="35.0986200" lon="129.0347213"/>
+<trkpt lat="35.0983239" lon="129.0347825"/>
+<trkpt lat="35.0980883" lon="129.0349306"/>
+<trkpt lat="35.0980487" lon="129.0349450"/>
+<trkpt lat="35.0981099" lon="129.0351945"/>
+</trkseg></trk>
+</gpx>

@@ -16,7 +16,9 @@ transport_types: ["bus", "walk"]
 booking_status: "planned"
 ---
 
-# 🗓️ День 10 — 🌿 Penang National Park и пляж Batu Ferringhi
+# 🗓️ День 10 · 8 января, пятница — Pantai Kerachut и Бату-Ферринги
+
+[[09 Пенанг (чт) 🏯 Kek Lok Si и Air Itam|← 07.01]] · [[Personal Note/Travel/06 Singapore-Malaysia/02 - Маршрутный план/Маршрутный план#🗓️ Сводная таблица|Все дни]] · [[11 Ипох (сб) 🚆 Поезд и Старый город|09.01 →]]
 
 ---
 
@@ -31,9 +33,8 @@ booking_status: "planned"
 > [!IMPORTANT] Вход в парк и обратный путь
 > * [PERHILITAN](https://www.wildlife.gov.my/en/taman-negara-pulau-pinang/) · стойка работает 08:00–16:30, ежедневно перерыв 13:00–14:00. Паспорт и [RM50 для взрослого иностранца](https://files.wildlife.gov.my/wildlife-wp-media/2025/09/12060821/PERATURAN_PERATURAN_TNPP.pdf#page=9).
 > * Взять **банковскую карту, работающую в Малайзии**. [On Penang](https://onpenang.com/penang-national-park/) и [Where2Go](https://where2go.com.my/penang/attractions/national-park/) сообщают об оплате входа только картой. Если есть лишь наличные, уточнить способ оплаты до выезда у администрации, **+60 4 881 3530**. Для автобуса взять мелкие наличные.
-> * Если на пути к пляжу ушло больше двух часов, сократить отдых и выйти обратно раньше 12:45. При грозе или подтоплении следовать инструкциям рейнджеров. При закрытой тропе и хорошей погоде запасной вариант — Penang Botanic Gardens.
-
----
+> * Сохранить три трека GPX и карту парка на телефон, открыть в авиарежиме. Рельеф и состояние моста уточнить у рейнджеров. Если вход задержался до 10:00, отказаться от дальнего перехода. Если к 11:30 до пляжа ещё далеко, повернуть назад.
+> * Если на пути к пляжу ушло больше двух часов, сократить отдых и выйти обратно раньше 12:45. При грозе или подтоплении следовать инструкциям рейнджеров. Если о закрытии известно в отеле, в сухую погоду выбрать Penang Botanic Gardens. Если уже у входа и проход закрыт, вернуться к автобусу 101. В дождь ехать прямо до KOMTAR.
 
 ## Маршрут
 
@@ -91,55 +92,55 @@ images: [
 ### Pantai Kerachut · лес и берег
 
 * **09:00 - 11:00** — Тропа к Pantai Kerachut:
-    * После первого пляжа перейти мост. У развилки в районе Teluk Tukun идти **налево вверх по указателям Kerachut Beach**, вдоль берега уходит путь к Monkey Beach. [Фото развилки и подъёма](https://onpenang.com/penang-national-park-hike-to-turtle-beach/)
-    * Около 3,5–3,8 км в одну сторону, набор около 170 м. На корнях и ступенях после дождя идти медленнее. Сверяться со схемой у стойки и указателями. [Карта троп](https://www.mypenang.gov.my/uploads/downloads/The-Other-Side-of-The-Island-Teluk-Bahang-English.pdf)
+    * От стойки идти к началу мощёной дорожки у воды. После первого пляжа перейти мост. У развилки в районе Teluk Tukun идти **налево вверх по указателям Kerachut Beach**, вдоль берега уходит путь к Monkey Beach. [Фото развилки и подъёма](https://onpenang.com/penang-national-park-hike-to-turtle-beach/)
+    * До выхода на пляж около 3,5 км по тропе. Набор по [описанию маршрута](https://onpenang.com/penang-national-park-hike-to-turtle-beach/) около 170 м. На корнях и ступенях после дождя идти медленнее. Сверяться со схемой у стойки и указателями. [Карта троп](https://www.mypenang.gov.my/uploads/downloads/The-Other-Side-of-The-Island-Teluk-Bahang-English.pdf)
     * На подъёме шум берега постепенно стихает. Удобно делать короткие остановки там, где крупные корни расходятся от ствола плоскими стенками. На спуске попробовать угадать по звуку, когда за деревьями снова откроется море.
-    * _Маршрут на карте (пешком)_: [Google Maps: Park HQ → Мост у озера → Pantai Kerachut](https://www.google.com/maps/dir/5.4597646,100.2060036/5.4524795,100.1852627/5.4511522,100.1828342/?travelmode=walking)
+    * _Хайкинг-трек_: [[sgmy27-10-06-kerachut.gpx|Park HQ → Pantai Kerachut · лесная тропа по OSM]]
 
 ```gallery
 title: "Маршрут и ориентиры · направление по указателям"
 images: [
-"sgmy-09-kerachut-path-03.png",
+"sgmy-09-kerachut-path-03.webp",
 "sgmy-09-kerachut-path-01.webp"
 ]
 ```
 
 * **11:00 - 11:45** — Прогулка к озеру и черепашьему центру:
-    * На мосту у **Meromictic Lake** посмотреть на песчаную перемычку между морем и озером. Когда котловина наполняется, более плотная морская вода может остаться у дна, а пресная — поверх неё. С моста [эти два слоя](https://www.wildlife.gov.my/en/taman-negara-pulau-pinang/) почти невозможно различить. В январе воды может быть мало. По следам на песке попробуй определить, где проходит берег, когда [озеро наполняется](https://where2go.com.my/penang/beaches-islands/pantai-kerachut/).
-    * Если **Turtle Conservation Centre** открыт, пройти к нему вдоль берега. Возможность увидеть черепах зависит от работы центра.
-    * _Маршрут на карте (пешком)_: [Google Maps: Pantai Kerachut → Озеро → Черепаший центр → Pantai Kerachut](https://www.google.com/maps/dir/5.4511522,100.1828342/5.4524795,100.1852627/5.4496202,100.1825741/5.4511522,100.1828342/?travelmode=walking)
+    * У моста через **Meromictic Lake** посмотреть на песчаную перемычку между морем и озером. Когда котловина наполняется, более плотная морская вода может остаться у дна, а пресная — поверх неё. С моста [эти два слоя](https://www.wildlife.gov.my/en/taman-negara-pulau-pinang/) почти невозможно различить. В январе воды может быть мало. По следам на песке попробуй определить, где проходит берег, когда [озеро наполняется](https://where2go.com.my/penang/beaches-islands/pantai-kerachut/).
+    * От выхода на пляж до **Turtle Conservation Centre** около 400 м вдоль берега. Если центр открыт, заглянуть и вернуться тем же путём. Если уже 11:30, остаться у озера.
+    * _Хайкинг-трек_: [[sgmy27-10-07-turtles.gpx|Pantai Kerachut → черепаший центр → пляж · по OSM]]
 
 ```gallery
 title: "Мост и озеро · табличка у берега"
 images: [
-"sgmy-09-penang-wooden-jetty.png",
-"sgmy-09-meromictic-lake-sign.png"
+"sgmy-09-penang-wooden-jetty.webp",
+"sgmy-09-meromictic-lake-sign.webp"
 ]
 ```
 
 * **11:45 - 12:45** — Обед на Pantai Kerachut:
-    * Съесть взятый с собой обед. Беречь еду от макак и унести мусор. Из-за течений и медуз остаться на берегу. Оставить время на отдых в тени. В **12:45** уже идти обратно к мосту.
-    * _Ссылка на локацию_: [Google Maps: Pantai Kerachut Penang](https://maps.google.com/?q=Pantai+Kerachut+Penang)
+    * Съесть взятый с собой обед. Беречь еду от макак и унести мусор. Из-за течений и медуз остаться на берегу. Оставить время на отдых в тени. Обратно к мосту выйти не позже **12:45**, раньше при медленном подъёме утром.
+    * _Ссылка на локацию_: [Google Maps: Pantai Kerachut Penang](https://maps.google.com/?q=5.4527147,100.1840148)
 
 ```gallery
 title: "Pantai Kerachut · берег и причал"
 images: [
-"sgmy-09-kerachut-path-02.png",
-"sgmy-09-pantai-kerachut-01.png",
-"sgmy-09-pantai-kerachut-02.png",
-"sgmy-09-pantai-kerachut-03.png"
+"sgmy-09-kerachut-path-02.webp",
+"sgmy-09-pantai-kerachut-01.webp",
+"sgmy-09-pantai-kerachut-02.webp",
+"sgmy-09-pantai-kerachut-03.webp"
 ]
 ```
 
 * **12:45 - 15:00** — Тропа обратно к рейнджерам:
-    * От моста у озера вернуться по той же лесной тропе в Teluk Bahang. У развилки идти по указателям к Park HQ. На выходе отметиться до **16:30**. [Карта троп](https://www.mypenang.gov.my/uploads/downloads/The-Other-Side-of-The-Island-Teluk-Bahang-English.pdf)
-    * _Маршрут на карте (пешком)_: [Google Maps: Pantai Kerachut → Мост у озера → Park HQ](https://www.google.com/maps/dir/5.4511522,100.1828342/5.4524795,100.1852627/5.4597646,100.2060036/?travelmode=walking)
+    * От моста у озера вернуться по той же лесной тропе в Teluk Bahang. У развилки идти по указателям к Park HQ. От конца дорожки вернуться к стойке и отметиться до **16:30**. При раннем возвращении учесть перерыв 13:00–14:00. [Карта троп](https://www.mypenang.gov.my/uploads/downloads/The-Other-Side-of-The-Island-Teluk-Bahang-English.pdf)
+    * _Хайкинг-трек_: [[sgmy27-10-09-park-hq.gpx|Pantai Kerachut → Park HQ · лесная тропа по OSM]]
 
 ### Возвращение · через Batu Ferringhi или прямо в город
 
 * **15:00 - 15:10** — Отметка на выходе:
     * Отметиться у рейнджеров до ухода из парка. Проверить погоду и время. Если задержались, пропустить Batu Ferringhi.
-    * _Ссылка на локацию_: [Google Maps: Стойка выхода](https://maps.google.com/?q=Penang+National+Park+Office+Teluk+Bahang)
+    * _Ссылка на локацию_: [Google Maps: Стойка выхода](https://maps.google.com/?q=5.4599718,100.2063013)
 
 * **15:10 - 15:35** — Пешком до Hub Teluk Bahang:
     * Пройти около километра от входа к Hub. Если у Taman Negara стоит 101, уточнить у водителя проезд до Hub и пересадку в сторону Jeti.
@@ -170,10 +171,10 @@ routes:
 ```gallery
 title: "Batu Ferringhi · линия берега и десерты в Coco Nana по пути"
 images: [
-"sgmy-09-batu-ferringhi-03.png",
+"sgmy-09-batu-ferringhi-03.webp",
 "sgmy27-10-coco-nana-dessert.png",
-"sgmy-09-batu-ferringhi-02.png",
-"sgmy-09-batu-ferringhi-01.png"
+"sgmy-09-batu-ferringhi-02.webp",
+"sgmy-09-batu-ferringhi-01.webp"
 ]
 ```
 

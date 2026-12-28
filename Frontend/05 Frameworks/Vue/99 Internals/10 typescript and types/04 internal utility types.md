@@ -14,7 +14,7 @@ canonical: "[[TypeScript with Vue]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[TypeScript with Vue]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · ref.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/ref.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
@@ -28,23 +28,23 @@ canonical: "[[TypeScript with Vue]]"
 ```mermaid
 graph TD
     A["Input Type: { a: Ref<number>, b: { c: Ref<string> } }"] --> B("UnwrapNestedRefs<T>")
-    
+
     B --> C{"Is Base Type?"}
     C -- "Yes (string, number, BailTypes)" --> D["Return T"]
     C -- "No" --> E{"Is Array?"}
-    
+
     E -- "Yes" --> F["UnwrapArray<T>"]
     E -- "No" --> G{"Is Object?"}
-    
+
     G -- "Yes" --> H["Map [K in keyof T]: UnwrapRef<T[K]>"]
     H --> I["Output Type: { a: number, b: { c: string } }"]
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
 
-- `packages/reactivity/src/ref.ts` — `UnwrapRef`, `ShallowUnwrapRef`, `BailTypes`.
-- `packages/shared/src/index.ts` — `Prettify`, `IfAny`, `IsUnion`.
-- `packages/runtime-core/src/componentProps.ts` — `ExtractPropTypes`.
+- [`packages/reactivity/src/ref.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/ref.ts) — `UnwrapRef`, `ShallowUnwrapRef`, `BailTypes`.
+- [`packages/shared/src/index.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/shared/src/index.ts) — `Prettify`, `IfAny`, `IsUnion`.
+- [`packages/runtime-core/src/componentProps.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/componentProps.ts) — `ExtractPropTypes`.
 
 ## 4. Разбор реализации (Code Deep Dive)
 

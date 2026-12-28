@@ -14,7 +14,7 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · package.json](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/package.json).
 
 ## Концепция и Архитектура (Mental Model)
 
@@ -32,23 +32,23 @@ graph TD
         V["vue"] --> RDOM["@vue/runtime-dom"]
         V --> CDOM["@vue/compiler-dom"]
         V --> CSFC["@vue/compiler-sfc"]
-        
+
         RDOM --> RCORE["@vue/runtime-core"]
         RDOM --> SH["@vue/shared"]
-        
+
         CDOM --> CCORE["@vue/compiler-core"]
         CDOM --> SH
-        
+
         RCORE --> REA["@vue/reactivity"]
         RCORE --> SH
-        
+
         CCORE --> SH
-        
+
         CSFC --> CCORE
         CSFC --> CDOM
         CSFC --> SH
     end
-    
+
     style V fill:#42b883,stroke:#35495e,stroke-width:2px,color:#fff
     style REA fill:#ff9c00,stroke:#333,color:#fff
 ```
@@ -69,7 +69,7 @@ packages:
 
 При этом внутренние зависимости между пакетами резолвятся через протокол `workspace:*`. Это гарантирует, что локальная сборка всегда использует актуальный код из соседних директорий, а не скачивает его из реестра.
 
-Пример из `packages/runtime-dom/package.json`:
+Пример из [`packages/runtime-dom/package.json`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/package.json):
 ```json
 {
   "name": "@vue/runtime-dom",
@@ -79,7 +79,7 @@ packages:
   }
 }
 ```
-При публикации (publish) PNPM автоматически заменяет `workspace:*` на актуальные версии пакетов. 
+При публикации (publish) PNPM автоматически заменяет `workspace:*` на актуальные версии пакетов.
 
 Для сборки используется кастомный скрипт `scripts/build.js`, который обходит графы зависимостей и вызывает сборку пакетов в правильном порядке (топологическая сортировка), либо используются встроенные фильтры PNPM: `pnpm run build --filter @vue/runtime-dom...` (знак `...` включает все зависимости пакета).
 

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Станция Мёндон → Тэханмун</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="37.5609141" lon="126.9857556"><name>Станция Мёндон</name></wpt>
+<wpt lat="37.5657441" lon="126.9780683"><name>Seoul Plaza</name></wpt>
+<wpt lat="37.5650153" lon="126.9766102"><name>Тэханмун</name></wpt>
+<trk><name>Станция Мёндон → Тэханмун</name><type>walk</type><trkseg>
+<trkpt lat="37.5609141" lon="126.9857556"/>
+<trkpt lat="37.5608334" lon="126.9850404"/>
+<trkpt lat="37.5615096" lon="126.9849384"/>
+<trkpt lat="37.5613958" lon="126.9840924"/>
+<trkpt lat="37.5612835" lon="126.9831326"/>
+<trkpt lat="37.5620276" lon="126.9828353"/>
+<trkpt lat="37.5621280" lon="126.9827301"/>
+<trkpt lat="37.5622507" lon="126.9826448"/>
+<trkpt lat="37.5623250" lon="126.9826230"/>
+<trkpt lat="37.5623506" lon="126.9826151"/>
+<trkpt lat="37.5624231" lon="126.9825941"/>
+<trkpt lat="37.5624883" lon="126.9825753"/>
+<trkpt lat="37.5625540" lon="126.9825563"/>
+<trkpt lat="37.5631665" lon="126.9823656"/>
+<trkpt lat="37.5636447" lon="126.9822167"/>
+<trkpt lat="37.5636618" lon="126.9821533"/>
+<trkpt lat="37.5637784" lon="126.9821900"/>
+<trkpt lat="37.5637978" lon="126.9820748"/>
+<trkpt lat="37.5636815" lon="126.9820426"/>
+<trkpt lat="37.5637494" lon="126.9817347"/>
+<trkpt lat="37.5637614" lon="126.9816847"/>
+<trkpt lat="37.5637679" lon="126.9816538"/>
+<trkpt lat="37.5637744" lon="126.9816229"/>
+<trkpt lat="37.5637833" lon="126.9815757"/>
+<trkpt lat="37.5638796" lon="126.9811526"/>
+<trkpt lat="37.5639692" lon="126.9807522"/>
+<trkpt lat="37.5639737" lon="126.9807152"/>
+<trkpt lat="37.5639920" lon="126.9805718"/>
+<trkpt lat="37.5639463" lon="126.9797662"/>
+<trkpt lat="37.5639820" lon="126.9794114"/>
+<trkpt lat="37.5638201" lon="126.9786941"/>
+<trkpt lat="37.5638202" lon="126.9783863"/>
+<trkpt lat="37.5642986" lon="126.9779774"/>
+<trkpt lat="37.5644361" lon="126.9780474"/>
+<trkpt lat="37.5646405" lon="126.9774072"/>
+<trkpt lat="37.5649246" lon="126.9775533"/>
+<trkpt lat="37.5649237" lon="126.9776380"/>
+<trkpt lat="37.5648558" lon="126.9776821"/>
+<trkpt lat="37.5648345" lon="126.9776959"/>
+<trkpt lat="37.5650805" lon="126.9771916"/>
+<trkpt lat="37.5657441" lon="126.9780683"/>
+<trkpt lat="37.5650805" lon="126.9771916"/>
+<trkpt lat="37.5648345" lon="126.9776959"/>
+<trkpt lat="37.5648558" lon="126.9776821"/>
+<trkpt lat="37.5649237" lon="126.9776380"/>
+<trkpt lat="37.5649246" lon="126.9775533"/>
+<trkpt lat="37.5649257" lon="126.9774438"/>
+<trkpt lat="37.5649280" lon="126.9772128"/>
+<trkpt lat="37.5649238" lon="126.9770840"/>
+<trkpt lat="37.5648707" lon="126.9769663"/>
+<trkpt lat="37.5648674" lon="126.9769524"/>
+<trkpt lat="37.5648481" lon="126.9768640"/>
+<trkpt lat="37.5649031" lon="126.9768759"/>
+<trkpt lat="37.5649536" lon="126.9768467"/>
+<trkpt lat="37.5649872" lon="126.9768084"/>
+<trkpt lat="37.5650153" lon="126.9766102"/>
+</trkseg></trk>
+</gpx>

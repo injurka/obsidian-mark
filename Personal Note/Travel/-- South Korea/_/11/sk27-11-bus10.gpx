@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Порт Чхонсапхо → Jangsan</name><desc>28.12.2026 · Расчёт по дорогам OSM через ориентиры маршрута. Точные остановки и объезды сверить в день поездки. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="35.1606238" lon="129.1925876"><name>Порт Чхонсапхо</name></wpt>
+<wpt lat="35.1674214" lon="129.1809259"><name>Daewoo Apartments</name></wpt>
+<wpt lat="35.1693817" lon="129.1758521"><name>Jangsan</name></wpt>
+<trk><name>Порт Чхонсапхо → Jangsan</name><type>bus</type><trkseg>
+<trkpt lat="35.1606238" lon="129.1925876"/>
+<trkpt lat="35.1607183" lon="129.1925090"/>
+<trkpt lat="35.1613641" lon="129.1919719"/>
+<trkpt lat="35.1614266" lon="129.1919203"/>
+<trkpt lat="35.1614660" lon="129.1918878"/>
+<trkpt lat="35.1615549" lon="129.1918144"/>
+<trkpt lat="35.1616614" lon="129.1917197"/>
+<trkpt lat="35.1620768" lon="129.1913504"/>
+<trkpt lat="35.1622610" lon="129.1911841"/>
+<trkpt lat="35.1623618" lon="129.1910151"/>
+<trkpt lat="35.1624331" lon="129.1908154"/>
+<trkpt lat="35.1624813" lon="129.1905793"/>
+<trkpt lat="35.1624857" lon="129.1904345"/>
+<trkpt lat="35.1624002" lon="129.1891068"/>
+<trkpt lat="35.1623410" lon="129.1880715"/>
+<trkpt lat="35.1623819" lon="129.1877777"/>
+<trkpt lat="35.1624858" lon="129.1875149"/>
+<trkpt lat="35.1626329" lon="129.1873190"/>
+<trkpt lat="35.1627653" lon="129.1872008"/>
+<trkpt lat="35.1630975" lon="129.1869101"/>
+<trkpt lat="35.1634047" lon="129.1866479"/>
+<trkpt lat="35.1635568" lon="129.1865453"/>
+<trkpt lat="35.1639892" lon="129.1862451"/>
+<trkpt lat="35.1642475" lon="129.1860562"/>
+<trkpt lat="35.1644542" lon="129.1858258"/>
+<trkpt lat="35.1644800" lon="129.1858486"/>
+<trkpt lat="35.1645145" lon="129.1858573"/>
+<trkpt lat="35.1645479" lon="129.1858479"/>
+<trkpt lat="35.1645633" lon="129.1858184"/>
+<trkpt lat="35.1645753" lon="129.1857816"/>
+<trkpt lat="35.1645748" lon="129.1857433"/>
+<trkpt lat="35.1645671" lon="129.1857132"/>
+<trkpt lat="35.1650107" lon="129.1853824"/>
+<trkpt lat="35.1657431" lon="129.1848129"/>
+<trkpt lat="35.1660258" lon="129.1845113"/>
+<trkpt lat="35.1663791" lon="129.1839888"/>
+<trkpt lat="35.1665422" lon="129.1836725"/>
+<trkpt lat="35.1665933" lon="129.1835733"/>
+<trkpt lat="35.1670242" lon="129.1824122"/>
+<trkpt lat="35.1674214" lon="129.1809259"/>
+<trkpt lat="35.1675599" lon="129.1803535"/>
+<trkpt lat="35.1677501" lon="129.1795579"/>
+<trkpt lat="35.1687568" lon="129.1788308"/>
+<trkpt lat="35.1693895" lon="129.1783978"/>
+<trkpt lat="35.1703100" lon="129.1777657"/>
+<trkpt lat="35.1693817" lon="129.1758521"/>
+</trkseg></trk>
+</gpx>

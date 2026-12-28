@@ -1,0 +1,26 @@
+Териберка, день 03. Проверка 28.12.2026.
+
+mmk03-teriberka-stones.webp — PSerov, «Пляж "Яйца Дракона" в Териберке (Кольский полуостров)», июль 2019.
+https://commons.wikimedia.org/wiki/File:PS_A2825.jpg
+Лицензия CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+Копия Wikimedia Commons 1280 × 853 px, изменено только имя файла.
+https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/PS_A2825.jpg/1280px-PS_A2825.jpg
+Каменная ниша восточнее точки обзора пляжа. Летний снимок для сравнения формы валунов, отдельного выхода к нише в маршруте нет.
+
+Файлы 20251225*.webp в _/03 — копии снимков из архива поездки, сжатые для просмотра. Авторы, источники и права на публикацию не установлены.
+
+mmk27-03-mole.png — карточка заказа для поездки по меню MOLE.
+https://gastropab-mole.clients.site/
+
+Плановые маршруты, 28.12.2026. Геометрия по данным © участники OpenStreetMap (ODbL).
+https://www.openstreetmap.org/copyright
+mmk27-03-sand.gpx — круг от часовни через скелет, трон, верх пляжа и качели. По песку линия условная.
+https://murmansk-teriberka.ru/peschanyj-plyazh/
+https://murmansk.travel/places/1497
+mmk27-03-sledge.gpx — схема поездки с инструктором от базы «45 причал». Внутри парка ориентиром служит приложение 1 к паспорту маршрута № 51/2. Для пунктирной линии в Trip Scheduler использован тип bus:schematic, который импортируется как общий транспорт. Фактически это сани за снегоходом. Остановки и порядок уточняет гид.
+https://teribas.ru/snegohodnyi-tur-v-sanyh
+https://cdn.gov-murman.ru/oopt/temporary_uploaded_file/2025/12/03/a02f16107bfaf3ec05880f999ebe0523/738af79a-8317-4ca4-9637-5a79a824b2c9.pdf#page=7
+mmk27-03-bay.gpx — подход к бухте по настилу OSM 84508185. Спуск на валуны не включён.
+mmk27-03-falls.gpx — верхний подход по тропам OSM 1311270226 и 1311451579 без выхода на кромку. Проходимость зимой проверяет инструктор.
+https://oopt-murman.ru/spaces/1

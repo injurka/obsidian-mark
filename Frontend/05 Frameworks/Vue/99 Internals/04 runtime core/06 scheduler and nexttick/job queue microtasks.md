@@ -10,128 +10,66 @@ vue_version: "3.5.47"
 canonical: "[[Rendering Mechanism]]"
 ---
 
-# Job Queue & Microtasks
+# Почему Vue переносит обновление в микрозадачу
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · scheduler.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/scheduler.ts). Примеры показывают поведение этой версии.
 
+## Несколько записей, одна задача
 
-## Концепция и Архитектура (Mental Model)
+```js
+import { ref, watch, nextTick } from 'vue'
 
-- **Очередь + флаг дедупликации:** `queue: SchedulerJob[]`; `queueJob` ставит job, только если у него не выставлен `SchedulerJobFlags.QUEUED`, и вставляет по `id` (`findInsertionIndex`, быстрый путь — push в хвост), поэтому очередь всё время отсортирована.
-- **`flushJobs` — одна микрозадача:** `currentFlushPromise = resolvedPromise.then(flushJobs)`; внутри — проход по уже отсортированной `queue`, затем `flushPostFlushCbs(seen)`; `finally` снимает флаги `QUEUED`, чистит `queue.length = 0`, обнуляет `currentFlushPromise` и, если очереди непусты, вызывает `flushJobs` снова.
-- **Порядок задаёт `job.id` (= `instance.uid`)**: `findInsertionIndex` держит очередь возрастающей, поэтому родитель обновляется раньше ребёнка и ребёнок, удалённый родителем, не рендерится впустую.
-- **`nextTick(fn)` = `(currentFlushPromise || resolvedPromise).then(fn)`** — колбэк гарантированно после `flushJobs`, то есть после мутаций DOM.
-- **`queueFlush` не плодит микрозадачи:** повторные вызовы в одном тике видят уже установленный `currentFlushPromise` и просто дописывают job в массив.
+const quantity = ref(1)
+const log = []
+const stop = watch(quantity, n => log.push('watch ' + n))
+nextTick(() => log.push('ранний nextTick'))
+quantity.value = 2
+quantity.value = 3
+log.push('синхронно ' + quantity.value)
+await nextTick()
+log.push('после очереди')
+console.log(log)
+stop()
+```
 
-## Визуализация (Mermaid)
+Сначала в журнал попадает «синхронно 3», затем «ранний nextTick», «watch 3» и «после очереди». Первый `nextTick` вызван до изменения состояния, когда ожидающей обработки ещё нет. Обратный вызов привязывается к уже выполненному промису. Чтобы дождаться конкретного обновления DOM, вызывай `nextTick` **после** соответствующей записи.
+
+## Как задача попадает в очередь
+
+Схема показывает объединение задач в проходе планировщика.
 
 ```mermaid
 flowchart TD
-    A["Стэйт мутируется: count.value++] --> B[Trigger ReactiveEffect"]
-    B --> C["Вызов effect.scheduler() <br/> -> queueJob(update)"]
-    
-    C --> D{Есть ли job в queue?}
-    D -->|"Да (дедупликация)"| E[Игнорируем]
-    D -->|Нет| F[Push job in queue]
-    
-    F --> G{"isFlushing || isFlushPending?"}
-    G -->|Да| H[Ожидаем]
-    G -->|Нет| I["isFlushPending = true <br/> Promise.resolve().then(flushJobs)"]
-    
-    I --> J[Event Loop: Call Stack пуст]
-    J --> K(Microtask Queue: flushJobs)
-    K --> L["Сортировка очереди <br/> (от родителя к ребенку)"]
-    L --> M["Вызов всех job.run() <br/> (Рендеринг DOM)"]
+  A["effect.scheduler вызывает queueJob"] --> B{"Есть флаг QUEUED?"}
+  B -->|Да| Z["Оставить уже ожидающую задачу"]
+  B -->|Нет| C["Добавить в конец или вставить по id"]
+  C --> D["Установить QUEUED"]
+  D --> E{"Уже есть currentFlushPromise?"}
+  E -->|Да| F["Использовать запланированный проход"]
+  E -->|Нет| G["resolvedPromise.then с flushJobs"]
+  G --> H["Основная очередь"]
+  H --> I["Обработка post-задач"]
+  I --> J{"Появилась новая работа?"}
+  J -->|Да| H
+  J -->|Нет| K["Завершить проход"]
 ```
 
-## Ссылки на исходный код (Source Code References)
-- **Ядро планировщика:** `packages/runtime-core/src/scheduler.ts`
-- **Асинхронная отложенность:** `nextTick()` (`packages/runtime-core/src/scheduler.ts`)
-- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
+Основная `queue` — массив функций с полями. Дубликат проверяется по `job.flags & SchedulerJobFlags.QUEUED`. Числовой `id` нужен для порядка. Две разные функции с одним идентификатором могут стоять рядом, например наблюдатель `PRE` и задача обновления его компонента.
 
-## Разбор реализации (Code Deep Dive)
+## Как поддерживается порядок
 
-Код планировщика строится вокруг нескольких массивов-очередей (Pre, Render, Post) и промиса.
+Когда новая обычная задача подходит по номеру после последней, достаточно `push`. В остальных случаях `findInsertionIndex` двоичным поиском находит позицию в ещё не выполненной части массива, затем `splice` сдвигает элементы. Быстрый поиск позиции сам по себе не делает вставку в середину массива постоянной по времени.
 
-```typescript
-// packages/runtime-core/src/scheduler.ts
+У родителя обычно меньший `uid`. Если во время его обновления дочерний компонент удалён, ещё не выполненная задача ребёнка с `DISPOSED` будет пропущена. При `ALLOW_RECURSE` флаг ожидания снимается до вызова задачи, в обычном случае — после.
 
-const queue: SchedulerJob[] = [] // Очередь рендеринга
-let isFlushing = false
-let isFlushPending = false
-const resolvedPromise = Promise.resolve() as Promise<any>
-let currentFlushPromise: Promise<void> | null = null
+`flushJobs` в `finally` очищает оставшиеся флаги, сбрасывает индекс, обрабатывает post-колбэки и обнуляет `currentFlushPromise`. Если добавилась работа, выполняется продолжение обработки. `nextTick` ждет очередь Vue, но не гарантирует завершения сетевого запроса или показа нового кадра браузером.
 
-export function queueJob(job: SchedulerJob) {
-  // 1. Дедупликация. Array.includes медленный, поэтому используются индексы.
-  if (
-    (!queue.length ||
-      !queue.includes(
-        job,
-        isFlushing && job.allowRecurse ? flushIndex + 1 : flushIndex
-      )) &&
-    job !== currentPreFlushParentJob
-  ) {
-    if (job.id == null) {
-      queue.push(job)
-    } else {
-      // Вставка по ID для поддержания порядка
-      queue.splice(findInsertionIndex(job.id), 0, job)
-    }
-    
-    // 2. Инициируем флашинг
-    queueFlush()
-  }
-}
+[[pre flush vs post flush]] · [[recursive updates guard]] · [[render effect setup]]
 
-function queueFlush() {
-  if (!isFlushing && !isFlushPending) {
-    isFlushPending = true
-    // 3. Создаем Микрозадачу в Event Loop!
-    currentFlushPromise = resolvedPromise.then(flushJobs)
-  }
-}
+## Ссылки на исходный код
 
-function flushJobs(seen?: CountMap) {
-  isFlushPending = false
-  isFlushing = true
-
-  // 4. Сортировка перед запуском (Критически важно!)
-  // Компоненты сортируются по их id (который является счетчиком `uid`).
-  // Родители создаются раньше детей, поэтому их uid меньше.
-  // Это гарантирует, что Родитель обновится ДО Ребенка.
-  queue.sort(comparator)
-
-  try {
-    for (flushIndex = 0; flushIndex < queue.length; flushIndex++) {
-      const job = queue[flushIndex]
-      if (job && job.active !== false) {
-        callWithErrorHandling(job, null, ErrorCodes.SCHEDULER) // job() обычно это effect.run()
-      }
-    }
-  } finally {
-    flushIndex = 0
-    queue.length = 0
-    // Выполнение Post Flush (onUpdated, onMounted и т.д.)
-    flushPostFlushCbs(seen)
-    isFlushing = false
-    currentFlushPromise = null
-  }
-}
-
-export function nextTick<T = void>(
-  this: T,
-  fn?: (this: T) => void
-): Promise<void> {
-  const p = currentFlushPromise || resolvedPromise
-  return fn ? p.then(this ? fn.bind(this) : fn) : p
-}
-```
-
-## Оптимизации и Edge Cases (Подводные камни)
-
-- **Почему Microtasks (Promise.resolve), а не Macrotasks (setTimeout)?** Микрозадачи выполняются браузером *до* того, как он перерисует экран (Paint). Если использовать `setTimeout`, браузер сначала отрисует "промежуточное" состояние, а потом запустит таймер и Vue обновит DOM, вызывая моргание (Flicker) и лаги.
-- **Сортировка очереди (`queue.sort`)**: Почему родитель должен обновляться первым? Если родительский компонент при обновлении размонтирует (unmount) дочерний `v-if="false"`, нам не нужно тратить CPU на обновление дочернего компонента! Сортировка гарантирует, что если ребенок был в очереди, но его родитель удалил его при своем рендере, то вызов `job.run()` для ребенка отменится.
-- **Магия `nextTick`**: Функция `nextTick` просто прикрепляется к текущему `currentFlushPromise` (`p.then(fn)`). Так как `flushJobs` тоже прикреплен к промису, цепочка `.then()` гарантирует, что ваш колбэк выполнится строго после завершения `flushJobs` (когда DOM уже обновлен).
+- [`packages/runtime-core/src/scheduler.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/scheduler.ts)
+- [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts)
+- [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts)

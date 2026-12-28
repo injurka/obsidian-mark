@@ -14,72 +14,55 @@ canonical: "[[Reactivity in Depth]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · arrayInstrumentations.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/arrayInstrumentations.ts). Примеры показывают поведение этой версии.
 
-## 1. Концепция и Архитектура (Mental Model)
+## 1. Почему поиск находит исходный объект
 
-- **`arrayInstrumentations` — словарь функций,** подменяющих методы массива; `get`-ловушка `baseHandlers` отдаёт их из словаря раньше, чем `Reflect.get`.
-- **Поиск (`includes`, `indexOf`, `lastIndexOf`):** сначала трекаются все индексы (`track(arr, GET, i)`) до `this.length`, затем поиск по реактивным аргументам, а при `-1`/`false` — повтор по `args.map(toRaw)`.
-- **Мутации (`push`, `pop`, `shift`, `unshift`, `splice`):** `pauseTracking()` → вызов на `toRaw(this)` → `resetTracking()`.
-- **Зачем пауза:** `push` внутри читает `length`, и без паузы эффект подписался бы на `length`, а следующий `push` дал бы повторный вход.
-- **`arr.length = 0`** идёт через обычный `set`-хендлер: ветка `key === 'length'` триггерит все удалённые индексы.
+```ts
+import { reactive, toRaw } from 'vue'
+const item = { id: 1 }
+const items = reactive([item])
+console.log(items[0] === item)        // false
+console.log(toRaw(items[0]) === item) // true
+console.log(items.includes(items[0])) // true
+console.log(items.includes(item))     // true
+```
 
-## 2. Визуализация (Mermaid)
+В Vue 3.5.47 обработчик `get` для реактивного массива подставляет специализированные функции из `arrayInstrumentations`. При вызове `includes`, `indexOf` или `lastIndexOf` выполняется `searchProxy`. Он регистрирует чтение по ключу `ARRAY_ITERATE_KEY`. Благодаря этой зависимости обновление элемента может повторно запустить наблюдающий эффект.
+
+## 2. Поиск по идентичности
+
+Схема: первый поиск идёт по исходному массиву. Повторный поиск нужен только при промахе с прокси.
 
 ```mermaid
 flowchart TD
-    App[Компонент] -->|arr.push| Proxy
-    Proxy -->|instrumentation| PushHook["Instrumented push()"]
-    
-    PushHook --> P1["pauseTracking()"]
-    P1 --> Native["Native arr.push()"]
-    Native --> R["resetTracking()"]
-    R --> Trig["trigger(length)"]
+  A["includes, indexOf, lastIndexOf"] --> B["toRaw массива · track ITERATE"]
+  B --> C["Поиск с исходным аргументом"]
+  C --> D{"Промах и аргумент — прокси?"}
+  D -->|Да| E["Повтор после toRaw первого аргумента"]
+  D -->|Нет| R["Вернуть результат"]
+  E --> R
 ```
 
-## 3. Ссылки на исходный код
-- `packages/reactivity/src/arrayInstrumentations.ts`
-- Канон темы: [[Reactivity in Depth]]
+Ключ поиска остаётся ссылкой на объект. Новый литерал `{ id: 1 }` не совпадёт с существующим элементом. Для сравнения по идентификатору подойдёт `items.some(x => x.id === 1)`.
 
-## 4. Разбор реализации (Code Deep Dive)
+## 3. Мутации и границы подписки
 
-В Vue есть специальный объект, который перехватывает вызовы методов массивов до того, как они дойдут до нативного `Array.prototype`.
+Для `push`, `pop`, `shift`, `unshift` и `splice` используется `noTracking`. Внутреннее чтение длины при мутации не должно превращать вызывающий эффект в подписчика на эту длину. Схематически путь выглядит так.
 
-```typescript
-// packages/reactivity/src/arrayInstrumentations.ts
-
-const arrayInstrumentations: Record<string, Function> = {}
-
-// 1. Поиск: indexOf, lastIndexOf, includes
-;(['includes', 'indexOf', 'lastIndexOf'] as const).forEach(key => {
-  arrayInstrumentations[key] = function (this: unknown[], ...args: unknown[]) {
-    const arr = toRaw(this) // Берем сырой массив
-    for (let i = 0, l = this.length; i < l; i++) {
-      track(arr, TrackOpTypes.GET, i + '') // Трекаем индексы
-    }
-    // Сначала ищем по реактивным аргументам
-    const res = (arr as any)[key](...args)
-    if (res === -1 || res === false) {
-      // Если не нашли - ищем по "сырым" аргументам
-      return (arr as any)[key](...args.map(toRaw))
-    }
-    return res
-  }
-})
-
-// 2. Мутации: push, pop, shift, unshift, splice
-;(['push', 'pop', 'shift', 'unshift', 'splice'] as const).forEach(key => {
-  arrayInstrumentations[key] = function (this: unknown[], ...args: unknown[]) {
-    // ВАЖНО: Останавливаем сбор зависимостей!
-    pauseTracking()
-    const res = (toRaw(this) as any)[key].apply(this, args)
-    resetTracking()
-    return res
-  }
-})
+```ts
+pauseTracking()
+startBatch()
+const result = toRaw(self)[method].apply(self, args)
+endBatch()
+resetTracking()
+return result
 ```
 
-## 5. Оптимизации и Edge Cases (Подводные камни)
+Метод получен от исходного массива, а `this` указывает на прокси. Записи по-прежнему проходят через его ловушки. Группировка уведомлений и пауза сбора зависимостей служат разным целям. Явное чтение `items.length` в эффекте до вызова `push` по-прежнему создаст зависимость.
 
-- **Почему `pauseTracking()` важен для `push`:** Внутри движка V8 метод `push` выполняет два действия: 1) Читает текущий `length` 2) Записывает `length + 1`. Если мы находимся внутри `effect()`, шаг 1 добавит `length` в зависимости. Это означает, что ЛЮБОЙ другой `push` вызовет триггер этого эффекта. Приостанавливая трекинг, мы говорим: "Вызов push — это явная мутация, а не чтение, нам не нужно отслеживать `length` в этом контексте".
-- **Свойство `length`:** Изменение длины массива напрямую (например, `arr.length = 0`) обрабатывается в основном `set` хендлере. Там есть специальный блок: если свойство ключа это `'length'`, триггерятся все индексы, которые оказались удалены в результате усечения массива.
+Прямое присваивание `items.length = 0` проходит через обработчик записи. При сокращении длины обновляются и наблюдатели удалённых индексов.
+
+## Источники
+
+[Vue 3.5.47 · arrayInstrumentations.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/arrayInstrumentations.ts) · [[base handlers]] · [[Reactivity in Depth]]

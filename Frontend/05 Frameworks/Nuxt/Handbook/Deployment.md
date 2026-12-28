@@ -1,59 +1,54 @@
-# Развертывание (Deployment)
+# Развёртывание страницы товара
 
-Благодаря движку Nitro, Nuxt приложения могут быть развернуты в различных средах с использованием оптимальных пресетов.
+В примере из [[Routing]] есть и Vue-страница, и серверный `GET /api/products/:id`. Для рабочего перехода между товарами после публикации нужен обработчик API. Фотографии и JS можно отдавать с CDN, но копирования только `.output/public` для этого проекта недостаточно.
 
-## Режимы сборки
+## Серверная сборка для Node.js
 
-Nuxt поддерживает несколько подходов к рендерингу:
-- **SSR (Server-Side Rendering)**: Динамический рендеринг страниц по запросу (по умолчанию).
-- **SSG (Static Site Generation)**: Пререндер всех страниц во время сборки (`npx nuxt generate`).
-- **SPA (Single Page Application)**: Отключение SSR для всего приложения (настройка `ssr: false`).
-- **Hybrid Rendering**: Настройка различных стратегий рендеринга (SSR, SSG, SWR, SPA) для конкретных маршрутов через `routeRules`.
+В корне Nuxt-проекта с установленными зависимостями выполни команды для стандартного пресета `node-server`.
 
-## Команды
-
-Для Node.js хостингов (например, VPS или Docker):
 ```bash
-# Сборка проекта
-npm run build
-# Запуск собранного сервера (находится в .output/server/index.mjs)
+npx nuxt build
 node .output/server/index.mjs
 ```
 
-Для статического хостинга (GitHub Pages, Netlify Static):
-```bash
-# Генерация статики
-npm run generate
-# Загрузка папки .output/public/ на хостинг
-```
+На хост передавай весь каталог `.output`. В окружении запуска укажи нужные переменные, включая адрес и порт. Секреты бери из среды выполнения. Для провайдера со своим рантаймом сверь пресет Nitro и инструкцию конкретной платформы. Например, `NITRO_PRESET=vercel npx nuxt build` создаёт результат для другого способа публикации.
 
-## Пресеты Nitro
+Пример двухэтапной сборки для проекта с `package-lock.json`. В `.dockerignore` исключи `node_modules`, `.nuxt`, `.output`, `.git` и локальные файлы окружения. Версию Node согласуй с проектом и CI.
 
-Nitro автоматически определяет среду развертывания (Vercel, Netlify, Cloudflare), но пресет можно задать и вручную.
-
-Пример принудительного выбора пресета Vercel в `nuxt.config.ts`:
-```ts
-export default defineNuxtConfig({
-  nitro: {
-    preset: 'vercel'
-  }
-})
-```
-Либо через переменную окружения:
-```bash
-NITRO_PRESET=vercel npm run build
-```
-
-## Развертывание в Docker
-
-Минимальный Dockerfile для Node-окружения:
 ```dockerfile
-FROM node:18-alpine
+FROM node:24-alpine AS build
 WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
 COPY . .
-RUN npm install
-RUN npm run build
+RUN npx nuxt build
+
+FROM node:24-alpine
+WORKDIR /app
+COPY --from=build /app/.output ./.output
 ENV HOST=0.0.0.0 PORT=3000
+USER node
 EXPOSE 3000
 CMD ["node", ".output/server/index.mjs"]
 ```
+
+## Если сервер не нужен
+
+`npx nuxt generate` готовит для статической раздачи найденные и явно указанные страницы. Динамические URL без ссылок в дереве сайта нужно перечислить, например в `nitro.prerender.routes`. В проекте из примера начального маршрута `/` нет, поэтому явно укажи оба адреса и добавь главную страницу для посетителей.
+
+```ts
+export default defineNuxtConfig({
+  nitro: { prerender: { routes: ['/products/42', '/products/43'] } }
+})
+```
+
+При такой публикации исполняемого API на статическом хостинге не будет. Пререндеренный товар может открыться из готового HTML, но ручной повтор запроса потребует внешнего API. Отдельно реши вопрос свежести цены. Параметр `ssr: false` меняет способ рендера интерфейса и сам по себе не развёртывает API.
+
+## Проверка готовности
+
+1. Открой `/products/42` напрямую и найди «Городской рюкзак» в исходном HTML.
+2. Выполни переход на `/products/43`, затем обратно. Проверь JSON-ответы и отсутствие предупреждений гидратации.
+3. Проверь статус `/products/99` и прямой ответ `/api/products/99`. Универсальная переадресация на `index.html` может скрыть оба отказа под статусом 200.
+4. После релиза проверь отдельно журналы Nitro и ошибки в браузере.
+
+[[Testing (Nuxt)]] · [[Кэширование (Nuxt)]] · [[Sentry]] · [Nuxt · публикация](https://nuxt.com/docs/4.x/getting-started/deployment) · [Режимы рендеринга](https://nuxt.com/docs/4.x/guide/concepts/rendering)

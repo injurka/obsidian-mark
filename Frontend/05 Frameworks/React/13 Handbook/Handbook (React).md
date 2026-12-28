@@ -1,2 +1,5 @@
-- ### [[Frontend/Frameworks/React/Handbook/Hooks/Hooks|Hooks]]
-- ### [[Frontend/Frameworks/React/Handbook/Promt|Promt]]
+# Рецепты React
+
+[[Hooks|Примеры хуков]] объединяют работу с размерами, сетью и событиями указателя. При переносе примера в компонент сопоставь [[06 Custom Hooks|назначение хука]] с [[02 useEffect & useLayoutEffect|моментом подписки и очистки]].
+
+[[Promt (React)|Исходный запрос для консультации по React]] · [[React]]

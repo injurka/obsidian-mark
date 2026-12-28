@@ -14,65 +14,42 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · usage-size.js](https://github.com/vuejs/core/blob/v3.5.47/scripts/usage-size.js).
 
-## Концепция и Архитектура (Mental Model)
+## Сколько байтов получит приложение
 
-- **`checkSize(file)` в `scripts/build.js`** считает размер каждого артефакта: `content.length` для min и `zlib.brotliCompressSync` для сжатого.
-- **Метрика — brotli-размер прод-сборки** (`vue.global.prod.js`, `vue.runtime.esm-bundler.js`), а не сырой файл.
-- **Baseline — ветка `main`;** бот `size-report` сравнивает размеры и постит в PR дельту в байтах.
-- **Проверяется и минимальный fixture** (`createApp`): прогон через Rollup + Terser меряет реальный «tree-shaken» вес, а не только global-бандл.
-- **Лимит размера объясняет часть кода:** побитовые `ShapeFlags` вместо объектов булевых полей, короткие имена, отказ от классов.
+Добавили одну функцию в ядро. Размер глобальной сборки вырос, но в минимальном приложении размер мог остаться прежним. Ответ зависит от того, какой артефакт измеряется и остаётся ли новая функция после удаления неиспользуемого кода.
 
-## Визуализация (Mermaid)
+Схема двух путей измерения в репозитории Vue.
 
 ```mermaid
 flowchart TD
-    A["Push / PR"] --> B["Сборка prod-бандлов"]
-    B --> C["Terser"]
-    C --> D["Brotli / gzip"]
-    D --> E["Размеры в KB"]
-    E --> F{"Сравнение с baseline main"}
-    F -->|"рост выше порога"| G["Warning в PR"]
-    F -->|"стабильно или меньше"| H["CI Passed"]
+  A["Исходники одного коммита"] --> B["Сборка пакета"] --> C["Размер готового файла"]
+  B --> D["Импорт в небольшое приложение"] --> E["Rollup и минификация SWC"]
+  E --> F["Размер выбранного сценария"]
+  C --> G["Исходные байты, gzip и Brotli"]
+  F --> G
 ```
 
-## Ссылки на исходный код
-- `scripts/build.js` — секция вывода статистики (checkSize).
-- `scripts/check-size.js` (или аналогичный скрипт в тулинге) — скрипт для расчета размеров.
-- `.github/workflows/size-report.yml` — CI workflow.
-- Канон темы: [[Monorepo (pnpm workspace, Turborepo)]]
+- [scripts/build.js](https://github.com/vuejs/core/blob/v3.5.47/scripts/build.js) содержит проверки собранных артефактов. Например, `packages/vue/dist/vue.global.prod.js` появляется при сборке.
+- [scripts/usage-size.js](https://github.com/vuejs/core/blob/v3.5.47/scripts/usage-size.js) запускает сценарии с разными импортами, применяет Rollup и минификацию SWC.
+- [scripts/size-report.js](https://github.com/vuejs/core/blob/v3.5.47/scripts/size-report.js) формирует сравнение с предыдущими данными. Условия запуска описаны в [workflow](https://github.com/vuejs/core/blob/v3.5.47/.github/workflows/size-report.yml).
 
-## Разбор реализации (Code Deep Dive)
+## Независимая проверка одного файла
 
-Во время сборки скрипт берет итоговые файлы (например, `packages/vue/dist/vue.global.prod.js`), пропускает их через алгоритм сжатия и вычисляет размер.
-
-Упрощенный пример логики (как это делает Vue под капотом):
-
-```javascript
-import fs from 'node:fs'
-import zlib from 'node:zlib'
-
-export function checkSize(file) {
-  const content = fs.readFileSync(file)
-  // Размер минифицированного файла
-  const minSize = (content.length / 1024).toFixed(2) + 'kb'
-  // Размер после сжатия (Brotli используется как современный стандарт вместо Gzip)
-  const compressed = zlib.brotliCompressSync(content)
-  const brotliSize = (compressed.length / 1024).toFixed(2) + 'kb'
-  
-  console.log(`${file}: ${minSize} / brotli: ${brotliSize}`)
-}
+```js
+import { readFileSync } from 'node:fs'
+import { gzipSync, brotliCompressSync } from 'node:zlib'
+const bytes = readFileSync(process.argv[2])
+console.table({
+  raw: bytes.length,
+  gzip: gzipSync(bytes).length,
+  brotli: brotliCompressSync(bytes).length
+})
 ```
 
-В CI эта статистика сравнивается с "эталонными" размерами из ветки `main`. Специальный бот (size-report) оставляет комментарий в Pull Request в виде таблицы, показывая изменения в байтах (Δ).
+Сохраните пример как `measure.mjs` и передайте путь к файлу через `node measure.mjs dist/app.js`. Это локальная оценка, используйте одинаковые настройки и версию Node.js для обеих сборок. Реальная передача зависит от согласованного кодирования на сервере, заголовков и кэша. Объём JavaScript после распаковки важен для разбора и выполнения.
 
-## Оптимизации и Edge Cases (Подводные камни)
+Для локализации регрессии сравните набор экспортов, точку входа, формат модуля и значения флагов разработки. Изменение размера сжатого файла само по себе не доказывает изменение скорости первого кадра.
 
-- **Brotli vs Gzip:** Vue сместил фокус на метрику размера Brotli, так как большинство современных CDN и браузеров используют именно его. Brotli сжимает JavaScript эффективнее Gzip примерно на 15-20%.
-- **Микрооптимизации кода (Micro-optimizations):** Из-за строгого лимита размера код Vue часто содержит конструкции, которые могут показаться "грязными" (dirty hacks).
-  Например:
-  - Использование побитовых операторов (Bitwise flags) для хранения состояния узлов (ShapeFlags) вместо объектов с булевыми свойствами. Это экономит десятки байт на каждом узле и быстрее парсится.
-  - Сокращение имен внутренних констант.
-  - Избегание ES-классов (`class`), так как методы классов нельзя безопасно переименовать (mangle) минификатором, в отличие от функций и ключей локальных объектов.
-- **Tree-Shaking Baseline:** Проверяется не только глобальная сборка, но и минимальная рабочая сборка (базовый импорт `createApp`). Создается минимальный fixture-файл, прогоняется через Rollup + Terser, и оценивается реальный вес кода, который "уйдет" в production пользователя.
+[[02 rollup build pipeline]] · [[Monorepo (pnpm workspace, Turborepo)]]

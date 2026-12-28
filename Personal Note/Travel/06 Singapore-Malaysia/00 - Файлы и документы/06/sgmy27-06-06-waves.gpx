@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Faber Point → лестницы → Henderson Waves</name>
+    <desc>Расчёт по дорожкам OpenStreetMap на 28.12.2026. Сверяйтесь с открытыми проходами и указателями парка. Линии OSM 530127197, 94904682, 1056794638, 1056794639, 54139163, 1168861565, 1168861564, 399012798, 41665073, 531708560, 41665003.</desc>
+    <copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright>
+    <link href="https://www.nparks.gov.sg/docs/default-source/notices-docs/31-jan-2025-mfp-footpath-closure-at-mt-faber-loop_updated.pdf#page=1"><text>О парке</text></link>
+    <link href="https://www.openstreetmap.org/way/530127197"><text>OpenStreetMap</text></link>
+  </metadata>
+  <wpt lat="1.2735672" lon="103.8176450"><name>Faber Point</name></wpt>
+  <wpt lat="1.2757334" lon="103.8163392"><name>Начало моста</name></wpt>
+  <wpt lat="1.2767613" lon="103.8145821"><name>Западный конец моста · Telok Blangah</name></wpt>
+  <trk>
+    <name>Faber Point → лестницы → Henderson Waves</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="1.2735672" lon="103.8176450"/>
+      <trkpt lat="1.2736113" lon="103.8176801"/>
+      <trkpt lat="1.2736426" lon="103.8176894"/>
+      <trkpt lat="1.2736802" lon="103.8176954"/>
+      <trkpt lat="1.2737169" lon="103.8176934"/>
+      <trkpt lat="1.2737512" lon="103.8176802"/>
+      <trkpt lat="1.2737607" lon="103.8176726"/>
+      <trkpt lat="1.2737799" lon="103.8176572"/>
+      <trkpt lat="1.2738035" lon="103.8176143"/>
+      <trkpt lat="1.2737982" lon="103.8175687"/>
+      <trkpt lat="1.2737760" lon="103.8175178"/>
+      <trkpt lat="1.2737271" lon="103.8174638"/>
+      <trkpt lat="1.2737718" lon="103.8173781"/>
+      <trkpt lat="1.2738089" lon="103.8173394"/>
+      <trkpt lat="1.2738554" lon="103.8173128"/>
+      <trkpt lat="1.2740058" lon="103.8172569"/>
+      <trkpt lat="1.2740833" lon="103.8171824"/>
+      <trkpt lat="1.2741307" lon="103.8170859"/>
+      <trkpt lat="1.2741858" lon="103.8170025"/>
+      <trkpt lat="1.2742620" lon="103.8169345"/>
+      <trkpt lat="1.2743115" lon="103.8168601"/>
+      <trkpt lat="1.2743791" lon="103.8168073"/>
+      <trkpt lat="1.2744350" lon="103.8167520"/>
+      <trkpt lat="1.2744615" lon="103.8167189"/>
+      <trkpt lat="1.2744769" lon="103.8166793"/>
+      <trkpt lat="1.2744796" lon="103.8166370"/>
+      <trkpt lat="1.2744753" lon="103.8165515"/>
+      <trkpt lat="1.2745135" lon="103.8164650"/>
+      <trkpt lat="1.2745887" lon="103.8163208"/>
+      <trkpt lat="1.2748025" lon="103.8163109"/>
+      <trkpt lat="1.2749568" lon="103.8162890"/>
+      <trkpt lat="1.2751000" lon="103.8161581"/>
+      <trkpt lat="1.2752167" lon="103.8161261"/>
+      <trkpt lat="1.2752470" lon="103.8161248"/>
+      <trkpt lat="1.2752180" lon="103.8164529"/>
+      <trkpt lat="1.2753226" lon="103.8164757"/>
+      <trkpt lat="1.2754151" lon="103.8164958"/>
+      <trkpt lat="1.2755345" lon="103.8164905"/>
+      <trkpt lat="1.2756033" lon="103.8164633"/>
+      <trkpt lat="1.2756196" lon="103.8164295"/>
+      <trkpt lat="1.2756404" lon="103.8164020"/>
+      <trkpt lat="1.2756592" lon="103.8163825"/>
+      <trkpt lat="1.2757334" lon="103.8163392"/>
+      <trkpt lat="1.2759729" lon="103.8156469"/>
+      <trkpt lat="1.2761445" lon="103.8152767"/>
+      <trkpt lat="1.2763255" lon="103.8150273"/>
+      <trkpt lat="1.2764868" lon="103.8148558"/>
+      <trkpt lat="1.2767613" lon="103.8145821"/>
+    </trkseg>
+  </trk>
+</gpx>

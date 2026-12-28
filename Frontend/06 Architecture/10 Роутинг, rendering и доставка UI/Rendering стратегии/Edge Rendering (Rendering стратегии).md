@@ -1,65 +1,35 @@
-# Edge Rendering
+# Edge Rendering · где формировать страницу книги
 
-## Инженерная история
-**Что это:** Выполнение серверного рендеринга (SSR) или логики роутинга (Middleware) не на центральном сервере (origin), а на граничных узлах CDN (Edge nodes), расположенных физически близко к пользователю.
-**Какую боль решаем:** Физическая задержка сети (latency). Если ваш сервер в Нью-Йорке, а пользователь в Токио, каждый запрос проходит полмира (~150-200ms только на сеть). Edge Rendering переносит код в дата-центр в Токио, снижая сетевую задержку до <20ms.
-**Где применимо:** A/B тестирование, персонализация контента на лету (показ разных цен/языков по IP), защита от ботов, легковесный SSR без тяжелой базы данных.
-**Где ломается:** Если вашему коду на Edge нужно сходить в базу данных, которая находится на Origin-сервере в Нью-Йорке. Вы не только не сэкономите время, но и добавите лишнее звено. 
-
-## Архитектура работы
+Издатель хочет быстрее показывать каталог в другом регионе. Узел CDN рядом с посетителем может собрать HTML, но каталог и сервис рекомендаций остаются в одном удалённом дата-центре. Перед переносом рендеринга сравним сетевые переходы.
 
 ```mermaid
 sequenceDiagram
-    actor U as User (Tokyo)
-    participant E as Edge Node (Tokyo CDN)
-    participant DB as Distributed DB (Global Edge)
-    participant O as Origin Server (New York)
-
-    U->>E: GET /
-    Note over E: Execute Edge Function (Fast V8 Isolate)
-    
-    alt Needs local data
-        E->>DB: Fetch data
-        DB-->>E: Data
-        E->>E: Render HTML
-        E-->>U: Return HTML (Low Latency)
-    else Needs Origin (Anti-pattern)
-        E->>O: Forward Request (Cross-globe)
-        O-->>E: Response
-        E-->>U: Return (High Latency)
-    end
+  participant B as Браузер
+  participant E as Ближний узел
+  participant O as Основной регион
+  B->>E: Запрос карточки
+  E->>O: Получить описание
+  O-->>E: Название и автор
+  E->>O: Книги того же автора
+  O-->>E: Рекомендации
+  E-->>B: HTML
 ```
 
-## Пример кода (Next.js Middleware / Edge Runtime)
+## Расчёт с условными задержками
 
-```typescript
-// Паттерн: A/B тестирование или редирект на границе
-import { NextResponse } from 'next/server'
-import type { NextRequest } from 'next/server'
+Пусть полный сетевой обмен с ближайшим узлом занимает 20 мс, с основным регионом из браузера — 150 мс, между узлом и регионом — 130 мс. Примем одинаковую суммарную стоимость вычислений в 25 мс. Для простоты считаем соединения установленными и не учитываем передачу большого тела.
 
-// Этот код выполнится на Edge-узле рядом с пользователем
-export const config = { runtime: 'edge' };
-
-export function middleware(request: NextRequest) {
-  const country = request.geo?.country || 'US';
-  
-  // Мгновенный локализованный редирект без нагрузки на Origin
-  if (country === 'JP' && !request.nextUrl.pathname.startsWith('/jp')) {
-    return NextResponse.redirect(new URL('/jp', request.url));
-  }
-
-  // A/B тестирование
-  const bucket = Math.random() < 0.5 ? 'variant-a' : 'variant-b';
-  const response = NextResponse.rewrite(new URL(`/${bucket}`, request.url));
-  response.cookies.set('ab-test', bucket);
-  
-  return response;
-}
+```js
+const origin = 150 + 25;
+const edgeSequential = 20 + 2 * 130 + 25;
+const edgeWithLocalData = 20 + 25;
+console.log(origin, edgeSequential, edgeWithLocalData); // 175 305 45
 ```
 
-## Неочевидные нюансы
+Последовательные запросы проигрывают централизованной сборке. Одновременный запуск не всегда возможен, поскольку автора узнаём только из первого ответа. Можно подготовить общий ответ API рядом с данными, вынести рекомендации за пределы первого фрагмента или держать публичную копию описания ближе к читателю. В последнем случае нужна политика обновления.
 
-1. **Ограничения Runtime (Isolates):** Edge функции работают не в полноценном Node.js, а в V8 Isolates (например, Cloudflare Workers). У вас **нет доступа** к `fs`, `child_process`, и большинству npm-пакетов, зависящих от бинарников Node.js (например, классические драйверы БД).
-2. **Проблема базы данных:** Edge Rendering имеет смысл только с Edge-friendly базами данных (PlanetScale, DynamoDB Global Tables, Redis via HTTP). Запрос из Edge в классический Postgres на Origin уничтожит все преимущества Edge.
-3. **Ограничения по размеру и времени:** Edge функции обычно жестко лимитированы. Например, бандл < 1-5MB, время выполнения до 10-50ms CPU времени. Нельзя рендерить тяжелые PDF или обрабатывать изображения на Edge.
-4. **Холодные старты:** Хотя Isolates стартуют мгновенно (в отличие от Serverless контейнеров типа AWS Lambda), на непопулярных узлах CDN скрипт все равно может выгружаться из памяти, добавляя небольшую задержку при первом обращении.
+## Проверка до миграции
+
+Сравните по регионам p50 и p95 времени до первого байта на тёплом кэше и на промахе. Отдельно запишите число обращений из узла к источнику и время до появления названия книги. При недоступных рекомендациях аннотация должна открываться. Для персонального прогресса отдельно задайте границы хранения.
+
+[[Edge Rendering|Механика Edge Rendering]] · [[Latency Budget]] · [[CDN Strategy]] · [[Streaming SSR (Архитектура)]] · [Устройство Cache API Cloudflare Workers](https://developers.cloudflare.com/workers/runtime-apis/cache/)

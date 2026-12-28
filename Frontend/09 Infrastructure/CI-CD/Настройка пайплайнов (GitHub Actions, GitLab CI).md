@@ -1,182 +1,123 @@
-# Настройка пайплайнов (GitHub Actions, GitLab CI)
+# Настройка пайплайнов · GitHub Actions и GitLab CI
 
-Пайплайны непрерывной интеграции и доставки (CI/CD) во фронтенде автоматизируют рутинные проверки: тестирование, линтинг, статический анализ типов, сборку и развертывание (деплой). Качественный пайплайн должен быть быстрым (до 5–7 минут), стабильным и защищать продакшен от багов.
+Тесты исходников прошли, а браузер не находит модуль читалки. Между этими событиями сборка могла потерять файл при упаковке или публикации. Проверим результат сборки до передачи на стенд, затем проверим доставку того же комплекта.
 
----
-
-## 1. Этапы (Stages) классического фронтенд-пайплайна
-
-Качественный пайплайн разделяется на логические шаги:
-
-```text
-[Push / PR] ──► 1. Install ──► 2. Lint & Typecheck ──► 3. Test (Unit/E2E) ──► 4. Build ──► 5. Deploy
+```mermaid
+flowchart LR
+  L["Lock-файл и npm ci"] --> T["Проверки исходников"]
+  T --> B["Одна сборка"]
+  B --> C["Манифест и комплектность"]
+  C --> A["Архив с меткой версии"]
+  A --> S["Стенд · переключение A и B"]
+  S --> P["Проверка старой и новой вкладок"]
 ```
 
-1.  **Install (Установка):** Загрузка зависимостей. На этом этапе критически важно кэшировать пакеты, чтобы не скачивать их заново при каждом коммите.
-2.  **Lint & Typecheck (Статический анализ):** Запуск линтеров (`eslint`, `prettier`) и компилятора TypeScript в режиме проверки типов (`tsc --noEmit`). Если типы сломаны, нет смысла гонять тяжелые тесты.
-3.  **Test (Тестирование):** Запуск модульных тестов (`jest`, `vitest`) и интеграционных/E2E сценариев (`playwright`, `cypress`).
-4.  **Build (Сборка):** Компиляция минифицированного продакшен-бандла.
-5.  **Deploy (Деплой):** Загрузка собранных файлов (статики) на CDN (AWS S3, Cloudflare Pages) или запуск сборки контейнера для SSR.
+## Проверка готового каталога
 
----
+Сохраните `check-release.mjs` рядом с [[Внутреннее устройство (Webpack, Vite, Rollup)|двумя сборками мини-проекта]]. Скрипт проверяет, что точка входа связана с читалкой, отчёт плагина знает её имя, а локальные файлы и ссылки манифеста существуют.
 
-## 2. Реализация на GitHub Actions (GHA)
+```js
+import { readFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+import { join } from "node:path";
 
-GitHub Actions использует декларативный YAML-синтаксис. Конфигурация описывается в файлах `.github/workflows/*.yml`.
+const root = process.argv[2] || "dist";
+const json = async file => JSON.parse(await readFile(join(root, file), "utf8"));
+const manifest = await json(".vite/manifest.json");
+const report = await json("release.json");
+const entry = manifest["index.html"];
+assert(entry.isEntry && entry.dynamicImports.includes("reader.js"));
+const reader = manifest["reader.js"];
+assert(reader.isDynamicEntry && report.lazy.includes(reader.file));
+const html = await readFile(join(root, "index.html"), "utf8");
+assert(html.includes(entry.file));
+for (const part of Object.values(manifest)) {
+  for (const file of [part.file, ...part.css || [], ...part.assets || []]) {
+    assert((await readFile(join(root, file))).length > 0, file);
+  }
+  for (const id of [...part.imports || [], ...part.dynamicImports || []]) {
+    assert(Object.hasOwn(manifest, id), id);
+  }
+}
+console.log(report.release, entry.file, reader.file);
+```
 
-### Пример: Производственный CI-пайплайн для pnpm и Vite/Next.js
+```sh
+node check-release.mjs dist-A
+node check-release.mjs dist-B
+```
+
+На стенде обе сборки прошли проверку. В отдельной копии A файл `assets/reader-Csbou8ta.js` перенесли за пределы ожидаемого пути. Проверка закончилась с `ENOENT`. При этом исходники и тесты не менялись. Здесь отдельный динамический модуль читалки — явное требование проекта. Если продукт сознательно включил его в начальную загрузку, пересмотрите и проверку.
+
+## GitHub Actions
+
+Минимальный workflow `.github/workflows/build.yml` рассчитан на GitHub.com, npm и закоммиченный `package-lock.json`. В проекте с линтером, проверкой типов и тестами поставьте соответствующие команды до сборки. У мини-проекта этих скриптов нет.
 
 ```yaml
-name: CI Pipeline
-
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-
+name: reader-build
+on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
-  validate:
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      # 1. Скачиваем репозиторий
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      # 2. Устанавливаем Node.js
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
-
-      # 3. Устанавливаем pnpm с автоматическим кэшированием глобального кэша
-      - name: Install pnpm
-        uses: pnpm/action-setup@v3
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: RELEASE="$GITHUB_SHA" npm run build
+      - run: node check-release.mjs dist
+      - run: tar -czf reader.tar.gz -C dist .
+      - uses: actions/upload-artifact@v7
         with:
-          version: 9
-          run_install: false # Управляем установкой вручную для тонкой настройки
-
-      - name: Get pnpm store directory
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-
-      # 4. Настраиваем кэширование pnpm store
-      - name: Setup pnpm cache
-        uses: actions/cache@v4
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-
-      # 5. Устанавливаем зависимости
-      - name: Install Dependencies
-        run: pnpm install --frozen-lockfile
-
-      # 6. Проверяем типы и линтим параллельно (если настроено в скриптах)
-      - name: Lint and Typecheck
-        run: |
-          pnpm lint
-          pnpm tsc --noEmit
-
-      # 7. Запускаем тесты
-      - name: Run Unit Tests
-        run: pnpm test
-
-      # 8. Сборка приложения
-      - name: Build Application
-        run: pnpm build
+          name: reader
+          path: reader.tar.gz
+          if-no-files-found: error
 ```
 
----
+Архив создаётся из каталога `dist` вместе с `.vite/manifest.json`. Это важно при передаче через инструменты, способные исключать скрытые пути. Внутренний манифест можно оставить в архиве для диагностики и серверной сборки HTML, не открывая каталог `.vite` через HTTP.
 
-## 3. Реализация на GitLab CI/CD
+## GitLab CI
 
-В GitLab CI/CD конфигурация описывается в файле `.gitlab-ci.yml` в корне проекта. В отличие от GHA, GitLab CI строго делит задачи на стадии (stages), которые по умолчанию передают результаты работы (артефакты) следующим шагам.
-
-### Пример: Пайплайн с разделением на Stages и кэшированием
+В `.gitlab-ci.yml` разделим сборку и проверку уже распакованного архива. Задание проверки получает артефакт из `build`. Хранение скачанных пакетов npm ускоряет установку при попадании в кэш, а архив перенесёт конкретную версию результата независимо от состояния кэша.
 
 ```yaml
-stages:
-  - install
-  - test
-  - build
-
-# Описываем глобальный кэш для node_modules
+stages: [build, verify]
 default:
-  image: node:20-alpine
+  image: node:24-bookworm-slim
+
+build:
+  stage: build
   cache:
     key:
-      files:
-        - package-lock.json
-    paths:
-      - .npm/
-
-# Шаг установки зависимостей
-install_dependencies:
-  stage: install
+      files: [package-lock.json]
+    paths: [.npm/]
   script:
     - npm ci --cache .npm --prefer-offline
+    - RELEASE="$CI_COMMIT_SHA" npm run build
+    - tar -czf reader.tar.gz -C dist .
   artifacts:
-    paths:
-      - node_modules/
-    expire_in: 1 hour
-
-# Шаг тестирования и проверки типов (запускаются параллельно)
-lint_and_test:
-  stage: test
-  dependencies:
-    - install_dependencies # Берем node_modules из предыдущего шага
-  script:
-    - npm run lint
-    - npx tsc --noEmit
-    - npm run test
-
-# Шаг сборки
-build_project:
-  stage: build
-  dependencies:
-    - install_dependencies
-  script:
-    - npm run build
-  artifacts:
-    name: "dist-package"
-    paths:
-      - dist/ # Сохраняем собранный билд для последующего деплоя
+    paths: [reader.tar.gz]
     expire_in: 1 week
+
+verify:
+  stage: verify
+  needs:
+    - job: build
+      artifacts: true
+  script:
+    - mkdir -p unpacked
+    - tar -xzf reader.tar.gz -C unpacked
+    - node check-release.mjs unpacked
 ```
 
----
+## Где заканчивается эта проверка
 
-## 4. Оптимизация скорости пайплайнов (Lead-подход)
+Скрипт не проверяет MIME-тип HTTP-ответа, наличие ресурсов предыдущей версии на узлах CDN или фактический запуск JavaScript. Перед переключением трафика разверните полученный архив на стенде. Оставьте открытую вкладку A, опубликуйте файлы B, переключите HTML и впервые откройте чтение в обеих вкладках. Повторите после [[Rollback Strategy|отката]]. Сценарий и контрольные запросы есть в [[Контейнеризация SSR (Nuxt-Next) и статики (Nginx)]].
 
-Долгие пайплайны снижают продуктивность команды (разработчики часами ждут мержа PR). Способы ускорить CI/CD:
+Для ускорения большого проекта измерьте самый долгий путь по зависимостям. [[Nx]] помогает выбрать затронутые проекты, а Playwright поддерживает разбиение набора тестов между исполнителями. Больше параллельных задач не гарантирует пропорционального ускорения при дорогой установке окружения.
 
-### 4.1. Кэширование кэша сборщиков (Compiler Cache)
-Помимо `node_modules`, кэшируйте папки сборщиков, которые хранят результаты предыдущих сборок (инкрементальный билд):
-*   **Next.js:** `.next/cache`
-*   **Gatsby:** `.cache` и `public`
-*   **Turborepo/Nx:** `.turbo` или `.nx`
-
-### 4.2. Использование монорепозиторных оптимизаций (Affected)
-Если у вас монорепозиторий (Turborepo или Nx), запускайте проверки только для измененных пакетов:
-```bash
-# Запустит тесты только для тех пакетов, которые изменились по сравнению с веткой main
-npx turbo test --filter=[...origin/main]
-```
-
-### 4.3. Параллелизация E2E тестов
-E2E тесты (Playwright) занимают больше всего времени. Разделяйте их выполнение на несколько виртуальных машин (Matrix builds в GitHub Actions):
-
-```yaml
-# Пример матрицы в GHA
-strategy:
-  matrix:
-    shard: [1/3, 2/3, 3/3]
-steps:
-  - name: Run Playwright tests
-    run: npx playwright test --shard=${{ matrix.shard }}
-```
-Это позволит запустить тесты параллельно на трех серверах, сократив время прохождения шага почти в 3 раза.
+[[Infrastructure]] · [[CI Quality Gates]] · [Установка Node.js в GitHub Actions](https://github.com/actions/setup-node) · [Передача артефактов GitHub](https://github.com/actions/upload-artifact) · [Кэш GitLab](https://docs.gitlab.com/ci/caching/) · [Артефакты GitLab](https://docs.gitlab.com/ci/jobs/job_artifacts/)

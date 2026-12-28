@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · Suspense.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/components/Suspense.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -40,7 +40,7 @@ stateDiagram-v2
     }
 
     Pending --> Resolved: Все зависимости (promises) RESOLVED
-    
+
     state Resolved {
         moveDefault: Перенос default в реальный DOM
         unmountFallback: Удаление fallback
@@ -50,7 +50,7 @@ stateDiagram-v2
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Реализация Suspense:** `packages/runtime-core/src/components/Suspense.ts`
+- **Реализация Suspense:** [`packages/runtime-core/src/components/Suspense.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/components/Suspense.ts)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -63,7 +63,7 @@ stateDiagram-v2
 export const SuspenseImpl = {
   name: 'Suspense',
   __isSuspense: true,
-  
+
   process(n1, n2, container, anchor, parentComponent, parentSuspense, ...) {
     if (n1 == null) {
       mountSuspense(n2, container, anchor, parentComponent, parentSuspense, ...)
@@ -89,9 +89,9 @@ function mountSuspense(vnode, container, anchor, parentComponent, parentSuspense
   // Это нужно, чтобы "пнуть" async setup() у детей и заставить их вернуть Promises.
   const hiddenContainer = document.createElement('div')
   suspense.isResolving = true
-  
+
   mountChildren(suspense.subTree, hiddenContainer, null, parentComponent, suspense)
-  
+
   // 4. Оценка состояния
   suspense.isResolving = false
   if (suspense.deps > 0) {
@@ -113,7 +113,7 @@ export function registerSuspenseInstance(
 ) {
   // Эта функция вызывается из `setupStatefulComponent`, когда `setup` возвращает Promise
   suspense.deps++ // Увеличиваем счетчик ожидающих компонентов
-  
+
   instance.asyncDep!.then(() => {
     suspense.deps--
     if (suspense.deps === 0) {

@@ -14,7 +14,7 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · reactivity](https://github.com/vuejs/core/tree/v3.5.47/packages/reactivity). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 - Мини-Vue состоит из трёх подсистем: reactivity (`reactive`/`ref`/`effect`), runtime (`h`/`mount`/`patch`) и опционального compiler — каждая тестируется отдельно.
@@ -32,13 +32,13 @@ flowchart TD
     VDOM_New --> Patch["patch(oldVnode, newVnode)"]
     Patch --> Diff[Diffing Algorithm]
     Diff --> DOM[DOM API Updates]
-    
+
     UserAction((User Click)) --> MutateState[Mutate State]
     MutateState --> State
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- Эталонная структура: Репозиторий [vuejs/core](https://github.com/vuejs/core), в частности `packages/reactivity` и `packages/runtime-core/src/renderer.ts`.
+- Эталонная структура: Репозиторий [vuejs/core](https://github.com/vuejs/core), в частности [`packages/reactivity`](https://github.com/vuejs/core/tree/v3.5.47/packages/reactivity) и [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts).
 - Учебный аналог: Репозиторий `mini-vue` от сообщества (упрощенная модель).
 - Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 

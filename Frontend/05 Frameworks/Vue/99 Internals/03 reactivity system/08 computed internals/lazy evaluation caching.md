@@ -10,85 +10,68 @@ vue_version: "3.5.47"
 canonical: "[[Reactivity in Depth]]"
 ---
 
-# Ленивые вычисления и кэширование (Lazy Evaluation & Caching)
+# Когда геттер computed действительно запускается
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · computed.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/computed.ts). Примеры показывают поведение этой версии.
 
-## 1. Концепция и Архитектура (Mental Model)
+## Пересчёт по требованию
 
-- **`computed(getter)` не запускает геттер в конструкторе:** создаётся `ReactiveEffect(getter, scheduler)`, где `scheduler` только помечает `_dirty = true` и вызывает `triggerRefValue`.
-- **Первое чтение `.value`:** `trackRefValue(this)`, затем `effect.run()`; результат кладётся в `_value`, `_dirty = false`.
-- **Повторные чтения при `_dirty === false`** возвращают `_value` без вызова геттера.
-- **Инвалидация не пересчитывает:** `scheduler` не выполняет геттер, а лишь поднимает флаг и уведомляет подписчиков.
-- **Ленивость оставляет «зомби»:** после размонтирования компонента геттер может больше никогда не выполниться — это ожидаемо и экономит CPU.
-- **Контракт:** геттер должен быть чистым — ни порядок, ни число его вызовов не гарантированы.
+```js
+import { computed, ref } from 'vue'
 
-## 2. Визуализация (Mermaid)
+const amount = ref(4900)
+const other = ref(0)
+let calls = 0
+const formatted = computed(() => {
+  calls++
+  return amount.value + ' ₽'
+})
+console.log(calls)
+console.log(formatted.value, formatted.value, calls)
+other.value++
+console.log(formatted.value, calls)
+amount.value = 5000
+amount.value = 5100
+console.log(calls)
+console.log(formatted.value, calls)
+```
+
+До первого чтения счётчик равен нулю. Два чтения подряд дают один запуск. Изменение постороннего ref не требует нового результата. Даже после двух записей суммы счётчик остаётся равен 1 до следующего чтения, которое вернёт «5100 ₽» и увеличит его до 2.
+
+## Последовательность быстрых проверок
+
+Схема показывает проверки перед выполнением геттера computed.
 
 ```mermaid
-stateDiagram-v2
-    state "Создание Computed" as Create
-    state "Первое чтение .value" as Read1
-    state "Повторное чтение .value" as Read2
-    state "Изменение зависимости" as DepChange
-    state "Чтение после изменения" as Read3
-    state "Кэширование результата\n_dirty = false" as Cached
-    state "Computed помечен грязным\n_dirty = true\nУведомление подписчиков" as Dirty
-
-    [*] --> Create : effect не запускается
-    Create --> Read1
-    Read1 --> Cached : Запуск fn()
-    Cached --> Read2
-    Read2 --> Cached : Возврат кэша
-    
-    Cached --> DepChange
-    DepChange --> Dirty : Вызов trigger()
-    
-    Dirty --> Read3
-    Read3 --> Cached : Пересчет fn()
+flowchart TD
+  A["Чтение value и dep.track"] --> B{"Активно отслеживается и нет DIRTY?"}
+  B -->|Да| H["Вернуть сохранённый результат"]
+  B -->|Нет| C["Снять DIRTY"]
+  C --> D{"Совпадает globalVersion?"}
+  D -->|Да| H
+  D -->|Нет| E["Запомнить новую глобальную версию"]
+  E --> F{"Вне SSR уже вычислялось и входы чистые?"}
+  F -->|Да| H
+  F -->|Нет| G["Собрать зависимости и вычислить результат"]
+  G --> H
 ```
 
-## 3. Ссылки на исходный код
-- `packages/reactivity/src/computed.ts`
-- Канон темы: [[Reactivity in Depth]]
+В геттере `ComputedRefImpl.value` сначала регистрируется чтение через `this.dep.track()`. Затем выполняется `refreshComputed(this)`. Если получена связь с внешним читателем, её версия **после** проверки обновляется до `this.dep.version`. Иначе первый результат мог бы сразу выглядеть устаревшим.
 
-## 4. Разбор реализации (Code Deep Dive)
+У вычисления без внешних подписчиков остаются записи о прочитанных источниках. После изменения глобальной версии ядро может сравнить их локальные версии. Если на вычисление подписан активный наблюдатель, возможен более ранний выход по сочетанию `TRACKING` и отсутствия `DIRTY`.
 
-В реализации до версии 3.4 это выглядело как класс с флагом `_dirty` и внутренним эффектом, планировщик (`scheduler`) которого просто сбрасывал флаг в `true`, но **не выполнял функцию сразу**.
+## Что меняется на сервере
 
-```typescript
-// packages/reactivity/src/computed.ts (Упрощенная старая модель)
+В SSR пропускается обычная дополнительная проверка чистоты уже вычисленных зависимостей. Быстрый путь при совпадении глобальной версии сохраняется. При расчёте нового значения `computed.fn` получает предыдущее `_value`. После выполнения восстанавливаются прежний подписчик и режим сбора зависимостей.
 
-class ComputedRefImpl<T> {
-  public dep?: Dep = undefined
-  private _value!: T
-  public readonly effect: ReactiveEffect<T>
-  public _dirty = true // Изначально грязный (нужен пересчет)
+Счётчик вызовов здесь используется только для наблюдения. Прикладной геттер должен быть без побочных эффектов. Запись в хранилище или запрос к API нельзя привязывать к числу обращений к `computed.value`.
 
-  constructor(getter: ComputedGetter<T>) {
-    // Создаем эффект. Передаем getter и SCHEDULER!
-    this.effect = new ReactiveEffect(getter, () => {
-      if (!this._dirty) {
-        this._dirty = true // Если зависимости изменились, просто помечаем грязным
-        triggerRefValue(this) // И пинаем подписчиков этого Computed
-      }
-    })
-  }
+[[computed in vue 3.4]] · [[03 linked list subscribers]] · [[04 version counting]]
 
-  get value() {
-    trackRefValue(this) // Кто-то читает меня. Трекаем.
-    if (this._dirty) {
-      this._dirty = false
-      this._value = this.effect.run()! // Пересчитываем ТОЛЬКО если мы грязные
-    }
-    return this._value // Возвращаем кэш
-  }
-}
-```
+## Ссылки на исходный код
 
-## 5. Оптимизации и Edge Cases (Подводные камни)
-
-- **Проблема Zombie Effects (Мертвые вычисления):** Ленивость означает, что если компонент демонтирован (unmounted), и зависимость изменилась, Computed *никогда* не будет пересчитан, так как его `.value` больше никто не читает. Это экономит CPU. 
-- **Побочные эффекты (Side-effects):** Геттеры Computed **ОБЯЗАНЫ** быть чистыми функциями (Pure Functions). Из-за ленивости и кэширования нет гарантии *когда* (и сколько раз) функция выполнится. Если в ней делать HTTP-запросы или мутировать DOM, логика приложения сломается. Для side-effects существуют Watchers.
+- [`packages/reactivity/src/computed.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/computed.ts)
+- [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts)
+- [`packages/reactivity/src/dep.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/dep.ts)

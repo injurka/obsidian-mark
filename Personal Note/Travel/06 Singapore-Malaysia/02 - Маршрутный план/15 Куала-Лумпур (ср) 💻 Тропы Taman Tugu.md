@@ -16,7 +16,9 @@ transport_types: ["taxi", "walk"]
 booking_status: "planned"
 ---
 
-# 🗓️ День 15 — 💻 Тропы Taman Tugu
+# 🗓️ День 15 · 13 января, среда — Лесные тропы Taman Tugu
+
+[[14 Куала-Лумпур (вт) 💻 Petronas и парк KLCC|← 12.01]] · [[Personal Note/Travel/06 Singapore-Malaysia/02 - Маршрутный план/Маршрутный план#🗓️ Сводная таблица|Все дни]] · [[16 Куала-Лумпур (чт) 💻 Chinatown и REXKL|14.01 →]]
 
 ---
 
@@ -24,15 +26,13 @@ booking_status: "planned"
 
 > [!SUMMARY] Фокус дня
 > * **E1** · Высадка и посадка у Nursery Parking. В грозу отменить тропы.
-> * **10:45** · Идти к E1, в 11:15 вызвать машину. К 14:15 быть в номере.
+> * **10:45** · Идти к выходу Nursery, в 11:15 вызвать машину. К 14:15 быть в номере.
 
 > [!IMPORTANT] Вход E1 · Taman Tugu Nursery
 > Ехать к Nursery Parking на Persiaran Sultan Salahuddin. Вход свободный, парк открыт с 07:00. Сверить [схему троп](https://tamantugu.my/location-map/) со стендом на месте.
 
 > [!CAUTION] Погода
 > Если слышен гром, отменить выход в лес. После дождя выбирать только открытые участки.
-
----
 
 ## Маршрут
 
@@ -46,11 +46,11 @@ booking_status: "planned"
 
 * **08:45 - 09:25** — Grab к Nursery E1:
     * Время включает подачу и утренний трафик. Сохранить место высадки.
-    * _Маршрут на карте (такси)_: [Google Maps: ibis Styles Sri Damansara → Taman Tugu Nursery Kuala Lumpur](https://www.google.com/maps/dir/?api=1&origin=3.1978355,101.6076512&destination=Taman+Tugu+Nursery+Kuala+Lumpur&travelmode=driving)
+    * _Маршрут на карте (такси)_: [Google Maps: ibis Styles Sri Damansara → Taman Tugu Nursery Kuala Lumpur](https://www.google.com/maps/dir/3.1978355,101.6076512/3.151466,101.683714/?travelmode=driving)
 
 * **09:25 - 09:35** — Схема у входа E1:
     * Сфотографировать открытые петли и сверить отметку своего входа. При задержке выбрать короткий вариант у стенда.
-    * _Ссылка на локацию_: [Google Maps: Taman Tugu Nursery Kuala Lumpur](https://maps.google.com/?q=Taman+Tugu+Nursery+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Taman+Tugu+Nursery+Kuala+Lumpur&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Taman Tugu · E1](https://maps.google.com/?q=3.1518878,101.6834612)<iframe src="https://maps.google.com/maps?q=Taman+Tugu+Nursery+Kuala+Lumpur&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
 title: "Taman Tugu · карта цветных петель и входов"
@@ -69,10 +69,10 @@ images: [
 ```
 
 * **09:35 - 10:55** — Прогулка по Green и Yellow:
-    * От Nursery пройти около 3 км по двум размеченным петлям. На развилках сверяться со схемой и цветными указателями. **В 10:45** уже идти к E1, без White и Orange.
+    * От E1 по **Green**, затем **Yellow** и снова **Green** к выходу Nursery. Держаться стрелок, пропустить ответвления White и Orange. На схеме парка эти две тропы вместе около 3 км, в GPX по OSM — 2,24 км. На односторонних участках идти только по указателям. **В 10:45** уже двигаться к выходу.
     * Когда глаза привыкнут к полумраку, посмотреть под ноги по обеим сторонам тропы. Среди листьев кое-где проступают прямые края плит. Это всё, что осталось от [домов государственных служащих](https://tamantugu.my/about-taman-tugu/). По такой площадке ещё можно представить размер комнаты, а теперь над ней смыкаются кроны.
     * Если попадётся плита с проросшими по краям корнями, снять её с уровня тропы. По такому снимку будет трудно угадать, что до центра столицы совсем близко.
-    * _Ссылка на локацию_: [Google Maps: Начало и конец петель](https://maps.google.com/?q=Taman+Tugu+Nursery+Kuala+Lumpur)
+    * _Хайкинг-трек_: [[sgmy27-15-05-taman-tugu.gpx|Nursery E1 → Green → Yellow → Green → выход к Nursery]]
 
 > [!NOTE]- История
 > **Как узнать бывший сад в лесу**
@@ -88,17 +88,17 @@ images: [
 ```gallery
 title: "Тропа в лесу Taman Tugu"
 images: [
-"sgmy-14-taman-tugu.jpg"
+"sgmy-14-taman-tugu.webp"
 ]
 ```
 
-* **10:55 - 11:15** — Пешком к входу E1:
-    * Закончить петлю у Nursery. Сверить место встречи с водителем и отдохнуть перед выездом.
-    * _Ссылка на локацию_: [Google Maps: Taman Tugu · возврат к Nursery E1](https://maps.google.com/?q=3.1518878,101.6834612)
+* **10:55 - 11:15** — Пешком к Nursery Parking:
+    * Тропа заканчивается у подъездной дороги с другой стороны парковки. Выйти к месту утренней высадки, сверить точку подачи в Grab.
+    * _Ссылка на локацию_: [Google Maps: Taman Tugu · Nursery Parking](https://maps.google.com/?q=3.151466,101.683714)
 
 * **11:15 - 12:05** — Grab обратно в ibis:
     * Вызвать машину к месту высадки. Если путь затянется, поесть в гостинице.
-    * _Маршрут на карте (такси)_: [Google Maps: Taman Tugu Nursery Kuala Lumpur → ibis Styles Sri Damansara](https://www.google.com/maps/dir/?api=1&origin=Taman+Tugu+Nursery+Kuala+Lumpur&destination=3.1978355,101.6076512&travelmode=driving)
+    * _Маршрут на карте (такси)_: [Google Maps: Taman Tugu Nursery Kuala Lumpur → ibis Styles Sri Damansara](https://www.google.com/maps/dir/3.151466,101.683714/3.1978355,101.6076512/?travelmode=driving)
 
 * **12:05 - 13:00** — Обед рядом с гостиницей:
     * Обед на Jalan Cempaka SD 12/5. [[Где поесть — меню и адреса#Рядом с ibis|У лавок взять nasi campur с курицей или жареный рис nasi goreng]]. Если времени мало, взять еду в номер.

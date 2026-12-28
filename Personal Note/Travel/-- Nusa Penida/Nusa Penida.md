@@ -2,7 +2,7 @@
 startDate: "2026-12-22"
 endDate: "2026-12-23"
 slug: "nusa-penida-2026"
-cover: "00 - Файлы и документы/01/np-kelingking-01.jpg"
+cover: "00 - Файлы и документы/01/np-kelingking-01.webp"
 descriptionShort: "На катере из Санура к обрывам Келингкинга и каменной арке. Ночь в Blue Harbor, утро у воды и обратно на Бали."
 tags: ["Индонезия", "Бали", "острова", "океан"]
 cities: ["Санур", "Нуса-Пенида"]
@@ -22,9 +22,9 @@ timezone: "Asia/Makassar"
 ```gallery
 title: "Нуса-Пенида · остров с высоты и от воды"
 images: [
-"np-hub-01.jpg",
+"np-hub-01.webp",
 "np-hub-02.jpg",
-"np-hub-03.jpg"
+"np-hub-03.webp"
 ]
 ```
 

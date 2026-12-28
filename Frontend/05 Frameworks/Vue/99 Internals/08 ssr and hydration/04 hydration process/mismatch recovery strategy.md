@@ -14,7 +14,7 @@ canonical: "[[Server-Side Rendering (SSR)]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Server-Side Rendering (SSR)]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · hydration.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/hydration.ts). Листинги упрощены для разбора.
 
 ## Концепция и Архитектура (Mental Model)
 
@@ -29,10 +29,10 @@ canonical: "[[Server-Side Rendering (SSR)]]"
 stateDiagram-v2
     [*] --> HydrateNode: Expecting <div>
     HydrateNode --> CheckDOM: DOM is <span>?
-    
+
     CheckDOM --> Match: Yes (Match)
     Match --> ContinueHydration
-    
+
     CheckDOM --> Mismatch: No (Mismatch)
     Mismatch --> LogWarning: DEV Hydration node mismatch
     Mismatch --> DiscardDOM: Remove invalid SSR DOM
@@ -42,8 +42,8 @@ stateDiagram-v2
 
 ## Списки исходного кода
 
-- `packages/runtime-core/src/hydration.ts` (Функция `handleMismatch`)
-- `packages/runtime-core/src/vnode.ts`
+- [`packages/runtime-core/src/hydration.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/hydration.ts) (Функция `handleMismatch`)
+- [`packages/runtime-core/src/vnode.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/vnode.ts)
 
 ## Разбор реализации
 
@@ -55,11 +55,11 @@ stateDiagram-v2
 function hydrateNode(node: Node, vnode: VNode) {
   // Проверка на совпадение
   const isMatch = checkNodeMatch(node, vnode)
-  
+
   if (!isMatch) {
     return handleMismatch(node, vnode)
   }
-  
+
   // ... успешная гидратация
 }
 
@@ -73,7 +73,7 @@ function handleMismatch(node: Node, vnode: VNode) {
 
   // 1. Помечаем VNode, чтобы он отрендерился с нуля
   vnode.shapeFlag |= ShapeFlags.MISMATCHED
-  
+
   // 2. Инициируем стандартный клиентский патчинг (mount) прямо поверх DOM
   // Vue заменит node на свежесозданный элемент из vnode
   patch(null, vnode, node.parentNode, node)

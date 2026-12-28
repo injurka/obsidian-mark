@@ -17,7 +17,7 @@ sequenceDiagram
     User->>Server: POST /login (username, password)
     Server->>Server: Валидация пароля в БД
     Server->>Redis: Сохранить "s_9f8a7c2" ──► { userId: 42, role: "admin" }
-    Server-->>User: 200 OK (Set-Cookie: sid=s_9f8a7c2; HttpOnly; Secure; SameSite=Lax)
+    Server-->>User: 200 OK (Set-Cookie: sid=s_9f8a7c2#59; HttpOnly#59; Secure#59; SameSite=Lax)
 
     Note over User,Redis: 2. Запрос к защищенному API
     User->>Server: GET /api/profile (Cookie: sid=s_9f8a7c2)
@@ -28,7 +28,7 @@ sequenceDiagram
     Note over User,Redis: 3. Выход из системы (Logout)
     User->>Server: POST /logout (Cookie: sid=s_9f8a7c2)
     Server->>Redis: Удалить ключ "s_9f8a7c2"
-    Server-->>User: 200 OK (Set-Cookie: sid=; Expires=Thu, 01 Jan 1970...)
+    Server-->>User: 200 OK (Set-Cookie: sid=#59; Expires=Thu, 01 Jan 1970...)
 ```
 
 ---

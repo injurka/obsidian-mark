@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Район Чхунму → К рыбным рядам</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="35.0965162" lon="129.0237639"><name>Район Чхунму</name></wpt>
+<wpt lat="35.0971061" lon="129.0272554"><name>У метро Jagalchi</name></wpt>
+<wpt lat="35.0964601" lon="129.0286636"><name>К рыбным рядам</name></wpt>
+<trk><name>Район Чхунму → К рыбным рядам</name><type>walk</type><trkseg>
+<trkpt lat="35.0965162" lon="129.0237639"/>
+<trkpt lat="35.0964978" lon="129.0239276"/>
+<trkpt lat="35.0963961" lon="129.0244630"/>
+<trkpt lat="35.0964434" lon="129.0244734"/>
+<trkpt lat="35.0964783" lon="129.0244854"/>
+<trkpt lat="35.0965082" lon="129.0244995"/>
+<trkpt lat="35.0965542" lon="129.0245297"/>
+<trkpt lat="35.0966118" lon="129.0245803"/>
+<trkpt lat="35.0966814" lon="129.0246769"/>
+<trkpt lat="35.0968984" lon="129.0252343"/>
+<trkpt lat="35.0969262" lon="129.0253036"/>
+<trkpt lat="35.0970174" lon="129.0253955"/>
+<trkpt lat="35.0971138" lon="129.0254606"/>
+<trkpt lat="35.0972045" lon="129.0254899"/>
+<trkpt lat="35.0972756" lon="129.0255133"/>
+<trkpt lat="35.0973415" lon="129.0257340"/>
+<trkpt lat="35.0972994" lon="129.0258045"/>
+<trkpt lat="35.0972726" lon="129.0258778"/>
+<trkpt lat="35.0972496" lon="129.0259685"/>
+<trkpt lat="35.0972488" lon="129.0263865"/>
+<trkpt lat="35.0973375" lon="129.0267329"/>
+<trkpt lat="35.0970015" lon="129.0268419"/>
+<trkpt lat="35.0971061" lon="129.0272554"/>
+<trkpt lat="35.0973815" lon="129.0283485"/>
+<trkpt lat="35.0969758" lon="129.0284872"/>
+<trkpt lat="35.0964601" lon="129.0286636"/>
+</trkseg></trk>
+</gpx>

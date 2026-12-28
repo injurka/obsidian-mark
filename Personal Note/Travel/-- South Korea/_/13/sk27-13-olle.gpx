@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Центр Согвипхо → Обратно к кольцу</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="33.2529887" lon="126.5607022"><name>Центр Согвипхо</name></wpt>
+<wpt lat="33.2502547" lon="126.5637815"><name>Рынок Оллэ</name></wpt>
+<wpt lat="33.2529887" lon="126.5607022"><name>Обратно к кольцу</name></wpt>
+<trk><name>Центр Согвипхо → Обратно к кольцу</name><type>walk</type><trkseg>
+<trkpt lat="33.2529887" lon="126.5607022"/>
+<trkpt lat="33.2529216" lon="126.5607944"/>
+<trkpt lat="33.2528335" lon="126.5607924"/>
+<trkpt lat="33.2527118" lon="126.5607986"/>
+<trkpt lat="33.2526570" lon="126.5608214"/>
+<trkpt lat="33.2526082" lon="126.5608661"/>
+<trkpt lat="33.2525805" lon="126.5609343"/>
+<trkpt lat="33.2525697" lon="126.5609610"/>
+<trkpt lat="33.2523589" lon="126.5610183"/>
+<trkpt lat="33.2522946" lon="126.5610665"/>
+<trkpt lat="33.2517623" lon="126.5611555"/>
+<trkpt lat="33.2518413" lon="126.5614516"/>
+<trkpt lat="33.2517823" lon="126.5615358"/>
+<trkpt lat="33.2511783" lon="126.5624744"/>
+<trkpt lat="33.2505045" lon="126.5636106"/>
+<trkpt lat="33.2504085" lon="126.5637726"/>
+<trkpt lat="33.2502547" lon="126.5637815"/>
+<trkpt lat="33.2504085" lon="126.5637726"/>
+<trkpt lat="33.2505045" lon="126.5636106"/>
+<trkpt lat="33.2511783" lon="126.5624744"/>
+<trkpt lat="33.2517823" lon="126.5615358"/>
+<trkpt lat="33.2518413" lon="126.5614516"/>
+<trkpt lat="33.2517623" lon="126.5611555"/>
+<trkpt lat="33.2522946" lon="126.5610665"/>
+<trkpt lat="33.2523589" lon="126.5610183"/>
+<trkpt lat="33.2525697" lon="126.5609610"/>
+<trkpt lat="33.2525805" lon="126.5609343"/>
+<trkpt lat="33.2526082" lon="126.5608661"/>
+<trkpt lat="33.2526570" lon="126.5608214"/>
+<trkpt lat="33.2527118" lon="126.5607986"/>
+<trkpt lat="33.2528335" lon="126.5607924"/>
+<trkpt lat="33.2529216" lon="126.5607944"/>
+<trkpt lat="33.2529887" lon="126.5607022"/>
+</trkseg></trk>
+</gpx>

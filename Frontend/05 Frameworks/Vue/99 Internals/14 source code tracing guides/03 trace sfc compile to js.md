@@ -14,7 +14,7 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · parse.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/parse.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
 
 ## 1. Концепция и Архитектура (Mental Model)
 - `parse()` возвращает `SFCDescriptor` (`source`, `filename`, `template`, `script`, `scriptSetup`, `styles`, `customBlocks`) — блоки извлекаются без компиляции.
@@ -38,10 +38,10 @@ flowchart TD
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- SFC Парсер: `packages/compiler-sfc/src/parse.ts`
-- Компиляция `script setup`: `packages/compiler-sfc/src/compileScript.ts`
-- Компиляция шаблона (Core): `packages/compiler-core/src/compile.ts`
-- Генерация кода: `packages/compiler-core/src/codegen.ts`
+- SFC Парсер: [`packages/compiler-sfc/src/parse.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/parse.ts)
+- Компиляция `script setup`: [`packages/compiler-sfc/src/compileScript.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/compileScript.ts)
+- Компиляция шаблона (Core): [`packages/compiler-core/src/compile.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/compile.ts)
+- Генерация кода: [`packages/compiler-core/src/codegen.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/codegen.ts)
 - Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
@@ -71,9 +71,9 @@ export function parse(source: string, options: SFCParseOptions = {}): SFCParseRe
 export function compileScript(sfc: SFCDescriptor, options: SFCScriptCompileOptions): SFCScriptBlock {
   // Использование Babel (или SWC в новых экспериментах) для парсинга JS
   const scriptAst = babelParse(sfc.scriptSetup.content)
-  const bindingMetadata = analyzeBindings(scriptAst) 
+  const bindingMetadata = analyzeBindings(scriptAst)
   // bindingMetadata знает, что `const count = ref(0)` — это реактивная переменная
-  
+
   // Возвращается скомпилированный код, где макросы (defineProps) заменены на реальный JS
 }
 ```

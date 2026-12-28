@@ -12,6 +12,8 @@ canonical: "[[SFC]]"
 
 # `defineModel` Macro Internals
 
+> Версия исходников · [Vue 3.5.47 · defineModel.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/script/defineModel.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[SFC]].
 > Здесь — устройство `@vue/compiler-sfc` и ссылки на исходники.
@@ -36,8 +38,8 @@ flowchart LR
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- `packages/compiler-sfc/src/script/defineModel.ts` — логика развертывания макроса `defineModel`.
-- `packages/runtime-core/src/helpers/useModel.ts` — рантайм хелпер `useModel`.
+- [`packages/compiler-sfc/src/script/defineModel.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/script/defineModel.ts) — логика развертывания макроса `defineModel`.
+- [`packages/runtime-core/src/helpers/useModel.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/helpers/useModel.ts) — рантайм хелпер `useModel`.
 
 ## 4. Разбор реализации (Code Deep Dive)
 На уровне `compiler-sfc`, когда парсер встречает `defineModel`, он собирает информацию о типе и имени (по умолчанию `modelValue`).
@@ -49,25 +51,25 @@ flowchart LR
 function processDefineModel(node, ctx) {
   const modelName = node.arguments[0] || '"modelValue"';
   const modelOptions = node.arguments[1] || '{}';
-  
+
   // 1. Добавляем в пропсы компонента
   ctx.propsRuntimeDecl.push(`${modelName}: ${modelOptions}`);
-  
+
   // 2. Добавляем в emits компонента
   ctx.emitsRuntimeDecl.push(`"update:${modelName}"`);
-  
+
   // 3. Заменяем макрос в коде на вызов рантайм хелпера
   s.overwrite(node.start, node.end, `_useModel(__props, ${modelName})`);
 }
 ```
 
-В рантайме генерируется вызов `useModel(__props, 'title')`. 
+В рантайме генерируется вызов `useModel(__props, 'title')`.
 
 ```typescript
 // runtime-core/src/helpers/useModel.ts
 export function useModel(props, name) {
   const i = getCurrentInstance()
-  
+
   return customRef((track, trigger) => {
     return {
       get() {

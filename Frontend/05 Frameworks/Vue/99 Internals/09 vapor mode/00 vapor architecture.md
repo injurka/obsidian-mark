@@ -5,93 +5,49 @@ tags:
   - vue/internals/vapor
 level: internals
 status: experimental
-verified: 2026-12-13
+verified: 2026-12-28
 vue_version: "3.6.0-rc.19"
 canonical: "[[Vapor Mode (No Virtual DOM)]]"
 ---
 
-# 00 Vapor Architecture: Mental Model & Overview
+# Vapor и путь от шаблона к DOM
 
 > [!info] Канон темы
-> Пользовательская семантика и примеры — в [[Vapor Mode (No Virtual DOM)]].
-> Здесь — устройство исходников и ссылки на код.
+> Пользовательский API и границы применения — [[Vapor Mode (No Virtual DOM)]]. Экспериментальная версия — [Vue 3.6.0-rc.19 · compileScript.ts](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/compiler-sfc/src/compileScript.ts).
 
-## Концепция и Архитектура (Mental Model)
+Что происходит с ценой, когда вместо 4900 приходит 4500? Для простого текстового выражения Vapor может сохранить ссылку на текстовый узел и обновить его внутри реактивного эффекта. При этом по-прежнему нужны компилятор, реактивность, управление жизненным циклом и планировщик.
 
-- **Opt-in стратегия:** тот же SFC, но с флагом `vapor: true` — компилятор выдаёт императивные DOM-вызовы вместо VNode-дерева, рантайм подменяется на Vapor-версию без VDOM-патчера.
-- **Codegen:** статика шаблона уходит в `template('<div>…</div>')` (один `HTMLTemplateElement` на модуль), инстанс получает DOM через `cloneNode(true)`; динамика — `renderEffect(() => setText(n1, _ctx.count))`.
-- **Навигация по DOM, а не по VNode:** компилятор адресует узлы индексами `children(n0, 0, 1)` и раздаёт их локальным переменным `n0`, `n1`…, поэтому в рантайме нет обхода дерева.
-- **Гранулярность:** обновление `count` перезапускает только колбэк своего биндинга, рендер компонента целиком не выполняется, VNodes не аллоцируются.
-- **Пакеты:** `@vue/compiler-vapor` (IR + codegen) и `@vue/runtime-vapor` (DOM ops, delegate, renderEffect); `runtime-core` для Vapor-компонента не нужен.
-
-## Визуализация (Mermaid)
+Схема перехода от «Шаблон SFC» к «Обновление текста».
 
 ```mermaid
-flowchart TD
-    subgraph Vue Standard [Standard VDOM Vue]
-        A1[Template] -->|Compiler| B1[Render Function returning VNodes]
-        B1 -->|Runtime| C1[VDOM Patching / Diffing]
-        C1 -->|DOM Ops| D[Browser DOM]
-    end
-
-    subgraph Vapor Mode [Vapor Mode Vue]
-        A2[Template] -->|Vapor Compiler| B2[IR - Intermediate Representation]
-        B2 -->|Codegen| C2[Imperative DOM Ops + renderEffect bindings]
-        C2 -->|Direct Exec| D
-    end
-    
-    style Vapor Mode fill:#1a3b2b,stroke:#42b883,stroke-width:2px
+flowchart LR
+  A["Шаблон SFC"] --> B["Статическая основа и операции"] --> C["Создание узла"] --> D["Первое чтение цены"] --> E["Обновление текста"]
 ```
 
-## Списки исходного кода (Source Code References)
+## Пример, который можно собрать
 
-- `packages/compiler-vapor/src/compile.ts` — Точка входа компилятора Vapor.
-- `packages/runtime-vapor/src/render.ts` — Рантайм для Vapor компонентов.
-- `packages/runtime-vapor/src/renderWatch.ts` — Реализация эффектов для обновления DOM.
-
-## Разбор реализации (Code Deep Dive)
-
-В классическом Vue `setup()` возвращает данные или рендер-функцию, а компилятор генерирует `_createElementVNode`.
-В Vapor Mode компилятор генерирует код, который создает статические узлы через `template.cloneNode(true)` и навешивает реактивность.
-
-Пример шаблона:
-```html
-<div id="app">
-  <h1>{{ count }}</h1>
-</div>
+```vue
+<script setup vapor lang="ts">
+const { price } = defineProps<{ price: number }>()
+</script>
+<template><strong>{{ price }}</strong></template>
 ```
 
-Скомпилированный Vapor-код (упрощенно):
-```typescript
-import { template, children, renderEffect, setText } from 'vue/vapor'
+При клиентской компиляции этого SFC с `inlineTemplate: true` получаем `defineVaporComponent`, объявление обязательного числового пропса и код внутри `setup`. Сначала вызывается фабрика для `strong`. Затем `txt` находит текстовый узел. `renderEffect` читает `__props.price` и передаёт строку в `setText`. При следующем изменении цены заново выполняется работа, связанная с этим чтением.
 
-// Статический HTML выносится на уровень модуля
-const t0 = template('<div id="app"><h1></h1></div>')
+## Что меняется для списка
 
-export function render(_ctx) {
-  // 1. Клонирование статического поддерева (очень быстрая операция браузера)
-  const n0 = t0()
-  
-  // 2. Получение ссылок на динамические узлы (через обход children)
-  const n1 = children(n0, 0) // <h1>
-  
-  // 3. Создание мелкогранулярного эффекта
-  renderEffect(() => {
-    setText(n1, _ctx.count)
-  })
-  
-  return n0
-}
-```
+В шаблоне с `v-for` нужно понимать, какие элементы переместились, добавились или исчезли. В тесте со списком имён компилятор сгенерировал `createFor` с функцией ключа. Устранение обхода общего VNode-дерева не отменяет работу по сопоставлению элементов списка. Используйте стабильный ключ и измеряйте массовую перестановку отдельно от изменения подписи одной строки.
 
-Здесь `template()` создает `<template>` элемент под капотом и использует `.cloneNode(true)`. Это значительно быстрее, чем множественные `document.createElement`.
+Для сравнения двух реализаций сохраните одинаковую разметку и данные. В панели Performance раздельно сравните монтирование, обновление одной цены и перестановку всех строк. В смешанной сборке учитывайте загрузку обоих рантаймов.
 
-## Оптимизации и Edge Cases (Подводные камни)
+## Ссылки на исходный код
 
-1. **Клонирование шаблонов vs CreateElement:** В отличие от React, Vapor парсит статические части шаблона один раз в элемент `<template>`, а затем вызывает `cloneNode(true)`. Браузеры оптимизируют клонирование глубоких узлов на уровне C++, что дает огромный буст при создании компонентов.
-2. **Память и Замыкания:** Поскольку обновления точечные, мы плодим много функций для `renderEffect`. В больших списках (например, `v-for` на 1000 элементов) это может означать 1000 замыканий. Рантайм Vapor жестко оптимизирует структуру этих эффектов, избегая лишних абстракций, чтобы минимизировать аллокации.
-3. **Отсутствие VDOM:** Мы теряем возможность легко писать кастомные рендер-функции с JSX (т.к. JSX обычно возвращает VNodes). Vapor — это в первую очередь результат компиляции `.vue` (SFC) файлов.
+- [`packages/compiler-sfc/src/compileScript.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/compiler-sfc/src/compileScript.ts)
+- [`packages/compiler-vapor/src/compile.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/compiler-vapor/src/compile.ts)
+- [`packages/runtime-vapor/src/apiCreateFor.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/runtime-vapor/src/apiCreateFor.ts)
+- [`packages/runtime-vapor/src/renderEffect.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/runtime-vapor/src/renderEffect.ts)
 
 ## Связанное
 
-- [[Vapor Mode (No Virtual DOM)]]
+[[compile template to dom ops]] · [[03 vapor components and props]] · [[04 vapor ssr]] · [[05 interop vdom and vapor]]

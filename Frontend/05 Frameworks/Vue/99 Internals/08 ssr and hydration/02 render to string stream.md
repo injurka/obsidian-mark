@@ -14,7 +14,7 @@ canonical: "[[Server-Side Rendering (SSR)]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Server-Side Rendering (SSR)]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · renderToString.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/server-renderer/src/renderToString.ts). Листинги упрощены для разбора.
 
 ## Концепция и Архитектура (Mental Model)
 
@@ -30,11 +30,11 @@ stateDiagram-v2
     [*] --> SyncRendering: Start Render
     SyncRendering --> BufferPush: Push static/sync HTML chunks
     SyncRendering --> AsyncComponentEncountered: encounters <AsyncComp>
-    
+
     AsyncComponentEncountered --> AwaitPromise: Pause stream chunking
     AwaitPromise --> Resolved: Promise resolves
     Resolved --> SyncRendering: Resume rendering child tree
-    
+
     BufferPush --> StreamDrain: Flush buffer to network
     StreamDrain --> SyncRendering
     SyncRendering --> [*]: Render Complete
@@ -42,9 +42,9 @@ stateDiagram-v2
 
 ## Списки исходного кода
 
-- `packages/server-renderer/src/renderToString.ts`
-- `packages/server-renderer/src/renderToStream.ts` (Поддержка Node.js Streams)
-- `packages/server-renderer/src/renderToWebStream.ts` (Поддержка Web Streams API - Cloudflare Workers, Deno)
+- [`packages/server-renderer/src/renderToString.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/server-renderer/src/renderToString.ts)
+- [`packages/server-renderer/src/renderToStream.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/server-renderer/src/renderToStream.ts) (Поддержка Node.js Streams)
+- [`packages/server-renderer/src/renderToStream.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/server-renderer/src/renderToStream.ts) (Поддержка Web Streams API - Cloudflare Workers, Deno)
 
 ## Разбор реализации
 
@@ -61,7 +61,7 @@ export type SSRBuffer = (string | SSRBufferItem | Promise<any>)[]
 function createBuffer() {
   let appendable = false
   const buffer: SSRBuffer = []
-  
+
   return {
     getBuffer(): SSRBuffer { return buffer },
     push(item: string | Promise<any>) {
@@ -78,7 +78,7 @@ function createBuffer() {
 }
 ```
 
-Когда рендерер встречает `Suspense` или `AsyncComponent`, он помещает `Promise` в буфер, вместо строки. 
+Когда рендерер встречает `Suspense` или `AsyncComponent`, он помещает `Promise` в буфер, вместо строки.
 
 Функция резолва (`unrollBuffer`) итерируется по массиву:
 1. Если элемент строка -> отправляет в стрим (или итоговую строку).

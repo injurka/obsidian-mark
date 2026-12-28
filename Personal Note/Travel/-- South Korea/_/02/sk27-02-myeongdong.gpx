@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Мёндон · выход 8 → К ужину на Тхвегеро</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="37.5609141" lon="126.9857556"><name>Мёндон · выход 8</name></wpt>
+<wpt lat="37.5634728" lon="126.9866869"><name>Подход к собору</name></wpt>
+<wpt lat="37.5609141" lon="126.9857556"><name>К ужину на Тхвегеро</name></wpt>
+<trk><name>Мёндон · выход 8 → К ужину на Тхвегеро</name><type>walk</type><trkseg>
+<trkpt lat="37.5609141" lon="126.9857556"/>
+<trkpt lat="37.5609413" lon="126.9859968"/>
+<trkpt lat="37.5616494" lon="126.9858753"/>
+<trkpt lat="37.5620978" lon="126.9856349"/>
+<trkpt lat="37.5628110" lon="126.9854229"/>
+<trkpt lat="37.5629055" lon="126.9853949"/>
+<trkpt lat="37.5632512" lon="126.9852921"/>
+<trkpt lat="37.5633933" lon="126.9852498"/>
+<trkpt lat="37.5638495" lon="126.9851142"/>
+<trkpt lat="37.5639737" lon="126.9857635"/>
+<trkpt lat="37.5640619" lon="126.9860067"/>
+<trkpt lat="37.5640885" lon="126.9860800"/>
+<trkpt lat="37.5641905" lon="126.9863402"/>
+<trkpt lat="37.5637760" lon="126.9865313"/>
+<trkpt lat="37.5636430" lon="126.9865927"/>
+<trkpt lat="37.5636358" lon="126.9865967"/>
+<trkpt lat="37.5634728" lon="126.9866869"/>
+<trkpt lat="37.5636358" lon="126.9865967"/>
+<trkpt lat="37.5636430" lon="126.9865927"/>
+<trkpt lat="37.5637760" lon="126.9865313"/>
+<trkpt lat="37.5641905" lon="126.9863402"/>
+<trkpt lat="37.5640885" lon="126.9860800"/>
+<trkpt lat="37.5640619" lon="126.9860067"/>
+<trkpt lat="37.5639737" lon="126.9857635"/>
+<trkpt lat="37.5638495" lon="126.9851142"/>
+<trkpt lat="37.5633933" lon="126.9852498"/>
+<trkpt lat="37.5632512" lon="126.9852921"/>
+<trkpt lat="37.5629055" lon="126.9853949"/>
+<trkpt lat="37.5628110" lon="126.9854229"/>
+<trkpt lat="37.5620978" lon="126.9856349"/>
+<trkpt lat="37.5616494" lon="126.9858753"/>
+<trkpt lat="37.5609413" lon="126.9859968"/>
+<trkpt lat="37.5609141" lon="126.9857556"/>
+</trkseg></trk>
+</gpx>

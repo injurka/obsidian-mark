@@ -8,8 +8,8 @@ DOM предоставляет различные методы, позволяю
 1. **[[getElementsByTagName|document.getElementsByTagName(tagName)]]**
     - Возвращает коллекцию всех элементов с указанным именем тега (`tagName`).
     
-2. **[[getElementsByName|document.getElementsByName(tagName)]]**
-    - Возвращает все элементы с заданным именем тега (`tagName`).
+2. **[[getElementsByName|document.getElementsByName(name)]]**
+    - Возвращает элементы с заданным значением атрибута `name`.
       
 3. **[[getElementsByClassName|document.getElementsByClassName(className)]]**
     - Возвращает коллекцию всех элементов с указанным классом (`className`).
@@ -34,9 +34,9 @@ DOM предоставляет различные методы, позволяю
 4. **`document.createDocumentFragment()`**
     - Создает новый пустой фрагмент документа.
 
-## [[Манипуляции с документами|Методы для манипуляции с документами]]
+## [[Манипуляции с документом|Методы для манипуляции с документами]]
 
-1. **[[write|document.write(text)]]**
+1. **[[document.write|document.write(text)]]**
     - Записывает строку текста в поток документа.
 
 2. **`document.writeln(text)`**

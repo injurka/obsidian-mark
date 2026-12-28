@@ -1,55 +1,49 @@
-# Partial Hydration
+# Partial Hydration · какой код действительно нужен браузеру
 
-## Что это и какую боль решаем?
-Частичная гидратация (Partial Hydration) — это техника, при которой гидрируется не всё DOM-дерево целиком, а только его отдельные части. 
-**Боль:** В традиционном SSR (Server-Side Rendering) происходит "Hydration mismatch" или "Uncanny Valley" — страница выглядит готовой, но кнопки не нажимаются, пока весь гигантский JS-бандл не скачается и не пройдется по всему виртуальному DOM. Это дорого и бессмысленно для статических частей страницы.
+Страница книги содержит длинную аннотацию, оглавление и кнопку выбора размера шрифта. Интерактивность нужна только панели управления. Разделим серверное представление и клиентский код, затем измерим, какая часть JavaScript действительно исчезла.
 
-## Как это работает?
-Фреймворк разделяет компоненты на те, которые нуждаются в клиентом JS, и те, которые остаются серверными навсегда (например, React Server Components). Сервер отдает статику, в которой "проделаны дыры" для клиентских компонентов. Гидратация происходит только внутри этих дыр. (Островная архитектура — это частный случай частичной гидратации).
-
-## Архитектура
 ```mermaid
 flowchart TD
-    S[Server] -->|Renders| HTML[Full HTML Page]
-    S -->|Sends| RSC_Payload[Serialized Component Tree]
-    HTML --> Browser
-    RSC_Payload --> Browser
-    
-    subgraph Browser
-        DOM[DOM Tree]
-        Node1[Server Component - Static]
-        Node2[Client Component - Hydrated]
-        Node3[Server Component - Static]
-        
-        DOM --- Node1
-        DOM --- Node2
-        DOM --- Node3
-    end
+  P["Страница книги"] --> D["Аннотация · сервер"]
+  P --> T["Оглавление · ссылки HTML"]
+  P --> C["Панель шрифта · клиент"]
+  C --> U["Обработчик выбора размера"]
+  D --> H["Исходное представление"]
+  T --> H
+  C --> H
 ```
 
-## Примеры кода
-**Паттерн: React Server Components (Next.js App Router)**
-```tsx
-// app/page.tsx (По умолчанию Server Component)
-import { db } from './db';
-import InteractiveLike from './InteractiveLike';
+## Сходная граница в Next.js App Router
 
-export default async function ArticlePage() {
-  const article = await db.getArticle(); // Прямой запрос к БД
-  
-  return (
-    <article>
-      <h1>{article.title}</h1>
-      <p>{article.content}</p> {/* 100kb текста не попадут в VDOM на клиенте */}
-      
-      {/* Только этот компонент поедет на клиент и будет гидрироваться */}
-      <InteractiveLike initialLikes={article.likes} id={article.id} />
-    </article>
-  );
+Серверные компоненты и частичная гидратация реализованы по-разному. В App Router полезно проследить границу клиентского графа импортов. Модуль с `"use client"` включает в него свои зависимости. Серверный родитель может подготовить статичное содержимое и передать его клиентской оболочке через `children`.
+
+```tsx
+// FontPanel.tsx
+"use client";
+import { useState, type ReactNode } from "react";
+
+export function FontPanel({ children }: { children: ReactNode }) {
+  const [large, setLarge] = useState(false);
+  return <section>
+    <button aria-pressed={large} onClick={() => setLarge(!large)}>
+      Крупный шрифт
+    </button>
+    <div style={{ fontSize: large ? "1.25rem" : "1rem" }}>{children}</div>
+  </section>;
 }
 ```
 
-## Неочевидные нюансы и трейдоффы
-- **Граница сериализации:** Вы не можете передать функции (callbacks) или несериализуемые объекты из Server Component в Client Component через props. Только JSON-совместимые данные.
-- **Контекст (Context):** React Context не работает в серверных компонентах. Глобальное состояние приходится прокидывать через пропсы или использовать клиентские провайдеры на самом верху дерева клиентских компонентов.
-- **Оверхед на RSC Payload:** Помимо HTML, сервер отправляет специальное текстовое представление дерева компонентов, что увеличивает размер документа.
+```tsx
+// Фрагмент серверной страницы
+<FontPanel>
+  <BookDescription book={book} />
+</FontPanel>
+```
+
+Импорт `BookDescription` остаётся на серверной странице. Переключение шрифта меняет стиль контейнера вокруг подготовленного содержимого. Для начальной передачи страницы Next.js всё равно использует служебные данные и клиентскую инфраструктуру.
+
+## Как проверить выигрыш
+
+Сравните клиентские зависимости до и после переноса границы. Если парсер аннотации по-прежнему присутствует в клиентской сборке, найдите импорт из панели или общего модуля. Проверьте также объём HTML и сериализованных данных. Снижение размера JS может сопровождаться увеличением общего ответа.
+
+[[Partial Hydration|Механика частичной гидратации]] · [[Server Components (Rendering)]] · [[Progressive Hydration (Rendering стратегии)]] · [Серверные и клиентские компоненты Next.js](https://nextjs.org/docs/app/getting-started/server-and-client-components)

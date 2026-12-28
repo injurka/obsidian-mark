@@ -11,7 +11,7 @@
 
 ## Зачем это нужно?
 1. **Тесты устойчивы к рефакторингу:** Если вы измените CSS-класс кнопки с `.btn-primary` на `.btn-red`, или перенесете состояние из `ref` в Pinia, но кнопка по-прежнему будет называться "Отправить" и выполнять свою функцию — тест **не упадет**.
-2. **Доступность (Accessibility / a11y):** Поскольку вы используете запросы вроде `getByRole`, вы косвенно тестируете, доступно ли ваше приложение для скринридеров (пользователей с нарушениями зрения). Если у кнопки нет имени или роли, тест не сможет ее найти, как и скринридер.
+2. **Доступность (Accessibility / a11y):** Поскольку вы используете запросы вроде `getByRole`, вы косвенно тестируете, доступно ли ваше приложение для скринридеров (пользователей с нарушениями зрения). Поиск по роли с ожидаемым именем заметит его потерю. Оценивать реальное произношение и удобство навигации нужно отдельно.
 
 ## Пример (Vue Test Utils vs Vue Testing Library)
 
@@ -38,3 +38,29 @@ expect(screen.getByText('Счет: 1')).toBeTruthy()
 
 ## Экосистема
 Testing Library работает поверх тестовых раннеров (таких как Jest или Vitest) и предоставляет адаптеры для множества фреймворков: `@testing-library/react`, `@testing-library/vue`, `@testing-library/svelte` и т.д.
+
+## Проверка отказа без зависимости от разметки
+
+Представим, что компонент уже отрисовал [[Форма входа — отказ и восстановление|форму входа]], а тестовый API возвращает первый ответ 401. В Vitest с DOM-окружением, `@testing-library/user-event` и матчерами `@testing-library/jest-dom` проверка внутри теста выглядит так.
+
+```ts
+const user = userEvent.setup()
+const email = screen.getByRole('textbox', { name: 'Почта' })
+const password = screen.getByLabelText('Пароль')
+await user.type(email, 'reader@example.test')
+await user.type(password, 'demo-input')
+await user.click(screen.getByRole('button', { name: 'Войти' }))
+
+const message = await screen.findByText('Неверная почта или пароль')
+expect(message).toHaveAttribute('role', 'alert')
+expect(password).toHaveAccessibleDescription('Неверная почта или пароль')
+expect(password).toHaveFocus()
+expect(password).toHaveValue('')
+expect(email).toHaveValue('reader@example.test')
+```
+
+Область `role="alert"` в форме существует с самого начала. `findByRole('alert')` может вернуть пустой узел раньше ответа сервера. Здесь ожидание привязано к **появлению текста**. `getBy...` читает уже существующий элемент, `findBy...` ждёт его появления, `queryBy...` удобен для проверки отсутствия.
+
+Тест на DOM полезен для проверки имени, перехода состояния и связей меток. Реальную отправку по Enter, положение видимой рамки фокуса и восстановление после ошибки проверь в [[E2E (Playwright, Cypress)]]. Для подмены ответа смотри [[Mock Service Worker]].
+
+[Testing Library · user-event](https://testing-library.com/docs/user-event/intro/)

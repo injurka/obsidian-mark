@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Henderson Waves → Alkaff Mansion → Carpark 2</name>
+    <desc>Расчёт по дорожкам OpenStreetMap на 28.12.2026. Сверяйтесь с открытыми проходами и указателями парка. Линии OSM 315146071, 544443760, 315146072, 315146071, 188608026, 188608030, 399014342, 188608028, 530678555, 530678555, 188608028, 399014342, 188608039, 253429075, 745517903.</desc>
+    <copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright>
+    <link href="https://www.nparks.gov.sg/docs/default-source/notices-docs/temporary-closure-of-telok-blangah-hill-park-path_13-jun-2025---31-mar-2028.pdf#page=1"><text>О парке</text></link>
+    <link href="https://www.openstreetmap.org/way/315146071"><text>OpenStreetMap</text></link>
+  </metadata>
+  <wpt lat="1.2767613" lon="103.8145821"><name>Telok Blangah · от моста</name></wpt>
+  <wpt lat="1.2788113" lon="103.8133214"><name>Вид на Alkaff Mansion</name></wpt>
+  <wpt lat="1.2783431" lon="103.8124324"><name>Carpark 2 · выход к спуску</name></wpt>
+  <trk>
+    <name>Henderson Waves → Alkaff Mansion → Carpark 2</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="1.2767613" lon="103.8145821"/>
+      <trkpt lat="1.2767919" lon="103.8145537"/>
+      <trkpt lat="1.2767670" lon="103.8145082"/>
+      <trkpt lat="1.2767870" lon="103.8144628"/>
+      <trkpt lat="1.2768019" lon="103.8144182"/>
+      <trkpt lat="1.2768833" lon="103.8143346"/>
+      <trkpt lat="1.2770865" lon="103.8142217"/>
+      <trkpt lat="1.2771107" lon="103.8142156"/>
+      <trkpt lat="1.2771317" lon="103.8142104"/>
+      <trkpt lat="1.2773171" lon="103.8142588"/>
+      <trkpt lat="1.2773934" lon="103.8142325"/>
+      <trkpt lat="1.2774073" lon="103.8142138"/>
+      <trkpt lat="1.2775349" lon="103.8140416"/>
+      <trkpt lat="1.2777025" lon="103.8137721"/>
+      <trkpt lat="1.2778117" lon="103.8136929"/>
+      <trkpt lat="1.2780182" lon="103.8135548"/>
+      <trkpt lat="1.2780473" lon="103.8135321"/>
+      <trkpt lat="1.2781493" lon="103.8134526"/>
+      <trkpt lat="1.2781385" lon="103.8132217"/>
+      <trkpt lat="1.2782278" lon="103.8131777"/>
+      <trkpt lat="1.2782867" lon="103.8131487"/>
+      <trkpt lat="1.2784631" lon="103.8131484"/>
+      <trkpt lat="1.2786812" lon="103.8131726"/>
+      <trkpt lat="1.2786775" lon="103.8132119"/>
+      <trkpt lat="1.2786879" lon="103.8132485"/>
+      <trkpt lat="1.2787087" lon="103.8132803"/>
+      <trkpt lat="1.2787381" lon="103.8133044"/>
+      <trkpt lat="1.2787734" lon="103.8133185"/>
+      <trkpt lat="1.2788113" lon="103.8133214"/>
+      <trkpt lat="1.2787734" lon="103.8133185"/>
+      <trkpt lat="1.2787381" lon="103.8133044"/>
+      <trkpt lat="1.2787087" lon="103.8132803"/>
+      <trkpt lat="1.2786879" lon="103.8132485"/>
+      <trkpt lat="1.2786775" lon="103.8132119"/>
+      <trkpt lat="1.2786812" lon="103.8131726"/>
+      <trkpt lat="1.2784631" lon="103.8131484"/>
+      <trkpt lat="1.2782867" lon="103.8131487"/>
+      <trkpt lat="1.2782278" lon="103.8131777"/>
+      <trkpt lat="1.2781385" lon="103.8132217"/>
+      <trkpt lat="1.2780594" lon="103.8131709"/>
+      <trkpt lat="1.2780075" lon="103.8131391"/>
+      <trkpt lat="1.2779810" lon="103.8131233"/>
+      <trkpt lat="1.2779528" lon="103.8131007"/>
+      <trkpt lat="1.2780170" lon="103.8129919"/>
+      <trkpt lat="1.2781248" lon="103.8128091"/>
+      <trkpt lat="1.2783431" lon="103.8124324"/>
+    </trkseg>
+  </trk>
+</gpx>

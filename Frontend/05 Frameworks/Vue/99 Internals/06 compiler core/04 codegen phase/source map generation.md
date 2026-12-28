@@ -12,6 +12,8 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 
 # Генерация Source Maps (Source Map Generation)
 
+> Версия исходников · [Vue 3.5.47 · codegen.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/codegen.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
 > Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
@@ -41,8 +43,8 @@ flowchart TD
 
 ## Ссылки на исходный код
 
-- **Контекст Codegen:** `packages/compiler-core/src/codegen.ts` (Интерфейс `CodegenContext` и свойство `map`)
-- **Утилиты для позиций:** `packages/compiler-core/src/ast.ts` (Интерфейс `SourceLocation`)
+- **Контекст Codegen:** [`packages/compiler-core/src/codegen.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/codegen.ts) (Интерфейс `CodegenContext` и свойство `map`)
+- **Утилиты для позиций:** [`packages/compiler-core/src/ast.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/ast.ts) (Интерфейс `SourceLocation`)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -62,10 +64,10 @@ export function createCodegenContext(
     line: 1,   // Текущая строка сгенерированного кода
     offset: 0,
     map: sourceMap ? new SourceMapGenerator() : undefined,
-    
+
     push(code: string, node?: CodegenNode) {
       context.code += code
-      
+
       if (context.map && node && node.loc && node.loc !== locStub) {
         // Добавляем маппинг, если у узла есть оригинальная локация
         context.map.addMapping({

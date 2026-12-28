@@ -1,49 +1,101 @@
+# Проверка входа в настоящем браузере
 
-**E2E-тестирование (Сквозное тестирование)** проверяет работу всего приложения целиком, от пользовательского интерфейса до базы данных (если есть интеграция), имитируя реальные действия пользователя в настоящем браузере. Это самый "дорогой" и медленный вид тестирования, но он дает наибольшую уверенность в том, что приложение работает корректно с точки зрения пользователя.
+На экране после авторизации появилась надпись «Добро пожаловать». Такой тест пропустит проблему, если до успеха покупатель не мог исправить ошибку с клавиатуры. Проверим три входа с одинаковой [[Форма входа — отказ и восстановление|формой]] и разными ответами сервиса.
 
----
+## Что участвует в проверке
 
-## Cypress
-Cypress — долгое время был стандартом де-факто для E2E в мире фронтенда.
+В примере работают настоящий браузер, события, отправка формы и смена фокуса. HTTP перехватывает Playwright. Это браузерная проверка интерфейса с управляемой сетью. Полный сквозной тест дополнительно проходит настоящий тестовый сервер и проверяет, например, доступ к профилю после перезагрузки. Такой тест требует изолированных данных и отдельного окружения.
 
-**Особенности:**
-- Выполняется непосредственно **внутри браузера**, в том же цикле событий (Event Loop), что и само приложение. Это дает мгновенный доступ к DOM, состоянию приложения (Window, Vue/React instance).
-- Очень удобный визуальный интерфейс (Cypress Studio/Runner) для отладки, Time Travel (позволяет смотреть скриншоты каждого шага).
-- Автоматическое ожидание (Automatic Waiting) — не нужно писать `sleep` или дожидаться появления элемента, Cypress делает это сам.
+## Локаторы по смыслу
 
-**Минусы:**
-- Долгое время не поддерживал работу с несколькими вкладками (tabs) и окнами.
-- Ограниченная поддержка iframe.
-- Сложнее тестировать сценарии, требующие перехода на другие домены (cross-origin).
+| Деталь DOM | Поиск через Playwright | Что может обнаружить второй вариант |
+| --- | --- | --- |
+| `input[name="email"]` | `page.getByRole('textbox', { name: 'Почта' })` | У поля пропала доступная подпись |
+| `#password` | `page.getByLabel('Пароль')` | Метка больше не связана с полем |
+| `button[type="submit"]` | `page.getByRole('button', { name: 'Войти' })` | Кнопка лишилась роли или имени |
 
----
+У поля `type="password"` нет подразумеваемой роли `textbox`. Здесь особенно полезен поиск по связанной метке. Структурный селектор подходит, когда проверяется именно атрибут DOM.
 
-## Playwright
-Playwright — современный фреймворк для E2E тестирования от Microsoft. Он быстро набирает популярность и становится новым стандартом.
+## Воспроизводимый запуск
 
-**Особенности:**
-- Работает через протокол отладки браузеров (CDP / WebDriver BiDi), вне браузера.
-- **Поддержка множества контекстов:** Легко тестировать приложения с несколькими вкладками, окнами и iFrames. Позволяет симулировать несколько пользователей в одном тесте.
-- Отличная скорость выполнения и параллелизация из коробки.
-- Мощный генератор тестов (codegen) — можно прокликивать приложение, и Playwright сам напишет код теста.
-- Нативная поддержка WebKit (Safari), Chromium и Firefox.
+Положи `login.html` из [[Форма входа — отказ и восстановление|примера формы]] и следующий `login.spec.ts` в один каталог. Команды запускаются из этого каталога с Node.js и npm.
 
-**Пример теста (Playwright):**
-```typescript
-import { test, expect } from '@playwright/test';
-
-test('Пользователь может войти в систему', async ({ page }) => {
-  await page.goto('https://myapp.com/login');
-  
-  await page.fill('input[name="username"]', 'admin');
-  await page.fill('input[name="password"]', 'secret');
-  await page.click('button[type="submit"]');
-
-  // Ожидаем перенаправления на дашборд
-  await expect(page).toHaveURL(/.*dashboard/);
-  await expect(page.locator('h1')).toContainText('Добро пожаловать');
-});
+```bash
+npm install -D @playwright/test
+npx playwright install chromium
+npx playwright test login.spec.ts --repeat-each=3 --workers=2
 ```
 
-## Что выбрать?
-На сегодняшний день (для новых проектов) **Playwright** часто является более предпочтительным выбором из-за своей гибкости, скорости, отсутствия ограничений Cypress (вкладки, iFrames) и мощной поддержки от Microsoft.
+```ts
+import { test, expect } from '@playwright/test'
+
+const origin = 'https://catalog.test'
+test.use({ serviceWorkers: 'block' })
+
+for (const scenario of [
+  { title: 'с первого раза', firstStatus: 200 },
+  { title: 'после отказа', firstStatus: 401 },
+  { title: 'после сбоя сервиса', firstStatus: 503 }
+]) {
+  test('вход ' + scenario.title, async ({ page }) => {
+    let calls = 0
+    await page.route(origin + '/login', route =>
+      route.fulfill({ path: 'login.html', contentType: 'text/html; charset=utf-8' }))
+    await page.route(origin + '/api/session', route => {
+      expect(route.request().method()).toBe('POST')
+      calls++
+      return route.fulfill({
+        status: calls === 1 ? scenario.firstStatus : 200,
+        json: {}
+      })
+    })
+    await page.goto(origin + '/login')
+
+    const email = page.getByRole('textbox', { name: 'Почта' })
+    const password = page.getByLabel('Пароль')
+    const submit = page.getByRole('button', { name: 'Войти' })
+    const alert = page.getByRole('alert')
+    const heading = page.getByRole('heading', { name: 'Добро пожаловать' })
+
+    await email.fill('reader@example.test')
+    await password.fill('demo-input')
+    await submit.click()
+
+    if (scenario.firstStatus === 401) {
+      await expect(alert).toHaveText('Неверная почта или пароль')
+      await expect(password).toHaveAccessibleDescription('Неверная почта или пароль')
+      await expect(email).toHaveValue('reader@example.test')
+      await expect(password).toHaveValue('')
+      await expect(password).toBeFocused()
+      await expect(submit).toBeEnabled()
+      await password.fill('corrected-demo-input')
+      await password.press('Enter')
+    }
+    if (scenario.firstStatus === 503) {
+      await expect(alert).toHaveText('Не удалось войти. Повторите позже.')
+      await expect(submit).toBeFocused()
+      await submit.press('Enter')
+    }
+
+    await expect(heading).toBeVisible()
+    await expect(heading).toBeFocused()
+    await expect(page.getByRole('form', { name: 'Вход' })).toBeHidden()
+    expect(calls).toBe(scenario.firstStatus === 200 ? 1 : 2)
+  })
+}
+```
+
+Счётчик находится внутри конкретного теста. Первый ответ задан сценарием, второй всегда успешен. Домен `catalog.test` обрабатывается локально. Перехват ставится до открытия страницы. Для этого варианта блокируем Service Worker, чтобы запросом управлял один механизм.
+
+После 401 проверяются почта, очищенный пароль, фокус и доступное описание. После 503 проверяем, что пользователь может повторить отправку прямо с кнопки. Попытки считаются отдельно, чтобы заметить случайный повтор. Ожидания Playwright повторяют проверку до выполнения условия или таймаута, поэтому фиксированные паузы не нужны.
+
+## Что делать при нестабильном падении
+
+Запусти с `--trace on` на учебных данных и найди первую точку расхождения. Если текст появился, а фокус потерян, посмотри на порядок включения кнопки и вызова `focus()`. Если тест сообщает о двух запросах вместо одного, проверь двойную регистрацию обработчика и автоматические повторы HTTP-клиента. Запись трассы может содержать значения полей. Реальные учётные данные для такого примера не нужны.
+
+## Как перенести сценарий в Cypress
+
+В Cypress поставь `cy.intercept` до действия, назначь псевдоним запросу и дождись его через `cy.wait('@session')`. После ответа проверь `cy.focused()` и текст ошибки. Если реальный проект уже использует Cypress, критерии те же. Возможность Playwright создавать изолированные контексты удобно использовать, когда нужно одновременно проверить действия двух пользователей.
+
+[[Testing (Раздел)]] · [[Test Environments]] · [[Fixtures (Тестовые данные и окружение)]] · [Playwright · локаторы](https://playwright.dev/docs/locators) · [Подмена сети](https://playwright.dev/docs/mock) · [Ожидания](https://playwright.dev/docs/test-assertions)
+ · [Cypress · intercept](https://docs.cypress.io/api/commands/intercept)

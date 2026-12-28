@@ -6,7 +6,7 @@
 ## Природа выбросов в спутниковом трекинге
 
 Сырой поток геокоординат от любого GPS-трекера или смартфона изобилует аномалиями (Outliers, «выколотые точки», телепортации). Типичные сценарии:
-1. **Городской каньон:** Автомобиль стоит на светофоре возле высотного здания со стеклянным фасадом. Отраженный сигнал создает иллюзию мгновенного скачка на 150 метров в сторону со скоростью 300 км/ч, а через 1 секунду точка возвращается обратно.
+1. **Городской каньон:** Автомобиль стоит на светофоре возле высотного здания со стеклянным фасадом. Отраженный сигнал создает иллюзию мгновенного скачка на 150 метров в сторону за секунду, что соответствует 540 км/ч, а через 1 секунду точка возвращается обратно.
 2. **Выезд из тоннеля / паркинга:** Приемник теряет сигнал на 5 минут, а при первом «холодном» захвате спутников выдает предварительную точку с погрешностью в десятки километров, прежде чем сойдется эфемеридный фильтр.
 3. **Спуфинг и глушилки:** В зонах действия средств РЭБ координаты начинают хаотично метаться со сверхзвуковыми скоростями.
 
@@ -30,28 +30,28 @@ flowchart LR
 Для каждого движущегося объекта существуют фундаментальные кинематические ограничения реального мира.
 
 ### 1. Фильтр точности (Accuracy Gating)
-Служба геолокации возвращает радиус погрешности `accuracy` (1-sigma / 68% доверительный интервал).
+[W3C Geolocation](https://www.w3.org/TR/geolocation/) задаёт для `accuracy` горизонтальную точность в метрах при уровне доверия 68%. У других источников возможны другие определения. В фильтре ниже значение служит порогом качества, преобразование в СКО одной оси разбирает [[Фильтр Калмана (Kalman Filter, EKF) для сглаживания координат|фильтр Калмана]].
 $$\text{Если } \text{accuracy}_k > \text{THRESHOLD}_{\text{acc}} \implies \text{DROP}$$
 Типичные пороги: $\le 30$ м для автотранспорта, $\le 15$ м для бега и пешеходов.
 
 ### 2. Кинематический фильтр скорости (Velocity Threshold)
 Расстояние между последовательными точками $P_{k-1}$ и $P_k$ вычисляется по формуле **Хаверсина (Haversine)** или геодезической дуге Винсенти.
-Мгновенная путевая скорость:
+Средняя скорость по кратчайшему расстоянию между двумя измерениями в м/с при расстоянии в метрах и времени в секундах
 $$v_k = \frac{\text{Distance}(P_{k-1}, P_k)}{\Delta t_k}, \quad \text{где } \Delta t_k = t_k - t_{k-1}$$
 
-| Режим перемещения | Максимальная реалистичная скорость $v_{\max}$ |
+| Режим перемещения | Пример порога для профиля $v_{\max}$ |
 | :--- | :--- |
 | Пешеход / Турист | $15 \text{ км/ч} \approx 4.16 \text{ м/с}$ |
 | Велосипед / Самокат | $50 \text{ км/ч} \approx 13.88 \text{ м/с}$ |
 | Городской автомобиль | $160 \text{ км/ч} \approx 44.44 \text{ м/с}$ |
 | Скоростной поезд / Самолет | $350 \text{ км/ч} / 1000 \text{ км/ч}$ |
 
-Если $v_k > v_{\max}$, точка $P_k$ является явной телепортацией и бракуется.
+Если $v_k > v_{\max}$, точка $P_k$ отклоняется по политике примера. Превышение порога может означать неверный профиль движения или ошибку времени.
 
 ### 3. Фильтр ускорения (Acceleration Validation)
-Реальный автомобиль не может мгновенно разогнаться с 0 до 100 км/ч за 0.1 секунды. Предельное ускорение гражданского транспорта ограничено физикой сцепления шин с дорогой ($\approx 0.8..1.0 \, g$):
-$$a_k = \frac{|v_k - v_{k-1}|}{\Delta t_k}$$
-Порог: для автомобиля $|a_{\max}| \le 8.0 \text{ м/с}^2$, для пешехода $\le 3.0 \text{ м/с}^2$.
+Скорости относятся к серединам двух соседних интервалов. При разной частоте измерений учитываем расстояние во времени между этими серединами.
+$$a_k = \frac{|v_k-v_{k-1}|}{(\Delta t_k + \Delta t_{k-1})/2}$$
+Это оценка изменения модуля скорости. На равномерном повороте она может быть нулевой даже при ненулевом векторном ускорении. Для примера примем порог 7 м/с². В реальном треке сравните ложные срабатывания при торможении, развороте и старте с места.
 
 ### 4. Треугольный фильтр разворота (Angle / Spike Detection)
 Выброс часто выглядит как одиночный скачок в сторону и возврат назад. В этом случае угол между векторами $\vec{P_{k-1}P_k}$ и $\vec{P_k P_{k+1}}$ близок к $180^\circ$ (острый угол возврата):
@@ -60,7 +60,7 @@ $$\cos(\theta) = \frac{\vec{u} \cdot \vec{v}}{|\vec{u}| \cdot |\vec{v}|} \approx
 
 ---
 
-## Production-пайплайн очистки на TypeScript
+## Потоковая проверка на TypeScript
 
 Ниже представлена потоковая реализация очистки гео-трека в режиме реального времени:
 
@@ -77,11 +77,13 @@ export interface OutlierFilterConfig {
   maxSpeedMps: number;
   maxAccelerationMps2: number;
   minDeltaTimeMs: number;
+  maxGapMs: number;
 }
 
 export class KinematicOutlierDetector {
   private lastAcceptedPoint: TrackPoint | null = null;
-  private previousVelocityMps: number = 0;
+  private previousVelocityMps: number | null = null;
+  private previousDtS = 0;
   private config: OutlierFilterConfig;
 
   private readonly EARTH_RADIUS_METERS = 6371000;
@@ -91,6 +93,7 @@ export class KinematicOutlierDetector {
       maxAccuracyMeters: 35,       // Максимально допустимая погрешность
       maxSpeedMps: 45,             // 45 м/с = 162 км/ч (для авто)
       maxAccelerationMps2: 7.0,    // Допустимое ускорение (м/с²)
+      maxGapMs: 15000,
       minDeltaTimeMs: 200,         // Игнорируем дублирующие точки с разницей < 200мс
       ...config,
     };
@@ -109,7 +112,7 @@ export class KinematicOutlierDetector {
       Math.cos(p1.lat * toRad) * Math.cos(p2.lat * toRad) *
       Math.sin(dLon / 2) * Math.sin(dLon / 2);
 
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
     return this.EARTH_RADIUS_METERS * c;
   }
 
@@ -117,16 +120,22 @@ export class KinematicOutlierDetector {
    * Проверка входящей точки на валидность.
    * Возвращает true, если точка физически достоверна.
    */
-  public validatePoint(point: TrackPoint): { isValid: boolean; reason?: string } {
+  public validatePoint(point: TrackPoint): { isValid: boolean; reason?: string; newSegment?: boolean } {
+    if (![point.lat, point.lon, point.timestampMs].every(Number.isFinite) ||
+        Math.abs(point.lat) > 90 || Math.abs(point.lon) > 180 ||
+        (point.accuracy !== undefined && (!Number.isFinite(point.accuracy) || point.accuracy < 0))) {
+      return { isValid: false, reason: 'Invalid fix' };
+    }
     // 1. Проверка точности (accuracy)
     if (point.accuracy !== undefined && point.accuracy > this.config.maxAccuracyMeters) {
       return { isValid: false, reason: `Excessive accuracy error: ±${point.accuracy}m` };
     }
 
-    // Первая точка всегда принимается как базовый ориентир
-    if (!this.lastAcceptedPoint) {
+    if (!this.lastAcceptedPoint ||
+        point.timestampMs - this.lastAcceptedPoint.timestampMs > this.config.maxGapMs) {
+      this.reset();
       this.lastAcceptedPoint = point;
-      return { isValid: true };
+      return { isValid: true, newSegment: true };
     }
 
     const dtSeconds = (point.timestampMs - this.lastAcceptedPoint.timestampMs) / 1000;
@@ -145,20 +154,23 @@ export class KinematicOutlierDetector {
     }
 
     // 4. Проверка на максимальное ускорение
-    const acceleration = Math.abs(speed - this.previousVelocityMps) / dtSeconds;
-    if (this.previousVelocityMps > 0 && acceleration > this.config.maxAccelerationMps2) {
+    const acceleration = this.previousVelocityMps === null ? 0 :
+      Math.abs(speed - this.previousVelocityMps) / ((dtSeconds + this.previousDtS) / 2);
+    if (acceleration > this.config.maxAccelerationMps2) {
       return { isValid: false, reason: `Acceleration violation: ${acceleration.toFixed(2)} m/s²` };
     }
 
     // Точка прошла все фильтры
     this.lastAcceptedPoint = point;
     this.previousVelocityMps = speed;
+    this.previousDtS = dtSeconds;
     return { isValid: true };
   }
 
   public reset(): void {
     this.lastAcceptedPoint = null;
-    this.previousVelocityMps = 0;
+    this.previousVelocityMps = null;
+    this.previousDtS = 0;
   }
 }
 ```
@@ -169,6 +181,8 @@ export class KinematicOutlierDetector {
 
 Что произойдет, если первая точка поездки оказалась выбросом (например, из-за кэша сотовой вышки в другом районе города)? Если зафиксировать ее как `lastAcceptedPoint`, все последующие **правильные** точки будут отклоняться фильтром скорости как телепортация!
 
-**Решение проблемы:**
-Реализация скользящего счетчика отказов (Consecutive Rejections Counter):
-- Если подряд бракуется более $N$ точек (например, 4–5 точек подряд), алгоритм объявляет сброс состояния (Reset State), сбрасывает предыдущий базис и инициализирует трек с новой пришедшей точки.
+В примере после превышения `maxGapMs` с момента последнего принятого измерения открывается новый сегмент. Даже если причиной паузы стали отклонённые пакеты, сквозной отрезок не строится. Для более быстрого восстановления можно проверять согласованность нескольких новых точек друг с другом. Безусловный приём после фиксированного числа отказов способен принять очередной выброс.
+
+Проверьте последовательность из двух одинаковых координат с интервалом 1 с, затем перемещение на 20 м за следующую секунду. Предыдущая скорость равна нулю и уже известна. Ускорение 20 м/с² превышает порог, несмотря на допустимую скорость. Точка через 16 с после последней принятой открывает новый сегмент без вычисления скорости через разрыв.
+
+[[Детекция остановок (Stop Detection) и сегментация поездок]] · [[Поворот, стоянка и разрыв GPS-трека]]

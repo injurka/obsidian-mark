@@ -75,7 +75,7 @@ $$p(z_t \mid r_t) = \frac{1}{\sqrt{2\pi}\sigma_z} \exp\left(-\frac{\|z_t - r_t\|
 ### 2. Вероятность перехода (Transition Probability)
 Отражает физическую правдоподобность перехода автомобиля из кандидата $r_{t-1}$ в кандидат $r_t$.
 Сравниваются две величины:
-1. Прямое евклидово (геодезическое) расстояние между точками замера: $d_{\text{great\_circle}} = \|z_t - z_{t-1}\|$.
+1. Расстояние по короткой дуге между точками замера $d_{\text{great\_circle}}$. На сфере это длина дуги большого круга. Разность градусов широты и долготы сама по себе не даёт расстояние в метрах.
 2. Длина кратчайшего легального маршрута по графу дорог: $d_{\text{network}} = \text{ShortestPathRoute}(r_{t-1}, r_t)$.
 
 Вероятность задается экспоненциальным распределением:
@@ -137,7 +137,7 @@ export class OsrmMapMatcher {
   public async matchTrack(
     points: RawCoordinate[],
     radiusesMeters: number = 25
-  ): Promise<MatchedResult> {
+  ): Promise<MatchedResult[]> {
     if (points.length < 2) {
       throw new Error('Для Map Matching требуется минимум 2 точки');
     }
@@ -148,9 +148,13 @@ export class OsrmMapMatcher {
 
     let url = `${this.baseUrl}/match/v1/driving/${coordsString}?geometries=geojson&overview=full&radiuses=${radiusesString}`;
 
-    if (points[0].timestampSeconds !== undefined) {
-      const timestamps = points.map((p) => Math.round(p.timestampSeconds || 0)).join(';');
-      url += `&timestamps=${timestamps}`;
+    if (points.some(p => p.timestampSeconds !== undefined)) {
+      const seconds = points.map(p => p.timestampSeconds);
+      if (!seconds.every((s, i) => s !== undefined && Number.isSafeInteger(s) &&
+          s >= 0 && (i === 0 || s > seconds[i - 1]!))) {
+        throw new RangeError("Нужна полная возрастающая последовательность целых секунд");
+      }
+      url += "&timestamps=" + seconds.join(";");
     }
 
     const response = await fetch(url);
@@ -163,21 +167,25 @@ export class OsrmMapMatcher {
       throw new Error(`OSRM matching failed: ${data.message || 'No match found'}`);
     }
 
-    // Берем наиболее правдоподобный сегмент сопоставления
-    const bestMatch = data.matchings[0];
-
-    return {
-      matchedCoordinates: bestMatch.geometry.coordinates,
-      distanceMeters: bestMatch.distance,
-      durationSeconds: bestMatch.duration,
-      confidence: bestMatch.confidence,
-    };
+    return data.matchings.map((match: {
+      geometry: { coordinates: [number, number][] };
+      distance: number; duration: number; confidence: number;
+    }) => ({
+      matchedCoordinates: match.geometry.coordinates,
+      distanceMeters: match.distance,
+      durationSeconds: match.duration,
+      confidence: match.confidence,
+    }));
   }
 }
 ```
 
----
+## Проверка границ сопоставления
 
-## Архитектурные рекомендации
-1. **Предварительное прореживание трека:** Никогда не отправляйте в OSRM/Valhalla трек с частотой 10 Гц. Сначала выполните RDP или фильтр по расстоянию (оставляя точки с шагом 15–30 метров). Слишком частые точки увеличивают вычислительную нагрузку HMM без повышения точности.
-2. **Батчинг при длительных поездках:** Публичные сервисы OSRM ограничивают длину URL (обычно до 100 точек на запрос). Разбивайте 500-километровый трек на перекрывающиеся батчи с оверлепом в 2–3 точки для гладкой склейки геометрий.
+OSRM может вернуть несколько частей маршрута после длинного пропуска или неправдоподобного перехода. `matchings[0]` тогда обозначает лишь первую часть. Покажите каждую отдельно. Для сопоставления с исходными измерениями сохраните также `tracepoints`, где отклонённым точкам могут соответствовать значения `null`. Поле `duration` описывает оценку маршрута движком. Длительность наблюдаемой поездки определяйте по времени фиксов.
+
+Время в API передаётся в Unix-секундах. Несколько фиксов в одну секунду сначала объедините по выбранной политике. Отсутствующее время нельзя заменять нулём. Параметр `radiuses` трактуется как стандартное отклонение погрешности положения. Проверьте модель устройства перед использованием `accuracy` напрямую.
+
+Смоделируйте ответ с двумя элементами `matchings` и проверьте, что обе линии доступны, а соединяющего отрезка нет. Размер запросов и правила склейки согласуйте с конкретным сервисом. Для персональных данных используйте разрешённый сервер. Прореживание проверяйте на перекрёстках и петлях, где удаление одной вершины может изменить выбор дороги.
+
+[[Детекция остановок (Stop Detection) и сегментация поездок]] · [OSRM Match Service](https://project-osrm.org/docs/v5.24.0/api/)

@@ -1,116 +1,77 @@
-# Написание плагинов (Vite, Rollup)
+# Написание плагинов Vite и Rollup · метка версии в журнале ошибки
 
-Система плагинов Vite построена на основе системы плагинов Rollup, расширяя её собственными специфичными для Vite хуками. Понимание жизненного цикла плагинов позволяет разработчику создавать кастомные загрузчики, оптимизаторы и генераторы кода под нужды проекта.
+При жалобе на пропавший модуль читалки важно узнать, **какую сборку уже исполняет вкладка**. Запрос текущего `release.json` после публикации B покажет B, хотя приложение A запущено несколько часов назад. Встроим метку в JavaScript при сборке, а рядом с файлами сохраним краткий отчёт для CI.
 
----
+## Где плагин получает данные
 
-## 1. Жизненный цикл плагина Rollup (Ключевые хуки)
-
-Хуки делятся на два этапа: **Сборка графа (Build)** и **Генерация бандла (Output)**.
-
-```text
-Build Phase (Хуки сборки):
-[Входной файл] ──► resolveId ──► load ──► transform ──► (Рекурсивный анализ импортов) ──► buildEnd
-                     │ (Найти путь)  │ (Прочесть) │ (Изменить код)
-                     
-Output Phase (Хуки генерации):
-renderStart ──► renderChunk ──► generateBundle ──► writeBundle (Запись на диск)
-                                 │ (Доступ к ассетам)
+```mermaid
+flowchart LR
+  I["Импорт virtual:release"] --> R["resolveId · внутреннее имя"]
+  R --> L["load · исходный код модуля"]
+  L --> T["transform · обработка модулей"]
+  T --> G["Граф и формирование чанков"]
+  G --> B["generateBundle · отчёт"]
 ```
 
-### 1.1. Основные хуки сборки (Build Hooks):
-*   **`resolveId(source, importer)`:**
-    Отвечает за разрешение путей импорта. Вы можете перехватить импорт определенного файла и перенаправить его на другой путь, либо объявить его «виртуальным модулем».
-*   **`load(id)`:**
-    Загружает содержимое файла. Вы можете вернуть кастомный текстовый код (JS/TS) для перехваченного `id`.
-*   **`transform(code, id)`:**
-    **Самый используемый хук**. Применяется для преобразования кода (например, компиляция SASS в CSS, SVG в React-компонент, минификация кода). Принимает строку кода и возвращает измененный код вместе с source map.
+В разработке Vite обрабатывает запросы отдельных модулей. Полный набор файлов выпуска появляется при сборке. Поэтому результат `generateBundle` проверяем через `vite build`. В Vite 8 сборкой управляет Rolldown, поддерживающий множество соглашений плагинов Rollup. Для переносимости проверяйте конкретные используемые хуки.
 
----
+## Плагин мини-проекта
 
-## 2. Специфичные хуки Vite
+Файл `release.mjs` находится рядом с `main.js` из [[Tree Shaking и Chunking под капотом|примера динамического импорта]].
 
-Vite расширяет Rollup, добавляя хуки для управления Dev-сервером, горячей перезагрузкой (HMR) и модификацией HTML:
-
-*   **`config(config, env)`:**
-    Позволяет изменять или дополнять конфигурацию Vite до её окончательного разрешения.
-*   **`configureServer(server)`:**
-    Предоставляет доступ к инстансу Dev-сервера Vite. Позволяет добавлять собственные мидлвары (middlewares) для обработки кастомных HTTP-запросов во время разработки.
-*   **`transformIndexHtml(html)`:**
-    Позволяет динамически модифицировать содержимое файла `index.html` (например, встраивать скрипты аналитики, менять метатеги).
-*   **`handleHotUpdate(ctx)`:**
-    Вызывается при изменении файлов во время разработки. Позволяет тонко настраивать HMR (например, перезагружать только определенные модули при изменении файлов данных).
-
----
-
-## 3. Практические примеры написания плагинов
-
-### Пример 1: Простой плагин замены строк (Аналог @rollup/plugin-replace)
-Плагин заменяет подстроку `__BUILD_DATE__` на реальную дату сборки.
-
-```javascript
-// vite-plugin-build-date.js
-export default function buildDatePlugin() {
+```js
+export function releasePlugin(release) {
+  const name = "virtual:release";
+  const resolved = "\0" + name;
   return {
-    name: 'vite-plugin-build-date', // Уникальное имя плагина
-
-    // Хук трансформации кода
-    transform(code, id) {
-      // Игнорируем node_modules
-      if (id.includes('node_modules')) return null;
-
-      if (code.includes('__BUILD_DATE__')) {
-        const date = new Date().toISOString();
-        const transformedCode = code.replace(/__BUILD_DATE__/g, `"${date}"`);
-        
-        return {
-          code: transformedCode,
-          map: null // В простом примере опускаем source map
-        };
-      }
-      return null;
-    }
-  };
-}
-```
-
----
-
-### Пример 2: Плагин виртуального модуля
-Виртуальный модуль — это модуль, которого физически нет на диске, но импортировать его в JS-коде можно. Например, мы хотим импортировать информацию о версии приложения.
-
-```javascript
-// vite-plugin-version.js
-export default function versionPlugin() {
-  const virtualModuleId = 'virtual:app-version';
-  const resolvedVirtualModuleId = '\0' + virtualModuleId; // Префикс \0 используется в Rollup для скрытия виртуальных модулей от других плагинов
-
-  return {
-    name: 'vite-plugin-version',
-
-    // Разрешаем виртуальный ID
+    name: "reader-release",
     resolveId(id) {
-      if (id === virtualModuleId) {
-        return resolvedVirtualModuleId;
-      }
-      return null;
+      return id === name ? resolved : null;
     },
-
-    // Загружаем содержимое виртуального модуля
     load(id) {
-      if (id === resolvedVirtualModuleId) {
-        const version = process.env.npm_package_version || '1.0.0';
-        return `export const version = "${version}";`;
-      }
-      return null;
+      return id === resolved
+        ? "export const release = " + JSON.stringify(release) + ";"
+        : null;
+    },
+    generateBundle(_, bundle) {
+      const lazy = Object.values(bundle)
+        .filter(file => file.type === "chunk" && file.isDynamicEntry)
+        .map(file => file.fileName).sort();
+      this.emitFile({
+        type: "asset",
+        fileName: "release.json",
+        source: JSON.stringify({ release, lazy })
+      });
     }
   };
 }
 ```
 
-*Использование в коде приложения:*
-```typescript
-import { version } from 'virtual:app-version';
-console.log('Текущая версия:', version);
+`resolveId` узнаёт публичное имя. Нулевой символ у внутреннего идентификатора обозначает виртуальный модуль. `load` возвращает валидный исходник JavaScript. `JSON.stringify` экранирует значение для строкового литерала. Встраиваемая метка публична, используйте идентификатор выпуска без секретов.
+
+В `generateBundle` среди результатов могут находиться и файлы ресурсов, и чанки. Поле `isDynamicEntry` относится к чанкам. Метод `this.emitFile` добавляет в выпуск отдельный отчёт. Массив `lazy` содержит динамические точки входа. Полный набор CSS, импортов и ресурсов отслеживает основной манифест Vite.
+
+Подключите плагин через `vite.config.mjs`.
+
+```js
+import { releasePlugin } from "./release.mjs";
+
+export default {
+  plugins: [releasePlugin(process.env.RELEASE || "local")],
+  build: { manifest: true }
+};
 ```
-*(Для корректной работы TypeScript потребуется объявить модуль в файле `.d.ts`)*
+
+## Что проверять при изменении плагина
+
+В результате сборки A тестовый `dist-A/release.json` содержит такую запись.
+
+```json
+{"release":"A","lazy":["assets/reader-Csbou8ta.js"]}
+```
+
+Сравните `lazy` с `reader.js` в манифесте и надписью «Каталог A» в браузере. Если метка равна `local` в CI, проверьте переменную `RELEASE` на этапе сборки. Передача её при запуске готового Nginx уже не изменит встроенную строку.
+
+Если требуется преобразовывать исходный код, ограничьте `transform` целевыми файлами и верните корректную карту исходников. Глобальная замена текста способна повредить комментарий или строковый литерал. Для изменения стартового HTML у Vite есть `transformIndexHtml`, для обработки запросов в разработке — `configureServer`.
+
+[[Infrastructure]] · [[Внутреннее устройство (Webpack, Vite, Rollup)]] · [[Source Maps]] · [Plugin API Vite](https://vite.dev/guide/api-plugin) · [Хуки Rollup](https://rollupjs.org/plugin-development/)

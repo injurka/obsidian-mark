@@ -21,9 +21,9 @@ graph LR
     subgraph "Relative Path (Hell)"
         File1[src/pages/auth/ui/Page.tsx] -.->|../../../../shared/api| API[src/shared/api/index.ts]
     end
-    
+
     subgraph "Path Aliases (Heaven)"
-        File2[src/pages/auth/ui/Page.tsx] -.->|@/shared/api| API2[src/shared/api/index.ts]
+        File2[src/pages/auth/ui/Page.tsx] -.->|"@/shared/api"| API2[src/shared/api/index.ts]
     end
 ```
 

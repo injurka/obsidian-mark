@@ -1,3 +1,5 @@
+# Promise.all
+
 Метод **`Promise.all(iterable)`** возвращает промис, который выполнится тогда, когда будут выполнены все промисы, переданные в виде перечисляемого аргумента, или отклонено любое из переданных промисов.
 
 Например, `Promise.all`, представленный ниже, выполнится спустя 3 секунды, его результатом будет массив `[1, 2, 3]`:
@@ -27,28 +29,29 @@ Promise.all([
 
 Здесь второй промис завершится с ошибкой через 2 секунды. Это приведёт к немедленной ошибке в `Promise.all`, так что выполнится `.catch`: ошибка этого промиса становится ошибкой всего `Promise.all`.
 
----
+## Граница поведения
 
-## Полифил
+При пустом входе ждать нечего. Первая ошибка отклоняет общий промис, но начатые запросы продолжают работу. Для их остановки нужен общий сигнал отмены.
+
+## Учебная реализация
+
+Для наглядности материализуем конечный iterable внутри исполнителя. Статический тип рассчитан на однородные значения и обычные промисы, без точного вывода кортежей и поддержки подклассов Promise.
 
 ```typescript
-function promiseAll<T>(promises: Promise<T>[]): Promise<T[]> {
-    return new Promise((resolve, reject) => {
-        const results: T[] = [];
-        let completedCount = 0;
-
-        promises.forEach((promise, index) => {
-            promise.then(result => {
-                results[index] = result;
-                completedCount++;
-
-                if (completedCount === promises.length) {
-                    resolve(results);
-                }
-            }).catch(error => {
-                reject(error);
-            });
-        });
-    });
+function promiseAll<T>(input: Iterable<T | PromiseLike<T>>): Promise<T[]> {
+  return new Promise((resolve, reject) => {
+    const list = Array.from(input)
+    const results: T[] = []
+    let left = list.length
+    if (!left) return resolve([])
+    list.forEach((value, index) => {
+      Promise.resolve(value).then(item => {
+        results[index] = item
+        if (--left === 0) resolve(results)
+      }, reject)
+    })
+  })
 }
 ```
+
+[[Promise]] · [MDN · Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)

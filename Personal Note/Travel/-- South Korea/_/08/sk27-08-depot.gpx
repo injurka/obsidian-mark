@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Касса Danubi → К автобусу №30</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="35.0597604" lon="129.0805452"><name>Касса Danubi</name></wpt>
+<wpt lat="35.0652348" lon="129.0811387"><name>К автобусу №30</name></wpt>
+<trk><name>Касса Danubi → К автобусу №30</name><type>walk</type><trkseg>
+<trkpt lat="35.0597604" lon="129.0805452"/>
+<trkpt lat="35.0599609" lon="129.0807175"/>
+<trkpt lat="35.0603495" lon="129.0808388"/>
+<trkpt lat="35.0610746" lon="129.0810285"/>
+<trkpt lat="35.0613224" lon="129.0810680"/>
+<trkpt lat="35.0614703" lon="129.0810420"/>
+<trkpt lat="35.0616532" lon="129.0810528"/>
+<trkpt lat="35.0618512" lon="129.0811209"/>
+<trkpt lat="35.0618919" lon="129.0811169"/>
+<trkpt lat="35.0619321" lon="129.0811260"/>
+<trkpt lat="35.0622742" lon="129.0812299"/>
+<trkpt lat="35.0624939" lon="129.0812148"/>
+<trkpt lat="35.0628358" lon="129.0812083"/>
+<trkpt lat="35.0628819" lon="129.0812074"/>
+<trkpt lat="35.0631435" lon="129.0811658"/>
+<trkpt lat="35.0633550" lon="129.0811322"/>
+<trkpt lat="35.0636709" lon="129.0810547"/>
+<trkpt lat="35.0638972" lon="129.0809820"/>
+<trkpt lat="35.0639570" lon="129.0809628"/>
+<trkpt lat="35.0640575" lon="129.0809353"/>
+<trkpt lat="35.0642132" lon="129.0808928"/>
+<trkpt lat="35.0644168" lon="129.0809085"/>
+<trkpt lat="35.0647614" lon="129.0809738"/>
+<trkpt lat="35.0649984" lon="129.0810417"/>
+<trkpt lat="35.0651096" lon="129.0810836"/>
+<trkpt lat="35.0652348" lon="129.0811387"/>
+</trkseg></trk>
+</gpx>

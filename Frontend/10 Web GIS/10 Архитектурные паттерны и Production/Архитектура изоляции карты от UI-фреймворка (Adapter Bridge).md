@@ -42,9 +42,9 @@ flowchart TD
     end
 
     UI --> IMapService
-    IMapService <|.. MapLibreAdapter
-    IMapService <|.. LeafletAdapter
-    IMapService <|.. MockAdapter
+    MapLibreAdapter -.->|реализует| IMapService
+    LeafletAdapter -.->|реализует| IMapService
+    MockAdapter -.->|реализует| IMapService
 ```
 
 ---

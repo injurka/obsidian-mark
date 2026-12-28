@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Морвокзал → сквер Портовиков → вход на причал</name>
+    <desc>План на 2027 г. по данным © участники OpenStreetMap (ODbL), 28.12.2026. Подход вдоль городской стороны здания. Условное соединение с аллеей по открытой части площади. На причал только по допуску.</desc>
+    <link href="https://www.openstreetmap.org/copyright"><text>© OpenStreetMap contributors</text></link>
+  </metadata>
+  <wpt lat="68.9760800" lon="33.0638050"><name>Высадка у вокзала</name></wpt>
+  <wpt lat="68.9748605" lon="33.0623274"><name>Памятник портовикам</name></wpt>
+  <wpt lat="68.9748640" lon="33.0616590"><name>Вход на плавпричал</name></wpt>
+  <trk>
+    <name>Морвокзал → сквер Портовиков → вход на причал</name>
+    <type>walking</type>
+    <trkseg>
+      <trkpt lat="68.9760800" lon="33.0638050"/>
+      <trkpt lat="68.9760214" lon="33.0637477"/>
+      <trkpt lat="68.9756554" lon="33.0637274"/>
+      <trkpt lat="68.9750498" lon="33.0636692"/>
+      <trkpt lat="68.9748500" lon="33.0636700"/>
+      <trkpt lat="68.9748605" lon="33.0623274"/>
+      <trkpt lat="68.9748640" lon="33.0616590"/>
+    </trkseg>
+  </trk>
+</gpx>

@@ -10,92 +10,62 @@ vue_version: "3.5.47"
 canonical: "[[Reactivity in Depth]]"
 ---
 
-# Proxy и Reflect (Under the Hood)
+# Зачем ловушке Proxy нужен receiver
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · reactive.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/reactive.ts). Примеры показывают поведение этой версии.
 
-## 1. Концепция и Архитектура (Mental Model)
+## Чтение внутри пользовательского геттера
 
-- **Ловушки `get`/`set`** в `baseHandlers.ts`: `track(target, GET, key)` → `Reflect.get(target, key, receiver)` → если `isObject(res)`, вернуть `reactive(res)`.
-- **`receiver` — это Proxy:** без его проброса геттер, читающий `this.bar`, обращался бы к сырому объекту, и вложенное свойство не трекалось бы.
-- **`set`:** сначала `Reflect.set(target, key, value, receiver)`, затем `target === toRaw(receiver) && hasChanged(value, oldValue)` → `trigger(...)`.
-- **Проверка `toRaw(receiver)`** глушит двойной `trigger` при прототипном наследовании одного реактивного объекта от другого.
-- **Ленивая реактивность:** вложенные объекты оборачиваются только при чтении, поэтому `reactive(huge)` стоит O(1), а не рекурсивный обход.
-- **Флаги `ReactiveFlags`** (`__v_isReactive` и др.) отдаются из `get` до `track`, без подписки; коллекции (`Map`/`Set`) идут мимо `baseHandlers` — в `collectionHandlers`.
+```js
+import { reactive, watchSyncEffect } from 'vue'
 
-## 2. Визуализация (Mermaid)
+const item = reactive({
+  name: 'Рюкзак',
+  volume: 24,
+  get title() { return this.name + ', ' + this.volume + ' л' }
+})
+const stop = watchSyncEffect(() => console.log(item.title))
+item.volume = 30
+stop()
+```
+
+Результат — «Рюкзак, 24 л» и «Рюкзак, 30 л». Явно прочитано одно свойство `title`, но эффект реагирует и на поля, прочитанные внутри геттера. Для обычного объекта `Reflect.get(target, key, receiver)` сохраняет прокси в качестве `this` пользовательского геттера.
+
+## В каком порядке собираются зависимости
+
+Схема показывает очерёдность чтений внутри пользовательского геттера.
 
 ```mermaid
 sequenceDiagram
-    participant P as Proxy
-    participant H as Handler
-    participant R as Reflect
-    participant T as Target
-    Note over P: эффект читает proxy.fullName
-    P->>H: get(target, fullName)
-    H->>H: track(target, fullName)
-    H->>R: Reflect.get(...)
-    R->>T: вызывает getter fullName
-    Note over R, T: this указывает на Proxy
-    T-->>R: читает this.firstName
-    R-->>P: trap на firstName
-    Note over P, H: firstName тоже в track
+  participant E as Эффект
+  participant P as Прокси
+  participant T as Геттер title
+  participant D as Граф зависимостей
+  E->>P: Чтение item.title
+  P->>T: Reflect.get с receiver
+  T->>P: this.name и this.volume
+  P->>D: track внутренних полей
+  T-->>P: Вернуть строку
+  P->>D: track свойства title
+  P-->>E: Вернуть строку
 ```
 
-## 3. Ссылки на исходный код
-- `packages/reactivity/src/reactive.ts` — Создание `Proxy`.
-- `packages/reactivity/src/baseHandlers.ts` — Перехватчики (traps) для `Proxy`.
-- Канон темы: [[Reactivity in Depth]]
+У `BaseReactiveHandler.get` служебные флаги, специальные методы массива и `hasOwnProperty` имеют ранние ветви. Для обычного поля сначала вычисляется результат `Reflect.get`. Затем ядро исключает служебные ключи и для изменяемого прокси вызывает `track`. Поэтому чтения внутри `title` регистрируются раньше самого `title`.
 
-## 4. Разбор реализации (Code Deep Dive)
+Для прокси вокруг ref есть отдельное правило выбора получателя. В `Reflect.get` используется `isRef(target) ? target : receiver`. В глубоком режиме вложенные объекты оборачиваются по мере чтения, а ref в обычном свойстве разворачивается через `value`.
 
-Ключевой момент — использование `receiver` в `Reflect.get`. `receiver` — это инстанс Proxy. Если у нас есть вычисляемое свойство `get foo() { return this.bar }`, использование `Reflect.get(target, key, receiver)` пробросит `Proxy` в качестве `this`. Если бы мы использовали просто `target[key]`, `this` указывал бы на сырой объект, и обращение к `this.bar` не затрекалось бы!
+## Что проверяет запись
 
-```typescript
-// packages/reactivity/src/baseHandlers.ts
+В `MutableReactiveHandler.set` рассматриваются предыдущее значение, тип ключа и режим обёртки. Для обычной записи после успешного `Reflect.set` дополнительно проверяется `target === toRaw(receiver)`. Это позволяет не уведомлять ещё и прототип, когда собственное свойство появилось у наследника. Новый ключ идёт через `ADD`, изменение старого — через `SET` при различающихся значениях.
 
-class MutableReactiveHandler implements ProxyHandler<object> {
-  get(target: object, key: string | symbol, receiver: object) {
-    // 1. Возвращаем флаги ядра без трекинга (полезно для isReactive)
-    if (key === ReactiveFlags.IS_REACTIVE) {
-      return true
-    }
+Если в свойстве уже был изменяемый ref и записано обычное значение, возможна ранняя запись в `oldValue.value`. Для целочисленного индекса массива действует другое правило.
 
-    // 2. Трекаем зависимость (запоминаем, кто читает свойство)
-    track(target, TrackOpTypes.GET, key)
+[[ref vs reactive internals]] · [[base handlers]] · [[collection handlers]]
 
-    // 3. Возвращаем значение через Reflect с пробросом receiver (Proxy)
-    const res = Reflect.get(target, key, receiver)
+## Ссылки на исходный код
 
-    // 4. Ленивая реактивность: вложенные объекты становятся реактивными
-    // ТОЛЬКО в момент обращения к ним. 
-    if (isObject(res)) {
-      return reactive(res) 
-    }
-
-    return res
-  }
-
-  set(target: object, key: string | symbol, value: unknown, receiver: object): boolean {
-    const oldValue = (target as any)[key]
-    
-    // 1. Выполняем установку через Reflect
-    const result = Reflect.set(target, key, value, receiver)
-
-    // 2. Если значение реально изменилось - триггерим
-    if (target === toRaw(receiver) && hasChanged(value, oldValue)) {
-      trigger(target, TriggerOpTypes.SET, key, value, oldValue)
-    }
-
-    return result
-  }
-}
-```
-
-## 5. Оптимизации и Edge Cases (Подводные камни)
-
-- **Ленивая инициализация вложенных Proxy:** В Vue 2 все вложенные объекты рекурсивно обходились при старте (O(n) времени). Во Vue 3 вложенные объекты оборачиваются в Proxy **только при доступе к ним** (через `get`). Это делает `reactive(hugeData)` практически бесплатным (O(1)).
-- **Проблема `target === toRaw(receiver)`:** Проверка в сеттере нужна для обработки прототипного наследования. Если один реактивный объект прототипно наследует другой реактивный объект, сеттер сработает дважды. Эта проверка отсекает дублирование вызовов `trigger`, гарантируя, что мы триггерим только сам объект, а не его прототип.
-- **Встроенные объекты (Map, Set):** Для них `Proxy` не может перехватывать операции вроде `Map.prototype.get` напрямую через `baseHandlers`. Требуются специальные обработчики `collectionHandlers`, которые подменяют методы (monkey-patching) и вручную вызывают `track` и `trigger`.
+- [`packages/reactivity/src/reactive.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/reactive.ts)
+- [`packages/reactivity/src/baseHandlers.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/baseHandlers.ts)
+- [`packages/reactivity/src/dep.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/dep.ts)

@@ -35,4 +35,4 @@ let resultStr = identity("Hello");    // тип "Hello" (благодаря вы
 - **Множественные параметры:** Можно объявлять несколько параметров типа: `<T, U>`.
 
 ## Связанные темы
-- [[Карта знаний TypeScript]]
+[[Generics|Пример getProperty]] · [[Generic Functions]] · [[Generic Interfaces]] · [[Карта знаний TypeScript]]

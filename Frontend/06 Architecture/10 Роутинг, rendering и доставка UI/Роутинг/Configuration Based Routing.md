@@ -1,67 +1,43 @@
-# Configuration Based Routing (Конфигурационный роутинг)
+# Configuration Based Routing · явное дерево маршрутов
 
-## Что это и какую боль решаем?
-В противовес "магическому" File Based Routing, конфигурационный подход (React Router, Vue Router) заставляет описывать все маршруты явно, в коде (массивах объектов или JSX-деревьях). Это дает максимальный контроль над приложением. Боль, которую мы решаем — необходимость гибкой, программной настройки, условного рендеринга маршрутов (например, роуты, доступные только админам) и явной инъекции зависимостей (Guards, Loaders).
-
-## Как это работает
-Разработчик описывает декларативное дерево маршрутов. При инициализации приложения роутер парсит эту конфигурацию, строит внутренний граф и сопоставляет текущий `window.location` с подходящим узлом.
+У каталога и читалки общий адрес книги, разные загрузчики и разные способы восстановления при ошибке. Явное дерево удобно, когда границы загрузки и обработки ошибок нужно видеть в одном месте.
 
 ```mermaid
-flowchart LR
-    A[Config Array / JSX] --> B[Router Parser]
-    B --> C[Route Matcher]
-    C --> D{Текущий URL}
-    D --> E[Вызов Loader/Guard]
-    E -->|Успех| F[Рендер Компонента]
-    E -->|Отказ| G[Редирект на /login]
+flowchart TD
+  B["books/:bookId · BookShell"] --> I["index · описание"]
+  B --> R["read · экран чтения"]
+  B --> N["notes · заметки"]
+  R --> E["ReaderError · повторить"]
 ```
 
-## Показательные примеры
+## Пример на React Router в режиме данных
 
-**Паттерн: Декларативный конфиг (React Router v6)**
-```javascript
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+```tsx
+import { createBrowserRouter } from "react-router-dom";
 
-const router = createBrowserRouter([
+export const router = createBrowserRouter([
   {
-    path: "/",
-    element: <Root />,
-    errorElement: <ErrorBoundary />,
+    id: "book",
+    path: "books/:bookId",
+    Component: BookShell,
+    loader: loadBook,
+    ErrorBoundary: BookError,
     children: [
-      { path: "projects", element: <Projects /> },
-      { 
-        path: "admin", 
-        element: <AdminPanel />,
-        // Легко добавить Guard прямо в конфиг
-        loader: async () => checkAdminPrivileges() 
-      },
-    ],
+      { index: true, Component: Description },
+      { path: "read", loader: loadText, Component: Reader, ErrorBoundary: ReaderError },
+      { path: "notes", lazy: () => import("./routes/notes") }
+    ]
   },
+  { path: "*", Component: NotFound }
 ]);
-
-function App() {
-  return <RouterProvider router={router} />;
-}
 ```
 
-**Антипаттерн: Раздувание конфига (God Object)**
-```javascript
-// Плохо: хранить все тысячи роутов гигантского приложения в одном файле.
-// Это убивает Code Splitting и замедляет загрузку приложения.
-const routes = [ /* 10 000 строк кода с импортами всех страниц */ ];
-```
+Имена компонентов и загрузчиков обозначают импорты приложения. `BookShell` выводит `<Outlet />`. При переходе на `/books/42/notes` роутер заранее знает путь и загружает реализацию заметок, экспортирующую `Component`. Ошибка `loadText` попадёт в `ReaderError`, а ошибка `loadBook` заменит оболочку книги.
 
-**Паттерн: Code Splitting в конфиге**
-```javascript
-// Хорошо: ленивая загрузка (Lazy Loading) страниц
-const LazyProfile = React.lazy(() => import('./Profile'));
+## Где нужна проверка
 
-const routes = [
-  { path: "/profile", element: <React.Suspense fallback={<Spinner/>}><LazyProfile /></React.Suspense> }
-];
-```
+Загрузчики совпавших маршрутов могут стартовать параллельно. Если `loadText` требует результат проверки доступа, сам сервис текста обязан проверять права. Нельзя полагаться на то, что родитель закончит первым.
 
-## Неочевидные нюансы
-1. **Оверхед на бойлерплейт**: Приходится вручную импортировать каждый компонент и прописывать пути. Вероятность опечатки выше, чем в File-based подходе.
-2. **Code Splitting (Разделение кода)**: В отличие от File-based фреймворков, которые делают разделение кода из коробки для каждой страницы, здесь вам нужно явно использовать `React.lazy` (или `lazy` проп в React Router v6.4+), иначе весь код со всех страниц попадет в один бандл.
-3. **Сложность слияния**: В крупных командах файл с конфигурацией роутов часто становится точкой конфликтов (Merge Conflicts) в Git.
+Для проверки конфигурации сопоставьте адреса `/books/42`, `/books/42/read` и `/books/42/missing` с ожидаемыми ветками. У последнего должен сработать общий обработчик неизвестного пути.
+
+[[Configuration-based Routing|Принцип конфигурации]] · [[File Based Routing]] · [[Nested Routes (Роутинг)]] · [Маршруты React Router](https://reactrouter.com/start/data/routing)

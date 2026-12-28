@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>От павильона → К остановке 01B</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="37.5519388" lon="126.9885103"><name>От павильона</name></wpt>
+<wpt lat="37.5511706" lon="126.9880640"><name>У башни</name></wpt>
+<wpt lat="37.5510556" lon="126.9909463"><name>К остановке 01B</name></wpt>
+<trk><name>От павильона → К остановке 01B</name><type>walk</type><trkseg>
+<trkpt lat="37.5519388" lon="126.9885103"/>
+<trkpt lat="37.5517481" lon="126.9884863"/>
+<trkpt lat="37.5517244" lon="126.9881456"/>
+<trkpt lat="37.5517246" lon="126.9881274"/>
+<trkpt lat="37.5517255" lon="126.9880449"/>
+<trkpt lat="37.5517262" lon="126.9879747"/>
+<trkpt lat="37.5516900" lon="126.9879001"/>
+<trkpt lat="37.5515167" lon="126.9879571"/>
+<trkpt lat="37.5514487" lon="126.9879840"/>
+<trkpt lat="37.5511706" lon="126.9880640"/>
+<trkpt lat="37.5514487" lon="126.9879840"/>
+<trkpt lat="37.5515167" lon="126.9879571"/>
+<trkpt lat="37.5516900" lon="126.9879001"/>
+<trkpt lat="37.5517262" lon="126.9879747"/>
+<trkpt lat="37.5517255" lon="126.9880449"/>
+<trkpt lat="37.5517246" lon="126.9881274"/>
+<trkpt lat="37.5517244" lon="126.9881456"/>
+<trkpt lat="37.5517481" lon="126.9884863"/>
+<trkpt lat="37.5517579" lon="126.9886271"/>
+<trkpt lat="37.5517565" lon="126.9886326"/>
+<trkpt lat="37.5517175" lon="126.9887880"/>
+<trkpt lat="37.5516302" lon="126.9890268"/>
+<trkpt lat="37.5515333" lon="126.9893805"/>
+<trkpt lat="37.5515006" lon="126.9895188"/>
+<trkpt lat="37.5514084" lon="126.9902664"/>
+<trkpt lat="37.5513972" lon="126.9903472"/>
+<trkpt lat="37.5513576" lon="126.9904718"/>
+<trkpt lat="37.5512042" lon="126.9907482"/>
+<trkpt lat="37.5511370" lon="126.9908430"/>
+<trkpt lat="37.5510556" lon="126.9909463"/>
+</trkseg></trk>
+</gpx>

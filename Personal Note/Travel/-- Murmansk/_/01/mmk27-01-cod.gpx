@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Вокзал → Пять Углов → треска → AZIMUT</name>
+    <desc>План на 2027 г. по данным © участники OpenStreetMap (ODbL), 28.12.2026. Расчёт пешком. При перекрытии прохода по Воровского вернуться утренним путём.</desc>
+    <link href="https://www.openstreetmap.org/copyright"><text>© OpenStreetMap contributors</text></link>
+  </metadata>
+  <wpt lat="68.9714800" lon="33.0691045"><name>Левое крыло вокзала</name></wpt>
+  <wpt lat="68.9701041" lon="33.0721316"><name>Поворот к площади</name></wpt>
+  <wpt lat="68.9694498" lon="33.0781554"><name>Треска в Центральном сквере</name></wpt>
+  <wpt lat="68.9711900" lon="33.0767600"><name>Вход в AZIMUT</name></wpt>
+  <trk>
+    <name>Вокзал → Пять Углов → треска → AZIMUT</name>
+    <type>walking</type>
+    <trkseg>
+      <trkpt lat="68.9714800" lon="33.0691045"/>
+      <trkpt lat="68.9713662" lon="33.0693478"/>
+      <trkpt lat="68.9716181" lon="33.0701654"/>
+      <trkpt lat="68.9715892" lon="33.0702465"/>
+      <trkpt lat="68.9714523" lon="33.0705968"/>
+      <trkpt lat="68.9714282" lon="33.0706592"/>
+      <trkpt lat="68.9714109" lon="33.0707078"/>
+      <trkpt lat="68.9713686" lon="33.0708262"/>
+      <trkpt lat="68.9713342" lon="33.0709172"/>
+      <trkpt lat="68.9712998" lon="33.0710082"/>
+      <trkpt lat="68.9712745" lon="33.0710753"/>
+      <trkpt lat="68.9712603" lon="33.0711195"/>
+      <trkpt lat="68.9709673" lon="33.0718646"/>
+      <trkpt lat="68.9706643" lon="33.0726351"/>
+      <trkpt lat="68.9703861" lon="33.0717389"/>
+      <trkpt lat="68.9703391" lon="33.0718334"/>
+      <trkpt lat="68.9702994" lon="33.0719133"/>
+      <trkpt lat="68.9702596" lon="33.0719934"/>
+      <trkpt lat="68.9702098" lon="33.0720935"/>
+      <trkpt lat="68.9701041" lon="33.0721316"/>
+      <trkpt lat="68.9695174" lon="33.0736005"/>
+      <trkpt lat="68.9694037" lon="33.0741827"/>
+      <trkpt lat="68.9693017" lon="33.0741460"/>
+      <trkpt lat="68.9692932" lon="33.0745244"/>
+      <trkpt lat="68.9692847" lon="33.0749032"/>
+      <trkpt lat="68.9693456" lon="33.0749107"/>
+      <trkpt lat="68.9696041" lon="33.0749736"/>
+      <trkpt lat="68.9696773" lon="33.0750311"/>
+      <trkpt lat="68.9696852" lon="33.0750373"/>
+      <trkpt lat="68.9698212" lon="33.0751883"/>
+      <trkpt lat="68.9698966" lon="33.0753365"/>
+      <trkpt lat="68.9696464" lon="33.0759848"/>
+      <trkpt lat="68.9696193" lon="33.0760550"/>
+      <trkpt lat="68.9696803" lon="33.0767898"/>
+      <trkpt lat="68.9695603" lon="33.0770702"/>
+      <trkpt lat="68.9696964" lon="33.0775337"/>
+      <trkpt lat="68.9694985" lon="33.0780479"/>
+      <trkpt lat="68.9694498" lon="33.0781554"/>
+      <trkpt lat="68.9694985" lon="33.0780479"/>
+      <trkpt lat="68.9696964" lon="33.0775337"/>
+      <trkpt lat="68.9695603" lon="33.0770702"/>
+      <trkpt lat="68.9696803" lon="33.0767898"/>
+      <trkpt lat="68.9696193" lon="33.0760550"/>
+      <trkpt lat="68.9696464" lon="33.0759848"/>
+      <trkpt lat="68.9698966" lon="33.0753365"/>
+      <trkpt lat="68.9699221" lon="33.0754187"/>
+      <trkpt lat="68.9699568" lon="33.0753454"/>
+      <trkpt lat="68.9700546" lon="33.0751388"/>
+      <trkpt lat="68.9701632" lon="33.0748969"/>
+      <trkpt lat="68.9703890" lon="33.0755857"/>
+      <trkpt lat="68.9706135" lon="33.0762894"/>
+      <trkpt lat="68.9708120" lon="33.0768862"/>
+      <trkpt lat="68.9708939" lon="33.0766731"/>
+      <trkpt lat="68.9710638" lon="33.0762213"/>
+      <trkpt lat="68.9711518" lon="33.0764571"/>
+      <trkpt lat="68.9711900" lon="33.0767600"/>
+    </trkseg>
+  </trk>
+</gpx>

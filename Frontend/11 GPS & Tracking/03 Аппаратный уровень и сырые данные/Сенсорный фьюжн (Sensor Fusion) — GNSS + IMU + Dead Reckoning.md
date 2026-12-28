@@ -75,19 +75,15 @@ MEMS-датчики неизбежно страдают от смещения н
 | Характеристика | Loosely Coupled (Слабосвязанный) | Tightly Coupled (Тесносвязанный) |
 | :--- | :--- | :--- |
 | **Входные данные GNSS** | Готовые координаты и скорость $(x, y, z, v_x, v_y, v_z)$ из спутникового решения | Сырые псевдодальности и доплеровские сдвиги каждого отдельного спутника |
-| **Поведение при $< 4$ спутниках** | **Полный отказ GNSS:** фильтр переходит в слепой Dead Reckoning | **Продолжает обновляться:** даже 1 или 2 видимых спутника корректируют дрейф часов и траекторию |
-| **Сложность алгоритма** | Умеренная (можно реализовать на прикладном уровне микроконтроллера/клиента) | Экстремально высокая (реализуется исключительно внутри кремния чипсета GNSS) |
-| **Устойчивость в плотной застройке** | Средняя (отраженные сигналы искажают готовый фикс) | Максимальная (фильтр отбраковывает выбросы отдельных спутников) |
+| **Неполное наблюдение спутников** | При отсутствии решения позиционирования остаётся инерциальный прогноз | Отдельные доступные измерения могут уточнять наблюдаемые компоненты состояния |
+| **Сложность алгоритма** | Работа с готовыми оценками положения и движения | Требуются модели сырых наблюдений, ошибок часов и согласования времени |
+| **Работа в застройке** | Важна достоверность внешнего решения | Можно проверять отдельные наблюдения, отражённые сигналы остаются проблемой |
 
----
+## Локальный прогноз и периодическая коррекция
 
-## Практическая реализация: Дополнительный фильтр (Complementary Filter) для ориентации в пространстве
+Ниже учебное сочетание прогноза по гироскопу и продольному ускорению с поправкой по спутниковому решению. Оси уже приведены к системе автомобиля, гравитация исключена. Положительное рыскание здесь определено по часовой стрелке, курс отсчитывается от севера в радианах. По одному направлению гравитации нельзя восстановить поворот вокруг вертикали.
 
-Для объединения медленного, но точного акселерометра (показывающего горизонт через гравитацию) и быстрого, но дрейфующего гироскопа используется комплементарный фильтр:
-
-$$\theta_{t} = \alpha \cdot (\theta_{t-1} + \omega \cdot \Delta t) + (1 - \alpha) \cdot \theta_{\text{accel}}$$
-
-Где $\alpha \approx 0.96..0.98$ — весовой коэффициент (высокочастотный фильтр для гироскопа и низкочастотный для акселерометра).
+Коэффициент доверия — эвристика. Он не обновляет ковариацию, как [[Фильтр Калмана (Kalman Filter, EKF) для сглаживания координат|фильтр Калмана]]. Данные подаются по порядку времени измерения. Прогноз ограничен короткими шагами. После разрыва начните с нового достоверного фикса и вызовите `initialize`.
 
 ```typescript
 export interface ImuSample {
@@ -110,11 +106,18 @@ export class DeadReckoningEngine {
   private currentLon: number = 0;
   private heading: number = 0;       // радианы
   private velocity: number = 0;      // м/с
-  private gyroBiasZ: number = 0.001; // оценка смещения нуля
+  private gyroBiasZ = 0; // подставьте оценку после калибровки в рад/с
+  private ready = false;
+  private wrap(d: number, turn: number) {
+    return ((d + turn / 2) % turn + turn) % turn - turn / 2;
+  }
 
   private readonly METERS_PER_DEG_LAT = 111132.954;
 
   public initialize(lat: number, lon: number, headingRad: number, speedMps: number): void {
+    if (![lat, lon, headingRad, speedMps].every(Number.isFinite) ||
+        Math.abs(lat) >= 85 || Math.abs(lon) > 180 || speedMps < 0) throw new RangeError("Фикс");
+    this.ready = true;
     this.currentLat = lat;
     this.currentLon = lon;
     this.heading = headingRad;
@@ -125,10 +128,15 @@ export class DeadReckoningEngine {
    * Шаг предсказания по инерциальным данным (100 Гц)
    */
   public predictByImu(imu: ImuSample): { lat: number; lon: number; heading: number; speed: number } {
+    if (!this.ready || ![imu.gyroZ, imu.accelX, imu.dtSeconds].every(Number.isFinite) ||
+        imu.dtSeconds <= 0 || imu.dtSeconds > .5 || Math.abs(this.currentLat) >= 85) {
+      this.ready = false;
+      throw new RangeError("Нужен новый опорный фикс");
+    }
     // 1. Коррекция гироскопа на смещение и интеграция угла
     const correctedGyro = imu.gyroZ - this.gyroBiasZ;
     this.heading += correctedGyro * imu.dtSeconds;
-    this.heading = (this.heading + 2 * Math.PI) % (2 * Math.PI);
+    this.heading = this.wrap(this.heading, 2 * Math.PI);
 
     // 2. Интеграция продольного ускорения в скорость (с защитой от отрицательной скорости назад)
     this.velocity = Math.max(0, this.velocity + imu.accelX * imu.dtSeconds);
@@ -144,7 +152,7 @@ export class DeadReckoningEngine {
     const dLon = dEast / metersPerDegLon;
 
     this.currentLat += dLat;
-    this.currentLon += dLon;
+    this.currentLon = this.wrap(this.currentLon + dLon, 360);
 
     return {
       lat: this.currentLat,
@@ -158,8 +166,9 @@ export class DeadReckoningEngine {
    * Шаг коррекции по пришедшему GNSS фиксу (1-5 Гц)
    */
   public updateByGnss(gnss: GnssSample): void {
-    // Если точность GNSS плохая (туннель или сильный шум), доверяем IMU
-    if (gnss.accuracy > 15.0) {
+    if (!this.ready || ![gnss.lat, gnss.lon, gnss.accuracy, gnss.speedMps].every(Number.isFinite)
+        || Math.abs(gnss.lat) >= 85 || Math.abs(gnss.lon) > 180 || gnss.speedMps < 0
+        || gnss.accuracy < 0 || gnss.accuracy > 15) {
       return;
     }
 
@@ -168,15 +177,17 @@ export class DeadReckoningEngine {
 
     // Мягкая коррекция координат (интерполяция)
     this.currentLat = this.currentLat * (1 - weight) + gnss.lat * weight;
-    this.currentLon = this.currentLon * (1 - weight) + gnss.lon * weight;
+    const delta = this.wrap(gnss.lon - this.currentLon, 360);
+    this.currentLon = this.wrap(this.currentLon + weight * delta, 360);
 
     // Коррекция скорости
     this.velocity = this.velocity * 0.7 + gnss.speedMps * 0.3;
 
-    // Коррекция смещения нуля гироскопа во время движения по прямой
-    if (gnss.speedMps > 5.0) {
-      const headingDiff = gnss.headingRad - this.heading;
-      this.heading += headingDiff * 0.2;
+    // Поправка курса движения при достаточной скорости
+    if (gnss.speedMps > 5.0 && Number.isFinite(gnss.headingRad)) {
+      const turn = 2 * Math.PI;
+      const headingDiff = this.wrap(gnss.headingRad - this.heading, turn);
+      this.heading = this.wrap(this.heading + headingDiff * 0.2, turn);
     }
   }
 }
@@ -184,7 +195,10 @@ export class DeadReckoningEngine {
 
 ---
 
-## Архитектурные выводы для телематики и Web GIS
-1. **Тоннели и подземные паркинги:** Профессиональные трекеры без встроенного IMU (Dead Reckoning) непригодны для логистики «последней мили», курьерской доставки в мегаполисах и каршеринга.
-2. **Нулевая скорость (Zero Velocity Update, ZUPT):** Когда акселерометр фиксирует отсутствие вибрации и движения (автомобиль стоит на светофоре), скорость жестко принудительно обнуляется ($v = 0$). Это полностью предотвращает паразитное блуждание метки по перекрестку.
-3. **Плавная анимация на фронтенде:** Использование IMU позволяет веб-клиенту отрисовывать маркер с плавной частотой 60 fps даже при получении GNSS-пакетов всего один раз в 2 секунды.
+## Контрольные наблюдения
+
+У начальной долготы 179,9999° и следующей −179,9999° при `accuracy = 5` вес равен 0,5. Результат находится на антимеридиане. Курс 359° при следующей оценке 1° корректируется на +0,4°, если скорость превышает 5 м/с. Поправка курса не оценивает систематическое смещение гироскопа.
+
+Отсутствие заметного ускорения возможно и при равномерном движении. Для обнуления скорости нужны дополнительные признаки неподвижности. Сравните с [[Детекция остановок (Stop Detection) и сегментация поездок|детекцией стоянки]]. Ограничение отдельного шага не ограничивает суммарную длительность слепого прогноза. Установите срок доверия к прогнозу по характеру датчика и покажите пользователю возраст последнего подтверждённого измерения.
+
+[[Dead Reckoning и интерполяция на клиенте (Linear, Spline, Lerp)]] · [[Поворот, стоянка и разрыв GPS-трека]]

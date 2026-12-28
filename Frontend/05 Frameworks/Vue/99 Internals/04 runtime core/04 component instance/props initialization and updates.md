@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · componentProps.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/componentProps.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -31,14 +31,14 @@ canonical: "[[Rendering Mechanism]]"
 flowchart TD
     A[Родительский VNode <br/> <Child id="box" count="1" />] --> B["vnode.props: {id: 'box', count: 1}"]
     B --> C["initProps(instance, vnode.props)"]
-    
+
     C --> D{Анализ Child.propsOptions}
     D --> E["extract: 'count' -> instance.props"]
     D --> F["extract: 'id' -> instance.attrs"]
-    
+
     E --> G["shallowReactive(props)"]
     F --> H["shallowReactive(attrs) если нужно"]
-    
+
     subgraph Update Phase
         I["Родитель рендерится заново"] --> J["updateComponent(Child)"]
         J --> K["updateProps(instance.props, nextVNode.props)"]
@@ -48,7 +48,7 @@ flowchart TD
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Инициализация и обновление:** `packages/runtime-core/src/componentProps.ts` (функции `initProps`, `updateProps`, `setFullProps`)
+- **Инициализация и обновление:** [`packages/runtime-core/src/componentProps.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/componentProps.ts) (функции `initProps`, `updateProps`, `setFullProps`)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -66,16 +66,16 @@ export function initProps(
 ) {
   const props: Data = {}
   const attrs: Data = {}
-  
+
   // Компонент компилирует свои опции `props` (определяя типы, дефолты) в нормализованный вид
   // Этот процесс кэшируется глобально для каждого типа компонента!
   const [options, needCastKeys] = instance.propsOptions
-  
+
   let hasExtractedProps = false
   if (rawProps) {
     for (const key in rawProps) {
       const value = rawProps[key]
-      
+
       // Разделяем на props и attrs
       if (options && hasOwn(options, key)) {
         props[key] = value
@@ -107,7 +107,7 @@ export function initProps(
     // Функциональные компоненты
     instance.props = attrs
   }
-  
+
   instance.attrs = attrs
 }
 
@@ -122,7 +122,7 @@ export function updateProps(
   // Мы мутируем СУЩЕСТВУЮЩИЙ объект props (instance.props)
   // Поскольку он обернут в shallowReactive, изменение любого ключа
   // затриггерит renderEffect компонента.
-  
+
   for (const key in rawProps) {
     // ... присвоение props[key] = rawProps[key]
   }

@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx version="1.1" creator="Altai travel notes" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>«Вершина» · МКС → Кокуя по карте OSM</name>
+    <desc>OpenStreetMap · 28.12.2026 · © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</desc>
+    <link href="https://www.openstreetmap.org/copyright" />
+  </metadata>
+  <wpt lat="51.7357944" lon="87.2983718">
+    <name>МКС · посадка</name>
+  </wpt>
+  <wpt lat="51.7284611" lon="87.3010688">
+    <name>Кокуя · выход</name>
+  </wpt>
+  <trk>
+    <name>«Вершина» · МКС → Кокуя по карте OSM</name>
+    <type>cable</type>
+    <trkseg>
+      <trkpt lat="51.7357944" lon="87.2983718" />
+      <trkpt lat="51.7338888" lon="87.2990351" />
+      <trkpt lat="51.7332167" lon="87.2993029" />
+      <trkpt lat="51.7323806" lon="87.2995945" />
+      <trkpt lat="51.7305145" lon="87.3002893" />
+      <trkpt lat="51.7295741" lon="87.3006353" />
+      <trkpt lat="51.7287205" lon="87.3009764" />
+      <trkpt lat="51.7284611" lon="87.3010688" />
+    </trkseg>
+  </trk>
+</gpx>

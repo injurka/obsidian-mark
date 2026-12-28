@@ -1,208 +1,104 @@
 # Пайплайн requestAnimationFrame для непрерывного движения маркеров
 
-> [!info] Навигация
-> Родительский раздел: [[GPS & Tracking MOC]]
+[[GPS & Tracking MOC]]
 
-## Почему CSS Transitions и setInterval ломают трекинг
+Два автомобиля присылают точки независимо. Один передаёт координаты каждую секунду, другой замолчал в тоннеле. Удобно держать одну очередь отображения и планировать следующий кадр, только пока хотя бы один объект движется.
 
-Когда разработчик пытается анимировать маркер автомобиля с помощью CSS Transitions (`transition: transform 3s linear`) или `setInterval(fn, 16)`, он неизбежно сталкивается с тремя дефектами продакшна:
-1. **Прерывание анимаций (Stuttering & Jitter):** Если новый пакет координат пришел через $2.4\text{ секунды}$ вместо ожидаемых $3.0$, CSS-переход резко обрывается в текущей точке и стартует заново с другой скоростью. Машина «дергается».
-2. **Рассинхронизация таймеров:** `setInterval` не синхронизирован с частотой развертки монитора (V-Sync) и накапливает дрейф таймера при загрузке CPU, вызывая микрофризы.
-3. **Фоновые вкладки:** `setInterval` продолжает работать в фоне и тратить батарею ноутбука, тогда как браузер замедляет таймеры до 1 раза в секунду.
+## Два разных времени
 
-Единственный профессиональный способ добиться кинематографической плавности (60 FPS / 120 FPS) — построение **централизованного RAF-пайплайна (requestAnimationFrame Loop)**.
+- `serverTimestamp` в миллисекундах определяет порядок измерений и разрыв трека. Важно, чтобы сервер сохранял момент фикса устройства.
+- `performance.now()` и отметка кадра `requestAnimationFrame` нужны для длительности перехода на экране. У них иная точка отсчёта, чем у Unix-времени.
+- `requestAnimationFrame` планирует один вызов перед отрисовкой. В фоновой вкладке кадры часто приостанавливаются. Таймеры тоже могут замедляться. Число вызовов не задаёт длительность поездки.
 
 ```mermaid
 flowchart TD
-    subgraph Network ["Сетевой поток (Дискретные пакеты)"]
-        WS["WebSocket / SSE Stream"]
-    end
-
-    subgraph State ["Менеджер анимаций (Animation Store)"]
-        Queue["Очередь сегментов движения<br/>[From, To, StartTime, Duration]"]
-    end
-
-    subgraph RAFLoop ["Единый V-Sync Цикл (requestAnimationFrame)"]
-        Tick["tick(highResTimestamp)"]
-        LerpCalc["Расчет прогресса t = (now - start) / dur"]
-        AngleLerp["Интерполяция кратчайшего угла"]
-        CameraSync["Синхронизация камеры (если Follow Mode)"]
-    end
-
-    subgraph Output ["Движок карты"]
-        MapEngine["MapLibre / Leaflet Marker update"]
-    end
-
-    WS -->|"Добавление целевой точки"| Queue
-    Tick --> Queue
-    Queue --> LerpCalc --> AngleLerp --> CameraSync --> MapEngine
-    MapEngine -->|"Запрос следующего кадра"| Tick
+  P["Новая цель"] --> O{"Свежая метка измерения?"}
+  O -->|Нет| I["Игнорировать"]
+  O -->|Да| G{"Первая точка или разрыв?"}
+  G -->|Да| S["Установить без перелёта"]
+  G -->|Нет| A["Переход от видимой позиции"]
+  A --> F["Один кадр для всех объектов"]
+  F --> N{"Остались переходы?"}
+  N -->|Да| F
+  N -->|Нет| W["Ждать следующий пакет"]
 ```
 
----
+## Движок с отделённым выводом
 
-## Архитектура непрерывного интерполятора
-
-Каждый движущийся объект описывается структурой анимационного перехода:
-- Начальное положение $P_{\text{from}}$ и курс $\theta_{\text{from}}$
-- Конечное положение $P_{\text{to}}$ и курс $\theta_{\text{to}}$
-- Точное время начала перехода $T_{\text{start}}$ (`performance.now()`)
-- Расчетная длительность перехода $D$ (мс)
-
-Если новый пакет приходит раньше, чем закончился предыдущий отрезок, текущая интерполированная координата **мгновенно становится новой точкой старта**, гарантируя отсутствие рывков скорости (C0-непрерывность).
-
----
-
-## Полная промышленная реализация (TypeScript + MapLibre GL JS)
+В `DeadReckoning.ts` возьмите `lerpCoord` из [[Dead Reckoning и интерполяция на клиенте (Linear, Spline, Lerp)|интерполяции]]. В `BearingSmoothing.ts` — `lerpAngle` из [[Сглаживание курсора и угла поворота (Bearing) без переворотов через 360 градусов|углового сглаживания]]. Метод `draw` передаётся снаружи, поэтому одну и ту же логику можно проверить без карты.
 
 ```typescript
-import maplibregl from 'maplibre-gl';
-import { lerpCoord, LngLat } from './DeadReckoning';
-import { lerpAngle } from './BearingSmoothing';
+import { lerpCoord, type LngLat } from "./DeadReckoning";
+import { lerpAngle } from "./BearingSmoothing";
 
-export interface VehicleTargetState {
-  id: string;
-  coords: [number, number]; // [lng, lat]
-  bearing: number;
-  serverTimestamp: number;
-}
-
-interface ActiveVehicleAnimation {
-  id: string;
-  startLngLat: LngLat;
-  targetLngLat: LngLat;
-  startBearing: number;
-  targetBearing: number;
-  startTime: number;
-  durationMs: number;
-  currentLngLat: LngLat;
-  currentBearing: number;
-}
+type Frame = LngLat & { bearing: number };
+type Fix = Frame & { id: string; serverTimestamp: number; stopped?: boolean };
+type Motion = {
+  from: Frame; to: Frame; shown: Frame;
+  measured: number; start: number; duration: number;
+};
 
 export class MarkerAnimationPipeline {
-  private animations = new Map<string, ActiveVehicleAnimation>();
-  private markers = new Map<string, maplibregl.Marker>();
-  private rafId: number | null = null;
-  private isRunning = false;
+  private items = new Map<string, Motion>();
+  private raf: number | null = null;
+  constructor(private draw: (id: string, value: Frame) => void) {}
 
-  constructor(private readonly map: maplibregl.Map) {}
+  pushVehicleTarget(fix: Fix) {
+    const { id, lng, lat, bearing, serverTimestamp: t } = fix;
+    if (![lng, lat, bearing, t].every(Number.isFinite)) return;
+    const old = this.items.get(id);
+    const dt = old ? t - old.measured : Infinity;
+    if (dt <= 0) return;
+    const to = { lng, lat, bearing };
+    const immediate = !old || dt > 15000 || fix.stopped;
+    const from = old && !immediate ? old.shown : to;
+    const duration = immediate ? 0 : Math.min(dt, 3000);
+    this.items.set(id, { from, to, shown: from, measured: t,
+                         start: performance.now(), duration });
+    if (!duration) this.draw(id, to);
+    else this.schedule();
+  }
 
-  /**
-   * Добавление или обновление целевой точки автомобиля
-   */
-  public pushVehicleTarget(target: VehicleTargetState): void {
-    const now = performance.now();
-    const existing = this.animations.get(target.id);
+  private schedule() {
+    if (this.raf === null) this.raf = requestAnimationFrame(this.tick);
+  }
 
-    if (!existing) {
-      // Первый пакет: создаем DOM-маркер и инициализируем состояние
-      const el = this.createVehicleElement();
-      const marker = new maplibregl.Marker({ element: el, rotationAlignment: 'map' })
-        .setLngLat(target.coords)
-        .setRotation(target.bearing)
-        .addTo(this.map);
-
-      this.markers.set(target.id, marker);
-
-      this.animations.set(target.id, {
-        id: target.id,
-        startLngLat: { lng: target.coords[0], lat: target.coords[1] },
-        targetLngLat: { lng: target.coords[0], lat: target.coords[1] },
-        startBearing: target.bearing,
-        targetBearing: target.bearing,
-        startTime: now,
-        durationMs: 0,
-        currentLngLat: { lng: target.coords[0], lat: target.coords[1] },
-        currentBearing: target.bearing
-      });
-      return;
+  private tick = (now: number) => {
+    this.raf = null;
+    let pending = false;
+    for (const [id, m] of this.items) {
+      if (!m.duration) continue;
+      const t = Math.max(0, Math.min(1, (now - m.start) / m.duration));
+      m.shown = { ...lerpCoord(m.from, m.to, t),
+                  bearing: lerpAngle(m.from.bearing, m.to.bearing, t) };
+      if (t === 1) m.duration = 0;
+      else pending = true;
+      this.draw(id, m.shown);
     }
+    if (pending && this.items.size) this.schedule();
+  };
 
-    // Бесшовный перехват текущей позиции в момент прибытия нового пакета
-    existing.startLngLat = { ...existing.currentLngLat };
-    existing.startBearing = existing.currentBearing;
-    existing.targetLngLat = { lng: target.coords[0], lat: target.coords[1] };
-    existing.targetBearing = target.bearing;
-    existing.startTime = now;
-
-    // Адаптивная длительность: интервал между пакетами сервера (обычно 2-4 секунды)
-    // Ограничиваем разумными пределами (1000 - 5000 мс)
-    existing.durationMs = 2500;
-
-    if (!this.isRunning) {
-      this.start();
-    }
-  }
-
-  private createVehicleElement(): HTMLElement {
-    const el = document.createElement('div');
-    el.className = 'smooth-vehicle-marker';
-    el.style.width = '32px';
-    el.style.height = '32px';
-    el.style.backgroundImage = 'url("/assets/car-icon.svg")';
-    el.style.backgroundSize = 'contain';
-    el.style.backgroundRepeat = 'no-repeat';
-    el.style.willChange = 'transform';
-    return el;
-  }
-
-  public start(): void {
-    if (this.isRunning) return;
-    this.isRunning = true;
-
-    const tick = (now: number) => {
-      this.updateFrame(now);
-      if (this.isRunning) {
-        this.rafId = requestAnimationFrame(tick);
-      }
-    };
-
-    this.rafId = requestAnimationFrame(tick);
-  }
-
-  private updateFrame(now: number): void {
-    for (const [id, anim] of this.animations.entries()) {
-      if (anim.durationMs <= 0) continue;
-
-      const elapsed = now - anim.startTime;
-      const progress = Math.min(1.0, elapsed / anim.durationMs);
-
-      // Интерполяция координат и угла по кратчайшей дуге
-      anim.currentLngLat = lerpCoord(anim.startLngLat, anim.targetLngLat, progress);
-      anim.currentBearing = lerpAngle(anim.startBearing, anim.targetBearing, progress);
-
-      // Обновление физического маркера карты
-      const marker = this.markers.get(id);
-      if (marker) {
-        marker.setLngLat([anim.currentLngLat.lng, anim.currentLngLat.lat]);
-        marker.setRotation(anim.currentBearing);
-      }
-    }
-  }
-
-  public stop(): void {
-    this.isRunning = false;
-    if (this.rafId !== null) {
-      cancelAnimationFrame(this.rafId);
-      this.rafId = null;
-    }
-  }
-
-  public removeVehicle(id: string): void {
-    this.markers.get(id)?.remove();
-    this.markers.delete(id);
-    this.animations.delete(id);
+  removeVehicle(id: string) { this.items.delete(id); }
+  destroy() {
+    if (this.raf !== null) cancelAnimationFrame(this.raf);
+    this.raf = null;
+    this.items.clear();
   }
 }
 ```
 
----
+```typescript
+const pipeline = new MarkerAnimationPipeline((id, p) => {
+  markers.get(id)?.setLngLat([p.lng, p.lat]).setRotation(p.bearing);
+});
+```
 
-## Оптимизация нагрузки на CPU
+Реестром `markers` владеет карта. При снятии объекта удалите его и из очереди, и с карты. Для `stopped` передавайте уже зафиксированную позицию и последний подтверждённый курс. Если отдавать каждую сырую координату остановки, мгновенная установка сохранит дрожание приёмника.
 
-1. **`will-change: transform`:** Подсказывает браузеру вынести DOM-элемент маркера на отдельный GPU-слой (Compositor Layer), избегая повторного Paint-цикла.
-2. **Засыпание цикла при простое:** Если все объекты завершили интерполяцию ($progress = 1.0$), `requestAnimationFrame` останавливается, чтобы не греть процессор ноутбука или смартфона в моменты покоя.
-3. **Синхронизация времени через `performance.now()`:** В отличие от `Date.now()`, метод `performance.now()` гарантирует субмиллисекундную монотонную точность без скачков системного времени (NTP-коррекции).
+## Проверка с управляемыми часами
 
-> [!tip] Масштабирование на сотни маркеров
-> Если количество одновременно анимируемых маркеров превышает $100-200$, откажитесь от DOM-маркеров (`maplibregl.Marker`) в пользу прямого обновления источника данных GeoJSON (`map.getSource('cars').setData(fc)`) или кастомного WebGL-слоя на базе Deck.gl.
+Подайте 179° и курс 355°, затем спустя 2000 мс по времени измерений — −179° и 5°. Через 1000 мс после второй команды ожидаются −180° и 0°. Повтор того же пакета не перезапускает анимацию. После окончания перехода новых кадров нет. Точка через 16 с устанавливается сразу.
+
+Это визуальное догоняющее движение. Оно вносит задержку относительно измерения. Для синхронного просмотра истории у нескольких объектов используйте [[Воспроизведение трека (Playback Controller со слайдером и перемоткой)|общие виртуальные часы]]. Для большого числа неподвижных объектов стоит отдельно хранить набор активных переходов.
+
+[MDN о кадрах](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) · [Монотонное время](https://developer.mozilla.org/en-US/docs/Web/API/Performance/now)

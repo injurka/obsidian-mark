@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · renderer.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -30,25 +30,25 @@ canonical: "[[Rendering Mechanism]]"
 ```mermaid
 flowchart TD
     A["unmount(vnode)"] --> B{vnode.shapeFlag?}
-    
+
     B -->|COMPONENT| C[unmountComponent]
     C --> D[Вызов beforeUnmount hooks]
     D --> E["Остановка renderEffect (instance.update)"]
     E --> F["unmount(instance.subTree) -> Рекурсия"]
     F --> G[Вызов unmounted hooks]
     G --> H[GC: instance = null]
-    
+
     B -->|ELEMENT| I[unmountElement]
     I --> J{Есть директивы / ref?}
     J -->|Да| K[Вызов hook 'beforeUnmount' у директив]
     I --> L[unmountChildren -> Рекурсия]
     L --> M["nodeOps.remove(vnode.el) - Физическое удаление"]
-    
+
     B -->|TEXT/COMMENT| M
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Логика размонтирования:** `packages/runtime-core/src/renderer.ts` (функции `unmount`, `unmountComponent`, `remove`)
+- **Логика размонтирования:** [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts) (функции `unmount`, `unmountComponent`, `remove`)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -127,40 +127,29 @@ const unmount = (
 }
 ```
 
-Логика внутри `unmountComponent`:
-```typescript
-const unmountComponent = (
-  instance: ComponentInternalInstance,
-  parentSuspense: SuspenseBoundary | null,
-  doRemove?: boolean
-) => {
-  const { bum, scope, update, subTree, um } = instance
+Внутри `unmountComponent` сначала отменяются ещё ожидающие хуки монтирования. Ниже сокращена основная ветка уже созданного компонента. В ядре дополнительно обработаны совместимость, Suspense и незавершённый асинхронный setup.
 
-  // beforeUnmount хуки компонента
-  if (bum) invokeArrayFns(bum)
-
-  // ОСТАНОВКА РЕАКТИВНОСТИ:
-  // Останавливаем render effect (ReactiveEffect), чтобы изменения state больше не вызывали update()
-  if (update) {
-    update.active = false
-    unmount(subTree, instance, parentSuspense, doRemove)
-  }
-
-  // Остановка EffectScope (очищает все computed, watch и кастомные effect внутри setup())
-  scope.stop()
-
-  // unmounted хуки (отправляются в очередь PostFlush, чтобы сработать после реального удаления)
-  if (um) {
-    queuePostRenderEffect(um, parentSuspense)
-  }
-
-  // Освобождаем память
+```ts
+const { bum, scope, job, subTree, um } = instance
+if (bum) invokeArrayFns(bum)
+scope.stop()
+if (job) {
+  job.flags! |= SchedulerJobFlags.DISPOSED
+  unmount(subTree, instance, parentSuspense, doRemove)
+}
+if (um) queuePostRenderEffect(um, parentSuspense)
+const markUnmounted: SchedulerJob = () => {
   instance.isUnmounted = true
 }
+markUnmounted.flags = SchedulerJobFlags.REQUEUE_ON_SUSPENSE_DISCARD
+queuePostRenderEffect(markUnmounted, parentSuspense)
 ```
+
+Если асинхронный setup не завершён, задачи рендера может ещё не быть. В этом случае при наличии `subTree` ядро снимает временный узел. Флаг `isUnmounted` устанавливается отложенной задачей. Хук `unmounted` и этот флаг имеют разную судьбу при отбрасывании ожидающей ветки Suspense.
 
 ## Оптимизации и Edge Cases (Подводные камни)
 
 - **DoRemove Optimization:** Флаг `doRemove` означает вызов нативного `parentNode.removeChild()`. Vue оптимизирует это: когда удаляется целый компонент, `doRemove=true` передается только корневому элементу (`subTree`) этого компонента. Дочерним элементам внутри компонента будет передано `doRemove=false`. Зачем удалять каждый `<span>` внутри `<div>` поштучно, если удаление корневого `<div>` уничтожит всё поддерево в DOM сразу? Это экономит огромное количество дорогих вызовов DOM API! Тем не менее, рекурсия по VNode продолжается (без `doRemove`), чтобы очистить `watch`, директивы и память.
-- **EffectScope:** Метод `scope.stop()` (из пакета `@vue/reactivity`) — это гениальный паттерн. Все реактивные эффекты, созданные в `setup()`, автоматически добавляются в `EffectScope` инстанса. При размонтировании одной командой `scope.stop()` отписываются все зависимости. Разработчику не нужно вручную делать `.off()` или `clearWatch()`.
-- **Фрагменты (Fragments):** Если корневым узлом компонента является `Fragment` (несколько элементов на верхнем уровне), Vue должен физически удалить (doRemove) *каждый* узел внутри фрагмента, так как у них нет единого родительского DOM-узла-обертки.
+- **Область эффектов.** Вызов `scope.stop()` завершает связанные с областью наблюдатели и эффект рендера. Таймеры, слушатели DOM и отдельно созданные области требуют собственной очистки. Пример с независимым владельцем приведён в [[10 effect scopes]].
+
+[[render effect setup]] · [[job queue microtasks]]

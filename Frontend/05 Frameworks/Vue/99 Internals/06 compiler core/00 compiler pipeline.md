@@ -12,6 +12,8 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 
 # Пайплайн Компилятора (Compiler Pipeline)
 
+> Версия исходников · [Vue 3.5.47 · compile.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/compile.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
 > Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
@@ -30,26 +32,26 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 flowchart TD
     A[Template String] -->|Parse| B[Template AST]
     B -->|Transform| C["Transformed AST / JavaScript AST"]
-    
+
     subgraph TransformPhase ["Transform Phase"]
     direction TB
     T1[Node Traversal] --> T2[Apply Directives]
     T2 --> T3[Static Analysis & Hoisting]
     T3 --> T4[Inject Patch Flags & Block Tree]
     end
-    
+
     C -.-> TransformPhase
     TransformPhase -.-> C
-    
+
     C -->|Generate| D[Render Function Code String]
 ```
 
 ## Ссылки на исходный код
 
-- **Входная точка:** `packages/compiler-core/src/compile.ts`
-- **Парсер:** `packages/compiler-core/src/parse.ts`
-- **Трансформер:** `packages/compiler-core/src/transform.ts`
-- **Кодогенератор:** `packages/compiler-core/src/codegen.ts`
+- **Входная точка:** [`packages/compiler-core/src/compile.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/compile.ts)
+- **Парсер:** [`packages/compiler-core/src/parser.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/parser.ts)
+- **Трансформер:** [`packages/compiler-core/src/transform.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/transform.ts)
+- **Кодогенератор:** [`packages/compiler-core/src/codegen.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/codegen.ts)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -67,7 +69,7 @@ export function baseCompile(
   // 2. Transform
   const [nodeTransforms, directiveTransforms] =
     getBaseTransformPreset(options.prefixIdentifiers)
-  
+
   transform(
     ast,
     extend({}, options, {

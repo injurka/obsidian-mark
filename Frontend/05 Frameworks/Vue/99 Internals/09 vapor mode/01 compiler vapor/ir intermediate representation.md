@@ -5,86 +5,50 @@ tags:
   - vue/internals/vapor
 level: internals
 status: experimental
-verified: 2026-12-13
+verified: 2026-12-28
 vue_version: "3.6.0-rc.19"
 canonical: "[[Vapor Mode (No Virtual DOM)]]"
 ---
 
-# 01 Compiler Vapor: Intermediate Representation (IR)
+# Что хранит промежуточное представление Vapor
 
 > [!info] Канон темы
-> Пользовательская семантика и примеры — в [[Vapor Mode (No Virtual DOM)]].
-> Здесь — устройство исходников и ссылки на код.
+> Пользовательский API и границы применения — [[Vapor Mode (No Virtual DOM)]]. Экспериментальная версия — [Vue 3.6.0-rc.19 · index.ts](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/compiler-vapor/src/ir/index.ts).
 
-## Концепция и Архитектура (Mental Model)
+В шаблоне две цены зависят от одного значения. Одной структуры HTML недостаточно для генерации обновлений. Компилятору нужны адреса изменяемых узлов, выражения, порядок операций и границы блоков.
 
-- **`OperationNode`** — плоский список инструкций (`{ type: IRNodeTypes.SET_TEXT, element: 1, value }`), который наполняют трансформеры вместо прямой генерации строк.
-- **Зачем прослойка:** Vapor-codegen плоский (сначала навигация к узлам, потом эффекты), а AST — дерево; преобразовать одно в другое «на лету» нельзя.
-- **Оптимизации на IR:** группировка эффектов одного узла, дедупликация статических строк шаблонов, сворачивание путей навигации (`children(n0, 0, 1)`).
-- **`RootIRNode`** держит секции `template`/`operation`/`effect` плюс таблицу шаблонов — это единственный контракт между трансформерами и кодогенератором.
-
-## Визуализация (Mermaid)
+Схема перехода от «AST» к «Код».
 
 ```mermaid
-stateDiagram-v2
-    [*] --> AST: @vue/compiler-dom (parse)
-    
-    state "Transform Phase" as Transform {
-        AST --> IR
-        note right of IR
-        Узлы дерева превращаются
-        в плоские списки операций:
-        - Опереции создания (template)
-        - Операции эффектов (renderEffect)
-    end note
-    }
-    
-    state "Codegen Phase" as Codegen {
-        IR --> JavaScriptString: String generation
-    }
-    
-    JavaScriptString --> [*]
+flowchart LR
+  A["AST"] --> B["RootIRNode"] --> C["BlockIRNode"] --> D["Операции и эффекты"] --> E["Код"]
 ```
 
-## Списки исходного кода (Source Code References)
+## Как разобрать IR
 
-- `packages/compiler-vapor/src/ir/index.ts` — Определения типов (RootIRNode, TemplateIRNode, VaporDirectiveNode и т.д.).
-- `packages/compiler-vapor/src/transform.ts` — Генерация IR из AST.
+| Участок | Что искать |
+|---|---|
+| `RootIRNode.template` | Реестр шаблонов для повторного использования |
+| `RootIRNode.block` | Корневой блок с динамической структурой и операциями |
+| `block.operation` | Что выполнить при создании блока |
+| `block.effect` | Какие выражения читаются при обновлении |
+| `block.returns` | Идентификаторы узлов, которые вернёт блок |
 
-## Разбор реализации (Code Deep Dive)
-
-Вместо генерации кода напрямую, трансформеры Vapor Mode собирают массивы объектов `OperationNode`.
-
-```typescript
-// packages/compiler-vapor/src/ir/index.ts (упрощенно)
-export interface RootIRNode {
-  type: IRNodeTypes.ROOT
-  template: string[] // Статические куски HTML
-  dynamic: DynamicInfo // Инфа о динамических узлах
-  effect: IREffect[] // Эффекты (v-bind, text interpolation)
-  operation: IROperation[] // Операции (insert, prepend)
-}
-
-export interface SetTextIRNode extends IRNode {
-  type: IRNodeTypes.SET_TEXT
-  element: number // ID узла в IR
-  value: SimpleExpressionNode // Выражение (например, `ctx.count`)
-}
+```html
+<span>{{ price }}</span><span>{{ price + 1 }}</span>
 ```
 
-При обходе AST компилятор не пишет `setText(n1, count)`. Он добавляет в `effect` массив объект:
-`{ type: IRNodeTypes.SET_TEXT, element: 1, value: ... }`.
+В результате компиляции через `compileTemplate` для этого примера одна фабрика шаблона вызывается дважды. Создаются два текстовых узла. В одном `renderEffect` цена читается в локальную переменную и используется для обеих записей. Это наблюдение для конкретного входа. Условные ветви или разные зависимости могут изменить группировку.
 
-Почему так? Потому что на этапе кодогенерации компилятор может:
-1. Сгруппировать эффекты для одного узла.
-2. Дедуплицировать статические строки шаблонов.
-3. Оптимизировать пути навигации (`children(n0, 0, 1)`).
+Чтобы отследить расхождение, сначала найдите преобразование для директивы. Если в IR уже отсутствует нужная операция, проверяйте transform. При правильном IR и неверном модуле переходите к генератору. Если модуль верен, проверьте его исполнение и адрес целевого узла.
 
-## Оптимизации и Edge Cases (Подводные камни)
+## Ссылки на исходный код
 
-1. **Мемоизация путей:** Поиск элемента в DOM имеет стоимость. В IR Vapor хранит массив `DynamicInfo`, который описывает путь к динамическому узлу (индексы детей). При генерации кода это превращается в вызов `children(n0, 1, 2)`. Это позволяет обойти DOM единожды и сохранить ссылку (`n1`), вместо того чтобы в каждом эффекте искать элемент заново.
-2. **Сепарация статики и динамики:** IR жестко разделяет `template` (что можно клонировать) и `effect` (что нужно оборачивать в реактивность). Это позволяет компилятору собрать весь статический HTML в одну строку на уровне RootIRNode, даже если он был разбросан по разным веткам AST.
+- [`packages/compiler-vapor/src/ir/index.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/compiler-vapor/src/ir/index.ts)
+- [`packages/compiler-vapor/src/transform.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/compiler-vapor/src/transform.ts)
+- [`packages/compiler-vapor/src/generators/block.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/compiler-vapor/src/generators/block.ts)
+- [`packages/compiler-vapor/src/generators/operation.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/compiler-vapor/src/generators/operation.ts)
 
 ## Связанное
 
-- [[Vapor Mode (No Virtual DOM)]]
+[[compile template to dom ops]] · [[reactivity bindings no vdom]]

@@ -1,7 +1,59 @@
-# Infrastructure & DevOps
+# Infrastructure · почему старая вкладка перестала открывать книгу
 
-- ### [[Frontend/Infrastructure & DevOps/CI-CD/Настройка пайплайнов (GitHub Actions, GitLab CI)|Настройка пайплайнов (GitHub Actions, GitLab CI)]]
-- ### [[Frontend/Infrastructure & DevOps/Docker для фронтенда/Контейнеризация SSR (Nuxt-Next) и статики (Nginx)|Контейнеризация SSR (Nuxt-Next) и статики (Nginx)]]
-- ### [[Frontend/Infrastructure & DevOps/Сборщики (Bundlers) глубоко/Tree Shaking и Chunking под капотом|Tree Shaking и Chunking под капотом]]
-- ### [[Frontend/Infrastructure & DevOps/Сборщики (Bundlers) глубоко/Внутреннее устройство (Webpack, Vite, Rollup)|Внутреннее устройство (Webpack, Vite, Rollup)]]
-- ### [[Frontend/Infrastructure & DevOps/Сборщики (Bundlers) глубоко/Написание плагинов (Vite, Rollup)|Написание плагинов (Vite, Rollup)]]
+Утром читатель открыл каталог версии A. Днём команда выпустила B. Вечером пользователь впервые нажал «Читать», и сервер вернул 404 на файл читалки. При этом у коллеги в новой вкладке всё работает. Один такой случай связывает граф импортов, сборку, доставку и откат.
+
+```mermaid
+sequenceDiagram
+  participant A as Старая вкладка
+  participant H as Хостинг
+  participant B as Новая вкладка
+  A->>H: Получить каталог A
+  H-->>A: HTML и основной JS версии A
+  Note over H: Публикация B с удалением A
+  A->>H: Первый клик · запрос модуля A
+  H-->>A: 404
+  B->>H: Открыть каталог и книгу
+  H-->>B: Модуль B · 200
+  Note over H: Файлы A и B снова доступны
+  A->>H: Контрольный запрос модуля A
+  H-->>A: 200
+```
+
+## От исходников до контрольного запроса
+
+Все файлы примера располагаются в одном каталоге. Базовые условия стенда — Node.js 24, Vite 8.1.5 и оболочка Bash. Хеши в журнале относятся к конкретной сборке. Подставляйте имена из своих манифестов.
+
+| Порядок | Что открыть | Результат |
+| --- | --- | --- |
+| 1 | [[Tree Shaking и Chunking под капотом]] | Создать `index.html`, `main.js` и `reader.js` с отложенным импортом |
+| 2 | [[Написание плагинов (Vite, Rollup)]] | Добавить `release.mjs` и `vite.config.mjs`, чтобы различать сборки |
+| 3 | [[Внутреннее устройство (Webpack, Vite, Rollup)]] | Собрать A и B, найти в манифесте оба файла читалки |
+| 4 | [[Настройка пайплайнов (GitHub Actions, GitLab CI)]] | Проверить комплектность через `check-release.mjs` |
+| 5 | [[Контейнеризация SSR (Nuxt-Next) и статики (Nginx)]] | Запустить `serve.mjs`, переключить режимы раздачи и проверить откат |
+
+## Что выдал стенд
+
+В журнале первый столбец обозначает активную точку входа. `only` означает, что доступны только её файлы. `both` сохраняет ресурсы обеих сборок. Ниже выбранные запросы браузера без служебных обращений.
+
+```text
+A only GET /                         200 text/html
+A only GET /assets/index-BZPGD2Hm.js 200 text/javascript
+B only GET /assets/reader-Csbou8ta.js 404 text/plain
+B only GET /assets/reader-C95iRRdD.js 200 text/javascript
+B both GET /assets/reader-Csbou8ta.js 200 text/javascript
+B both GET /ssr                      200 text/html
+A both GET /assets/reader-C95iRRdD.js 200 text/javascript
+A both GET /ssr                      200 text/html
+A both GET /assets/reader-Csbou8ta.js 200 text/javascript
+```
+
+Для проверки успешного чтения из старой вкладки использована вторая вкладка A, ещё не запрашивавшая модуль. Браузер может запомнить прежнюю ошибку импорта. Восстановление файла и восстановление уже сломавшегося экрана проверяют отдельно.
+
+## Как отличить соседние причины
+
+- **404 только у A**. Сравните запрошенное имя с архивом A и сроком хранения файлов на [[CDN]].
+- **200 с HTML вместо JavaScript**. Проверьте правило возврата основной страницы для неизвестных путей. У `/assets/` должен быть отдельный обработчик.
+- **200 и правильный тип, но приложение не запускается**. Изучите исключение в Console и запросы зависимостей модуля. Сравните базовый путь с адресом размещения.
+- **Сбой только в одном браузере после отката**. Сопоставьте фактический ответ с [[Service Worker Cache]] и сетевой версией. Перед обновлением сохраните черновики читателя.
+
+[[Route Level Code Splitting]] · [[CDN Cache]] · [[Rollback Strategy]] · [[CI Architecture]]

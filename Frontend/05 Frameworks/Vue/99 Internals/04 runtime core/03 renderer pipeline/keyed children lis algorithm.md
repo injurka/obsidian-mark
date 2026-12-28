@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · renderer.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts). Листинги упрощены для разбора.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -51,7 +51,7 @@ flowchart TD
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Функция Keyed Diff:** `packages/runtime-core/src/renderer.ts` (`patchKeyedChildren`)
+- **Функция Keyed Diff:** [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts) (`patchKeyedChildren`)
 - **Алгоритм LIS:** Функция `getSequence` в конце файла `renderer.ts`.
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
@@ -102,7 +102,7 @@ const patchKeyedChildren = (c1: VNode[], c2: VNodeArrayChildren, ...) => {
   else {
     const s1 = i // Начало оставшейся несинхронизированной части в старом
     const s2 = i // в новом
-    
+
     // Построение карты ключей (Key -> Index) для новых узлов O(N)
     const keyToNewIndexMap: Map<string | number | symbol, number> = new Map()
     for (i = s2; i <= e2; i++) { keyToNewIndexMap.set(c2[i].key, i) }
@@ -110,11 +110,11 @@ const patchKeyedChildren = (c1: VNode[], c2: VNodeArrayChildren, ...) => {
     // Массив, хранящий индекс старого узла для каждого нового узла
     const newIndexToOldIndexMap = new Array(toBePatched).fill(0)
     let moved = false
-    
+
     // Обход старых элементов: патчим те, что есть в keyToNewIndexMap, удаляем остальные
     for (i = s1; i <= e1; i++) {
        const newIndex = keyToNewIndexMap.get(c1[i].key)
-       if (newIndex === undefined) { unmount(c1[i]) } 
+       if (newIndex === undefined) { unmount(c1[i]) }
        else {
          newIndexToOldIndexMap[newIndex - s2] = i + 1 // +1 чтобы избежать нуля (null check)
          patch(c1[i], c2[newIndex])
@@ -126,7 +126,7 @@ const patchKeyedChildren = (c1: VNode[], c2: VNodeArrayChildren, ...) => {
     const increasingNewIndexSequence = moved
       ? getSequence(newIndexToOldIndexMap)
       : EMPTY_ARR
-      
+
     // Идем с конца, перемещая DOM элементы.
     // Если индекс узла есть в increasingNewIndexSequence, значит он "на месте относительно других" — не трогаем DOM!
     // Иначе вызываем hostInsert (перемещение)

@@ -1,149 +1,179 @@
-# Оффлайн-карты (Service Worker, Cache API, IndexedDB)
+# Офлайн-карты с Service Worker, Cache API и IndexedDB
 
-> [!info] Навигация
-> Родительский раздел: [[Web GIS MOC]]
+Пользователь открыл карту у вокзала, приблизил её до улиц и потерял связь. В HTTP-кэше могли остаться несколько просмотренных фрагментов. Для поездки нужна другая гарантия — известная область, диапазон масштабов и подтверждение, что пакет действительно доступен без сети.
 
-## Что это такое и какую боль решает
+> [!warning] Откуда можно брать тайлы
+> Публичный растровый сервис `tile.openstreetmap.org` запрещает массовую загрузку, предварительную выборку и офлайн-пакеты. У `vector.openstreetmap.org` своя политика, которая также запрещает предварительное массовое скачивание. Открытая лицензия данных OSM и условия работы конкретного сервера регулируют разные вопросы. Для офлайн-режима используй собственную нарезку из разрешённых данных или поставщика, который явно разрешает хранить пакеты. Сохрани требуемую атрибуцию и без сети.
 
-Приложения для полевых сотрудников (инженеры на буровых, курьеры в подвальных помещениях, туристы в горах) должны гарантированно работать **при полном отсутствии интернет-соединения**.
+[Правила растрового сервиса OSMF](https://operations.osmfoundation.org/policies/tiles/) · [Правила векторного сервиса OSMF](https://operations.osmfoundation.org/policies/vector/)
 
-В стандартном веб-приложении при разрыве соединения карта превращается в пустое поле с серыми квадратами, потому что браузер не может загрузить очередные тайлы.
+## Что входит в пакет
 
-Полноценный оффлайн-режим на фронтенде решает три задачи:
-1. **Фоновое кэширование просмотренных тайлов:** То, что пользователь уже видел, должно открываться из кэша мгновенно без повторного скачивания.
-2. **Предварительное скачивание региона (Pre-caching / Offline Pack):** Пользователь нажимает *"Скачать карту города (45 МБ)"*, и приложение скачивает нужный BBox тайловой пирамиды.
-3. **Бесшовный перехват запросов (Service Worker):** Движок карты (MapLibre или Leaflet) даже не подозревает, что интернета нет — запросы перехватываются сервис-воркером и отдаются из локального хранилища.
+В примере используются собственные неизменяемые векторные тайлы по пути `/offline/v3/tiles/{z}/{x}/{y}.pbf` на том же origin. Адрес `v3` означает одну версию данных. Этот публичный маршрут возвращает только полные ответы с согласованным MIME-типом и не зависит от пользователя.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant Map as MapLibre GL JS
-    participant SW as Service Worker (Fetch Event)
-    participant Cache as Cache API / IndexedDB
-    participant Net as Внешняя сеть (CDN / R2)
+| Ресурс | Где хранить | Что проверить |
+| --- | --- | --- |
+| HTML, JS и CSS приложения | Кэш оболочки, отдельный от карты | Запускается ли приложение при полном обновлении вкладки без сети |
+| Стиль, TileJSON, спрайты и глифы | Версионные записи Cache API | Есть ли подписи на нужных языках и иконки при выбранной теме |
+| Тела ответов тайлов | Cache API | Совпадают ли адрес и имя кэша у загрузчика и Service Worker |
+| Область, масштабы, версия и прогресс | IndexedDB | Можно ли продолжить прерванную загрузку и проверить состав |
+| Изменения пользователя | Отдельная очередь IndexedDB | Не удалятся ли несохранённые отметки при очистке подложки |
 
-    Map->>SW: GET /tiles/14/9650/5040.pbf
-    SW->>Cache: match(request)
-    alt Тайл найден в локальном кэше
-        Cache-->>SW: Бинарный буфер тайла (200 OK)
-        SW-->>Map: Ответ из кэша (0 мс задержки)
-    else Тайл отсутствует
-        SW->>Net: Запрос к серверу
-        Net-->>SW: Тайл из сети
-        SW->>Cache: put(request, response.clone())
-        SW-->>Map: Ответ из сети
-    end
-```
+У слоя с подписями может отсутствовать только один диапазон глифов. Поэтому проверка «пять тайлов открылись» недостаточна. Проверь также [[Палитры, типографика, Text Halo и адаптивные фильтры по зумам|надписи и шрифты]].
 
----
+## Сколько места потребует регион
 
-## Где хранить тайлы: Cache API против IndexedDB
+Для включительных диапазонов столбцов и строк число тайлов на уровне равно `(xMax - xMin + 1) * (yMax - yMin + 1)`. Для двух столбцов и двух строк на z=14 это четыре тайла. Их прямые потомки на z=15 добавят ещё шестнадцать. При средней передаче 30 КиБ оценка составит 600 КиБ без дополнительных ресурсов и накладных расходов хранилища.
 
-| Хранилище | Плюсы | Минусы | Вердикт |
-| :--- | :--- | :--- | :--- |
-| **Cache API** | Нативная поддержка объектов `Request` и `Response`, доступен прямо из Service Worker, высокая скорость. | Сложнее делать кастомные выборки по BBox или очищать конкретный "скачанный регион". | **Идеален для стратегии Cache-First** и автоматического кэширования трафика. |
-| **IndexedDB** | Возможность хранить метаданные, имена регионов, дату истечения срока годности, структуру папок. | Требует ручной сериализации в `Blob` / `ArrayBuffer`, чуть медленнее на миллионах мелких записей. | **Идеален для менеджера скачанных оффлайн-паков**. |
+Суммируй оценки по уровням с учётом `maxzoom` источника. Для BBox через антимеридиан разбей диапазон на две части. На точной границе важно согласовать включение крайнего тайла, иначе можно получить лишний ряд. Детали — [[Тайловая сетка (XYZ, TMS, Quadkeys) и понятие Zoom Levels]].
 
----
+### Что означает отказ persist
 
-## Архитектура Service Worker для перехвата тайлов
+`navigator.storage.estimate()` даёт приблизительные сведения о занятом месте и квоте origin. Браузер может округлять числа. Доступный объём способен измениться ещё до первой записи. Вызов `persist()` из окна страницы запрашивает устойчивое хранение и может вернуть `false` или завершиться исключением. Его логично связать с явным действием «Сохранить район».
 
-Шаблон сервис-воркера со стратегией **Cache First, falling back to Network**:
+```ts
+async function storagePlan() {
+  const storage = navigator.storage
+  if (!storage) return { persistent: false, available: null }
 
-```javascript
-// sw.js — Service Worker
-const CACHE_NAME = 'map-tiles-v1';
-const TILE_HOSTS = ['tiles.mycompany.com', 'demotiles.maplibre.org'];
-
-self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-
-  // Перехватываем только запросы за векторными или растровыми тайлами:
-  const isTileRequest = TILE_HOSTS.includes(url.hostname) && 
-    (url.pathname.endsWith('.pbf') || url.pathname.endsWith('.png') || url.pathname.endsWith('.pmtiles'));
-
-  if (!isTileRequest) return;
-
-  event.respondWith(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      // 1. Проверяем локальный кэш
-      const cachedResponse = await cache.match(event.request);
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-
-      // 2. Если в кэше нет — идем в сеть и сохраняем копию
-      try {
-        const networkResponse = await fetch(event.request);
-        if (networkResponse.status === 200) {
-          cache.put(event.request, networkResponse.clone());
-        }
-        return networkResponse;
-      } catch (error) {
-        // Оффлайн и тайла нет в кэше: возвращаем пустой прозрачный тайл 204 No Content
-        return new Response(null, { status: 204, statusText: 'Tile Unavailable Offline' });
-      }
-    })
-  );
-});
-```
-
----
-
-## Предварительное скачивание области (Offline Download Manager)
-
-Как рассчитать и скачать все тайлы для заданного региона:
-
-```typescript
-import { latLonToTile } from './geo-math';
-
-export async function downloadRegionTiles(
-  bbox: [minLon: number, minLat: number, maxLon: number, maxLat: number],
-  minZoom: number,
-  maxZoom: number,
-  onProgress: (percent: number) => void
-) {
-  const cache = await caches.open('offline-regions');
-  const urls: string[] = [];
-
-  // 1. Рассчитываем координаты всех тайлов в пирамиде для заданного BBox:
-  for (let z = minZoom; z <= maxZoom; z++) {
-    const minTile = latLonToTile(bbox[3], bbox[0], z); // maxLat, minLon (северо-запад)
-    const maxTile = latLonToTile(bbox[1], bbox[2], z); // minLat, maxLon (юго-восток)
-
-    for (let x = minTile.x; x <= maxTile.x; x++) {
-      for (let y = minTile.y; y <= maxTile.y; y++) {
-        urls.push(`https://tiles.mycompany.com/${z}/${x}/${y}.pbf`);
-      }
-    }
+  let persistent = false
+  let available: number | null = null
+  try {
+    persistent = (await storage.persisted?.()) === true
+    if (!persistent) persistent = (await storage.persist?.()) === true
+  } catch {
+    // Разрешение получить не удалось. Оценку всё ещё можно запросить.
   }
 
-  console.log(`Всего тайлов для загрузки: ${urls.length}`);
-
-  // 2. Параллельная загрузка с ограничением concurrency (максимум 6 одновременных запросов)
-  let loaded = 0;
-  const poolLimit = 6;
-  const queue = [...urls];
-
-  const workers = Array(poolLimit).fill(null).map(async () => {
-    while (queue.length > 0) {
-      const url = queue.shift()!;
-      try {
-        const res = await fetch(url);
-        if (res.ok) {
-          await cache.put(url, res);
-        }
-      } catch (e) {
-        console.warn(`Не удалось скачать тайл ${url}`);
-      }
-      loaded++;
-      onProgress(Math.round((loaded / urls.length) * 100));
+  try {
+    const { quota, usage } = await storage.estimate()
+    if (quota !== undefined && usage !== undefined) {
+      available = Math.max(0, quota - usage)
     }
-  });
-
-  await Promise.all(workers);
+  } catch {
+    // Неизвестный остаток нельзя считать нулём или бесконечностью.
+  }
+  return { persistent, available }
 }
 ```
 
-> [!warning] Ограничения квот хранилища браузера (Storage Quotas)
-> Браузер выделяет под Cache API / IndexedDB ограниченный объем диска (обычно от нескольких гигабайт до $20-60\%$ свободного места). Обязательно запрашивайте постоянное хранилище через `navigator.storage.persist()`, иначе в условиях нехватки диска Safari или Android могут внезапно удалить закэшированную карту без ведома пользователя.
+При `persistent: false` запись всё ещё может работать. Предупреди, что браузер сможет вытеснить данные, и предложи уменьшить регион. Значение `true` не резервирует дисковое пространство и не защищает от ручной очистки пользователем. При каждом открытии сверяй доступность пакета.
+
+[MDN о persist](https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persist) · [Квоты и вытеснение данных](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)
+
+## Загрузчик для собственного источника
+
+Для небольшого региона сервер подготовил список уникальных путей в манифесте. Клиент проверяет область URL, последовательно сохраняет ответы и увеличивает счётчик только после успешной записи. Последовательность упрощает отмену и обработку исчерпанной квоты. Важнее корректный прогресс, чем максимальное число параллельных запросов.
+
+```ts
+async function saveTiles(
+  paths: readonly string[],
+  signal: AbortSignal,
+  onProgress: (saved: number, total: number) => void
+) {
+  const unique = [...new Set(paths)]
+  const allowed = /^\/offline\/v3\/tiles\/\d+\/\d+\/\d+\.pbf$/
+  if (!unique.length || unique.some(path => !allowed.test(path))) {
+    throw new Error('Проверьте манифест региона')
+  }
+
+  const cache = await caches.open('offline-tiles-v3')
+  let saved = 0
+  for (const path of unique) {
+    signal.throwIfAborted()
+    if (!(await cache.match(path))) {
+      const response = await fetch(path, {
+        credentials: 'omit', redirect: 'error', signal
+      })
+      const type = response.headers.get('Content-Type')?.split(';')[0].trim()
+      if (response.status !== 200 || type !== 'application/vnd.mapbox-vector-tile') {
+        throw new Error('Вместо тайла получен другой ответ')
+      }
+      try {
+        await cache.put(path, response)
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'QuotaExceededError') {
+          return { state: 'quota', saved, total: unique.length }
+        }
+        throw error
+      }
+    }
+    onProgress(++saved, unique.length)
+  }
+  return { state: 'tiles-saved', saved, total: unique.length }
+}
+```
+
+Путь `/offline/v3/tiles/14/9000/6199.pbf` подходит. Повторный запуск пропустит уже записанные ответы. При `quota` останови загрузку, сохрани неполный статус в интерфейсе и предложи удалить ненужный район. Если удалять приходится записи общего кэша, сначала проверь, какие из них нужны другим пакетам.
+
+Внешний обработчик должен отдельно показать отмену, сетевой сбой и недоступность самого Cache API. После `tiles-saved` ещё требуется проверить оболочку и все зависимости стиля. Только после проверки всего манифеста переводи регион в состояние «Готов». Запись в Cache API и изменение IndexedDB не образуют общей транзакции.
+
+## Как движок получает сохранённый тайл
+
+```mermaid
+sequenceDiagram
+    participant M as Карта
+    participant S as Service Worker
+    participant C as Cache API
+    participant N as Собственный сервер
+    M->>S: GET /offline/v3/tiles/14/9000/6199.pbf
+    S->>C: Поиск в offline-tiles-v3
+    alt Есть копия
+        C-->>S: Ответ с телом тайла
+        S-->>M: 200
+    else Копии нет
+        S->>N: Запрос по сети
+        alt Сеть доступна
+            N-->>S: Ответ сервера
+            S-->>M: Исходный ответ
+        else Нет связи
+            S-->>M: 503, фрагмент недоступен
+        end
+    end
+```
+
+Следующий фрагмент относится к уже зарегистрированному Service Worker, контролирующему страницу. Он читает тот же кэш, а добавление тайлов оставляет загрузчику. Если пользователь просто просматривает соседний город, скачанный пакет от этого не разрастается.
+
+```js
+self.addEventListener('fetch', event => {
+  const request = event.request
+  const url = new URL(request.url)
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return
+  if (request.headers.has('Range') || request.headers.has('Authorization')) return
+  if (url.search || !/^\/offline\/v3\/tiles\/\d+\/\d+\/\d+\.pbf$/.test(url.pathname)) return
+
+  event.respondWith((async () => {
+    try {
+      const cache = await caches.open('offline-tiles-v3')
+      const cached = await cache.match(request)
+      if (cached) return cached
+    } catch {
+      // Ошибка хранилища не должна блокировать сетевую карту.
+    }
+    try {
+      return await fetch(request)
+    } catch (error) {
+      if (request.signal.aborted) throw error
+      return new Response(null, {
+        status: 503, headers: { 'Cache-Control': 'no-store' }
+      })
+    }
+  })())
+})
+```
+
+`204` не содержит изображения и может быть истолкован как пустой тайл. При недоступности фрагмента лучше сохранить различие между «здесь нет объектов» и «этот район не скачан». Для пользователя выведи границы сохранённого района и пояснение при выходе за них.
+
+### Почему PMTiles требует отдельной стратегии
+
+В [[Современный Serverless стек (PMTiles + HTTP Range Requests + Cloudflare R2)|PMTiles]] разные фрагменты запрашиваются по одному и тому же URL с разными `Range`. Ответ `206 Partial Content` не принимается методом `Cache.put`. Сохраняй разрешённый полный архив либо проектируй отдельное хранение диапазонов с версией файла и проверкой границ. Этот обработчик пропускает подобные запросы.
+
+## Проверка перед поездкой
+
+1. Смоделируй отказ `persist()` и загрузку небольшого района. На экране должно остаться предупреждение об устойчивости хранения.
+2. Прерви сохранение посередине, затем возобнови. Счётчик учитывает существующие тайлы и не удваивает повторы.
+3. Проверь исчерпание квоты и ошибку ответа. Ни одна из них не должна давать статус «Готов».
+4. Отключи сеть и открой приложение заново. Сверь область, крайние масштабы, обе темы, глифы, подписи и атрибуцию.
+5. Удали одну запись из хранилища и проверь, что приложение предложит восстановить неполный пакет.
+
+[[Web GIS MOC]] · [[Offline-first]] · [[Cache Storage API]] · [[Оптимизация сетевых запросов тайлов и префетчинг]] · [Спецификация Cache.put](https://www.w3.org/TR/service-workers/#cache-put)

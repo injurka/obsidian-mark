@@ -87,9 +87,9 @@ routes:
 ```gallery
 title: "04 Тайбэй (сб) 🏙️ Храм Луншань, Bopiliao, Симэньдин и Дадаочэн"
 images: [
-  "03_longshan_temple.jpg",
+  "03_longshan_temple.webp",
   "Pasted image 20260825154147.webp",
-  "Pasted image 20260825154200.png"
+  "Pasted image 20260825154200.webp"
 ]
 ```
 
@@ -118,8 +118,8 @@ images: [
 ```gallery
 title: "04 Тайбэй (сб) 🏙️ Храм Луншань, Bopiliao, Симэньдин и Дадаочэн"
 images: [
-  "Pasted image 20260825155817.png",
-  "Pasted image 20260825155901.png"
+  "Pasted image 20260825155817.webp",
+  "Pasted image 20260825155901.webp"
 ]
 ```
 
@@ -155,8 +155,8 @@ routes:
 ```gallery
 title: "04 Тайбэй (сб) 🏙️ Храм Луншань, Bopiliao, Симэньдин и Дадаочэн"
 images: [
-  "Pasted image 20260825160932.png",
-  "Pasted image 20260825161130.png"
+  "Pasted image 20260825160932.webp",
+  "Pasted image 20260825161130.webp"
 ]
 ```
 

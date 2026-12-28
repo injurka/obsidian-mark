@@ -57,12 +57,12 @@ console.log(a.name); // "Pete" (изменилось и в a)
 ```mermaid
 graph LR
     subgraph Стек памяти
-        varA[Переменная a] --> ref1(<Ссылка на адрес 0x01>)
+        varA[Переменная a] --> ref1("Ссылка на адрес 0x01")
         varB[Переменная b] --> ref1
     end
 
-    subgraph Куча (Heap)
-        obj[Адрес 0x01: { name: 'Pete' }]
+    subgraph heap["Куча (Heap)"]
+        obj["Адрес 0x01: { name: 'Pete' }"]
     end
 
     ref1 --> obj

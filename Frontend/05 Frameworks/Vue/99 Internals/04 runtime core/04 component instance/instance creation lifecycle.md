@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · component.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/component.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -32,7 +32,7 @@ canonical: "[[Rendering Mechanism]]"
 flowchart TD
     A["Renderer: mountComponent] --> B[createComponentInstance"]
     B --> C[setupComponent]
-    
+
     C --> D[initProps & initSlots]
     D --> E{"setup() существует?"}
     E -->|Да| F[setupStatefulComponent]
@@ -40,17 +40,17 @@ flowchart TD
     G --> H{"Возврат setup()?"}
     H -->|Функция| I[Это render-функция]
     H -->|Объект| J["Это reactive state <br/> proxyRefs"]
-    
+
     E -->|Нет| K[finishComponentSetup]
     I --> K
     J --> K
-    
+
     K -->|Компиляция шаблона AOT/JIT| L[Установка instance.render]
     L --> M["setupRenderEffect <br/> (Начало реактивного цикла)"]
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Создание инстанса:** `packages/runtime-core/src/component.ts` (функции `createComponentInstance`, `setupComponent`)
+- **Создание инстанса:** [`packages/runtime-core/src/component.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/component.ts) (функции `createComponentInstance`, `setupComponent`)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -66,7 +66,7 @@ export function createComponentInstance(
   suspense: SuspenseBoundary | null
 ) {
   const type = vnode.type as ComponentOptions
-  
+
   // Ключевой объект: Внутренний контекст компонента.
   // Vue не использует классы (class VueComponent) ради tree-shaking и минификации!
   const instance: ComponentInternalInstance = {
@@ -87,7 +87,7 @@ export function createComponentInstance(
     exposeProxy: null,
     withProxy: null,
     provides: parent ? parent.provides : Object.create(vnode.appContext!.provides),
-    
+
     // State
     data: EMPTY_OBJ,
     props: EMPTY_OBJ,
@@ -104,7 +104,7 @@ export function createComponentInstance(
     um: null, // unmounted
     // ...
   }
-  
+
   // Установка root ссылки (удобно для глобальных проверок)
   instance.root = parent ? parent.root : instance
   instance.ctx = { _: instance }
@@ -122,10 +122,10 @@ export function setupComponent(
 ) {
   const { props, children } = instance.vnode
   const isStateful = isStatefulComponent(instance)
-  
+
   // 1. Инициализация Props, Attrs, Emits
   initProps(instance, props, isStateful, isSSR)
-  
+
   // 2. Инициализация Слотов (разбор children на vnode слотов)
   initSlots(instance, children)
 
@@ -133,7 +133,7 @@ export function setupComponent(
   const setupResult = isStateful
     ? setupStatefulComponent(instance, isSSR)
     : undefined
-    
+
   return setupResult
 }
 ```

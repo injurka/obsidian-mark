@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx version="1.1" creator="Altai travel notes" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>«Грива» · МКС → ЦУП по карте OSM</name>
+    <desc>OpenStreetMap · 28.12.2026 · © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</desc>
+    <link href="https://www.openstreetmap.org/copyright" />
+  </metadata>
+  <wpt lat="51.7360353" lon="87.2985864">
+    <name>МКС · посадка</name>
+  </wpt>
+  <wpt lat="51.7462845" lon="87.2946261">
+    <name>ЦУП · выход</name>
+  </wpt>
+  <trk>
+    <name>«Грива» · МКС → ЦУП по карте OSM</name>
+    <type>cable</type>
+    <trkseg>
+      <trkpt lat="51.7360353" lon="87.2985864" />
+      <trkpt lat="51.7369007" lon="87.2982520" />
+      <trkpt lat="51.7378860" lon="87.2978713" />
+      <trkpt lat="51.7388828" lon="87.2974862" />
+      <trkpt lat="51.7396385" lon="87.2971942" />
+      <trkpt lat="51.7405638" lon="87.2968367" />
+      <trkpt lat="51.7418851" lon="87.2963261" />
+      <trkpt lat="51.7429972" lon="87.2958964" />
+      <trkpt lat="51.7444928" lon="87.2953185" />
+      <trkpt lat="51.7457295" lon="87.2948406" />
+      <trkpt lat="51.7462845" lon="87.2946261" />
+    </trkseg>
+  </trk>
+</gpx>

@@ -14,7 +14,7 @@ canonical: "[[Vue DevTools (Standalone & Vite Plugin)]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue DevTools (Standalone & Vite Plugin)]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · effect.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 - Логики DevTools в ядре нет: `setDevtoolsHook(hook, target)` пишет хук в модульную переменную `devtools`, каждый вызов начинается с `if (!devtools) return`.
@@ -22,7 +22,7 @@ canonical: "[[Vue DevTools (Standalone & Vite Plugin)]]"
 - Вызовы вшиты в горячие точки жизненного цикла — в `mountComponent` после `setupComponent`, до `setupRenderEffect`.
 - Всё обёрнуто в `__DEV__`; в prod-сборке ветки вырезаются rollup-replace (DCE) — нулевой оверхед.
 - Асинхронный старт расширения: `app:init` уходит в буфер `__VUE_DEVTOOLS_GLOBAL_HOOK__`, DevTools проигрывает буфер и восстанавливает дерево.
-- Источник событий dependency-трейсера — `onTrack`/`onTrigger` из `packages/reactivity/src/effect.ts`.
+- Источник событий dependency-трейсера — `onTrack`/`onTrigger` из [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts).
 
 ## 2. Визуализация (Mermaid)
 ```mermaid
@@ -30,14 +30,14 @@ sequenceDiagram
     participant Vue as Vue.js (runtime-core)
     participant Win as window.__VUE_DEVTOOLS_GLOBAL_HOOK__
     participant Ext as DevTools Extension
-    
+
     Ext->>Win: Inject DevTools Hook Plugin
     Vue->>Win: devtoolsInitApp(app, version)
     Ext-->>Vue: Acknowledge
-    
+
     Note over Vue, Ext: Component Lifecycle
     Vue->>Win: devtoolsComponentAdded(vnode)
-    
+
     Note over Vue, Ext: Reactivity Tracker
     Vue->>Win: devtoolsPerformUpdate(component)
     Ext->>Vue: Request Component State
@@ -45,9 +45,9 @@ sequenceDiagram
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- `packages/runtime-core/src/devtools.ts` (Обертки для отправки событий в DevTools)
-- `packages/runtime-core/src/component.ts` (Интеграция хуков `emit`, `mount`, `unmount` в жизненный цикл)
-- `packages/reactivity/src/effect.ts` (Трассировка зависимостей, onTrack/onTrigger)
+- [`packages/runtime-core/src/devtools.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/devtools.ts) (Обертки для отправки событий в DevTools)
+- [`packages/runtime-core/src/component.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/component.ts) (Интеграция хуков `emit`, `mount`, `unmount` в жизненный цикл)
+- [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts) (Трассировка зависимостей, onTrack/onTrigger)
 - Канон: [[Vue Router 5]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
@@ -78,14 +78,14 @@ export function devtoolsComponentAdded(app: App, uid: number, parentUid: number,
 // packages/runtime-core/src/renderer.ts (упрощенно - функция mountComponent)
 const mountComponent: MountComponentFn = (initialVNode, container, anchor, parentComponent) => {
   const instance = createComponentInstance(initialVNode, parentComponent)
-  
+
   setupComponent(instance)
-  
+
   if (__DEV__) {
     // Регистрация компонента в дереве инспектора
     devtoolsComponentAdded(appContext.app, instance.uid, parent?.uid, instance.vnode)
   }
-  
+
   setupRenderEffect(instance, initialVNode, container, anchor, ... )
 }
 ```

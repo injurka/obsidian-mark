@@ -14,7 +14,7 @@ canonical: "[[Reactivity in Depth]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · baseHandlers.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/baseHandlers.ts). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
@@ -70,10 +70,10 @@ classDiagram
 
 ## 3. Ссылки на исходный код (Source Code References)
 
-* **Обработчики прокси:** `packages/reactivity/src/baseHandlers.ts` — реализация ловушек `get`, `set`, `has` и др.
-* **Связующие узлы (Links) и графы:** `packages/reactivity/src/dep.ts` — логика двусвязных списков и отслеживания версий.
-* **Сущность Эффекта:** `packages/reactivity/src/effect.ts` — класс `ReactiveEffect` и система `DirtyLevels`.
-* **Константы состояний:** `packages/reactivity/src/constants.ts` — енумы для `DirtyLevels`.
+* **Обработчики прокси:** [`packages/reactivity/src/baseHandlers.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/baseHandlers.ts) — реализация ловушек `get`, `set`, `has` и др.
+* **Связующие узлы (Links) и графы:** [`packages/reactivity/src/dep.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/dep.ts) — логика двусвязных списков и отслеживания версий.
+* **Сущность Эффекта:** [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts) — класс `ReactiveEffect` и система `DirtyLevels`.
+* **Константы состояний:** [`packages/reactivity/src/constants.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/constants.ts) — енумы для `DirtyLevels`.
 * Канон темы: [[Reactivity in Depth]]
 
 ## 4. Разбор реализации (Code Deep Dive)
@@ -146,7 +146,7 @@ export function trackEffect(
 export function trigger(dep: Dep) {
   dep.version++; // Инкремент локальной версии
   globalVersion++; // Инкремент глобальной версии (оптимизация)
-  
+
   notify(dep);
 }
 
@@ -178,4 +178,4 @@ function notify(dep: Dep) {
 
 ### Обход ограничений `Proxy` (Array Methods & Map/Set)
 `Proxy` отлично работает с примитивными свойствами, но ломается на встроенных коллекциях (`Map`, `Set`, `Date`), так как их методы привязаны к внутренним слотам (internal slots) объекта `[[MapData]]`.
-Для их поддержки во Vue есть отдельные "инструментации" (`packages/reactivity/src/collectionHandlers.ts`), которые перехватывают методы `get`, `has`, `add`, `set` и вручную вызывают `track()` или `trigger()`, делегируя выполнение к оригинальному `target` (raw object). Также переопределяются методы массивов `push/pop/splice`, чтобы их вызов не триггерил бесконечный цикл отслеживания свойства `length`.
+Для их поддержки во Vue есть отдельные "инструментации" ([`packages/reactivity/src/collectionHandlers.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/collectionHandlers.ts)), которые перехватывают методы `get`, `has`, `add`, `set` и вручную вызывают `track()` или `trigger()`, делегируя выполнение к оригинальному `target` (raw object). Также переопределяются методы массивов `push/pop/splice`, чтобы их вызов не триггерил бесконечный цикл отслеживания свойства `length`.

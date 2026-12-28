@@ -14,7 +14,7 @@ canonical: "[[Vite Plugins (unplugin-auto-import, unplugin-vue-components)]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vite Plugins (unplugin-auto-import, unplugin-vue-components)]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · index.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/index.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
 
 ## 1. Концепция и Архитектура (Mental Model)
 - `.vue` обрабатывается мульти-запросной схемой: плагин перехватывает файл и порождает виртуальные под-модули (`?vue&type=style` и т.п.), а `SFCDescriptor` кэшируется в `Map` — иначе один файл парсился бы 3–4 раза.
@@ -30,22 +30,22 @@ flowchart TD
     UnpluginAPI --> VitePlugin["Vite Plugin"]
     UnpluginAPI --> WebpackPlugin["Webpack Plugin"]
     UnpluginAPI --> RspackPlugin["Rspack Plugin"]
-    
+
     VitePlugin --> ViteP["Vite Pipeline"]
     WebpackPlugin --> WebpackP["Webpack Pipeline"]
-    
+
     ViteP --> SFC_Compiler["@vue/compiler-sfc"]
     WebpackP --> SFC_Compiler
-    
+
     SFC_Compiler --> Script["transformScript()"]
     SFC_Compiler --> Template["transformTemplate()"]
     SFC_Compiler --> Style["transformStyle()"]
-    
+
     Script --> JS["Render Function + Setup"]
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- `packages/compiler-sfc/src/index.ts` (API компилятора SFC: `parse`, `compileScript`, `compileTemplate`)
+- [`packages/compiler-sfc/src/index.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/index.ts) (API компилятора SFC: `parse`, `compileScript`, `compileTemplate`)
 - `vitejs/vite-plugin-vue/src/index.ts` (Реализация плагина Vite для Vue)
 - `unjs/unplugin/src/index.ts` (Ядро абстракции Unplugin)
 - Канон: [[Vue Router 5]] — пользовательская семантика и примеры.
@@ -58,17 +58,17 @@ flowchart TD
 export function vuePlugin(): Plugin {
   return {
     name: 'vite:vue',
-    
+
     // Хук трансформации: вызывается сборщиком для каждого файла
     async transform(code: string, id: string) {
       if (!id.endsWith('.vue')) return null
 
       // 1. Парсинг SFC
       const { descriptor } = compiler.parse(code)
-      
+
       // 2. Компиляция <script setup>
       const script = compiler.compileScript(descriptor, { id })
-      
+
       // 3. Компиляция <template> в render функцию
       const template = compiler.compileTemplate({
         source: descriptor.template!.content,

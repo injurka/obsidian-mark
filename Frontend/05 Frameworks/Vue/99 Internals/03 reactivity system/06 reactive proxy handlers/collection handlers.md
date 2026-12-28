@@ -10,86 +10,63 @@ vue_version: "3.5.47"
 canonical: "[[Reactivity in Depth]]"
 ---
 
-# Collection Handlers (Set, Map)
+# Как Map и Set отслеживают изменения
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · collectionHandlers.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/collectionHandlers.ts). Примеры показывают поведение этой версии.
 
-## 1. Концепция и Архитектура (Mental Model)
+## Замена значения и добавление ключа
 
-- **`get`-трап отдаёт методы из `mutableInstrumentations`,** а не из прототипа: нативный `map.get` на Proxy бросает "incompatible receiver" (внутренний слот `[[MapData]]`).
-- **Каждый инструментированный метод берёт `toRaw(this)`** и вручную вызывает `track(target, GET, key)` / `trigger(...)` на сыром объекте.
-- **`set`/`add` различают `ADD` и `SET`** по `target.has(key)` и триггерят только при `hasChanged`; в коллекцию кладётся `toRaw(value)` — без «реактивной матрёшки».
-- **`has`/`delete` ищут и по реактивному ключу, и по `toRaw(key)`** — иначе `set.delete(rawObj)` не находил бы обёрнутый объект.
-- **Итераторы (`entries`, `keys`, `values`, `forEach`)** — кастомные генераторы с ленивой обёрткой значений в `reactive`.
-- **`WeakMap`/`WeakSet`** не итерируются и не имеют `clear` — их инструментация сводится к `get`/`set`/`has`/`delete`.
+```js
+import { reactive, watchSyncEffect } from 'vue'
 
-## 2. Визуализация (Mermaid)
+const stock = reactive(new Map([['42', 1]]))
+const runs = { keys: 0, values: 0, item: 0 }
+const stops = [
+  watchSyncEffect(() => { Array.from(stock.keys()); runs.keys++ }),
+  watchSyncEffect(() => { Array.from(stock.values()); runs.values++ }),
+  watchSyncEffect(() => { stock.get('42'); runs.item++ })
+]
+stock.set('42', 2)
+stock.set('43', 1)
+stock.set('43', 1)
+console.log(runs)
+stops.forEach(stop => stop())
+```
+
+С учётом первых запусков получается `{ keys: 2, values: 3, item: 2 }`. Изменение остатка рюкзака не меняет список ключей. Добавление сумки не меняет значение по ключу рюкзака. Повторная запись единицы для сумки не вызывает уведомления.
+
+## Почему выделены разные зависимости
+
+Схема показывает выбор зависимостей при записи в Map.
 
 ```mermaid
-sequenceDiagram
-    participant App
-    participant P as Proxy(Map)
-    participant CH as CollectionHandlers
-    participant Target as Raw Map
-
-    App->>P: map.set('key', value)
-    P->>CH: get trap returns `instrumented.set`
-    CH->>CH: trigger('key', ADD/SET)
-    CH->>Target: target.set('key', value)
-    Target-->>App: returns Map instance
+flowchart TD
+  A["Map.set через обёртку Vue"] --> B["Найти ключ и сохранить старое значение"]
+  B --> C["Выполнить запись на исходной Map"]
+  C --> D{"Как изменилась коллекция?"}
+  D -->|ADD| E["Ключ, ITERATE_KEY и MAP_KEY_ITERATE_KEY"]
+  D -->|SET| F["Ключ и ITERATE_KEY"]
+  D -->|Без изменения| G["Вернуть наблюдаемую Map"]
+  E --> G
+  F --> G
 ```
 
-## 3. Ссылки на исходный код
-- `packages/reactivity/src/collectionHandlers.ts`
-- Канон темы: [[Reactivity in Depth]]
+Нативные методы коллекций ожидают подходящий объект-получатель с внутренними слотами. Ловушка `get` выдаёт специализированные методы. Они вызывают нужные операции на исходной коллекции и отдельно управляют подписками.
 
-## 4. Разбор реализации (Code Deep Dive)
+Для `Map.keys()` используется `MAP_KEY_ITERATE_KEY`, для значений, пар и `forEach` — `ITERATE_KEY`. Чтение `size` у изменяемой коллекции тоже подписывается на `ITERATE_KEY`. Поэтому прямой наблюдающий эффект, читающий только размер, может сработать при замене существующего значения без изменения размера. У `watch(() => stock.size, cb)` есть ещё сравнение результата перед вызовом callback.
 
-В `collectionHandlers` Proxy ловушка `get` просто перенаправляет вызов на словарь кастомных методов (`instrumentations`):
+## Идентичность ключей
 
-```typescript
-// Упрощенный код из packages/reactivity/src/collectionHandlers.ts
+У `get` и `has` учитываются переданный ключ и его сырая форма, когда они различаются. При возврате объектов режим обёртки зависит от `shallow` и `readonly`. Не смешивай вручную исходные и проксированные ключи при прямой записи в сырую коллекцию.
 
-const mutableInstrumentations: Record<string, Function> = {
-  get(this: MapTypes, key: unknown) {
-    const target = toRaw(this)
-    track(target, TrackOpTypes.GET, key) // Вручную трекаем
-    return target.get(key) // Вызываем на сыром объекте!
-  },
-  
-  set(this: MapTypes, key: unknown, value: unknown) {
-    const target = toRaw(this)
-    const hadKey = target.has(key)
-    const oldValue = target.get(key)
-    
-    // Внимание: перед вставкой значения в Map мы должны 
-    // превратить его в сырой объект, чтобы избежать "реактивной матрешки"
-    const rawValue = toRaw(value)
-    const result = target.set(key, rawValue)
-    
-    if (!hadKey) {
-      trigger(target, TriggerOpTypes.ADD, key, value)
-    } else if (hasChanged(value, oldValue)) {
-      trigger(target, TriggerOpTypes.SET, key, value, oldValue)
-    }
-    return this // Возвращаем Proxy (chaining)
-  }
-}
+У `Set` нет отдельной операции замены значения по ключу. У `WeakMap` и `WeakSet` отсутствуют перебор, размер и `clear`. Обработчики предоставляют только методы, существующие на целевой коллекции.
 
-export const mutableCollectionHandlers: ProxyHandler<CollectionTypes> = {
-  get: (target, key, receiver) => {
-    if (hasOwn(mutableInstrumentations, key)) {
-      return Reflect.get(mutableInstrumentations, key, receiver)
-    }
-    return Reflect.get(target, key, receiver)
-  }
-}
-```
+[[base handlers]] · [[04 version counting]] · [[deep traversal perf]]
 
-## 5. Оптимизации и Edge Cases (Подводные камни)
+## Ссылки на исходный код
 
-- **Identity Hazzard (Проблема идентичности):** Вы можете добавить `reactive(obj)` в `Set`. Но что если вы потом попытаетесь удалить сырой объект `set.delete(obj)`? Vue переопределяет методы поиска (`has`, `delete`), чтобы они искали как по реактивному объекту, так и по его "сырому" оригиналу.
-- **Итераторы (entries, keys, values, forEach):** Для коллекций это особенно сложно. Если вы итерируете `Map`, каждый возвращаемый ключ и значение должны лениво оборачиваться в реактивный `Proxy`. Для этого Vue пишет кастомные генераторы, которые подменяют оригинальные итераторы.
-- **Weak-коллекции:** `WeakMap` и `WeakSet` отслеживают `track` и `trigger` по ключу. Однако они не поддаются итерации и не имеют операторов очистки (`clear`), поэтому их `instrumentations` значительно проще.
+- [`packages/reactivity/src/collectionHandlers.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/collectionHandlers.ts)
+- [`packages/reactivity/src/dep.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/dep.ts)
+- [`packages/reactivity/src/reactive.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/reactive.ts)

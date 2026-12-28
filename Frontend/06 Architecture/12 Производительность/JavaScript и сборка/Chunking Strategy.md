@@ -17,4 +17,4 @@ const loadMangaReader = () => import('./manga-reader')
 
 В Vite 8 ручное деление на чанки настраивают через опции Rolldown. Для конфигураций Vite 7 или Rollup смотри их версию API. [Vite 8 Migration Guide](https://vite.dev/guide/migration)
 
-[[Vite]] · [[Bundle Analysis]] · [[Lazy Loading]] · [[Cache Invalidation (Статика и CDN)]]
+[[Vite]] · [[Bundle Analysis]] · [[Lazy Loading (JavaScript и сборка)|Lazy Loading]] · [[Cache Invalidation (Статика и CDN)]]

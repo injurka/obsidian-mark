@@ -12,6 +12,8 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 
 # Восстановление после ошибок (Error Recovery)
 
+> Версия исходников · [Vue 3.5.47 · parser.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/parser.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
 > Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
@@ -33,7 +35,7 @@ flowchart TD
     C --> D{Encounter unexpected end or unclosed tag?}
     D -- Yes --> E[Error Recovery Phase]
     D -- No --> F[Pop 'div' from Ancestors Stack]
-    
+
     subgraph Error Recovery
     E --> G[Emit Parser Error Warning]
     G --> H[Check Ancestors Stack for matching tags]
@@ -45,15 +47,15 @@ flowchart TD
 
 ## Ссылки на исходный код
 
-- **Логика проверки конца парсинга узла:** `packages/compiler-core/src/parse.ts` (функция `isEnd`)
-- **Коды ошибок:** `packages/compiler-core/src/errors.ts` (например, `ErrorCodes.MISSING_END_TAG`)
+- **Логика проверки конца парсинга узла:** [`packages/compiler-core/src/parser.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/parser.ts) (функция `isEnd`)
+- **Коды ошибок:** [`packages/compiler-core/src/errors.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/errors.ts) (например, `ErrorCodes.MISSING_END_TAG`)
 
 ## Разбор реализации (Code Deep Dive)
 
 В процессе парсинга (в функции `parseChildren`) парсер передает массив `ancestors` (предков). Функция `isEnd` постоянно проверяет этот стек, чтобы понять, не нужно ли досрочно прекратить парсинг детей.
 
 ```typescript
-// Упрощенная выдержка из compiler-core/src/parse.ts
+// Упрощенная выдержка из compiler-core/src/parser.ts
 
 function isEnd(
   context: ParserContext,
@@ -79,7 +81,7 @@ function isEnd(
 }
 ```
 
-Если `isEnd` возвращает `true` из-за того, что найден родительский закрывающий тег *выше* по стеку, парсер прервет текущий цикл `while` в `parseChildren`. Текущий открытый тег останется без явного закрывающего тега, и компилятор сгенерирует событие ошибки `MISSING_END_TAG`. 
+Если `isEnd` возвращает `true` из-за того, что найден родительский закрывающий тег *выше* по стеку, парсер прервет текущий цикл `while` в `parseChildren`. Текущий открытый тег останется без явного закрывающего тега, и компилятор сгенерирует событие ошибки `MISSING_END_TAG`.
 
 ```typescript
 // Там же, в parseElement после парсинга детей:

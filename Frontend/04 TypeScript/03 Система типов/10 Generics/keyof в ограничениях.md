@@ -1,37 +1,58 @@
 # keyof в ограничениях
 
-## Описание
+В [[Generic Constraints|предыдущем примере]] ключ проверялся для конкретного товара. В таблице нужная колонка может стать известна только в момент выполнения. Что тогда вернёт `getProperty`?
 
-> [!info] 
-> Сочетание оператора **`keyof` и ограничений (`extends`)** в дженериках — это мощный паттерн, который позволяет ограничить один параметр типа ключами другого параметра типа.
+## 4. Прочитать колонку по выбранному ключу
 
-Этот механизм крайне полезен при создании функций, которые работают со свойствами объектов. Конструкция вида `<T, K extends keyof T>` говорит компилятору: "параметр `K` может принимать только те значения, которые являются именами свойств (ключами) типа `T`". Это гарантирует безопасность типов при доступе к свойствам объекта по динамическому ключу.
-
-## Примеры использования
-
-```typescript
-// Функция безопасного получения свойства из объекта
+```ts
 function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
-    return obj[key];
+  return obj[key]
 }
 
-const user = {
-    id: 1,
-    name: "Alice",
-    isActive: true
-};
+type Product = { title: string; price: number; sale?: number }
+const product: Product = { title: 'Рюкзак', price: 2400 }
+const key = Math.random() > 0.5 ? 'price' : 'title'
 
-const userName = getProperty(user, "name"); // тип: string
-const userId = getProperty(user, "id");     // тип: number
+const value = getProperty(product, key) // string | number
+const sale = getProperty(product, 'sale') // number | undefined
+const amount = getProperty(product, 'price') // number
 
-// const invalid = getProperty(user, "age"); // Ошибка! "age" не является ключом user
+// @ts-expect-error У Product нет поля stock
+getProperty(product, 'stock')
+// @ts-expect-error У строки нет метода toFixed
+value.toFixed(2)
 ```
 
-## Особенности и нюансы
+При `strictNullChecks` необязательная скидка может отсутствовать. Для цены можно сразу вызвать `amount.toFixed(2)`. Для переменной колонки понадобится проверка самого результата, например `typeof value === 'number'`.
 
-- **Автоматический вывод:** Компилятор TypeScript невероятно хорошо выводит типы `T` и `K` на основе переданных аргументов. В примере выше `T` выводится как тип объекта `user`, а `K` — как литеральный тип `"name"`. В результате тип возвращаемого значения `T[K]` корректно определяется как `string`.
-- Оператор `keyof` извлекает все публичные ключи объекта в виде объединения (union type) строковых или числовых литералов.
-- Это фундаментальный паттерн для написания типобезопасных утилит типа `Pick` и `Omit`.
+## Почему нужен отдельный K
 
-## Связанные темы
-- [[Карта знаний TypeScript]]
+```ts
+function readWide<T>(obj: T, key: keyof T): T[keyof T] {
+  return obj[key]
+}
+
+const product = { title: 'Рюкзак', price: 2400 }
+const wide = readWide(product, 'price') // string | number
+```
+
+`keyof T` уже проверяет допустимость ключа. Но при `T[keyof T]` компилятор объединяет значения всех полей. Дополнительный `K` позволяет вернуть именно значение переданного поля.
+
+## Если колонка пришла из URL
+
+```ts
+const allowed = ['title', 'price'] as const
+type Column = typeof allowed[number]
+
+function parseColumn(raw: string | null): Column {
+  return allowed.find(key => key === raw) ?? 'title'
+}
+
+const column = parseColumn('stock') // тип Column, значение 'title'
+```
+
+Явный перечень колонок ограничивает набор доступных полей даже при добавлении новых свойств в товар. Утверждение `raw as keyof Product` не проверяет фактическое значение строки.
+
+[[Generics|Начало примера]] · [[Generic Inference|Вывод типов]] · [[keyof]] · [[Indexed Access Types]] · [[Pick]] · [[Omit]]
+
+[TypeScript Handbook о доступе по ключу](https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html)

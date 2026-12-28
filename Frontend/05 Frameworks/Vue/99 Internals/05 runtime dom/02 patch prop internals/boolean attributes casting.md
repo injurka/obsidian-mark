@@ -12,6 +12,8 @@ canonical: "[[Rendering Mechanism]]"
 
 # Приведение булевых атрибутов (Boolean Attributes Casting)
 
+> Версия исходников · [Vue 3.5.47 · domAttrConfig.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/shared/src/domAttrConfig.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
 > Здесь — устройство `runtime-dom` и ссылки на исходники.
@@ -28,11 +30,11 @@ canonical: "[[Rendering Mechanism]]"
 stateDiagram-v2
     [*] --> CheckAttr: Установка атрибута
     CheckAttr --> IsBoolean: Это булев атрибут? (includes)
-    
+
     IsBoolean --> ValueTrue: Значение === true | ''
     ValueTrue --> SetAttr: el.setAttribute(key, '')
     SetAttr --> [*]
-    
+
     IsBoolean --> ValueFalse: Значение === false | null | undefined
     ValueFalse --> RemoveAttr: el.removeAttribute(key)
     RemoveAttr --> [*]
@@ -43,8 +45,8 @@ stateDiagram-v2
 ```
 
 ## Ссылки на исходный код
-- Конфигурация атрибутов: `packages/shared/src/domAttrConfig.ts`
-- Патчинг свойств: `packages/runtime-dom/src/modules/props.ts`
+- Конфигурация атрибутов: [`packages/shared/src/domAttrConfig.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/shared/src/domAttrConfig.ts)
+- Патчинг свойств: [`packages/runtime-dom/src/modules/props.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/modules/props.ts)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -86,7 +88,7 @@ if (isBooleanAttr(key)) {
 
 1. **Производительность через `makeMap`**:
    Поиск по строке атрибутов реализован через функцию `makeMap`, которая превращает разделенную запятыми строку в словарь (объект-хэштаблицу). Проверка `map[key]` имеет сложность `O(1)`. Это намного быстрее, чем использование регулярных выражений (`RegExp.test`) или `Array.prototype.includes`, которые имеют линейную сложность, что критично в горячем цикле рендеринга.
-   
+
 2. **Особый случай `true-value` / `false-value` для чекбоксов**:
    У директивы `v-model` на `<input type="checkbox">` есть дополнительный слой абстракции над этой системой. В браузере у инпута всегда есть свойство `checked` (boolean), но Vue позволяет привязывать пользовательские значения (`<input v-model="val" true-value="yes" false-value="no">`). Это обрабатывается не на уровне `patchProp`, а на уровне сгенерированного кода директивы `v-model` в компиляторе, которая прослушивает событие `change` и мутирует данные.
 

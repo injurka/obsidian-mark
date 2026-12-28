@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · renderer.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -39,8 +39,8 @@ flowchart TD
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Точка входа Diffing:** `packages/runtime-core/src/renderer.ts` (функция `patchChildren`)
-- **Unkeyed Diff:** `packages/runtime-core/src/renderer.ts` (функция `patchUnkeyedChildren`)
+- **Точка входа Diffing:** [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts) (функция `patchChildren`)
+- **Unkeyed Diff:** [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts) (функция `patchUnkeyedChildren`)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -97,7 +97,7 @@ const patchUnkeyedChildren = (c1: VNode[], c2: VNode[], container, anchor, ...) 
   const oldLength = c1.length
   const newLength = c2.length
   const commonLength = Math.min(oldLength, newLength)
-  
+
   let i
   // Шаг 1: Патчим узлы на совпадающих индексах по порядку (от 0 до commonLength)
   for (i = 0; i < commonLength; i++) {
@@ -106,7 +106,7 @@ const patchUnkeyedChildren = (c1: VNode[], c2: VNode[], container, anchor, ...) 
       : normalizeVNode(c2[i]))
     patch(c1[i], nextChild, container, null, ...)
   }
-  
+
   // Шаг 2: Если старый список длиннее — удаляем остатки
   if (oldLength > newLength) {
     unmountChildren(c1, parentComponent, parentSuspense, true, false, commonLength)

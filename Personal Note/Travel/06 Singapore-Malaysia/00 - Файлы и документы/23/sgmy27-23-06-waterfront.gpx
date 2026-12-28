@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Титивангса · от западного берега к северному</name>
+    <desc>Расчёт по дорожкам OpenStreetMap на 28.12.2026. Сверяйтесь с открытыми проходами и указателями парка. Линии OSM 27820839, 1052386430, 1052386424.</desc>
+    <copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright>
+    <link href="https://www.dbkl.gov.my/fasiliti-awam/taman-awam/taman-tasik-titiwangsa"><text>О парке</text></link>
+    <link href="https://www.openstreetmap.org/way/27820839"><text>OpenStreetMap</text></link>
+  </metadata>
+  <wpt lat="3.1771835" lon="101.7032504"><name>Западный берег у Jalan Kuantan</name></wpt>
+  <wpt lat="3.1806439" lon="101.7062268"><name>Северный берег · разворот</name></wpt>
+  <trk>
+    <name>Титивангса · от западного берега к северному</name>
+    <type>walking</type>
+    <trkseg>
+      <trkpt lat="3.1771835" lon="101.7032504"/>
+      <trkpt lat="3.1774863" lon="101.7032475"/>
+      <trkpt lat="3.1776560" lon="101.7032872"/>
+      <trkpt lat="3.1777517" lon="101.7033556"/>
+      <trkpt lat="3.1778556" lon="101.7034280"/>
+      <trkpt lat="3.1779866" lon="101.7034837"/>
+      <trkpt lat="3.1784751" lon="101.7036631"/>
+      <trkpt lat="3.1785560" lon="101.7037279"/>
+      <trkpt lat="3.1789139" lon="101.7041522"/>
+      <trkpt lat="3.1792434" lon="101.7046081"/>
+      <trkpt lat="3.1793050" lon="101.7046933"/>
+      <trkpt lat="3.1794440" lon="101.7048857"/>
+      <trkpt lat="3.1795113" lon="101.7050074"/>
+      <trkpt lat="3.1795640" lon="101.7051455"/>
+      <trkpt lat="3.1796209" lon="101.7052603"/>
+      <trkpt lat="3.1796803" lon="101.7054249"/>
+      <trkpt lat="3.1797075" lon="101.7054948"/>
+      <trkpt lat="3.1797295" lon="101.7055305"/>
+      <trkpt lat="3.1797601" lon="101.7055670"/>
+      <trkpt lat="3.1798003" lon="101.7055918"/>
+      <trkpt lat="3.1798451" lon="101.7056098"/>
+      <trkpt lat="3.1800729" lon="101.7056883"/>
+      <trkpt lat="3.1801875" lon="101.7057358"/>
+      <trkpt lat="3.1802921" lon="101.7057835"/>
+      <trkpt lat="3.1804185" lon="101.7058565"/>
+      <trkpt lat="3.1805556" lon="101.7059436"/>
+      <trkpt lat="3.1806019" lon="101.7059735"/>
+      <trkpt lat="3.1805805" lon="101.7059998"/>
+      <trkpt lat="3.1806093" lon="101.7060386"/>
+      <trkpt lat="3.1806283" lon="101.7060840"/>
+      <trkpt lat="3.1806448" lon="101.7061516"/>
+      <trkpt lat="3.1806439" lon="101.7062268"/>
+    </trkseg>
+  </trk>
+</gpx>

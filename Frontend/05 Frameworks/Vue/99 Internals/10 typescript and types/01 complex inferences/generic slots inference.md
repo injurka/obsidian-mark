@@ -14,7 +14,7 @@ canonical: "[[TypeScript with Vue]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[TypeScript with Vue]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · apiSetupHelpers.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiSetupHelpers.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
@@ -30,24 +30,24 @@ graph TD
     subgraph ParentComponent
         A["Template: <MyTable :items='users'>"] -->|"Infers T = User"| B("Pass Props")
     end
-    
+
     subgraph GenericComponent ["MyTable generic='T'"]
         B --> C{"Props: { items: T[] }"}
         C -.-> D["T is known as User"]
         D --> E{"Slots: { row: (props: { item: T }) => any }"}
     end
-    
+
     subgraph ParentSlotContext
         E -->|"Call slot with item: User"| F["Template: #row='{ item }'"]
         F --> G["item is strongly typed as User!"]
     end
-    
+
     style GenericComponent fill:#1a1a1a,stroke:#d35400,stroke-width:2px,color:#fff
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
 
-- `packages/runtime-core/src/apiSetupHelpers.ts` — Типы для `defineSlots`.
+- [`packages/runtime-core/src/apiSetupHelpers.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiSetupHelpers.ts) — Типы для `defineSlots`.
 - `vuejs/language-tools` (пакет `@vue/language-core`) — Трансформация `generic="T"` в виртуальный TSX.
 
 ## 4. Разбор реализации (Code Deep Dive)

@@ -12,6 +12,8 @@ canonical: "[[Rendering Mechanism]]"
 
 # 03. Делегирование событий и Инвокеры (Event Delegation & Invokers)
 
+> Версия исходников · [Vue 3.5.47 · events.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/modules/events.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
 > Здесь — устройство `runtime-dom` и ссылки на исходники.
@@ -47,7 +49,7 @@ sequenceDiagram
 ```
 
 ## Ссылки на исходный код
-- Патчинг событий и логика VEI: `packages/runtime-dom/src/modules/events.ts`
+- Патчинг событий и логика VEI: [`packages/runtime-dom/src/modules/events.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/modules/events.ts)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -75,7 +77,7 @@ export function patchEvent(
   } else {
     // Парсим имя: 'onClick' -> 'click' (обработка capture/once модификаторов скрыта)
     const [name, options] = parseName(rawName)
-    
+
     if (nextValue) {
       // ДОБАВЛЕНИЕ: Создаем новый инвокер
       const invoker = (invokers[rawName] = createInvoker(nextValue, instance))
@@ -114,9 +116,9 @@ function createInvoker(initialValue: EventValue, instance: ComponentInternalInst
 
 1. **Экономия вызовов движка браузера:**
    Паттерн Invoker кардинально снижает нагрузку на C++ биндинги браузера (где происходят переходы из JS-контекста в нативный контекст браузера). Мутация `invoker.value = newHandler` — это просто присвоение ссылки в JavaScript памяти, что выполняется практически за `0 мс`.
-   
+
 2. **Проблема Timestamp (The Microtask Bubbling Issue):**
-   Это знаменитый edge-case, решенный во Vue 3. Представьте: клик по элементу "A" вызывает обновление реактивного стейта, который синхронно (или в микротаске) рендерит элемент "B" (выше по дереву DOM) и вешает на него обработчик клика. 
+   Это знаменитый edge-case, решенный во Vue 3. Представьте: клик по элементу "A" вызывает обновление реактивного стейта, который синхронно (или в микротаске) рендерит элемент "B" (выше по дереву DOM) и вешает на него обработчик клика.
    Поскольку нативное событие клика всё ещё находится в фазе "Всплытия" (bubbling), оно долетит до свежесозданного элемента "B" и вызовет его обработчик в рамках *одного и того же* физического клика пользователя.
    **Решение:** В `createInvoker` Vue сохраняет время прикрепления обработчика (`invoker.attached`). При срабатывании инвокера он сравнивает время события (`e.timeStamp`) с временем прикрепления. Если событие произошло *раньше*, чем был прикреплен обработчик, инвокер игнорирует его.
 

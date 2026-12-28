@@ -1,0 +1,9 @@
+{
+  "id": "frontend-roadmap",
+  "name": "Карта Frontend",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Интерактивная карта обучения из заметок Frontend с порядком чтения и прогрессом.",
+  "author": "Local vault",
+  "isDesktopOnly": false
+}

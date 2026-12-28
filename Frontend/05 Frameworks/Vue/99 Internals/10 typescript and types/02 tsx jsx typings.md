@@ -14,7 +14,7 @@ canonical: "[[TypeScript with Vue]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[TypeScript with Vue]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · jsx.d.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/vue/jsx.d.ts). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
@@ -38,29 +38,29 @@ flowchart TD
 
 ## 3. Ссылки на исходный код (Source Code References)
 
-- `packages/runtime-dom/types/jsx.d.ts` — Глобальные декларации JSX.
-- `packages/runtime-core/src/vnode.ts` — Базовые типы VNode.
-- `packages/babel-plugin-jsx` — Трансформация JSX в `createVNode`.
+- [`packages/vue/jsx.d.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/vue/jsx.d.ts) — Глобальные декларации JSX.
+- [`packages/runtime-core/src/vnode.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/vnode.ts) — Базовые типы VNode.
+- [плагин JSX из отдельного репозитория vuejs/babel-plugin-jsx](https://github.com/vuejs/babel-plugin-jsx) — Трансформация JSX в `createVNode`.
 
 ## 4. Разбор реализации (Code Deep Dive)
 
 Магия TSX во Vue кроется в переопределении глобальных неймспейсов JSX.
 
 ```typescript
-// Упрощенная выдержка из runtime-dom/types/jsx.d.ts
+// Упрощенная выдержка из vue/jsx.d.ts
 export namespace JSX {
   // 1. Возвращаемый тип любого JSX-выражения — это VNode
   interface Element extends VNode {}
-  
+
   // 2. Указывает компилятору, откуда брать типы для пропсов компонента.
   // Во Vue компоненты (как объекты или классы) имеют свойство (часто виртуальное) $props
   interface ElementAttributesProperty {
     $props: {}
   }
-  
+
   // 3. Базовые типы для HTML атрибутов, интегрированные с Vue событиями
   interface IntrinsicAttributes extends ReservedProps {}
-  
+
   interface IntrinsicElements {
     // Каждый HTML-тег типизируется так, чтобы принимать стандартные атрибуты
     // плюс Vue-специфичные: v-model, классы как массивы/объекты, и события onUpdate:modelValue

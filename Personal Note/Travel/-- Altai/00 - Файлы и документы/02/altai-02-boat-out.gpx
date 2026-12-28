@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx version="1.1" creator="Altai travel notes" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Катер · Иогач → Киште → Эстюба (схема)</name>
+    <desc>Условная схема экскурсии. Путь и места высадки определяет капитан. Для навигации непригодна · 28.12.2026 · © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</desc>
+    <link href="https://www.openstreetmap.org/copyright" />
+  </metadata>
+  <wpt lat="51.7864557" lon="87.2578832">
+    <name>Иогач · пирс «Аю Тур»</name>
+  </wpt>
+  <wpt lat="51.7777000" lon="87.3254000">
+    <name>Вид на Каменный залив</name>
+  </wpt>
+  <wpt lat="51.7340770" lon="87.6721851">
+    <name>Киште с воды</name>
+  </wpt>
+  <wpt lat="51.7445389" lon="87.4450038">
+    <name>Эстюба · причал</name>
+  </wpt>
+  <trk>
+    <name>Катер · Иогач → Киште → Эстюба (схема)</name>
+    <type>ferry:schematic</type>
+    <trkseg>
+      <trkpt lat="51.7864557" lon="87.2578832" />
+      <trkpt lat="51.7875000" lon="87.2579000" />
+      <trkpt lat="51.7914306" lon="87.2689318" />
+      <trkpt lat="51.7923199" lon="87.2798109" />
+      <trkpt lat="51.7911055" lon="87.2860336" />
+      <trkpt lat="51.7875789" lon="87.2997762" />
+      <trkpt lat="51.7857458" lon="87.3054645" />
+      <trkpt lat="51.7777000" lon="87.3254000" />
+      <trkpt lat="51.7774747" lon="87.3307214" />
+      <trkpt lat="51.7692799" lon="87.3627546" />
+      <trkpt lat="51.7643222" lon="87.3831087" />
+      <trkpt lat="51.7615711" lon="87.3954391" />
+      <trkpt lat="51.7435000" lon="87.5090776" />
+      <trkpt lat="51.7434790" lon="87.5209914" />
+      <trkpt lat="51.7423867" lon="87.5583583" />
+      <trkpt lat="51.7359080" lon="87.6242628" />
+      <trkpt lat="51.7351720" lon="87.6430545" />
+      <trkpt lat="51.7346064" lon="87.6546490" />
+      <trkpt lat="51.7347052" lon="87.6657143" />
+      <trkpt lat="51.7347714" lon="87.6703105" />
+      <trkpt lat="51.7347052" lon="87.6711041" />
+      <trkpt lat="51.7345895" lon="87.6714513" />
+      <trkpt lat="51.7340770" lon="87.6721851" />
+      <trkpt lat="51.7345895" lon="87.6714513" />
+      <trkpt lat="51.7347052" lon="87.6711041" />
+      <trkpt lat="51.7347714" lon="87.6703105" />
+      <trkpt lat="51.7347052" lon="87.6657143" />
+      <trkpt lat="51.7346064" lon="87.6546490" />
+      <trkpt lat="51.7351720" lon="87.6430545" />
+      <trkpt lat="51.7359080" lon="87.6242628" />
+      <trkpt lat="51.7423867" lon="87.5583583" />
+      <trkpt lat="51.7434790" lon="87.5209914" />
+      <trkpt lat="51.7435000" lon="87.5090776" />
+      <trkpt lat="51.7450537" lon="87.4980590" />
+      <trkpt lat="51.7510000" lon="87.4470000" />
+      <trkpt lat="51.7445389" lon="87.4450038" />
+    </trkseg>
+  </trk>
+</gpx>

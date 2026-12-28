@@ -14,7 +14,7 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · baseHandlers.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/baseHandlers.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
 
 ## 1. Концепция и Архитектура (Mental Model)
 - `createSetter` сравнивает `hasChanged(value, oldValue)` и только при реальном изменении зовёт `trigger(target, TriggerOpTypes.SET, key, value, oldValue)`.
@@ -37,9 +37,9 @@ stateDiagram-v2
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- Обработчики Proxy: `packages/reactivity/src/baseHandlers.ts`
-- Ядро реактивности (track/trigger): `packages/reactivity/src/reactiveEffect.ts`
-- Планировщик (Scheduler): `packages/runtime-core/src/scheduler.ts`
+- Обработчики Proxy: [`packages/reactivity/src/baseHandlers.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/baseHandlers.ts)
+- Ядро реактивности (track/trigger): [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts)
+- Планировщик (Scheduler): [`packages/runtime-core/src/scheduler.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/scheduler.ts)
 - Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
@@ -50,7 +50,7 @@ function createSetter(shallow = false) {
   return function set(target: object, key: string | symbol, value: unknown, receiver: object): boolean {
     const oldValue = (target as any)[key]
     const result = Reflect.set(target, key, value, receiver)
-    
+
     // Если значение реально изменилось, запускаем trigger
     if (hasChanged(value, oldValue)) {
       trigger(target, TriggerOpTypes.SET, key, value, oldValue)
@@ -62,11 +62,11 @@ function createSetter(shallow = false) {
 
 Внутри `trigger` происходит поиск подписчиков и их запуск. Начиная с Vue 3.4+, это делается через обход `Link` узлов графа зависимостей:
 ```typescript
-// packages/reactivity/src/reactiveEffect.ts
+// packages/reactivity/src/effect.ts
 export function trigger(target: object, type: TriggerOpTypes, key?: unknown, newValue?: unknown, oldValue?: unknown, oldTarget?: Map<unknown, unknown> | Set<unknown>) {
   const depsMap = targetMap.get(target)
   if (!depsMap) return // Никто не подписан
-  
+
   let dep: Dep | undefined = depsMap.get(key)
   if (dep) {
     // В 3.4+ используется система версий и двусвязный список (dep.subs)

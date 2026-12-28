@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>От пляжа → К метро Gwangan</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="35.1518009" lon="129.1171127"><name>От пляжа</name></wpt>
+<wpt lat="35.1566943" lon="129.1129489"><name>К метро Gwangan</name></wpt>
+<trk><name>От пляжа → К метро Gwangan</name><type>walk</type><trkseg>
+<trkpt lat="35.1518009" lon="129.1171127"/>
+<trkpt lat="35.1524619" lon="129.1176321"/>
+<trkpt lat="35.1528034" lon="129.1179338"/>
+<trkpt lat="35.1533411" lon="129.1183325"/>
+<trkpt lat="35.1535566" lon="129.1185453"/>
+<trkpt lat="35.1539389" lon="129.1190862"/>
+<trkpt lat="35.1540621" lon="129.1192848"/>
+<trkpt lat="35.1542344" lon="129.1195622"/>
+<trkpt lat="35.1543085" lon="129.1197196"/>
+<trkpt lat="35.1543165" lon="129.1197362"/>
+<trkpt lat="35.1543619" lon="129.1197007"/>
+<trkpt lat="35.1542773" lon="129.1195411"/>
+<trkpt lat="35.1535465" lon="129.1184266"/>
+<trkpt lat="35.1535048" lon="129.1183630"/>
+<trkpt lat="35.1537265" lon="129.1179229"/>
+<trkpt lat="35.1539859" lon="129.1173749"/>
+<trkpt lat="35.1541688" lon="129.1169755"/>
+<trkpt lat="35.1542515" lon="129.1167949"/>
+<trkpt lat="35.1542949" lon="129.1165873"/>
+<trkpt lat="35.1546001" lon="129.1151258"/>
+<trkpt lat="35.1546940" lon="129.1146594"/>
+<trkpt lat="35.1549597" lon="129.1133666"/>
+<trkpt lat="35.1551320" lon="129.1134876"/>
+<trkpt lat="35.1554591" lon="129.1137175"/>
+<trkpt lat="35.1555278" lon="129.1136329"/>
+<trkpt lat="35.1560257" lon="129.1131321"/>
+<trkpt lat="35.1563055" lon="129.1133746"/>
+<trkpt lat="35.1564406" lon="129.1131656"/>
+<trkpt lat="35.1565173" lon="129.1132166"/>
+<trkpt lat="35.1566943" lon="129.1129489"/>
+</trkseg></trk>
+</gpx>

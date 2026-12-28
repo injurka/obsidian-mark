@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Laman Perdana → Pintu 14 и 13 → Muzium Negara B</name>
+    <desc>Расчёт по дорожкам OpenStreetMap на 28.12.2026. Сверяйтесь с открытыми проходами и указателями парка. Линии OSM 148717073, 754810218, 754810219, 1463683872, 806279459, 1463683871, 806279457, 199924699, 1493865766, 1493865765, 150286345, 169070291, 773020142.</desc>
+    <copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright>
+    <link href="https://www.dbkl.gov.my/fasiliti-awam/taman-awam/taman-botani-perdana"><text>О парке</text></link>
+    <link href="https://www.openstreetmap.org/way/148717073"><text>OpenStreetMap</text></link>
+  </metadata>
+  <wpt lat="3.1430805" lon="101.6844092"><name>Laman Perdana</name></wpt>
+  <wpt lat="3.1387513" lon="101.6859583"><name>Pintu 14</name></wpt>
+  <wpt lat="3.1383692" lon="101.6860719"><name>Pintu 13</name></wpt>
+  <wpt lat="3.1373368" lon="101.6877014"><name>Muzium Negara · B</name></wpt>
+  <trk>
+    <name>Laman Perdana → Pintu 14 и 13 → Muzium Negara B</name>
+    <type>walking</type>
+    <trkseg>
+      <trkpt lat="3.1430805" lon="101.6844092"/>
+      <trkpt lat="3.1429961" lon="101.6843985"/>
+      <trkpt lat="3.1429274" lon="101.6843737"/>
+      <trkpt lat="3.1428390" lon="101.6843035"/>
+      <trkpt lat="3.1427609" lon="101.6842426"/>
+      <trkpt lat="3.1426703" lon="101.6841934"/>
+      <trkpt lat="3.1425750" lon="101.6841630"/>
+      <trkpt lat="3.1424725" lon="101.6841585"/>
+      <trkpt lat="3.1423817" lon="101.6841865"/>
+      <trkpt lat="3.1422900" lon="101.6842398"/>
+      <trkpt lat="3.1422396" lon="101.6842822"/>
+      <trkpt lat="3.1422060" lon="101.6843383"/>
+      <trkpt lat="3.1421901" lon="101.6843918"/>
+      <trkpt lat="3.1422064" lon="101.6844609"/>
+      <trkpt lat="3.1423112" lon="101.6846259"/>
+      <trkpt lat="3.1423562" lon="101.6846901"/>
+      <trkpt lat="3.1423612" lon="101.6847479"/>
+      <trkpt lat="3.1423241" lon="101.6848749"/>
+      <trkpt lat="3.1422987" lon="101.6849484"/>
+      <trkpt lat="3.1423214" lon="101.6849566"/>
+      <trkpt lat="3.1422972" lon="101.6850222"/>
+      <trkpt lat="3.1422758" lon="101.6850145"/>
+      <trkpt lat="3.1422622" lon="101.6850536"/>
+      <trkpt lat="3.1421853" lon="101.6850567"/>
+      <trkpt lat="3.1421625" lon="101.6850933"/>
+      <trkpt lat="3.1421358" lon="101.6851462"/>
+      <trkpt lat="3.1420971" lon="101.6852026"/>
+      <trkpt lat="3.1420465" lon="101.6852916"/>
+      <trkpt lat="3.1419531" lon="101.6853781"/>
+      <trkpt lat="3.1418749" lon="101.6854417"/>
+      <trkpt lat="3.1417404" lon="101.6855007"/>
+      <trkpt lat="3.1416833" lon="101.6855156"/>
+      <trkpt lat="3.1416075" lon="101.6855364"/>
+      <trkpt lat="3.1415148" lon="101.6855638"/>
+      <trkpt lat="3.1413263" lon="101.6856032"/>
+      <trkpt lat="3.1411415" lon="101.6856473"/>
+      <trkpt lat="3.1409864" lon="101.6856632"/>
+      <trkpt lat="3.1407670" lon="101.6856861"/>
+      <trkpt lat="3.1403735" lon="101.6857086"/>
+      <trkpt lat="3.1400995" lon="101.6857149"/>
+      <trkpt lat="3.1397545" lon="101.6857212"/>
+      <trkpt lat="3.1396704" lon="101.6857370"/>
+      <trkpt lat="3.1395404" lon="101.6857862"/>
+      <trkpt lat="3.1393811" lon="101.6858727"/>
+      <trkpt lat="3.1391224" lon="101.6858831"/>
+      <trkpt lat="3.1390967" lon="101.6859223"/>
+      <trkpt lat="3.1390014" lon="101.6859283"/>
+      <trkpt lat="3.1388467" lon="101.6859427"/>
+      <trkpt lat="3.1387513" lon="101.6859583"/>
+      <trkpt lat="3.1383692" lon="101.6860719"/>
+      <trkpt lat="3.1383253" lon="101.6860732"/>
+      <trkpt lat="3.1382806" lon="101.6860743"/>
+      <trkpt lat="3.1380221" lon="101.6860688"/>
+      <trkpt lat="3.1375105" lon="101.6860580"/>
+      <trkpt lat="3.1374428" lon="101.6860642"/>
+      <trkpt lat="3.1371672" lon="101.6860916"/>
+      <trkpt lat="3.1371367" lon="101.6860946"/>
+      <trkpt lat="3.1371468" lon="101.6862874"/>
+      <trkpt lat="3.1372265" lon="101.6869015"/>
+      <trkpt lat="3.1372956" lon="101.6873689"/>
+      <trkpt lat="3.1373368" lon="101.6877014"/>
+    </trkseg>
+  </trk>
+</gpx>

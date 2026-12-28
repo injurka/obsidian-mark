@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>От озера через сад к воротам KBG</name>
+    <desc>Расчёт по дорожкам OpenStreetMap на 28.12.2026. Сверяйтесь с открытыми проходами и указателями парка. Линии OSM 1547855096, 1547855099, 1548082536, 168829946.</desc>
+    <copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright>
+    <link href="https://skywalk.frim.gov.my/FRIMBROCHURESHARE.pdf#page=3"><text>О парке</text></link>
+    <link href="https://www.openstreetmap.org/way/1547855096"><text>OpenStreetMap</text></link>
+  </metadata>
+  <wpt lat="3.2265913" lon="101.6184675"><name>Берег · дальше к кассе Skywalk по указателям</name></wpt>
+  <wpt lat="3.2253416" lon="101.6226334"><name>Через парковку к пешеходной аллее</name></wpt>
+  <wpt lat="3.2249330" lon="101.6231737"><name>Kepong Botanic Gardens · ворота</name></wpt>
+  <trk>
+    <name>От озера через сад к воротам KBG</name>
+    <type>walking</type>
+    <trkseg>
+      <trkpt lat="3.2265913" lon="101.6184675"/>
+      <trkpt lat="3.2265772" lon="101.6185067"/>
+      <trkpt lat="3.2265215" lon="101.6185606"/>
+      <trkpt lat="3.2264457" lon="101.6186298"/>
+      <trkpt lat="3.2261833" lon="101.6188437"/>
+      <trkpt lat="3.2261303" lon="101.6189056"/>
+      <trkpt lat="3.2260929" lon="101.6189548"/>
+      <trkpt lat="3.2260641" lon="101.6190121"/>
+      <trkpt lat="3.2260487" lon="101.6190816"/>
+      <trkpt lat="3.2260390" lon="101.6191517"/>
+      <trkpt lat="3.2260376" lon="101.6192217"/>
+      <trkpt lat="3.2260427" lon="101.6193128"/>
+      <trkpt lat="3.2260474" lon="101.6193974"/>
+      <trkpt lat="3.2260443" lon="101.6194916"/>
+      <trkpt lat="3.2260461" lon="101.6195847"/>
+      <trkpt lat="3.2260173" lon="101.6197563"/>
+      <trkpt lat="3.2260107" lon="101.6198099"/>
+      <trkpt lat="3.2260111" lon="101.6198591"/>
+      <trkpt lat="3.2260241" lon="101.6199098"/>
+      <trkpt lat="3.2260884" lon="101.6200515"/>
+      <trkpt lat="3.2261090" lon="101.6201266"/>
+      <trkpt lat="3.2261200" lon="101.6202018"/>
+      <trkpt lat="3.2261174" lon="101.6207048"/>
+      <trkpt lat="3.2261249" lon="101.6207602"/>
+      <trkpt lat="3.2261399" lon="101.6207966"/>
+      <trkpt lat="3.2261654" lon="101.6208345"/>
+      <trkpt lat="3.2263088" lon="101.6210109"/>
+      <trkpt lat="3.2263339" lon="101.6210606"/>
+      <trkpt lat="3.2263449" lon="101.6211188"/>
+      <trkpt lat="3.2263433" lon="101.6211792"/>
+      <trkpt lat="3.2263277" lon="101.6212504"/>
+      <trkpt lat="3.2262572" lon="101.6214678"/>
+      <trkpt lat="3.2262201" lon="101.6216936"/>
+      <trkpt lat="3.2262165" lon="101.6217977"/>
+      <trkpt lat="3.2262331" lon="101.6218908"/>
+      <trkpt lat="3.2262488" lon="101.6219609"/>
+      <trkpt lat="3.2262878" lon="101.6220274"/>
+      <trkpt lat="3.2263300" lon="101.6221185"/>
+      <trkpt lat="3.2263748" lon="101.6221834"/>
+      <trkpt lat="3.2264170" lon="101.6222426"/>
+      <trkpt lat="3.2264259" lon="101.6223167"/>
+      <trkpt lat="3.2264062" lon="101.6223869"/>
+      <trkpt lat="3.2263734" lon="101.6224310"/>
+      <trkpt lat="3.2263226" lon="101.6224822"/>
+      <trkpt lat="3.2262570" lon="101.6225043"/>
+      <trkpt lat="3.2261716" lon="101.6225186"/>
+      <trkpt lat="3.2260832" lon="101.6225212"/>
+      <trkpt lat="3.2259734" lon="101.6225186"/>
+      <trkpt lat="3.2258930" lon="101.6225212"/>
+      <trkpt lat="3.2257668" lon="101.6225183"/>
+      <trkpt lat="3.2257411" lon="101.6224790"/>
+      <trkpt lat="3.2256083" lon="101.6222808"/>
+      <trkpt lat="3.2253416" lon="101.6226334"/>
+      <trkpt lat="3.2253177" lon="101.6226650"/>
+      <trkpt lat="3.2251962" lon="101.6228257"/>
+      <trkpt lat="3.2250769" lon="101.6229835"/>
+      <trkpt lat="3.2249330" lon="101.6231737"/>
+    </trkseg>
+  </trk>
+</gpx>

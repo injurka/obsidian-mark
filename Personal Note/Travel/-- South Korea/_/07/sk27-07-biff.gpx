@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>От рыбных рядов → К парку с Gwangbok-ro</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="35.0964601" lon="129.0286636"><name>От рыбных рядов</name></wpt>
+<wpt lat="35.0988742" lon="129.0289944"><name>Площадь BIFF</name></wpt>
+<wpt lat="35.0988759" lon="129.0324070"><name>К парку с Gwangbok-ro</name></wpt>
+<trk><name>От рыбных рядов → К парку с Gwangbok-ro</name><type>walk</type><trkseg>
+<trkpt lat="35.0964601" lon="129.0286636"/>
+<trkpt lat="35.0969758" lon="129.0284872"/>
+<trkpt lat="35.0973815" lon="129.0283485"/>
+<trkpt lat="35.0976337" lon="129.0294134"/>
+<trkpt lat="35.0978824" lon="129.0293272"/>
+<trkpt lat="35.0979177" lon="129.0293145"/>
+<trkpt lat="35.0979299" lon="129.0293709"/>
+<trkpt lat="35.0980850" lon="129.0293201"/>
+<trkpt lat="35.0980676" lon="129.0292480"/>
+<trkpt lat="35.0985106" lon="129.0291087"/>
+<trkpt lat="35.0988742" lon="129.0289944"/>
+<trkpt lat="35.0989245" lon="129.0292413"/>
+<trkpt lat="35.0989303" lon="129.0297361"/>
+<trkpt lat="35.0989327" lon="129.0299569"/>
+<trkpt lat="35.0988673" lon="129.0306655"/>
+<trkpt lat="35.0987054" lon="129.0315394"/>
+<trkpt lat="35.0985169" lon="129.0322172"/>
+<trkpt lat="35.0986644" lon="129.0323000"/>
+<trkpt lat="35.0988759" lon="129.0324070"/>
+</trkseg></trk>
+</gpx>

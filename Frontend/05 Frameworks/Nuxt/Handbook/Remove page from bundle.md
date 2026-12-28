@@ -1,24 +1,38 @@
+# Как исключить отладочные маршруты из сборки
+
+Для разработки есть страницы `/dev` и `/dev/colors`. Скрытие ссылки в меню оставит оба адреса в таблице маршрутов. Если страницы вообще не должны существовать в production, измени результат сканирования файлов при сборке.
+
+## Фильтрация в nuxt.config.ts
 
 ```ts
+import type { NuxtPage } from '@nuxt/schema'
+
+function prune(pages: NuxtPage[]) {
+  for (let i = pages.length - 1; i >= 0; i--) {
+    const page = pages[i]!
+    if (/^\/dev(?:\/|$)/.test(page.path)) {
+      pages.splice(i, 1)
+    } else if (page.children) {
+      prune(page.children)
+    }
+  }
+}
+
+export default defineNuxtConfig({
   hooks: {
-    // Remove `dev` pages
-    'pages:extend': function (pages) {
-      function removePagesMatching(pattern: RegExp, pages: NuxtPage[] = []) {
-        const pagesToRemove = []
-        for (const page of pages) {
-          if (pattern.test(page.path)) {
-            pagesToRemove.push(page)
-          }
-          else {
-            removePagesMatching(pattern, page.children)
-          }
-        }
-        for (const page of pagesToRemove) {
-          pages.splice(pages.indexOf(page), 1)
-        }
-      }
-      if (import.meta.env.NODE_ENV === 'production')
-        removePagesMatching(/^\/dev\/.*/, pages)
-    },
-  },
+    'pages:extend'(pages) {
+      if (process.env.NODE_ENV === 'production') prune(pages)
+    }
+  }
+})
 ```
+
+Цикл идёт с конца, чтобы после удаления не перескочить через соседнюю запись. Регулярное выражение выбирает корневую ветку `/dev`, включая сам корневой адрес, и сохраняет `/developers`. При удалении родительской записи исчезнут и её дочерние страницы. Если маршруты локализованы или имеют псевдонимы, проверь их отдельно.
+
+## Что осталось доступным
+
+Запусти собранный сервер. Прямой вход на удалённые адреса должен показать отсутствие страницы, а обычная карточка `/products/42` продолжит работать. Проверь также, что другой файл напрямую не импортирует отладочный компонент и что в каталоге `public/` не остались его статические данные.
+
+Этот хук меняет маршруты страниц. За доступ к `server/api/` отвечают сами обработчики.
+
+[[Routing]] · [[Middleware и авторизация (Nuxt)]] · [[Deployment]] · [Nuxt · pages:extend](https://nuxt.com/docs/4.x/guide/recipes/custom-routing)

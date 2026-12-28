@@ -23,42 +23,40 @@ flowchart TD
     style B fill:#e1f5fe,stroke:#01579b
 ```
 
-### Пример использования (Fishery)
+## Пример с фиксированными данными
 
-**Антипаттерн:** Хардкод моков.
-```typescript
-const mockUser = {
-  id: 1, name: 'Test', email: 'test@test.com', role: 'user', 
-  avatar: 'url', createdAt: '2023-01-01', // ...еще 15 полей
-};
+Удобно начать с простой функции. Для проверки отказа нужны предсказуемые значения, а для параллельных тестов на общем стенде — уникальность. Передавай идентификатор запуска извне, чтобы можно было воспроизвести его в журнале.
+
+```ts
+type User = {
+  id: string
+  email: string
+  role: 'reader' | 'admin'
+}
+
+function makeUser(id: string, patch: Partial<Omit<User, 'id'>> = {}): User {
+  return { id, email: 'reader-' + id + '@example.test', role: 'reader', ...patch }
+}
+
+const buyer = makeUser('run7-a')
+const admin = makeUser('run7-b', { role: 'admin' })
 ```
 
-**Правильное решение:** Фабрика с Fishery + Faker.
-```typescript
-import { Factory } from 'fishery';
-import { faker } from '@faker-js/faker';
-import type { User } from './types';
+Оба объекта создаются заново. Если добавить вложенные настройки, создавай новый объект настроек при каждом вызове. Поверхностное копирование общей заготовки может оставить одну изменяемую ссылку у нескольких тестов.
 
-// Определяем фабрику ОДИН раз
-export const userFactory = Factory.define<User>(({ sequence }) => ({
-  id: sequence, // Уникальный ID для каждого объекта (1, 2, 3...)
-  name: faker.person.fullName(),
-  email: faker.internet.email(),
-  role: 'user',
-  createdAt: new Date().toISOString(),
-}));
+## Когда полезна Fishery
 
-// В тестах:
-test("'админ видит панель управления', (") => {
-  // Нам важна только роль! Остальные 15 полей сгенерируются автоматически.
-  const admin = userFactory.build("{ role: 'admin' }");
-  
-  render("<Dashboard user={admin} />");
-  expect("screen.getByText('Admin Panel'")).toBeInTheDocument();
-});
+В проекте с большим числом вариантов можно перенести базовые значения в `Factory.define`. Пример использует тип `User` выше.
+
+```ts
+import { Factory } from 'fishery'
+
+const userFactory = Factory.define<User>(({ sequence }) =>
+  makeUser('local-' + sequence)
+)
+const staff = userFactory.build({ role: 'admin' })
 ```
 
-## Трейдоффы и границы применимости
+Последовательность уникальна в пределах своего генератора. В другом процессе она может начаться с того же числа. Для общей базы данных добавь идентификатор прогона и исполнителя. Случайные имена полезны при тестировании вариантов длины и символов, но важные для сценария поля, например роль, фиксируй явно.
 
-1. **Производительность**: Использование Faker.js для генерации строк может быть ресурсоемким. Если вы генерируете массив из 10 000 объектов для нагрузочного юнит-теста, фабрика будет работать медленно. В таких случаях лучше использовать статические счетчики.
-2. **Сложность связей (Relational Data)**: Фабрики хорошо работают для плоских объектов. Если вам нужно сгенерировать Компанию, у которой есть 5 Отделов, в которых 50 Сотрудников, настройка связей внутри фабрик становится сложной и запутанной архитектурной задачей.
+[[Deterministic Tests]] · [[Test Data Management]] · [[Fixtures (Тестовые данные и окружение)]]

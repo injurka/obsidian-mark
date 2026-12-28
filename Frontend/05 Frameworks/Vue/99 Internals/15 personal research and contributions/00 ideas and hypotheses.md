@@ -14,7 +14,7 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · effect.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 - Гипотеза: кодировать подписку эффекта на dep битом в маске, а не `Set`-ом — до 30 уровней вложенности (V8 Smi: 31 бит, 1 знаковый).
@@ -34,19 +34,19 @@ stateDiagram-v2
     render --> track: Get property
     track --> track: depsMap |= (1 << depId) (No allocation!)
     track --> render
-    
+
     state "Data Mutation" as mutation {
         trigger
     }
-    
+
     mutation --> trigger: Set property
     trigger --> scheduler: if (effectMask & (1 << depId)) enqueue()
     scheduler --> render: flushJobs()
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- `packages/reactivity/src/effect.ts` (Система битовых масок для отслеживания `trackOpBit`)
-- `packages/reactivity/src/dep.ts` (Структуры `Dep`)
+- [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts) (Система битовых масок для отслеживания `trackOpBit`)
+- [`packages/reactivity/src/dep.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/dep.ts) (Структуры `Dep`)
 - Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
@@ -67,7 +67,7 @@ export function track(target: object, type: TrackOpTypes, key: unknown) {
     if (!dep) {
       depsMap.set(key, (dep = createDep()));
     }
-    
+
     // БЫЛО: dep.add(activeEffect); activeEffect.deps.push(dep);
     // ГИПОТЕЗА (подобно Vue 3.4+):
     if (!(dep.w & trackOpBit)) {

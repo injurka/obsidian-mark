@@ -11,140 +11,144 @@ vue_version: "3.5.47"
 
 # Carousel
 
+Карусель показывает одну обложку за раз. Кнопки переключают индекс на единицу, а перетаскивание может пройти сразу несколько слайдов. На узком экране ширина карточки меняется. Если записать шаг как постоянные 270 px, после нескольких переходов видимый край начнёт смещаться.
+
+## Откуда берётся смещение
+
+Трек занимает ширину окна, каждый слайд получает `flex: 0 0 100%` без зазора. Поэтому шаг равен ширине окна. `ResizeObserver` обновляет её после изменения размера. Обводка включена в размеры карточки через `box-sizing: border-box`.
+
+Схема переключения между соседними обложками
+
+```mermaid
+flowchart TD
+  A["Начало жеста · начальный X"] --> B["Смещение указателя в px"]
+  B --> C["Предварительный сдвиг трека"]
+  C --> D{"Как закончился жест?"}
+  D -->|Отмена| E["Сохранить индекс"]
+  D -->|Отпускание| F["Округлить число шагов и ограничить индекс"]
+  G["Кнопка"] --> F
+  E --> H["Обнулить смещение жеста"]
+  F --> H
+  H --> I["computed · итоговый translateX"]
+```
+
+## Компонент
+
 ```vue
-<script setup>
-const items = ref([ 1, 2, 3, 4, 5 ]);
-const currentIndex = ref(0);
-const isDragging = ref(false);
-const startX = ref(0);
-const currentTranslate = ref(0);
-const itemWidth = ref(270)
+<script setup lang="ts">
+import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
 
-const currentTranslateStyle = computed(() => 
-  -currentIndex.value 
-  * itemWidth.value 
-  + currentTranslate.value + 'px'
-);
+const items = ['Атлас', 'Букварь', 'Справочник', 'Словарь', 'Каталог']
+const viewport = useTemplateRef<HTMLDivElement>('viewport')
+const index = ref(0)
+const width = ref(0)
+const drag = ref(0)
+const active = ref<number | null>(null)
+const last = items.length - 1
+let startX = 0
+let observer: ResizeObserver | undefined
 
-const nextItem = () => {
-  if (currentIndex.value < items.value.length - 1) {
-    currentIndex.value++;
+const offset = computed(() => {
+  const x = -index.value * width.value + drag.value
+  return Math.max(-last * width.value, Math.min(0, x))
+})
+
+function go(step: number) {
+  index.value = Math.max(0, Math.min(last, index.value + step))
+}
+
+function start(event: PointerEvent) {
+  if (!event.isPrimary || event.button !== 0 || !width.value || active.value !== null) return
+  viewport.value?.setPointerCapture(event.pointerId)
+  active.value = event.pointerId
+  startX = event.clientX
+}
+
+function move(event: PointerEvent) {
+  if (active.value === event.pointerId) drag.value = event.clientX - startX
+}
+
+function cancel() {
+  const id = active.value
+  active.value = null
+  drag.value = 0
+  if (id !== null && viewport.value?.hasPointerCapture(id)) {
+    viewport.value.releasePointerCapture(id)
   }
-};
+}
 
-const prevItem = () => {
-  if (currentIndex.value > 0) {
-    currentIndex.value--;
+function finish(event: PointerEvent, commit: boolean) {
+  if (active.value !== event.pointerId) return
+  if (commit && width.value > 0) {
+    const delta = event.clientX - startX
+    go(-Math.sign(delta) * Math.round(Math.abs(delta) / width.value))
   }
-};
+  cancel()
+}
 
-const swipeItem = (count) => {
-  const newIndex = currentIndex.value + count;
-  if (newIndex >= 0 && newIndex < items.value.length) {
-    currentIndex.value = newIndex;
-  }
-};
-
-const handleMouseDown = (event) => {
-  isDragging.value = true;
-  startX.value = event.clientX;
-  currentTranslate.value = 0;
-};
-
-const handleMouseMove = (event) => {
-  if (isDragging.value) {
-    const deltaX = event.clientX - startX.value;
-    currentTranslate.value = deltaX;
-  }
-};
-
-const handleMouseUp = () => {
-  if (isDragging.value) {
-    isDragging.value = false;
-
-    const dir = currentTranslate.value < 0 ? 1 : -1;
-    const countSwipedSlides = Math.round(Math.abs(currentTranslate.value) / itemWidth.value);
-    const modSlide = Math.abs(currentTranslate.value) % itemWidth.value;
-    
-    if (modSlide > (itemWidth.value / 2) || countSwipedSlides > 0) {
-      swipeItem(dir * countSwipedSlides);
-    }
-    currentTranslate.value = 0;
-  }
-};
-
+onMounted(() => {
+  observer = new ResizeObserver(([entry]) => {
+    const next = entry.contentRect.width
+    if (next !== width.value) cancel()
+    width.value = next
+  })
+  if (viewport.value) observer.observe(viewport.value)
+})
+onUnmounted(() => observer?.disconnect())
 </script>
 
 <template>
-    <div id="app">
-      <h1>Vue 3 Carousel</h1>
-      <button class="carousel-control" @click="prevItem">Prev</button>
-      <button class="carousel-control" @click="nextItem">Next</button>
-
-      <div class="carousel"
-        @mousedown="handleMouseDown"
-        @mousemove="handleMouseMove"
-        @mouseup="handleMouseUp"
-        @mouseleave="handleMouseUp">
-        <div 
-          class="carousel-inner" 
-          :style="{ 
-            transform: 'translateX(' + currentTranslateStyle + ')',
-            transition: !isDragging && 'transform 0.2s ease-in-out'
-          }"
-        >
-          <div v-for="item in items" :key="item" class="carousel-item" />
-        </div>
+  <section aria-label="Обложки книг">
+    <button type="button" :disabled="index === 0 || active !== null"
+            @click="go(-1)">Назад</button>
+    <button type="button" :disabled="index === last || active !== null"
+            @click="go(1)">Дальше</button>
+    <p aria-live="polite">{{ index + 1 }} из {{ items.length }} · {{ items[index] }}</p>
+    <div ref="viewport" class="window"
+         @pointerdown="start" @pointermove="move"
+         @pointerup="finish($event, true)" @pointercancel="finish($event, false)"
+         @lostpointercapture="finish($event, false)">
+      <div class="track" :class="{ moving: active !== null }"
+           :style="{ transform: 'translateX(' + offset + 'px)' }">
+        <div v-for="(item, i) in items" :key="item"
+             class="slide" :aria-hidden="i !== index">{{ item }}</div>
       </div>
     </div>
+  </section>
 </template>
 
-<style>
-.carousel {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  height: 200px;
+<style scoped>
+.window { max-width: 24rem; overflow: hidden; touch-action: pan-y pinch-zoom; user-select: none; }
+.track { display: flex; }
+.slide {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  height: 10rem;
+  border: 1px solid #64748b;
+  border-radius: 1rem;
 }
-.carousel-inner {
-  display: flex;
-  gap: 10px;
-}
-.carousel-item {
-  background: #ffffff;
-  min-width: 260px;
-  max-width: 260px;
-  height: 180px;
-  border-radius: 16px;
-  border: 1px solid #cdd3de;
-  overflow: hidden;
-}
-.carousel-control {
-  transform: translateY(-50%);
-  background: rgba(0, 0, 0, 0.5);
-  color: #fff;
-  border: none;
-  padding: 10px;
-  cursor: pointer;
+@media (prefers-reduced-motion: no-preference) {
+  .track:not(.moving) { transition: transform .2s ease-out; }
 }
 </style>
 ```
 
-Схема: карусель как один сдвиг индекса — drag и кнопки меняют `currentIndex`, `computed` переводит его в `translateX`.
+## Как проверить результат
 
-```mermaid
-flowchart TD
-  A["mousedown: isDragging и startX"] --> B["mousemove: deltaX в currentTranslate"]
-  B --> C["mouseup: расчёт смещения"]
-  C --> D{"смещение больше половины ширины или на целый слайд?"}
-  D -->|"да"| E["swipeItem сдвигает currentIndex"]
-  D -->|"нет"| F["currentIndex остаётся"]
-  E --> G["computed currentTranslateStyle"]
-  F --> G
-  G --> H["transform translateX у carousel-inner"]
-  I["кнопки prev и next"] --> J["currentIndex меняется на один"]
-  J --> G
-```
+| Действие при ширине 320 px | Ожидаемое состояние |
+| --- | --- |
+| Перетащить влево на 159 px от первой обложки | Возврат на «Атлас» |
+| Перетащить влево на 160 px | «Букварь», смещение −320 px |
+| На втором слайде уменьшить ширину до 280 px | Тот же «Букварь», смещение −280 px |
+| Потянуть за последнюю обложку влево | Последний индекс и отключённая кнопка «Дальше» |
+| Отменить жест или изменить размер во время перетаскивания | Выбранный индекс сохранён |
+
+Захват указателя позволяет завершить жест за пределами блока. При вертикальной прокрутке браузер может прислать `pointercancel`. Отменённый жест не меняет слайд. По клавиатуре доступны кнопки, а текстовый статус меняется только при смене индекса.
+
+Здесь массив непустой и постоянный. Для динамического списка сохраняйте выбранный идентификатор при перестановке, определите пустое состояние и проверяйте границы после удаления. Если внутри слайда будут ссылки или поля, исключите неактивные слайды из порядка фокуса, например через `inert`. Для карточек разной ширины или зазоров понадобятся реальные позиции слайдов.
 
 ## Связанное
 

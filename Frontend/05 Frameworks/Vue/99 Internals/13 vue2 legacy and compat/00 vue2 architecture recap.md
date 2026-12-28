@@ -14,7 +14,7 @@ canonical: "[[Vue 2 to Vue 3 Migration]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue 2 to Vue 3 Migration]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · apiCreateApp.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiCreateApp.ts). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 - Vue 2 — монолитный конструктор `Vue`: регистрация мутирует сам объект (`Vue.mixin` → `this.options = mergeOptions(this.options, mixin)`), а `new Vue()` мержит глобальные опции в каждый инстанс.
@@ -50,7 +50,7 @@ graph TD
 ## 3. Ссылки на исходный код (Source Code References)
 - **Vue 2 (Global API):** `src/core/global-api/index.ts`
 - **Vue 2 (Instance Init):** `src/core/instance/init.ts`
-- **Vue 3 (App Context):** `packages/runtime-core/src/apiCreateApp.ts`
+- **Vue 3 (App Context):** [`packages/runtime-core/src/apiCreateApp.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiCreateApp.ts)
 - Канон: [[Vue 2 to Vue 3 Migration]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)

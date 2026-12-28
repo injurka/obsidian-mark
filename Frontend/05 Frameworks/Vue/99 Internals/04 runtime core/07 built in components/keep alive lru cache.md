@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · KeepAlive.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/components/KeepAlive.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -31,30 +31,30 @@ canonical: "[[Rendering Mechanism]]"
 ```mermaid
 flowchart TD
     A[Пользователь переключает Табы <br/> TabA -> TabB] --> B["Renderer: unmount(TabA)"]
-    
+
     B --> C{is KeepAlive?}
     C -->|Да| D["deactivate(TabA)"]
     D --> E[Move TabA.el -> Hidden Container]
-    
+
     C -->|Нет| unmount[Standard unmount]
-    
+
     E --> F["Renderer: mount(TabB)"]
     F --> G{Есть TabB в Кэше?}
-    
+
     G -->|Да| H["activate(TabB)"]
     H --> I[Move TabB.el -> Real DOM container]
     H --> LRU[Обновить порядок LRU: TabB становится 'свежим']
-    
+
     G -->|Нет| J["Standard mount(TabB)"]
     J --> K[Добавить TabB в Кэш]
-    
+
     K --> M{Cache size > max?}
     M -->|Да| N[LRU: unmount самого 'старого' компонента из Кэша]
     M -->|Нет| O[Готово]
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Реализация KeepAlive:** `packages/runtime-core/src/components/KeepAlive.ts`
+- **Реализация KeepAlive:** [`packages/runtime-core/src/components/KeepAlive.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/components/KeepAlive.ts)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -98,10 +98,10 @@ export const KeepAliveImpl = {
 
     return () => {
       if (!slots.default) return null
-      
+
       const children = slots.default()
       const vnode = children[0] // KeepAlive кэширует только первый дочерний элемент
-      
+
       const key = vnode.key == null ? vnode.type : vnode.key
       const cachedVNode = cache.get(key)
 
@@ -109,17 +109,17 @@ export const KeepAliveImpl = {
         // Компонент найден в кэше!
         vnode.el = cachedVNode.el
         vnode.component = cachedVNode.component
-        
+
         // Магия LRU: удаляем ключ и вставляем в конец Set (помечаем как самый новый)
         keys.delete(key)
         keys.add(key)
-        
+
         // Флаг для Renderer: НЕ монтировать, а активировать!
         vnode.shapeFlag |= ShapeFlags.COMPONENT_KEPT_ALIVE
       } else {
         // Новый компонент: добавляем в кэш
         keys.add(key)
-        
+
         // Проверка лимита (LRU вытеснение)
         if (props.max && keys.size > parseInt(props.max as string, 10)) {
           // Самый первый элемент в Set — самый старый (Least Recently Used)

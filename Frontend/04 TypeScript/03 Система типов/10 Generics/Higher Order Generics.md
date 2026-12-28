@@ -2,7 +2,7 @@
 
 ## Описание
 
-> [!info] 
+> [!info]
 > **Обобщения высшего порядка (Higher Order Generics)** — это концепция, позволяющая передавать типы-дженерики в качестве параметров в другие типы, абстрагируясь не только от конкретных типов, но и от самих конструкторов типов.
 
 В TypeScript нет прямой и полноценной поддержки "Higher-Kinded Types" (HKT) из коробки (как в Haskell или Scala). Нельзя написать что-то вроде `type Functor<F<~>>`. Однако с помощью продвинутых техник (таких как defunctionalization или использование интерфейсов-мапперов) разработчики могут эмулировать этот паттерн.
@@ -13,14 +13,14 @@
 
 ```typescript
 // 1. Обобщенная функция, возвращающая другую обобщенную функцию (Currying generics)
-function createFactory<T>() {
+function createFactory<T>(first: T) {
     // Возвращаем функцию, которая принимает другой параметр типа U
     return function<U>(arg: U): [T, U] {
-        return [null as any as T, arg];
+        return [first, arg];
     };
 }
 
-const stringFactory = createFactory<string>();
+const stringFactory = createFactory('code');
 const result = stringFactory<number>(42); // Тип: [string, number]
 
 // 2. Эмуляция Higher-Kinded Types (через реестр типов - паттерн fp-ts)
@@ -34,14 +34,11 @@ type URIS = keyof URItoKind<any>;
 type Kind<URI extends URIS, A> = URItoKind<A>[URI];
 
 // Абстрактный маппер, который может работать и с Array, и с Promise
-function map<URI extends URIS, A, B>(
-    uri: URI, 
-    fa: Kind<URI, A>, 
+declare function map<URI extends URIS, A, B>(
+    uri: URI,
+    fa: Kind<URI, A>,
     f: (a: A) => B
-): Kind<URI, B> {
-    // Реализация опущена для краткости
-    return null as any;
-}
+): Kind<URI, B> // Контракт библиотеки. Реализация зависит от контейнера.
 ```
 
 ## Особенности и нюансы

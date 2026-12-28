@@ -10,11 +10,11 @@ vue_version: "3.5.47"
 canonical: "[[Server-Side Rendering (SSR)]]"
 ---
 
-# Lazy Hydration 
+# Lazy Hydration
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Server-Side Rendering (SSR)]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · apiAsyncComponent.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiAsyncComponent.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
 
 ## Концепция и Архитектура (Mental Model)
 
@@ -31,7 +31,7 @@ stateDiagram-v2
     SSRHTML --> AppRootHydration: Browser loads JS
     AppRootHydration --> HydrateHeader: Sync
     AppRootHydration --> SkipLazyComponent: Ignore SubTree
-    
+
     SkipLazyComponent --> AwaitTrigger: Wait for event (scroll/click)
     AwaitTrigger --> TriggerFired: User interacts
     TriggerFired --> HydrateLazyComponent: Run Component setup() & patch
@@ -40,8 +40,8 @@ stateDiagram-v2
 
 ## Списки исходного кода
 
-- `packages/runtime-core/src/apiAsyncComponent.ts` (Асинхронные компоненты)
-- `packages/runtime-core/src/components/Suspense.ts` (Suspense Boundary)
+- [`packages/runtime-core/src/apiAsyncComponent.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiAsyncComponent.ts) (Асинхронные компоненты)
+- [`packages/runtime-core/src/components/Suspense.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/components/Suspense.ts) (Suspense Boundary)
 
 ## Разбор реализации (Через Async Components)
 
@@ -56,13 +56,13 @@ function hydrateNode(node, vnode) {
   if (vnode.type.__isLazyHydrationBoundary) {
     // 1. Оставляем DOM как есть (статичный HTML)
     vnode.el = node
-    
+
     // 2. Создаем триггер (например, IntersectionObserver)
     setupHydrationTrigger(node, vnode.type.trigger, () => {
        // 3. Когда триггер сработал - запускаем гидратацию поддерева
        hydrateElement(node, vnode, parentComponent)
     })
-    
+
     // 4. Возвращаем nextSibling, пропуская детей!
     return getNextSiblingSkippingChildren(node)
   }

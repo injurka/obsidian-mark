@@ -24,49 +24,38 @@ sequenceDiagram
     R->>F: 4. Teardown (Удалить Todo из базы)
 ```
 
-### Пример использования (Playwright)
+## Фикстура с ответом на одну попытку
 
-**Антипаттерн:** Дублирование логики в каждом тесте.
-```typescript
-test('add to cart', async ({ page }) => {
-  await login(page, 'user', 'pass'); // Дублируется в 100 тестах
-  await page.goto('/product/1');
-  // ...тест корзины
-});
+Для [[Форма входа — отказ и восстановление|локальной формы]] удобно вынести повторяющуюся регистрацию HTML и API. Сценарий отказа проверяет сам вход, поэтому фикстура оставляет пользователя **перед** отправкой. Положи `login.html` рядом с файлом теста и запускай из этой папки.
+
+```ts
+import { test as base, expect, type Page } from '@playwright/test'
+
+const test = base.extend<{ login: Page }>({
+  login: async ({ page }, use) => {
+    const origin = 'https://catalog.test'
+    await page.route(origin + '/login', route => route.fulfill({
+      path: 'login.html',
+      contentType: 'text/html; charset=utf-8'
+    }))
+    await page.route(origin + '/api/session', route =>
+      route.fulfill({ status: 401, json: {} }))
+    await page.goto(origin + '/login')
+    await use(page)
+  }
+})
+
+test('после отказа можно исправить пароль', async ({ login }) => {
+  await login.getByLabel('Почта').fill('reader@example.test')
+  const password = login.getByLabel('Пароль')
+  await password.fill('demo-input')
+  await login.getByRole('button', { name: 'Войти' }).click()
+  await expect(password).toBeFocused()
+})
 ```
 
-**Правильное решение:** Использование кастомных фикстур Playwright.
-```typescript
-import { test as base } from '@playwright/test';
+`await use(page)` разделяет подготовку и завершение. Встроенная фикстура `page` уже привязана к отдельному контексту теста. После его закрытия обработчики страницы исчезнут. Если подготовка создала запись в тестовой базе, добавь удаление в `finally` вокруг `await use(...)`. Очистка `localStorage` не удаляет серверные записи.
 
-// 1. Расширяем базовый test объект новой фикстурой
-const test = base.extend<{ userPage: Page }>({
-  userPage: async ({ page }, use) => {
-    // Setup (выполняется до теста)
-    await page.goto('/login');
-    await page.fill('#user', 'test');
-    await page.fill('#pass', '1234');
-    await page.click('button[type="submit"]');
-    
-    // Передаем готовую страницу в сам тест
-    await use(page);
-    
-    // Teardown (выполняется после теста, даже если он упал)
-    await page.evaluate(() => localStorage.clear());
-  },
-});
+Для тестов корзины, где вход не является предметом проверки, допустимо начать с заранее подготовленной сессии. Не дели одну изменяемую корзину между параллельными сценариями. Когда тесту нужен только объект без жизненного цикла, проще воспользоваться [[Factories]].
 
-// 2. В тесте просто запрашиваем фикстуру 'userPage'
-test('корзина работает для авторизованного юзера', async ({ userPage }) => {
-  // Нам не нужно логиниться! userPage УЖЕ залогинен.
-  await userPage.goto('/product/1');
-  await userPage.click('text=В корзину');
-  // ... проверки
-});
-```
-
-## Трейдоффы и границы применимости
-
-1. **Магия и неявность**: Слишком много фикстур, вложенных друг в друга (фикстура `adminPage` зависит от фикстуры `dbConnection`, которая зависит от `logger`), делают код нечитаемым. Новый разработчик смотрит на тест и не понимает, откуда взялись данные.
-2. **Утечки состояния (State Leakage)**: Если фикстура неаккуратно производит очистку (Teardown), данные могут перетечь в следующий тест, что приведет к трудноотловимым мигающим (flaky) багам.
-3. **Область видимости**: Важно правильно настраивать скоуп фикстур (запускать один раз на все тесты файла — `worker scope`, или перед каждым тестом — `test scope`). Ошибка в скоупе убьет изоляцию тестов.
+[[E2E (Playwright, Cypress)]] · [[Test Environments]] · [Playwright · фикстуры](https://playwright.dev/docs/test-fixtures)

@@ -1,117 +1,74 @@
-# Динамическая тема (Dark Light mode, смена стиля без перезагрузки тайлов)
+# Светлая и тёмная тема карты
 
-> [!info] Навигация
-> Родительский раздел: [[Web GIS MOC]]
-
-## Что это такое и какую боль решает
-
-Когда пользователь переключает интерфейс приложения между светлой и темной темой (Dark/Light mode), карта обязана адаптироваться синхронно с остальным интерфейсом.
-
-### Наивный подход и почему он неприемлем в Production:
-Большинство разработчиков просто вызывают:
-```typescript
-// ❌ ГРУБЫЙ АНТИПАТТЕРН:
-map.setStyle('https://cdn.example.com/dark-style.json');
-```
-* **Что происходит под капотом:** Движок полностью уничтожает все источники данных (`sources`), удаляет все кастомные слои бизнес-данных (ваши метки, полигоны зон доставки, треки), очищает память WebGL и начинает загрузку стиля с нуля.
-* **Результат:** Карта неприятно мигает белым экраном, пользователь теряет добавленные слои, а по сети повторно скачиваются те же самые тайлы и глифы шрифтов.
+После переключения темы у вокзала должны остаться подпись, выделение и актуальные данные маршрута. Если меняется только палитра, можно обновить свойства существующих слоёв. Если другая тема использует новую структуру слоёв или дополнительные шрифты, понадобится замена документа стиля.
 
 ```mermaid
 flowchart TD
-    Toggle["Пользователь переключил тему (Dark / Light)"]
-    
-    subgraph Bad["Наивный метод (map.setStyle)"]
-        B1["Сброс всех слоев"] --> B2["Мигание экрана (Flash of White)"]
-        B2 --> B3["Повторный парсинг тайлов"]
-    end
-    
-    subgraph Good["Профессиональный метод (Paint Diffing)"]
-        G1["Источники данных и геометрия НЕ трогаются"]
-        G2["Обновляются только paint-свойства на GPU"]
-        G3["Мгновенный переход 60 FPS без единого HTTP-запроса"]
-    end
-    
-    Toggle --> Bad
-    Toggle --> Good
+    A["Пользователь изменил тему"] --> B{"Только цвет и прозрачность?"}
+    B -->|Да| C["Обновить paint существующих слоёв"]
+    B -->|Нет| D["Передать новый стиль в setStyle"]
+    D --> E["Сверить источники, спрайты, глифы и слои"]
+    E --> F["Проверить и восстановить пользовательские данные"]
+    C --> G["Проверить читаемость карты"]
+    F --> G
 ```
 
----
+## 1. Изменить палитру
 
-## Способ 1: Плавная замена Paint-свойств на лету (Zero-flash Palette Swap)
+Пример рассчитан на загруженный стиль с фоном `background`, водоёмами `water` типа `fill`, дорогами `roads` типа `line` и подписями `place-labels` типа `symbol`. Сверь ID с `map.getStyle().layers`. Для слоёв MVT это идентификатор правила отрисовки, а не имя `source-layer` внутри тайла.
 
-Векторные тайлы содержат чистую геометрию без цвета. Чтобы перекрасить карту, не нужно трогать тайлы — достаточно обновить значения в фрагментных шейдерах через `setPaintProperty`:
+```ts
+import type { Map as MapLibreMap } from 'maplibre-gl'
 
-```typescript
-interface ThemeColors {
-  background: string;
-  water: string;
-  landuse: string;
-  roads: string;
-  buildings: string;
-  text: string;
-  textHalo: string;
+const palettes = {
+  light: {
+    background: '#f4f3f0', water: '#a0c8f0', roads: '#ffffff',
+    text: '#243548', halo: '#ffffff'
+  },
+  dark: {
+    background: '#191a1a', water: '#0e2540', roads: '#424d56',
+    text: '#f1f4f9', halo: '#191a1a'
+  }
 }
 
-const LIGHT_THEME: ThemeColors = {
-  background: '#f8f9fa',
-  water: '#cad2d3',
-  landuse: '#d8e8c8',
-  roads: '#ffffff',
-  buildings: '#e9e7e2',
-  text: '#2c3e50',
-  textHalo: '#ffffff'
-};
+function applyMapTheme(map: MapLibreMap, theme: keyof typeof palettes) {
+  const colors = palettes[theme]
+  map.setPaintProperty('background', 'background-color', colors.background)
+  map.setPaintProperty('water', 'fill-color', colors.water)
+  map.setPaintProperty('roads', 'line-color', colors.roads)
+  map.setPaintProperty('place-labels', 'text-color', colors.text)
+  map.setPaintProperty('place-labels', 'text-halo-color', colors.halo)
+}
 
-const DARK_THEME: ThemeColors = {
-  background: '#191a1a',
-  water: '#0e1626',
-  landuse: '#1e2922',
-  roads: '#282b2b',
-  buildings: '#212323',
-  text: '#d1d5db',
-  textHalo: '#191a1a'
-};
-
-export function applyMapTheme(map: maplibregl.Map, theme: 'light' | 'dark') {
-  const colors = theme === 'light' ? LIGHT_THEME : DARK_THEME;
-
-  // Обновление свойств происходит на GPU за 1 кадр!
-  map.setPaintProperty('background', 'background-color', colors.background);
-  map.setPaintProperty('water', 'fill-color', colors.water);
-  map.setPaintProperty('parks', 'fill-color', colors.landuse);
-  map.setPaintProperty('roads', 'line-color', colors.roads);
-  map.setPaintProperty('buildings', 'fill-color', colors.buildings);
-  
-  // Подписи и ореолы текста
-  map.setPaintProperty('place-labels', 'text-color', colors.text);
-  map.setPaintProperty('place-labels', 'text-halo-color', colors.textHalo);
+export function followSystemTheme(map: MapLibreMap) {
+  const media = window.matchMedia('(prefers-color-scheme: dark)')
+  const apply = () => applyMapTheme(map, media.matches ? 'dark' : 'light')
+  apply()
+  media.addEventListener('change', apply)
+  return () => media.removeEventListener('change', apply)
 }
 ```
 
----
+Вызови `followSystemTheme(map)` после загрузки нужного стиля. Сохрани возвращённую функцию и вызови её перед удалением карты или при переходе к ручному выбору темы. При замене всего стиля текущую палитру нужно применить к новым слоям после их появления.
 
-## Способ 2: Использование встроенного алгоритма Diffing (`diff: true`)
+Смена цвета существующего векторного слоя обычно позволяет повторно использовать геометрию. У растровой подложки текст и цвета уже входят в изображение. Для полноценной замены палитры могут потребоваться другие тайлы.
 
-В современных версиях MapLibre GL JS метод `setStyle()` поддерживает опцию `{ diff: true }`:
+## 2. Заменить документ стиля
 
-```typescript
-map.setStyle(darkStyleJson, {
-  diff: true // Движок сравнивает старый и новый JSON и обновляет только изменившиеся свойства!
-});
+```ts
+import type { Map as MapLibreMap, StyleSpecification } from 'maplibre-gl'
+
+function switchStyle(map: MapLibreMap, next: StyleSpecification) {
+  map.setStyle(next, { diff: true })
+}
 ```
 
-* **Как это работает:** MapLibre сравнивает дерево предыдущего стиля с новым. Если источники данных совпадают (тот же URL векторных тайлов), движок сохранит кэш распарсенной геометрии и изменит только правила отрисовки.
-* **Внимание:** Пользовательские слои, добавленные императивно через `map.addLayer()`, все равно могут быть удалены, если их не было в новом переданном JSON-объекте.
+При `diff: true` MapLibre пытается вычислить различия и применить необходимые изменения. Изменение ресурсов `sprite` или `glyphs` может потребовать полной перестройки стиля. Опция `diff: false` запрашивает полное обновление явно. Наличие сетевой загрузки зависит также от адресов ресурсов и политик кэширования.
 
----
+Слой маршрута, добавленный в предыдущий стиль через `addLayer`, может исчезнуть, если следующий документ его не содержит. Храни маршрут и идентификатор выбранного пункта в модели приложения. Включай их в итоговый документ или восстанавливай после загрузки, проверяя наличие источников и слоёв, чтобы не создавать дубликаты.
 
-## Резюме архитектора
+## Проверить переход
 
-1. Если нужно **идеально гладкое переключение** без потерь данных и кастомных слоев — управляйте палитрой базовых слоев через `setPaintProperty` или выносите кастомные слои в отдельный менеджер, восстанавливающий их после `diff: true`.
-2. Поддерживайте системную тему пользователя через CSS медиа-запрос:
-```typescript
-const darkModeQuery = window.matchMedia('(prefers-color-scheme: dark)');
-darkModeQuery.addEventListener('change', (e) => {
-  applyMapTheme(map, e.matches ? 'dark' : 'light');
-});
-```
+Сравни две темы при неизменной камере. В [[Network Tab]] отдели запросы нового стиля, глифов, спрайтов и тайлов. В [[Chrome DevTools Performance]] посмотри на время кадра в момент смены темы. После нескольких переключений убедись, что обработчики не дублируются и подпись видна на дороге, воде и фоне зданий. Для [[Оффлайн-карты (Service Worker, Cache API, IndexedDB)|офлайн-карты]] повтори проверку без сети.
+
+[MapLibre Map.setStyle](https://maplibre.org/maplibre-gl-js/docs/API/classes/Map/#setstyle) · [StyleSwapOptions](https://maplibre.org/maplibre-gl-js/docs/API/type-aliases/StyleSwapOptions/) · [[Палитры, типографика, Text Halo и адаптивные фильтры по зумам]] · [[Web GIS MOC]]

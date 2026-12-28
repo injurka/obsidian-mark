@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Офис парка → Gwangnaru · выход 1</name>
+    <desc>28.12.2026 · Пеший участок Seoul Trail №5 между выходом 1 Gwangnaru и штампом парка, без поездки на метро. Сверить указатели и закрытия на месте. Геометрия © OpenStreetMap contributors, ODbL 1.0.</desc>
+    <copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright>
+    <link href="https://www.openstreetmap.org/relation/22122702"><text>relation/22122702</text></link>
+  </metadata>
+  <wpt lat="37.5531510" lon="127.0999326"><name>Офис парка</name></wpt>
+  <wpt lat="37.5455017" lon="127.1036801"><name>Gwangnaru · выход 1</name></wpt>
+  <trk>
+    <name>Офис парка → Gwangnaru · выход 1</name>
+    <type>foot</type>
+    <trkseg>
+      <trkpt lat="37.5531510" lon="127.0999326"/>
+      <trkpt lat="37.5530983" lon="127.0998022"/>
+      <trkpt lat="37.5530704" lon="127.0997814"/>
+      <trkpt lat="37.5530169" lon="127.0997415"/>
+      <trkpt lat="37.5529238" lon="127.0997037"/>
+      <trkpt lat="37.5527892" lon="127.0996691"/>
+      <trkpt lat="37.5527226" lon="127.0996808"/>
+      <trkpt lat="37.5527005" lon="127.0996910"/>
+      <trkpt lat="37.5526670" lon="127.0997065"/>
+      <trkpt lat="37.5525448" lon="127.0998256"/>
+      <trkpt lat="37.5525098" lon="127.0998438"/>
+      <trkpt lat="37.5524504" lon="127.0998746"/>
+      <trkpt lat="37.5523752" lon="127.0998654"/>
+      <trkpt lat="37.5522394" lon="127.0998559"/>
+      <trkpt lat="37.5521135" lon="127.0998746"/>
+      <trkpt lat="37.5519969" lon="127.0999353"/>
+      <trkpt lat="37.5519300" lon="127.0999877"/>
+      <trkpt lat="37.5517999" lon="127.1001208"/>
+      <trkpt lat="37.5517451" lon="127.1001922"/>
+      <trkpt lat="37.5516461" lon="127.1002696"/>
+      <trkpt lat="37.5512638" lon="127.1005751"/>
+      <trkpt lat="37.5509695" lon="127.1008016"/>
+      <trkpt lat="37.5508942" lon="127.1009147"/>
+      <trkpt lat="37.5508566" lon="127.1009439"/>
+      <trkpt lat="37.5508230" lon="127.1010002"/>
+      <trkpt lat="37.5506768" lon="127.1009491"/>
+      <trkpt lat="37.5506176" lon="127.1009728"/>
+      <trkpt lat="37.5505022" lon="127.1011330"/>
+      <trkpt lat="37.5504316" lon="127.1011875"/>
+      <trkpt lat="37.5503518" lon="127.1012048"/>
+      <trkpt lat="37.5502048" lon="127.1012086"/>
+      <trkpt lat="37.5500806" lon="127.1011881"/>
+      <trkpt lat="37.5500303" lon="127.1011553"/>
+      <trkpt lat="37.5499310" lon="127.1011178"/>
+      <trkpt lat="37.5495396" lon="127.1011220"/>
+      <trkpt lat="37.5493361" lon="127.1011649"/>
+      <trkpt lat="37.5491794" lon="127.1012669"/>
+      <trkpt lat="37.5488930" lon="127.1015163"/>
+      <trkpt lat="37.5488372" lon="127.1015208"/>
+      <trkpt lat="37.5486777" lon="127.1016348"/>
+      <trkpt lat="37.5486708" lon="127.1016818"/>
+      <trkpt lat="37.5486826" lon="127.1017232"/>
+      <trkpt lat="37.5486891" lon="127.1018211"/>
+      <trkpt lat="37.5485714" lon="127.1018869"/>
+      <trkpt lat="37.5482496" lon="127.1019950"/>
+      <trkpt lat="37.5481487" lon="127.1021963"/>
+      <trkpt lat="37.5481166" lon="127.1022231"/>
+      <trkpt lat="37.5480919" lon="127.1022243"/>
+      <trkpt lat="37.5480649" lon="127.1022137"/>
+      <trkpt lat="37.5480001" lon="127.1021225"/>
+      <trkpt lat="37.5477127" lon="127.1020025"/>
+      <trkpt lat="37.5476415" lon="127.1020050"/>
+      <trkpt lat="37.5474194" lon="127.1022126"/>
+      <trkpt lat="37.5472313" lon="127.1020820"/>
+      <trkpt lat="37.5471643" lon="127.1021004"/>
+      <trkpt lat="37.5469851" lon="127.1021568"/>
+      <trkpt lat="37.5468785" lon="127.1021647"/>
+      <trkpt lat="37.5468182" lon="127.1020861"/>
+      <trkpt lat="37.5467835" lon="127.1020997"/>
+      <trkpt lat="37.5467232" lon="127.1021368"/>
+      <trkpt lat="37.5467095" lon="127.1021140"/>
+      <trkpt lat="37.5462594" lon="127.1023719"/>
+      <trkpt lat="37.5459506" lon="127.1024917"/>
+      <trkpt lat="37.5458877" lon="127.1024594"/>
+      <trkpt lat="37.5458571" lon="127.1025563"/>
+      <trkpt lat="37.5457933" lon="127.1027802"/>
+      <trkpt lat="37.5455959" lon="127.1033712"/>
+      <trkpt lat="37.5455017" lon="127.1036801"/>
+    </trkseg>
+  </trk>
+</gpx>

@@ -1,35 +1,26 @@
-[[Frontend/JavaScript/Сетевые запросы/Fetch|Fetch]] предоставляет возможность работы с сетью, с его помощью можно отправлять запросы на сервер.
+# Fetch API
 
+Запрос каталога может завершиться тремя разными способами. Обрыв соединения отклоняет промис. Серверный ответ 404 приходит как `Response`, и приложение решает, как трактовать статус. Наконец, у успешного ответа может отсутствовать тело или встретиться повреждённый JSON.
+
+```js
+async function readJson(url, signal) {
+  const response = await fetch(url, { signal })
+  if (!response.ok) throw new Error('HTTP ' + response.status)
+  if (response.status === 204) return null
+  const body = await response.text()
+  return body.trim() ? JSON.parse(body) : null
+}
+
+const controller = new AbortController()
+readJson('/api/catalog', controller.signal).then(console.log).catch(error => {
+  if (error.name !== 'AbortError') console.error(error)
+})
+// При уходе со страницы вызовите controller.abort()
 ```
-fetch('http://example.com/movies.json')
-  .then((response) => {
-    return response.json()
-  })
-  .then((data) => {
-    console.log(data)
-  })
-```
 
-## Источники
-- #### [doka](https://doka.guide/js/bom/)
+Здесь пустое тело по контракту допускается. Если сервер обязан вернуть массив товаров, пустой ответ стоит показать как ошибку протокола. При быстром поиске создавайте новый контроллер на запрос и не позволяйте старому ответу затереть свежий.
 
-
----
-
-## Раздел из файла: `Сетевые запросы/Fetch (JavaScript).md`
-
-Для сетевых запросов из JavaScript есть широко известный термин «AJAX» (аббревиатура от **A**synchronous **J**avaScript **A**nd **X**ML). XML мы использовать не обязаны, просто термин старый, поэтому в нём есть это слово. Возможно, вы его уже где-то слышали.
-
-Есть несколько способов делать сетевые запросы и получать информацию с сервера.
-
-Метод `fetch()` — современный и очень мощный, поэтому начнём с него. Он не поддерживается старыми (можно использовать полифил), но поддерживается всеми современными браузерами.
-
-Подобная функциональность ранее достигалась с помощью [`XMLHttpRequest`](https://developer.mozilla.org/ru/docs/Web/API/XMLHttpRequest). Fetch представляет собой лучшую альтернативу, которая может быть легко использована другими технологиями, такими как `Service Workers` Fetch также обеспечивает единое логическое место для определения других связанных с HTTP понятий, такие как CORS и расширения для HTTP.
-
-Обратите внимание, `fetch` спецификация отличается от `jQuery.ajax()` в основном в двух пунктах:
-
-- Promise возвращаемый вызовом `fetch()` **не перейдёт в состояние "отклонено" из-за ответа HTTP, который считается ошибкой**, даже если ответ HTTP 404 или 500. Вместо этого, он будет выполнен нормально (с значением false в статусе `ok` ) и будет отклонён только при сбое сети или если что-то помешало запросу выполниться.
-- По умолчанию, `fetch` **не будет отправлять или получать cookie файлы** с сервера, в результате чего запросы будут осуществляться без проверки подлинности, что приведёт к неаутентифицированным запросам, если сайт полагается на проверку пользовательской сессии (для отправки cookie файлов в аргументе [init options](https://developer.mozilla.org/ru/docs/Web/API/fetch#parameters) должно быть задано значение свойства _credentials_ отличное от значения по умолчанию `omit`).
+[MDN · Using Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) · [[Promise.allSettled]]
 
 ## Установка параметров запроса
 
@@ -52,7 +43,10 @@ async function postData(url = "", data = {}) {
     referrerPolicy: "no-referrer", // no-referrer, *client
     body: JSON.stringify(data), // body data type must match "Content-Type" header
   });
-  return await response.json(); // parses JSON response into native JavaScript objects
+  if (!response.ok) throw new Error('HTTP ' + response.status)
+  if (response.status === 204) return null
+  const body = await response.text()
+  return body.trim() ? JSON.parse(body) : null
 }
 
 postData("https://example.com/answer", { answer: 42 }).then((data) => {
@@ -90,3 +84,7 @@ fetch("https://example.com", {
 ## Источники
 - #### [mdn](https://developer.mozilla.org/ru/docs/Web/API/Fetch_API/Using_Fetch)
 - #### [learn.js](https://learn.javascript.ru/fetch)
+
+## Когда успешного статуса мало
+
+В [[Карточка товара — проверка данных и смена маршрута]] показано, как отличить пустое тело от неправильного объекта и защитить экран от запоздалого ответа. Для пакетных загрузок см. [[Очередь запросов и отмена]].

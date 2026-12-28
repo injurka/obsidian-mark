@@ -1,209 +1,85 @@
 # Режимы слежения камеры (Follow mode, Heading-up vs North-up, Smooth lerping)
 
-> [!info] Навигация
-> Родительский раздел: [[GPS & Tracking MOC]]
+[[GPS & Tracking MOC]]
 
-## Проблема поведения камеры в навигаторах
+Позиция автомобиля обновляется раз в несколько секунд. Даже если значок перемещается плавно, резкая смена центра или курса двигает весь город под ним. Для камеры полезны собственная скорость сближения с целью, отдельный режим стоянки и возможность немедленно отдать управление пользователю.
 
-В приложениях реального времени (Яндекс Навигатор, Uber, Waze, трекинг судов) пользователь не должен вручную перемещать карту, чтобы удержать движущийся объект в поле зрения. Камера должна интеллектуально сопровождать транспортное средство.
+```mermaid
+stateDiagram-v2
+  [*] --> Disabled
+  Disabled --> NorthUp: Показать объект
+  NorthUp --> HeadingUp: Следовать по курсу
+  HeadingUp --> NorthUp: Вернуть север
+  NorthUp --> Disabled: Жест пользователя
+  HeadingUp --> Disabled: Жест пользователя
+```
 
-Однако жесткая привязка координат центра экрана к координатам автомобиля (`map.setCenter(carPos)`) на каждый кадр делает интерфейс невыносимо дерганым: мелкие вибрации GPS-приемника передаются на всю карту, вызывая морскую болезнь и дискомфорт пользователя.
+| Режим | Центр | Ориентация |
+| --- | --- | --- |
+| Свободный обзор | Выбирает пользователь | Выбирает пользователь |
+| North-up | Следует за объектом | Север сверху, значок поворачивается |
+| Heading-up | Следует за объектом с запасом обзора | Карта поворачивается по последнему надёжному курсу |
 
----
+## Один шаг камеры
 
-## Режимы ориентации: North-Up vs Heading-Up
+Для затухания с коэффициентом $\lambda$ в обратных секундах доля шага равна $1-e^{-\lambda\Delta t}$. Она зависит от времени между кадрами и сохраняет сходное поведение при разных частотах экрана. Разность долготы и разность курсов вычисляем по короткой дуге.
+
+```typescript
+import { getShortestAngleDelta } from "./BearingSmoothing";
+
+type View = { lng: number; lat: number; bearing: number };
+type Mode = "north" | "heading";
+
+export function cameraStep(view: View, target: View, mode: Mode,
+                           dtS: number, stopped: boolean, reset = false) {
+  const k = reset ? 1 : 1 - Math.exp(-4.5 * Math.max(0, dtS));
+  const lng = view.lng + getShortestAngleDelta(view.lng, target.lng) * k;
+  const lat = view.lat + (target.lat - view.lat) * k;
+  const desired = stopped ? view.bearing : target.bearing;
+  const bearing = mode === "north" ? 0 :
+    view.bearing + getShortestAngleDelta(view.bearing, desired) * k;
+  return { lng, lat, bearing, pitch: mode === "north" ? 0 : 45 };
+}
+```
+
+Исходный центр 179,9°, цель −179,9°. При половине пути центр достигает 180°. Здесь намеренно сохраняем непрерывную долготу камеры, например 180,1° вместо −179,9°, если карта поддерживает копии мира. Для публикации GeoJSON верните координату в стандартный диапазон. При смене объекта или разрыве сегмента передайте `reset=true`. Для долгой стоянки передавайте зафиксированную цель, иначе камера продолжит повторять шум координат.
+
+## Подключение к MapLibre
+
+```typescript
+let following = true;
+const takeControl = (event: { originalEvent?: unknown }) => {
+  if (event.originalEvent) following = false;
+};
+map.on("dragstart", takeControl);
+map.on("rotatestart", takeControl);
+map.on("pitchstart", takeControl);
+
+function drawCamera(target: View, mode: Mode, dtS: number, stopped: boolean, reset: boolean) {
+  if (!following) return;
+  const { lng, lat } = map.getCenter();
+  const next = cameraStep({ lng, lat, bearing: map.getBearing() },
+                          target, mode, dtS, stopped, reset);
+  map.jumpTo({ center: [next.lng, next.lat], bearing: next.bearing, pitch: next.pitch });
+}
+
+function dispose() {
+  map.off("dragstart", takeControl);
+  map.off("rotatestart", takeControl);
+  map.off("pitchstart", takeControl);
+}
+```
+
+Вызывайте `drawCamera` из общего [[Пайплайн requestAnimationFrame для непрерывного движения маркеров|цикла кадра]]. Внешняя кнопка «Следовать» устанавливает `following = true`. Проверка `originalEvent` отделяет жест от программного изменения камеры. Не запускайте одновременно `easeTo` и обновление центра через `jumpTo` на каждом кадре. По завершении работы снимите обработчики.
+
+## Как оставить больше места впереди
 
 ```mermaid
 flowchart TD
-    subgraph NorthUp ["North-Up (Север всегда вверху)"]
-        N1["Угол поворота карты = 0°"]
-        N2["Машина вращается на карте"]
-        N3["Идеально для диспетчеров и обзора района"]
-    end
-
-    subgraph HeadingUp ["Heading-Up (Курс всегда вперед)"]
-        H1["Машина всегда смотрит 'вверх' экрана"]
-        H2["Карта поворачивается под колесами машины"]
-        H3["Наклон pitch = 45°-60° (3D перспектива)"]
-        H4["Идеально для водителя за рулем (In-Car Nav)"]
-    end
+  A["Верхний отступ 200 px"] --> C["Центр доступной области смещён вниз на 100 px"]
+  B["Нижний отступ 200 px"] --> D["Центр смещён вверх на 100 px"]
 ```
 
-### Сравнительная таблица режимов:
+При нулевом наклоне и симметричных боковых отступах `map.setPadding({top: 200, bottom: 0, left: 0, right: 0})` сдвигает точку фокуса вниз относительно центра холста. Учитывайте фактическую высоту экрана. При отключении режима верните прежние отступы. Проверьте вручную жест поворота, остановку и пересечение 180°.
 
-| Параметр | North-Up (Фиксированный Север) | Heading-Up (По курсу движения) |
-| :--- | :--- | :--- |
-| **Ориентация карты (Bearing)** | Строго $0^\circ$ (Север вверху) | Равна текущему курсу автомобиля ($\theta_{\text{car}}$) |
-| **Угол наклона (Pitch)** | $0^\circ$ (Ортографический вид строго сверху) | $45^\circ - 65^\circ$ (3D-перспектива) |
-| **Смещение центра (Anchor)** | Центр экрана $(0.5, 0.5)$ | Смещен вниз $(0.5, 0.75)$ для обзора дороги впереди |
-| **Нагрузка на GPU** | Минимальная (тайлы не вращаются) | Высокая (непрерывный пересчет растрирования и матриц) |
-| **Поведение при стоянии** | Карта неподвижна | Курс фиксируется, вращение запрещено |
-
----
-
-## Плавное преследование камеры (Camera Smooth Lerp)
-
-Чтобы слежение за автомобилем выглядело органичным и сглаженным, применяется кинематический фильтр **критического затухания (Exponential Damping / Critically Damped Spring)**.
-Вместо мгновенного прыжка в точку объекта камера догоняет его с фактором релаксации:
-
-$$C_{\text{new}} = C_{\text{current}} + (P_{\text{target}} - C_{\text{current}}) \cdot \left(1 - e^{-\lambda \cdot \Delta t}\right)$$
-
-где:
-- $C$ — координаты центра камеры карты,
-- $P_{\text{target}}$ — целевая координата автомобиля,
-- $\lambda$ — коэффициент жесткости пружины (от 3.0 до 8.0),
-- $\Delta t$ — время между кадрами в секундах.
-
-```mermaid
-graph LR
-    Car["Автомобиль (P_target)"] --->|"Тянет за собой виртуальную пружину"| Spring["Spring / Damping Filter"]
-    Spring ---> Camera["Камера MapLibre (C_current)"]
-```
-
----
-
-## TypeScript реализация: Профессиональный Camera Follow Controller
-
-```typescript
-import maplibregl from 'maplibre-gl';
-import { getShortestAngleDelta } from './BearingSmoothing';
-
-export type CameraFollowMode = 'DISABLED' | 'NORTH_UP' | 'HEADING_UP';
-
-export interface CameraControllerOptions {
-  dampingFactor?: number; // Коэффициент сглаживания (default: 4.5)
-  pitchInHeadingUp?: number; // Угол наклона в режиме Heading-up (default: 55)
-  bottomOffsetRatio?: number; // Смещение машинки вниз экрана (default: 0.25)
-}
-
-export class CameraFollowController {
-  private mode: CameraFollowMode = 'DISABLED';
-  private targetCoords: [number, number] | null = null;
-  private targetBearing: number = 0;
-  private isUserInteracting = false;
-  private rafId: number | null = null;
-
-  private readonly damping: number;
-  private readonly pitchHeadingUp: number;
-
-  constructor(
-    private readonly map: maplibregl.Map,
-    opts: CameraControllerOptions = {}
-  ) {
-    this.damping = opts.dampingFactor ?? 4.5;
-    this.pitchHeadingUp = opts.pitchInHeadingUp ?? 55;
-
-    this.bindMapEvents();
-  }
-
-  // Прикосновение пользователя к экрану временно отключает автоматическое слежение
-  private bindMapEvents(): void {
-    const disableFollow = () => {
-      if (this.mode !== 'DISABLED') {
-        this.setMode('DISABLED');
-        console.info('[Camera] Пользователь перехватил управление, Follow Mode отключен');
-      }
-    };
-
-    this.map.on('dragstart', disableFollow);
-    this.map.on('rotatestart', disableFollow);
-    this.map.on('pitchstart', disableFollow);
-  }
-
-  public setMode(newMode: CameraFollowMode): void {
-    this.mode = newMode;
-    if (newMode === 'DISABLED') {
-      this.stopLoop();
-    } else {
-      if (newMode === 'NORTH_UP') {
-        this.map.easeTo({ bearing: 0, pitch: 0, duration: 600 });
-      }
-      this.startLoop();
-    }
-  }
-
-  public updateVehicleState(coords: [number, number], bearing: number): void {
-    this.targetCoords = coords;
-    this.targetBearing = bearing;
-  }
-
-  private startLoop(): void {
-    if (this.rafId !== null) return;
-    let lastTime = performance.now();
-
-    const frame = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.1); // Clamp dt для стабильности
-      lastTime = now;
-
-      this.step(dt);
-      if (this.mode !== 'DISABLED') {
-        this.rafId = requestAnimationFrame(frame);
-      }
-    };
-
-    this.rafId = requestAnimationFrame(frame);
-  }
-
-  private stopLoop(): void {
-    if (this.rafId !== null) {
-      cancelAnimationFrame(this.rafId);
-      this.rafId = null;
-    }
-  }
-
-  private step(dt: number): void {
-    if (!this.targetCoords || this.mode === 'DISABLED') return;
-
-    const currentCenter = this.map.getCenter();
-    const currentBearing = this.map.getBearing();
-
-    // Расчет коэффициента затухания
-    const factor = 1 - Math.exp(-this.damping * dt);
-
-    // Плавная интерполяция координат
-    const newLng = currentCenter.lng + (this.targetCoords[0] - currentCenter.lng) * factor;
-    const newLat = currentCenter.lat + (this.targetCoords[1] - currentCenter.lat) * factor;
-
-    if (this.mode === 'NORTH_UP') {
-      this.map.jumpTo({
-        center: [newLng, newLat]
-      });
-    } else if (this.mode === 'HEADING_UP') {
-      // Плавная интерполяция угла вращения карты
-      const angleDelta = getShortestAngleDelta(currentBearing, this.targetBearing);
-      const newBearing = currentBearing + angleDelta * factor;
-
-      this.map.jumpTo({
-        center: [newLng, newLat],
-        bearing: newBearing,
-        pitch: this.pitchHeadingUp
-      });
-    }
-  }
-
-  public destroy(): void {
-    this.stopLoop();
-  }
-}
-```
-
----
-
-## Смещение фокуса (Camera Lookahead & Anchor Offset)
-
-В режиме навигации за рулем водитель смотрит вперед, а не назад. Если автомобиль находится строго в центре экрана, верхняя половина дисплея показывает дорогу вперед на $500\text{ метров}$, а нижняя половина бесполезно показывает уже пройденную трассу.
-
-Для компенсации этого эффекта в MapLibre настраивают смещение камеры (Padding / Center Offset):
-
-```typescript
-// Смещение фокусного центра камеры вниз на 150 пикселей от центра экрана
-map.setPadding({
-  top: 0,
-  bottom: 250, // Освобождает обзор вперед по ходу движения
-  left: 0,
-  right: 0
-});
-```
-
-> [!tip] Предотвращение джиттера при малых скоростях
-> В режиме `HEADING_UP` обязательно блокируйте обновление `targetBearing` карты, если скорость автомобиля опускается ниже $5\text{ км/ч}$. Иначе малейшие GPS-шумы стоящего на светофоре автомобиля вызовут хаотическое кручение всей карты города.
+[[Сглаживание курсора и угла поворота (Bearing) без переворотов через 360 градусов|Курс и кратчайшая дуга]] · [MapLibre Map](https://maplibre.org/maplibre-gl-js/docs/API/classes/Map/)

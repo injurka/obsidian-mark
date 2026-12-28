@@ -14,7 +14,7 @@ canonical: "[[Reactivity in Depth]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · compatConfig.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/compat/compatConfig.ts). Листинги упрощены для разбора.
 
 **Концепция и Архитектура (Mental Model)**
 
@@ -29,24 +29,24 @@ canonical: "[[Reactivity in Depth]]"
 ```mermaid
 flowchart TD
     Config["Vite / Webpack Config<br/>(define: { __VUE_OPTIONS_API__: false })"] --> Bundler
-    
+
     subgraph Vue_Core [Vue Runtime Core]
         CompAPI["Composition API<br/>(setup(), ref, reactive)"]
         OptAPI["Options API<br/>(applyOptions())"]
         Flags{"if (__VUE_OPTIONS_API__)"}
-        
+
         Flags -->|True - Default| OptAPI
         Flags -.->|False - Dead Code| OptAPI_Dropped["Options API (Dropped)"]
     end
-    
+
     Bundler --> Vue_Core
     Vue_Core --> FinalBundle["Optimized Bundle<br/>(Only Composition API)"]
 ```
 
 **Ссылки на исходный код**
 
-- `packages/vue/compat.ts` (Настройки совместимости)
-- `packages/runtime-core/src/componentOptions.ts` (Метод `applyOptions`, где парсятся `data`, `methods` и т.д.)
+- [`packages/runtime-core/src/compat/compatConfig.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/compat/compatConfig.ts) (Настройки совместимости)
+- [`packages/runtime-core/src/componentOptions.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/componentOptions.ts) (Метод `applyOptions`, где парсятся `data`, `methods` и т.д.)
 - Глобальные декларации типов (`global.d.ts` для `__VUE_OPTIONS_API__`, `__VUE_PROD_DEVTOOLS__`, `__VUE_PROD_HYDRATION_MISMATCH_DETAILS__`)
 - Канон темы: [[Reactivity in Depth]]
 
@@ -71,7 +71,7 @@ export function setupStatefulComponent(instance: ComponentInternalInstance, isSS
 
 export function finishComponentSetup(instance: ComponentInternalInstance, isSSR: boolean) {
   const Component = instance.type
-  
+
   // 2. Инициализация Options API оборачивается во Feature Flag
   if (__VUE_OPTIONS_API__ && !(__COMPAT__ && ...)) {
     applyOptions(instance) // Эта огромная функция парсит data, methods, watch и т.д.

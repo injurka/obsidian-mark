@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Batu Caves · 272 ступени к храмовой пещере</name>
+    <desc>Расчёт по дорожкам OpenStreetMap на 28.12.2026. Сверяйтесь с открытыми проходами и указателями парка. Линии OSM 156407787.</desc>
+    <copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright>
+    <link href="https://www.openstreetmap.org/way/156407787"><text>О парке</text></link>
+    <link href="https://www.openstreetmap.org/way/156407787"><text>OpenStreetMap</text></link>
+  </metadata>
+  <wpt lat="3.2375023" lon="101.6838848"><name>У статуи Муругана</name></wpt>
+  <wpt lat="3.2380276" lon="101.6842053"><name>Верх лестницы</name></wpt>
+  <trk>
+    <name>Batu Caves · 272 ступени к храмовой пещере</name>
+    <type>walking</type>
+    <trkseg>
+      <trkpt lat="3.2375023" lon="101.6838848"/>
+      <trkpt lat="3.2377791" lon="101.6840418"/>
+      <trkpt lat="3.2379196" lon="101.6841209"/>
+      <trkpt lat="3.2380276" lon="101.6842053"/>
+    </trkseg>
+  </trk>
+</gpx>

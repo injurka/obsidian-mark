@@ -5,83 +5,47 @@ tags:
   - vue/internals/vapor
 level: internals
 status: experimental
-verified: 2026-12-13
+verified: 2026-12-28
 vue_version: "3.6.0-rc.19"
 canonical: "[[Vapor Mode (No Virtual DOM)]]"
 ---
 
-# 03 Vapor Components & Props
+# Как цена из родителя доходит до текста
 
 > [!info] Канон темы
-> Пользовательская семантика и примеры — в [[Vapor Mode (No Virtual DOM)]].
-> Здесь — устройство исходников и ссылки на код.
+> Пользовательский API и границы применения — [[Vapor Mode (No Virtual DOM)]]. Экспериментальная версия — [Vue 3.6.0-rc.19 · compileScript.ts](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/compiler-sfc/src/compileScript.ts).
 
-## Концепция и Архитектура (Mental Model)
+Родитель передаёт число 4900. После изменения на 4500 дочерняя карточка должна отобразить новую цену. Важно, где читается пропс и не превратилось ли чтение в одноразовую копию.
 
-- **Vapor-компонент — вызов функции:** родитель вызывает `_createComponent(Child, { count: () => _ctx.count })` и вставляет возвращённый DOM в свой шаблон.
-- **Пропсы передаются геттерами**, а не скопированными значениями: реактивность сохраняется на границе компонента.
-- **Внутри `Child`** чтение пропса компилируется в вызов геттера, поэтому обновление родителя не патчит ребёнка, а триггерит его собственный эффект.
-- **Убран пласт VDOM-логики** (component resolution через VNode, patching): инстанс, слоты и lifecycle создаются точечно — отсюда «cheap abstractions».
-
-## Визуализация (Mermaid)
+Схема перехода от «Привязка родителя» к «Обновление текста».
 
 ```mermaid
-graph TD
-    subgraph VDOM Components
-        P[Parent render fn] -->|Create VNode| VC[Component VNode]
-        VC -->|Patch| PI[Component Instance Setup]
-        PI -->|Run Child Render| CV[Child VNode]
-        CV --> DOM1[Browser DOM]
-    end
-
-    subgraph Vapor Components
-        VP[Parent setup/render] -->|"Function call: createComponent()"| C[Child Component Func]
-        C -->|Return DOM| VP
-        VP -->|Insert| DOM2[Browser DOM]
-    end
+flowchart LR
+  A["Привязка родителя"] --> B["Входные props"] --> C["Чтение внутри эффекта"] --> D["Обновление текста"]
 ```
 
-## Списки исходного кода (Source Code References)
-
-- `packages/runtime-vapor/src/component.ts` — Создание экземпляра и монтирование.
-- `packages/runtime-vapor/src/componentProps.ts` — Инициализация и обновление пропсов.
-
-## Разбор реализации (Code Deep Dive)
-
-Когда компилятор видит `<Child :count="count" />`, он генерирует:
-
-```typescript
-import { createComponent, insert } from 'vue/vapor'
-import Child from './Child.vue'
-
-export function render(_ctx) {
-  // ...
-  const childInstance = createComponent(Child, [
-    // Props передаются как функции-геттеры!
-    { count: () => _ctx.count }
-  ])
-  
-  // Компонент возвращает фрагмент DOM, который мы вставляем в дерево
-  insert(childInstance.block, parentNode)
-}
+```vue
+<script setup vapor lang="ts">
+const props = defineProps<{ price: number }>()
+const initial = props.price
+</script>
+<template>
+  <span>{{ initial }}</span>
+  <strong>{{ props.price }}</strong>
+</template>
 ```
 
-Внутри `Child.vue` пропсы компилируются так, чтобы читать из этих геттеров:
+`initial` содержит число, полученное один раз во время setup. После обновления родителем рядом окажутся 4900 и 4500. Если цена приходит в виде реактивного выражения, сохраняйте чтение внутри зависимого вычисления. Деструктуризация непосредственно из `defineProps` может преобразовываться компилятором и требует отдельного рассмотрения.
 
-```typescript
-// Child.vue (упрощенный setup)
-export function setup(props) {
-  // props.count под капотом вызывает переданный геттер () => parent.count
-  // Поэтому пропсы остаются реактивными без надобности создавать Proxy-объекты для всего объекта props!
-}
-```
+В исходниках проследите, где объявляются пропсы и где обращение к входным данным обрабатывает рантайм. Объявленный пропс и переданный через `attrs` произвольный атрибут решают разные задачи. Для неизвестного атрибута у компонента с несколькими корнями явно задайте, на каком элементе он должен оказаться.
 
-## Оптимизации и Edge Cases (Подводные камни)
+## Ссылки на исходный код
 
-1. **Реактивные Геттеры вместо Proxy:** В VDOM Vue объект `props` оборачивается в глубокий `reactive()` / `Proxy`, чтобы перехватывать изменения. Это дорого. В Vapor Mode пропсы передаются как массив словарей геттеров `() => ctx.value`. Это значит, что доступ к `props.count` — это просто вызов функции. Эффект родителя перехватывается эффектом ребенка (если ребенок использует пропс в своем `renderEffect`).
-2. **Слоты как функции:** Слоты (`<slot>`) в Vapor — это тоже функции, возвращающие клонированные куски DOM. Родитель передает эти функции ребенку. Ребенок вызывает их там, где находится `<!--slot-->` anchor, и вставляет результат. Нет VNode-деревьев слотов.
-3. **`emits` и События:** События компонентов не всплывают через нативный DOM, как обычные события. Вызов `emit('foo')` в ребенке напрямую вызывает функцию, которую родитель передал в конфигурации пропсов при `createComponent`. Это синхронный, прямой вызов JS-функции.
+- [`packages/compiler-sfc/src/compileScript.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/compiler-sfc/src/compileScript.ts)
+- [`packages/runtime-vapor/src/componentProps.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/runtime-vapor/src/componentProps.ts)
+- [`packages/runtime-vapor/src/component.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/runtime-vapor/src/component.ts)
+- [`packages/runtime-vapor/src/apiDefineComponent.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/runtime-vapor/src/apiDefineComponent.ts)
 
 ## Связанное
 
-- [[Vapor Mode (No Virtual DOM)]]
+[[00 vapor architecture]] · [[05 interop vdom and vapor]]

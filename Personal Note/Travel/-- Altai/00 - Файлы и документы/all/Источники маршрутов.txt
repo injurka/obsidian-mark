@@ -1,0 +1,271 @@
+Алтай • Карты в дневниках • 28.12.2026
+© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright
+
+Пешие треки составлены по отрезкам троп OpenStreetMap. Это ориентиры без профиля высот. Время, доступность и маршрут сверяй с гидом и указателями на месте. На Кокуе две независимые линии по опорам подъёмников. Между станциями МКС пересадка пешком.
+Катер на Телецком показан схематично. За основу взяты линии водного транспорта OSM и пирс оператора. Путь по воде, очерёдность остановок и разрешение на высадку уточняй у капитана. Эти две схемы для навигации непригодны.
+Автобусы рассчитаны по автодорогам OSRM (https://router.project-osrm.org и https://routing.openstreetmap.de). На пути из Артыбаша сверены 13 промежуточных остановок. Заезд в аэропорт по пути в Чемал взят из описания рейса https://bus.tutu.ru/raspisanie/gorod_Gorno-Altajsk/gorod_Chemal/routes/ . В день 09 показана дорога от «Расула» до автовокзала.
+Групповые поездки за Куюс, к Каракольским озёрам и Марсу идут по дорогам и колеям OSM. На карте у них общий тип транспорта с автобусами. Это варианты заброски с водителем, без расписания. От ориентира на Молодёжной до стоянки у пятого озера по выбранным колеям около 38,5 км. Организатор указывает 33 км из села. Место старта и дорогу согласуй заранее.
+Длина по карте без учёта рельефа. Расчётные пути отличаются от фактического проезда.
+
+altai-01-tretya.gpx
+  Третья речка · до каскада и обратно по карте OSM · 1.00 км
+  https://www.openstreetmap.org/way/617440127
+  https://www.openstreetmap.org/way/617440128
+  https://www.openstreetmap.org/way/1384578778
+  https://www.openstreetmap.org/way/1384578779
+  https://www.openstreetmap.org/way/617440130
+
+altai-02-boat-back.gpx
+  Катер · Эстюба → Иогач (схема)
+  https://www.openstreetmap.org/way/27379401
+  https://www.openstreetmap.org/way/719360660
+
+altai-02-boat-out.gpx
+  Катер · Иогач → Киште → Эстюба (схема)
+  https://www.openstreetmap.org/way/719360660
+  https://www.openstreetmap.org/way/27379401
+  https://www.openstreetmap.org/way/27379403
+  https://au-tour.ru/
+
+altai-02-estuba.gpx
+  Эстюба · от причала к водопаду и обратно · 0.60 км
+  https://www.openstreetmap.org/way/917143495
+  https://www.openstreetmap.org/way/917143500
+  https://www.openstreetmap.org/way/917143499
+  https://www.openstreetmap.org/way/917143498
+
+altai-02-from-lift.gpx
+  Пешком · «Грива» → стоянка · 0.12 км
+  https://www.openstreetmap.org/way/1384574925
+  https://www.openstreetmap.org/way/1422322016
+  https://www.openstreetmap.org/way/907031068
+  https://www.openstreetmap.org/way/1384574923
+
+altai-02-griva-down.gpx
+  «Грива» · МКС → ЦУП по карте OSM · 1.17 км
+  https://www.openstreetmap.org/way/907031080
+
+altai-02-griva-up.gpx
+  «Грива» · ЦУП → МКС по карте OSM · 1.17 км
+  https://www.openstreetmap.org/way/907031080
+
+altai-02-to-lift.gpx
+  Пешком · Стоянка → «Грива» · 0.12 км
+  https://www.openstreetmap.org/way/1384574925
+  https://www.openstreetmap.org/way/1422322016
+  https://www.openstreetmap.org/way/907031068
+  https://www.openstreetmap.org/way/1384574923
+
+altai-02-top-down.gpx
+  «Вершина» · Кокуя → МКС по карте OSM · 0.84 км
+  https://www.openstreetmap.org/way/907031079
+
+altai-02-top-up.gpx
+  «Вершина» · МКС → Кокуя по карте OSM · 0.84 км
+  https://www.openstreetmap.org/way/907031079
+
+altai-03-artybash-bus.gpx
+  Автобус · Артыбаш → Горно-Алтайск (расчёт по дорогам) · 158.00 км
+  https://bus.tutu.ru/raspisanie/gorod_artybash/gorno_altajsk_avtovokzal/
+  https://routing.openstreetmap.de/
+
+altai-03-chemal-bus.gpx
+  Автобус · Горно-Алтайск → Чемал (расчёт по дорогам) · 97.71 км
+
+altai-04-chechkysh.gpx
+  Че-Чкыш · от стоянки к водопаду и смотровой · 1.84 км
+  https://www.openstreetmap.org/way/67601669
+  https://www.openstreetmap.org/way/1552305859
+  https://www.openstreetmap.org/way/1552305860
+  https://www.openstreetmap.org/way/67601663
+  https://www.openstreetmap.org/way/1416478798
+
+altai-04-chemal-back.gpx
+  С группой · Бельтир-Туюк → Чемал (расчёт по дорогам) · 63.51 км
+  https://www.openstreetmap.org/way/360011441
+  https://www.openstreetmap.org/way/144216038
+  https://www.openstreetmap.org/way/1052824591
+  https://www.openstreetmap.org/way/144216044
+  https://www.openstreetmap.org/way/182625965
+  https://www.openstreetmap.org/way/420963060
+  https://www.openstreetmap.org/way/123683289
+  https://www.openstreetmap.org/way/1052824593
+  https://www.openstreetmap.org/way/420963063
+  От моста по тракту до села · https://routing.openstreetmap.de/
+
+altai-04-kozya-back.gpx
+  Козья тропа · берег у ГЭС → Советская · 0.95 км
+  https://www.openstreetmap.org/way/957424684
+  https://www.openstreetmap.org/way/957424686
+  https://www.openstreetmap.org/way/297305968
+  https://www.openstreetmap.org/way/366508864
+  https://www.openstreetmap.org/way/1165296657
+
+altai-04-kozya.gpx
+  Козья тропа · Патмос → берег у ГЭС · 1.06 км
+  https://www.openstreetmap.org/way/99473506
+  https://www.openstreetmap.org/way/494926613
+  https://www.openstreetmap.org/way/957424685
+  https://www.openstreetmap.org/way/957424684
+  https://www.openstreetmap.org/way/957424686
+  https://www.openstreetmap.org/way/297305968
+  https://www.openstreetmap.org/way/366508864
+  https://www.openstreetmap.org/way/1165296657
+
+altai-04-kuyus.gpx
+  С группой · мост → Куюс → Бельтир-Туюк (по карте OSM) · 21.94 км
+  https://www.openstreetmap.org/way/420963063
+  https://www.openstreetmap.org/way/1052824593
+  https://www.openstreetmap.org/way/123683289
+  https://www.openstreetmap.org/way/420963060
+  https://www.openstreetmap.org/way/182625965
+  https://www.openstreetmap.org/way/144216044
+  https://www.openstreetmap.org/way/1052824591
+  https://www.openstreetmap.org/way/144216038
+  https://www.openstreetmap.org/way/360011441
+
+altai-04-oroktoy.gpx
+  Пешком · от стоянки к мосту и обратно · 0.21 км
+  https://www.openstreetmap.org/way/420963063
+  https://www.openstreetmap.org/way/33764408
+
+altai-04-patmos.gpx
+  Пешком · Советская → мост на Патмос · 0.11 км
+  https://www.openstreetmap.org/way/957424685
+  https://www.openstreetmap.org/way/494926613
+  https://www.openstreetmap.org/way/99473506
+
+altai-05-gaz-down.gpx
+  ГАЗ-66 · Озеро № 5 → Элекмонар по карте OSM · 38.51 км
+  https://www.openstreetmap.org/way/868761457
+  https://www.openstreetmap.org/way/186524500
+  https://www.openstreetmap.org/way/186600292
+  https://www.openstreetmap.org/way/1549116717
+  https://www.openstreetmap.org/way/109743396
+  https://www.openstreetmap.org/way/67601672
+  https://www.openstreetmap.org/way/67601671
+  https://www.openstreetmap.org/way/173164379
+  https://www.openstreetmap.org/way/977573511
+  https://www.openstreetmap.org/way/173164383
+  https://www.openstreetmap.org/way/172178656
+  https://www.openstreetmap.org/way/279536991
+  https://www.openstreetmap.org/way/416372576
+  https://www.openstreetmap.org/way/279536990
+  https://www.openstreetmap.org/way/977573510
+  https://www.openstreetmap.org/way/279536999
+  https://www.openstreetmap.org/way/416372574
+  https://www.openstreetmap.org/way/416372571
+  https://www.openstreetmap.org/way/416372572
+  https://www.openstreetmap.org/way/416372577
+  https://www.openstreetmap.org/way/416372575
+  https://www.openstreetmap.org/way/227827497
+  https://www.openstreetmap.org/way/227827493
+  https://www.openstreetmap.org/way/227827484
+  https://www.openstreetmap.org/way/416374712
+  https://www.openstreetmap.org/way/416374709
+  https://www.openstreetmap.org/way/227827495
+  https://www.openstreetmap.org/way/227827490
+  https://www.openstreetmap.org/way/416374717
+  https://www.openstreetmap.org/way/416374705
+  https://www.openstreetmap.org/way/227827486
+  https://www.openstreetmap.org/way/309690995
+  https://www.openstreetmap.org/way/416374714
+  https://www.openstreetmap.org/way/416374719
+  https://www.openstreetmap.org/way/764891238
+  https://www.openstreetmap.org/way/283204628
+  https://www.openstreetmap.org/way/283204627
+  https://www.openstreetmap.org/way/54388408
+  https://www.openstreetmap.org/way/283190955
+  https://karakol-tour.ru/group-tour-karakoly
+
+altai-05-gaz-up.gpx
+  ГАЗ-66 · Элекмонар → озеро № 5 по карте OSM · 38.51 км
+  https://www.openstreetmap.org/way/868761457
+  https://www.openstreetmap.org/way/186524500
+  https://www.openstreetmap.org/way/186600292
+  https://www.openstreetmap.org/way/1549116717
+  https://www.openstreetmap.org/way/109743396
+  https://www.openstreetmap.org/way/67601672
+  https://www.openstreetmap.org/way/67601671
+  https://www.openstreetmap.org/way/173164379
+  https://www.openstreetmap.org/way/977573511
+  https://www.openstreetmap.org/way/173164383
+  https://www.openstreetmap.org/way/172178656
+  https://www.openstreetmap.org/way/279536991
+  https://www.openstreetmap.org/way/416372576
+  https://www.openstreetmap.org/way/279536990
+  https://www.openstreetmap.org/way/977573510
+  https://www.openstreetmap.org/way/279536999
+  https://www.openstreetmap.org/way/416372574
+  https://www.openstreetmap.org/way/416372571
+  https://www.openstreetmap.org/way/416372572
+  https://www.openstreetmap.org/way/416372577
+  https://www.openstreetmap.org/way/416372575
+  https://www.openstreetmap.org/way/227827497
+  https://www.openstreetmap.org/way/227827493
+  https://www.openstreetmap.org/way/227827484
+  https://www.openstreetmap.org/way/416374712
+  https://www.openstreetmap.org/way/416374709
+  https://www.openstreetmap.org/way/227827495
+  https://www.openstreetmap.org/way/227827490
+  https://www.openstreetmap.org/way/416374717
+  https://www.openstreetmap.org/way/416374705
+  https://www.openstreetmap.org/way/227827486
+  https://www.openstreetmap.org/way/309690995
+  https://www.openstreetmap.org/way/416374714
+  https://www.openstreetmap.org/way/416374719
+  https://www.openstreetmap.org/way/764891238
+  https://www.openstreetmap.org/way/283204628
+  https://www.openstreetmap.org/way/283204627
+  https://www.openstreetmap.org/way/54388408
+  https://www.openstreetmap.org/way/283190955
+  https://karakol-tour.ru/group-tour-karakoly
+
+altai-05-karakol.gpx
+  Озёра № 5 → № 1 и обратно · вариант с гидом по карте OSM · 5.57 км
+  https://www.openstreetmap.org/way/360836411
+  https://www.openstreetmap.org/way/360836766
+
+altai-07-4x4-back.gpx
+  Внедорожник · Марс-1 → Чаган-Узун по карте OSM · 7.32 км
+  https://www.openstreetmap.org/way/701747028
+  https://www.openstreetmap.org/way/1552218763
+  https://www.openstreetmap.org/way/1106946894
+  https://www.openstreetmap.org/way/833214400
+  https://www.openstreetmap.org/way/829360206
+  https://www.openstreetmap.org/way/1552218748
+
+altai-07-4x4-out.gpx
+  Внедорожник · Чаган-Узун → Марс-1 по карте OSM · 7.32 км
+  https://www.openstreetmap.org/way/701747028
+  https://www.openstreetmap.org/way/1552218763
+  https://www.openstreetmap.org/way/1106946894
+  https://www.openstreetmap.org/way/833214400
+  https://www.openstreetmap.org/way/829360206
+  https://www.openstreetmap.org/way/1552218748
+
+altai-07-geyser.gpx
+  Гейзерное озеро · от стоянки по настилу и обратно · 0.92 км
+  https://www.openstreetmap.org/way/953643654
+  https://www.openstreetmap.org/way/494926650
+  https://www.openstreetmap.org/way/494926649
+  https://www.openstreetmap.org/way/494926648
+  https://www.openstreetmap.org/way/494926652
+  https://www.openstreetmap.org/way/494926651
+
+altai-07-mars.gpx
+  Марс-1 · от кассы через мостик на смотровую и обратно · 1.30 км
+  https://www.openstreetmap.org/way/1552218749
+  https://www.openstreetmap.org/way/829360206
+  https://www.openstreetmap.org/way/1552218744
+  https://www.openstreetmap.org/way/1552218745
+  https://www.openstreetmap.org/way/1552218746
+  https://www.openstreetmap.org/way/1106946887
+  https://www.openstreetmap.org/way/607746206
+  https://www.openstreetmap.org/way/1059074036
+  https://www.openstreetmap.org/way/1106946885
+  https://www.openstreetmap.org/way/1106946884
+  https://www.openstreetmap.org/way/1552218752
+
+altai-09-aktash-bus.gpx
+  Автобус · Акташ → Горно-Алтайск (расчёт по дорогам) · 351.62 км

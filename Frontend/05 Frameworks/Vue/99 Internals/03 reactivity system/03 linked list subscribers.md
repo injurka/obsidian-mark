@@ -10,92 +10,70 @@ vue_version: "3.5.47"
 canonical: "[[Reactivity in Depth]]"
 ---
 
-# Linked List Subscribers (Двусвязные списки)
+# Один Link в двух списках
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · dep.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/dep.ts). Примеры показывают поведение этой версии.
 
-## 1. Концепция и Архитектура (Mental Model)
+## Какие вопросы решает структура
 
-- **`Link` — общий узел двух списков:** `prevDep`/`nextDep` — список `sub.deps` (что читает эффект), `prevSub`/`nextSub` — список `dep.subs` (кто подписан на свойство).
-- **`insertDep` добавляет в хвост** (`sub.depsTail`, `dep.subsTail`): `track` вызывается в порядке исполнения кода, поэтому порядок вставки линеен.
-- **Головы — `sub.deps` и `dep.subs`,** хвосты `depsTail`/`subsTail` — инвариант для O(1) вставки.
-- **Unlink — перекидывание `next`/`prev` у соседей,** O(1); при размонтировании компонента обход `deps` снимает все подписки.
-- **Один Hidden Class у `Link`:** тысячи инстансов аллоцируются моноформно, без деоптимизации массивов разных шейпов.
-- **Обход `subs` идёт от head к tail** — стабильный порядок выполнения дочерних эффектов и вотчеров.
+Пусть эффект карточки читает цену и количество, а эффект бейджа — только количество. После изменения количества нужно найти обоих читателей. При удалении карточки нужно пройти в другом направлении и снять только её подписки.
 
-## 2. Визуализация (Mermaid)
+Схема показывает общая связь B и её соседи в двух списках.
 
 ```mermaid
-flowchart TD
-    subgraph Effect A ["Effect A (Render)"]
-        Link1A -->|nextDep| Link2A
-        Link2A -->|prevDep| Link1A
-    end
-
-    subgraph EffectB ["Effect B (Watcher)"]
-        Link1B
-    end
-
-    subgraph Dep1 ["Dep 1 (user.name)"]
-        Link1A -->|nextSub| Link1B
-        Link1B -->|prevSub| Link1A
-    end
-
-    subgraph Dep2 ["Dep 2 (user.age)"]
-        Link2A
-    end
-
-    %% Cross-relations
-    Link1A -.->|sub| EffectA
-    Link1A -.->|dep| Dep1
-    
-    Link2A -.->|sub| EffectA
-    Link2A -.->|dep| Dep2
-
-    Link1B -.->|sub| EffectB
-    Link1B -.->|dep| Dep1
+flowchart LR
+  A["A · карточка и цена"] -->|"nextDep"| B["B · карточка и количество"]
+  B -->|"prevDep"| A
+  B -->|"nextSub"| C["C · бейдж и количество"]
+  C -->|"prevSub"| B
+  X["Карточка · deps"] --> A
+  Y["Количество · subs"] --> C
 ```
 
-## 3. Ссылки на исходный код
-- `packages/reactivity/src/dep.ts`
-- Канон темы: [[Reactivity in Depth]]
+Схема показывает обычные активные эффекты, которые подписались сначала из карточки, затем из бейджа. **B** — один объект, достижимый по обеим цепочкам. При удалении B важно сохранить связь C с количеством.
 
-## 4. Разбор реализации (Code Deep Dive)
+## Где начало и где конец
 
-Вставка узла в двусвязный список — это базовая алгоритмика, но во Vue она оптимизирована для конкретного юзкейса: `track` всегда добавляет новые зависимости в **хвост** списка эффекта (так как код выполняется линейно).
+| Поле | Роль |
+| --- | --- |
+| `sub.deps` и `sub.depsTail` | Первая и последняя зависимости подписчика |
+| `link.prevDep` и `link.nextDep` | Соседние зависимости того же подписчика |
+| `dep.subs` | Последний узел в списке подписчиков источника |
+| `link.prevSub` и `link.nextSub` | Соседи среди подписчиков одного источника |
+| `dep.subsHead` | Начало для отладочного прохода в DEV |
+| `link.version` | Последняя учтённая версия источника |
 
-```typescript
-// packages/reactivity/src/effect.ts
+Обход уведомлений в `Dep.notify` идёт **от хвоста** через `prevSub`. Отладочные вызовы `onTrigger` имеют отдельный проход от `subsHead` через `nextSub`. Порядок исполнения задач компонентов дальше задаёт планировщик.
 
-function insertDep(sub: Subscriber, dep: Dep) {
-  const link = new Link(sub, dep)
-  
-  // 1. Встраиваем в Effect (горизонтальный список)
-  if (sub.depsTail) {
-    link.prevDep = sub.depsTail
-    sub.depsTail.nextDep = link
-  } else {
-    sub.deps = link // Head
-  }
-  sub.depsTail = link // Tail сдвигается на новый узел
+## Проверка снятия связи
 
-  // 2. Встраиваем в Dep (вертикальный список подписчиков)
-  if (dep.subsTail) {
-    link.prevSub = dep.subsTail
-    dep.subsTail.nextSub = link
-  } else {
-    dep.subs = link // Head
-  }
-  dep.subsTail = link // Tail сдвигается на новый узел
-}
+```js
+import { reactive, watchSyncEffect } from 'vue'
+
+const item = reactive({ price: 5, quantity: 1 })
+const events = []
+const stopCard = watchSyncEffect(() => {
+  events.push('card ' + item.price * item.quantity)
+})
+const stopBadge = watchSyncEffect(() => {
+  events.push('badge ' + item.quantity)
+})
+stopCard()
+item.quantity++
+item.price++
+stopBadge()
+console.log(events)
 ```
 
-Чтобы отписаться от зависимости (unlink), нужно просто перебросить `next`/`prev` указатели у соседей узла.
+Результат — `['card 5', 'badge 1', 'badge 2']`. Остановка обходит список зависимостей карточки. Изменить соседние указатели у известного узла можно за постоянное время. Удаление всех связей эффекта требует прохода по его зависимостям.
 
-## 5. Оптимизации и Edge Cases (Подводные камни)
+У вычисляемого значения есть ещё один случай. При потере последнего подписчика оно может отключиться от своих источников, сохранив список зависимостей и версии для последующей проверки. За это отвечает мягкое удаление в `removeSub(link, true)`.
 
-- **Мгновенная сборка мусора (O(1) Unlink):** Когда компонент демонтируется (unmount), Vue просто пробегается по списку `deps` у его главного эффекта и делает "Unlink" из списков `subs` для каждого `Dep`. Узел `Link` теряет все ссылки на себя и моментально съедается GC.
-- **Megamorphic ICs vs Monomorphic:** Исторически массивы могли деоптимизироваться в V8, если в них клали объекты разных шейпов. Класс `Link` жестко зафиксирован (имеет один Hidden Class). Создание тысяч инстансов `Link` движок оптимизирует феноменально быстро благодаря inline-аллокации.
-- **Порядок обхода:** Эффекты обходятся от `head` до `tail`. Порядок гарантрует стабильность выполнения дочерних компонентов или множественных вотчеров, что важно для предсказуемости UI.
+[[02 dependency tracking v3.4+]] · [[lazy evaluation caching]] · [[10 effect scopes]]
+
+## Ссылки на исходный код
+
+- [`packages/reactivity/src/dep.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/dep.ts)
+- [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts)

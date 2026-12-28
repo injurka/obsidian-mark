@@ -14,14 +14,14 @@ canonical: "[[Reactivity in Depth]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · definePropsDestructure.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/script/definePropsDestructure.ts). Здесь можно сверить современную деструктуризацию props. Исторический Reactivity Transform из этой версии удалён.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
 - **`$ref`/`$computed` были compile-macro в `compiler-sfc`,** а не рантайм-обёрткой: `let count = $ref(0)` превращался в `let count = ref(0)`.
 - **Пайплайн:** Babel AST → поиск вызовов `$ref`/`$computed` → имена в `Set` (`refBindings`) → замена каждого `Identifier` из набора на `MemberExpression` `count.value`.
-- **Замена работает только в `<script setup>`** и только для имён из `refBindings` — обычные `ref()` не преобразовывались.
-- **Фича удалена из ядра в 3.3:** типы (переменная помечена примитивом, ведёт себя как реф) и «невидимая» реактивность без `.value`.
+- **В историческом примере со `<script setup>`** преобразование затрагивало обращения к привязке макроса. Для обычного `ref()` сохранялась явная запись `.value`.
+- **Эксперимент исключён из ядра в 3.4:** типы (переменная помечена примитивом, ведёт себя как реф) и «невидимая» реактивность без `.value`.
 - **Живёт как внешний плагин** `@vue-macros/reactivity-transform`; рантайм-аналог — `unref(val)` (`isRef(val) ? val.value : val`).
 
 ## 2. Визуализация (Mermaid)
@@ -60,11 +60,14 @@ flowchart LR
 ```javascript
 // Псевдокод компилятора:
 if (node.type === 'Identifier' && refBindings.has(node.name)) {
-  return createMemberExpression(node, createIdentifier('value'))
+  replaceNode(createMemberExpression(node, createIdentifier('value')))
 }
 ```
 
 ## 5. Оптимизации и Edge Cases (Подводные камни)
 
-- **Альтернатива (defineModel):** Одной из главных причин использования `$ref` была деструктуризация `props`. В современных версиях Vue эта проблема решена через макрос `defineProps` (с реактивной деструктуризацией) и макрос `defineModel()`, которые предоставляют отличный DX без "скрытой" магии `.value` по всему файлу.
-- **Использование `unref`:** В случаях, когда тип переменной неизвестен (это реф или примитив?), инженеры часто используют `unref(val)`. Это безопасная рантайм-альтернатива компиляторным макросам: `val = isRef(val) ? val.value : val`.
+В современном коде используй `ref` и явную запись `.value` в JavaScript. Реактивная деструктуризация `defineProps` в Vue 3.5 работает в контексте входных параметров, а `defineModel` описывает связь компонента с `v-model`. Ни один из этих макросов не восстанавливает прежнее преобразование произвольных переменных.
+
+Функция `unref(value)` возвращает текущее значение ref или переданный аргумент. Она полезна для чтения значения, но не превращает последующие присваивания локальной переменной в запись в ref.
+
+[Vue · история Reactivity Transform](https://vuejs.org/guide/extras/reactivity-transform.html) · [[ref vs reactive internals]]

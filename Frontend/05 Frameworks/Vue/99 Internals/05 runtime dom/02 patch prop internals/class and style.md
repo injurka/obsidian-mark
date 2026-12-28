@@ -12,6 +12,8 @@ canonical: "[[Rendering Mechanism]]"
 
 # Классы и Стили (Class and Style Binding)
 
+> Версия исходников · [Vue 3.5.47 · class.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/modules/class.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
 > Здесь — устройство `runtime-dom` и ссылки на исходники.
@@ -46,9 +48,9 @@ sequenceDiagram
 ```
 
 ## Ссылки на исходный код
-- Патчинг классов: `packages/runtime-dom/src/modules/class.ts`
-- Патчинг стилей: `packages/runtime-dom/src/modules/style.ts`
-- Нормализация: `packages/shared/src/normalizeProp.ts`
+- Патчинг классов: [`packages/runtime-dom/src/modules/class.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/modules/class.ts)
+- Патчинг стилей: [`packages/runtime-dom/src/modules/style.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/modules/style.ts)
+- Нормализация: [`packages/shared/src/normalizeProp.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/shared/src/normalizeProp.ts)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -78,7 +80,7 @@ export function patchClass(el: Element, value: string | null, isSVG: boolean) {
 }
 ```
 
-**Оптимизация className:** 
+**Оптимизация className:**
 Изменение `el.className` — это микро-оптимизация, которая дает существенный прирост производительности по сравнению с `el.classList.add/remove` или `el.setAttribute('class', value)`. Единственное исключение — SVG-элементы, свойство `className` которых возвращает объект `SVGAnimatedString`, поэтому для них приходится использовать медленный `setAttribute`.
 
 ### 2. Обработка Стилей (patchStyle)
@@ -91,7 +93,7 @@ export function patchClass(el: Element, value: string | null, isSVG: boolean) {
 export function patchStyle(el: Element, prev: any, next: any) {
   const style = (el as HTMLElement).style
   const isCssString = isString(next)
-  
+
   if (next && !isCssString) {
     // 1. Установка новых свойств
     for (const key in next) {

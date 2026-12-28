@@ -10,126 +10,90 @@ vue_version: "3.5.47"
 canonical: "[[Rendering Mechanism]]"
 ---
 
-# Render Effect Setup
+# Как setupRenderEffect связывает компонент и очередь обновлений
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · renderer.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts). Примеры показывают поведение этой версии.
 
+## Первый вызов и запланированная проверка
 
-## Концепция и Архитектура (Mental Model)
+У компонента есть функция `componentUpdateFn`. Она выполняет первый рендер и последующие обновления. Ядро создаёт для неё один `ReactiveEffect`, но оставляет два способа его вызвать. Сокращённый фрагмент из `setupRenderEffect` показывает различие между `update` и `job`.
 
-- **Мост в реактивность:** `setupRenderEffect` создаёт `instance.effect = new ReactiveEffect(componentUpdateFn)` внутри `instance.scope.on()/off()`, затем `instance.update = effect.run.bind(effect)`, `instance.job = effect.runIfDirty.bind(effect)`, `job.id = instance.uid` и `effect.scheduler = () => queueJob(job)`.
-- **`componentUpdateFn` — две ветки по `instance.isMounted`.** Mount: `bm` → `renderComponentRoot` → `patch(null, subTree)` → `initialVNode.el = subTree.el` → `m` в post-queue. Update: `bu` → новый `subTree` → `patch(prevTree, nextTree, hostParentNode(prevTree.el), getNextHostNode(prevTree))` → `u` в post-queue.
-- **`instance.subTree` — инвариант:** всегда нормализованное дерево (минимум `Comment`), поэтому `prevTree.el` всегда даёт валидный anchor для следующего патча.
-- **`instance.scope` — detached `EffectScope`:** эффект рендера создаётся между `scope.on()` и `scope.off()`, поэтому вместе с computed/watch компонента гасится одним `scope.stop()` при unmount.
-- **Scheduler вместо прямого `run`:** N мутаций в одном тике дают один `queueJob(job)` (`runIfDirty`) и один рендер в микрозадаче.
+```ts
+instance.scope.on()
+const effect = (instance.effect = new ReactiveEffect(componentUpdateFn))
+instance.scope.off()
 
-## Визуализация (Mermaid)
+const update = (instance.update = effect.run.bind(effect))
+const job: SchedulerJob = (instance.job = effect.runIfDirty.bind(effect))
+job.i = instance
+job.id = instance.uid
+effect.scheduler = () => queueJob(job)
+toggleRecurse(instance, true)
+update()
+```
+
+`update()` запускает эффект прямо сейчас. `job()` при обработке очереди сначала проверяет изменения версий. Ссылка на экземпляр нужна для диагностики, а `uid` — для порядка обработки. Создание эффекта внутри активной области привязывает его к остановке компонента.
+
+## Что делает componentUpdateFn
+
+Схема показывает от первого вызова update до повторного runIfDirty.
 
 ```mermaid
 sequenceDiagram
-    participant R as setupRenderEffect
-    participant U as componentUpdateFn
-    participant E as ReactiveEffect
-    participant Q as Scheduler
-    R->>U: функция обновления
-    R->>E: new ReactiveEffect(U, scheduler)
-    E->>U: первый run()
-    Note over U: render читает proxy.count
-    U->>E: track(proxy.count)
-    Note over E: позже пользователь меняет proxy.count
-    E->>Q: effect.scheduler()
-    Q->>E: nextTick, микрозадача
-    E->>U: run(), патч VNode
+  participant R as Рендерер
+  participant E as ReactiveEffect
+  participant V as Дерево VNode
+  participant Q as Планировщик
+  R->>E: update вызывает run
+  E->>V: Первое дерево и patch от null
+  Note over E: Во время рендера собраны зависимости
+  E->>Q: Изменение источника вызывает scheduler
+  Q->>E: job вызывает runIfDirty
+  alt Изменён результат
+    E->>V: Сравнить prevTree и nextTree
+  else Все зависимости стабильны
+    E->>E: Пропустить повторный render
+  end
 ```
 
-## Ссылки на исходный код (Source Code References)
-- **Создание эффекта:** `packages/runtime-core/src/renderer.ts` (функция `setupRenderEffect`)
-- **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
+В обычной ветке первого монтирования выполняются хуки до монтирования, `renderComponentRoot` формирует `subTree`, а `patch` создаёт узлы. Хуки после монтирования откладываются через post-эффекты. При обновлении рендерер учитывает новые props и слоты от родителя, сравнивает предыдущее дерево с новым и планирует хуки обновления. Для гидратации и незавершённого асинхронного setup предусмотрены отдельные пути.
 
-## Разбор реализации (Code Deep Dive)
+## Проверка на стабильном computed
 
-Внутри рендерера процесс `mountComponent` вызывает `setupRenderEffect`. 
+```js
+import { createApp, h, ref, computed, nextTick } from 'vue'
 
-```typescript
-// packages/runtime-core/src/renderer.ts
-
-const setupRenderEffect = (
-  instance: ComponentInternalInstance,
-  initialVNode: VNode,
-  container: RendererElement,
-  anchor: RendererNode | null,
-  parentSuspense: SuspenseBoundary | null,
-  isSVG: boolean,
-  optimized: boolean
-) => {
-  // Эта функция будет выполняться при первом рендере и при каждом обновлении
-  const componentUpdateFn = () => {
-    if (!instance.isMounted) {
-      // ---- ФАЗА MOUNT (Первичный рендер) ----
-      
-      // Вызов хуков beforeMount
-      if (instance.bm) { invokeArrayFns(instance.bm) }
-
-      // 1. Запуск render() функции.
-      // Здесь происходит Track реактивных зависимостей (Proxy getters)
-      const subTree = (instance.subTree = renderComponentRoot(instance))
-
-      // 2. Делегирование создания DOM рекурсивно
-      patch(null, subTree, container, anchor, instance, parentSuspense, isSVG)
-      initialVNode.el = subTree.el
-
-      // 3. Вызов хуков mounted в очередь
-      if (instance.m) { queuePostRenderEffect(instance.m, parentSuspense) }
-      instance.isMounted = true
-    } else {
-      // ---- ФАЗА UPDATE (Реактивное обновление) ----
-      
-      // Вызов хуков beforeUpdate
-      if (instance.bu) { invokeArrayFns(instance.bu) }
-
-      // 1. Перегенерация дерева VNode с новыми данными
-      const nextTree = renderComponentRoot(instance)
-      const prevTree = instance.subTree
-      instance.subTree = nextTree
-
-      // 2. Diffing! Сравнение старого и нового дерева
-      patch(
-        prevTree,
-        nextTree,
-        // Использование хост-узла старого поддерева
-        hostParentNode(prevTree.el!)!,
-        getNextHostNode(prevTree),
-        instance,
-        parentSuspense,
-        isSVG
-      )
-
-      // Вызов хуков updated в очередь
-      if (instance.u) { queuePostRenderEffect(instance.u, parentSuspense) }
-    }
+const root = document.createElement('div')
+const total = ref(5100)
+const free = computed(() => total.value >= 5000)
+let renders = 0
+const app = createApp({
+  render() {
+    renders++
+    return h('span', free.value ? 'Бесплатно' : 'Платно')
   }
-
-  // Создание моста с @vue/reactivity
-  // ReactiveEffect принимает функцию и кастомный sheduler
-  const effect = (instance.effect = new ReactiveEffect(
-    componentUpdateFn,
-    // Scheduler определяет, ЧТО делать при триггере (изменении стейта)
-    () => queueJob(update),
-    instance.scope // Привязка к EffectScope для автоматической отписки при unmount
-  ))
-
-  const update: SchedulerJob = (instance.update = () => effect.run())
-  update.id = instance.uid
-
-  // Запуск первого рендера
-  update()
-}
+})
+app.mount(root)
+total.value = 5200
+await nextTick()
+console.log(renders, root.textContent)
+total.value = 4800
+await nextTick()
+console.log(renders, root.textContent)
+app.unmount()
 ```
 
-## Оптимизации и Edge Cases (Подводные камни)
+Первый вывод — «1 Бесплатно». Вход изменился, результат сохранился. Второй — «2 Платно». Если добавить в шаблон саму сумму, появится ещё одна зависимость и изменение 5100 → 5200 тоже потребует рендера.
 
-- **Job Queue (Асинхронный батчинг):** Обратите внимание на `() => queueJob(update)`. Это `scheduler` для `ReactiveEffect`. Если вы сделаете `count.value++` 1000 раз подряд в одном синхронном цикле (например, цикле `for`), Vue не будет рендерить компонент 1000 раз. Вместо того, чтобы немедленно вызывать `effect.run()`, система реактивности вызовет `queueJob`. Этот планировщик (`scheduler.ts`) добавляет функцию `update` в Set (дедупликация) и создает микрозадачу (`Promise.resolve().then(flushJobs)`). Рендер произойдет ровно один раз в конце текущего Event Loop (nextTick).
-- **Infinite Update Loop Prevention:** Что произойдет, если внутри функции `render` изменить реактивный стейт компонента (например, мутировать `count.value` прямо в шаблоне)? Это вызовет trigger эффекта, который поставит задачу на перерендер, который снова изменит `count`, вызывая бесконечный цикл. Vue имеет защиту от этого внутри `flushJobs`: он проверяет, не запущен ли в данный момент тот же самый эффект (т.к. у каждого эффекта есть ID) и выбрасывает ошибку/warning.
-- **Fallback (Условный рендеринг):** `renderComponentRoot` (генерация VNode) всегда гарантирует возврат нормализованного дерева (или хотя бы `Comment` ноды, если компонент рендерит `null`). Это необходимо, чтобы на фазе Update рендерер знал, где находится позиция компонента в DOM (Anchor point) для последующей вставки узлов, если стейт поменяется.
+При размонтировании `scope.stop()` отключает связанные эффекты, а `SchedulerJobFlags.DISPOSED` позволяет пропустить уже ожидающее обновление.
+
+[[05 dirty levels]] · [[job queue microtasks]] · [[unmount and teardown]]
+
+## Ссылки на исходный код
+
+- [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts)
+- [`packages/runtime-core/src/scheduler.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/scheduler.ts)
+- [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts)
+- [`packages/reactivity/src/effectScope.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effectScope.ts)

@@ -1,25 +1,24 @@
-## Описание: 
+# Сколько каналов данных действительно открыто
 
-Содержит статистику о самом peer connection. Эти данные помогают оценить состояние и активность соединения между двумя узлами в рамках WebRTC.
+У звонка есть текстовый чат и совместная доска. Оба канала открылись, затем доску закрыли. В разделе `peer-connection` отчёта [[getStats]] останутся два накопительных счётчика.
 
-## Поля:
+| Поле | В примере | Смысл |
+|---|---|---|
+| `dataChannelsOpened` | 2 | Сколько каналов достигли открытого состояния |
+| `dataChannelsClosed` | 1 | Сколько из открытых каналов закрылось |
 
-### `dataChannelsOpened`
+```js
+async function countOpenChannels(pc) {
+  const report = await pc.getStats()
+  const state = [...report.values()].find(s => s.type === 'peer-connection')
+  if (typeof state?.dataChannelsOpened !== 'number' ||
+      typeof state.dataChannelsClosed !== 'number') return null
+  return state.dataChannelsOpened - state.dataChannelsClosed
+}
+```
 
-- **Описание**: Количество открытых data channels. Data channels используются для передачи произвольных данных поверх WebRTC-соединения.
-- **Тип данных**: Число.
+В примере результат равен единице. Это количество открытых каналов данных в пределах данного соединения. По нему нельзя судить о наличии аудио или видео. При создании нового `RTCPeerConnection` ведите новый ряд наблюдений. Если отчёт не содержит счётчиков, `null` отличает отсутствие данных от нуля.
 
-### `dataChannelsClosed`
+Для анализа входящего видео см. [[inbound-rtp]], для выбранного пути передачи — [[candidate-pair]]. Устаревшие поля `dataChannelsRequested` и `dataChannelsAccepted` не входят в используемый здесь словарь статистики.
 
-- **Описание**: Количество закрытых data channels. Это может указывать на завершение передачи данных или проблемы с соединением.
-- **Тип данных**: Число.
-
-### `dataChannelsRequested`
-
-- **Описание**: Количество запрошенных data channels. Это количество попыток создания data channels с целью передачи данных.
-- **Тип данных**: Число.
-
-### `dataChannelsAccepted`
-
-- **Описание**: Количество принятых data channels. Это количество успешно созданных data channels, которые готовы к передаче данных.
-- **Тип данных**: Число.
+[W3C · RTCPeerConnectionStats](https://www.w3.org/TR/webrtc-stats/)

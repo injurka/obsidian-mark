@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx version="1.1" creator="Altai travel notes" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Пешком · от стоянки к мосту и обратно</name>
+    <desc>По данным OpenStreetMap · 28.12.2026 · © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</desc>
+    <link href="https://www.openstreetmap.org/copyright" />
+  </metadata>
+  <wpt lat="51.1226135" lon="86.1674130">
+    <name>Ороктойский мост · стоянка</name>
+  </wpt>
+  <wpt lat="51.1228576" lon="86.1659458">
+    <name>Восточный подход к мосту</name>
+  </wpt>
+  <wpt lat="51.1226135" lon="86.1674130">
+    <name>Возврат к машине</name>
+  </wpt>
+  <trk>
+    <name>Пешком · от стоянки к мосту и обратно</name>
+    <type>foot</type>
+    <trkseg>
+      <trkpt lat="51.1226135" lon="86.1674130" />
+      <trkpt lat="51.1226260" lon="86.1672153" />
+      <trkpt lat="51.1228576" lon="86.1659458" />
+      <trkpt lat="51.1226260" lon="86.1672153" />
+      <trkpt lat="51.1226135" lon="86.1674130" />
+    </trkseg>
+  </trk>
+</gpx>

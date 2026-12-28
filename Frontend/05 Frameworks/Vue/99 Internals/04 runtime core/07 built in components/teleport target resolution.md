@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · Teleport.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/components/Teleport.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -41,17 +41,17 @@ flowchart LR
         body --> div#app
         div#app --> div_header[div header]
         div#app --> div_main[div main]
-        
+
         body --> div_modal[div#modal-target]
         div_modal --> DOM_Dialog[Dialog]
     end
-    
+
     Modal -->|1. Resolve target '#modal-target'| div_modal
     Modal -->|2. Mount children in target| DOM_Dialog
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Реализация Teleport:** `packages/runtime-core/src/components/Teleport.ts`
+- **Реализация Teleport:** [`packages/runtime-core/src/components/Teleport.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/components/Teleport.ts)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -63,7 +63,7 @@ flowchart LR
 
 export const TeleportImpl = {
   __isTeleport: true,
-  
+
   process(n1, n2, container, anchor, parentComponent, parentSuspense, isSVG, ...) {
     const { mc: mountChildren, pc: patchChildren, o: { insert, querySelector, createText, createComment } } = internals
 
@@ -78,7 +78,7 @@ export const TeleportImpl = {
     // 2. Резолвинг Target-а
     const targetSelector = n2.props && n2.props.to
     let target = null
-    
+
     if (isString(targetSelector)) {
       // Использование DOM API через nodeOps
       target = querySelector(targetSelector)
@@ -101,7 +101,7 @@ export const TeleportImpl = {
         // Если disabled=true, рендерим на старом месте (fallback to inline)
       } else {
         patchChildren(n1, n2, target, null, parentComponent, parentSuspense, isSVG)
-        
+
         // Перемещение (Moving). Если пропс `to` изменился (#modal -> #body)
         if (n2.props.to !== n1.props.to) {
           const nextTarget = (n2.target = querySelector(n2.props.to))

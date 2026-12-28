@@ -12,6 +12,8 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 
 # Структурные директивы (v-if / v-for)
 
+> Версия исходников · [Vue 3.5.47 · vIf.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/transforms/vIf.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
 > Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
@@ -29,12 +31,12 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 ```mermaid
 flowchart TD
     A[Template AST] --> B{Node has v-if?}
-    
+
     B -- Yes --> C[Create IF_NODE]
     C --> D[Create IF_BRANCH_NODE for v-if]
     D --> E[Move Element into IF_BRANCH_NODE]
     C --> F[Replace Element in parent with IF_NODE]
-    
+
     B -- No --> G{Node has v-else?}
     G -- Yes --> H[Find preceding IF_NODE in siblings]
     H --> I[Create IF_BRANCH_NODE for v-else]
@@ -44,8 +46,8 @@ flowchart TD
 
 ## Ссылки на исходный код
 
-- **Трансформация v-if:** `packages/compiler-core/src/transforms/vIf.ts` (функции `transformIf`, `createIfBranch`, `createCodegenNodeForBranch`)
-- **Трансформация v-for:** `packages/compiler-core/src/transforms/vFor.ts`
+- **Трансформация v-if:** [`packages/compiler-core/src/transforms/vIf.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/transforms/vIf.ts) (функции `transformIf`, `createIfBranch`, `createCodegenNodeForBranch`)
+- **Трансформация v-for:** [`packages/compiler-core/src/transforms/vFor.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/transforms/vFor.ts)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -57,7 +59,7 @@ export const transformIf = createStructuralDirectiveTransform(
   /^(if|else|else-if)$/,
   (node, dir, context) => {
     // 1. Enter Phase (срабатывает, когда встречаем v-if)
-    
+
     if (dir.name === 'if') {
       // Создаем новую ветку (branch)
       const branch = createIfBranch(node, dir)

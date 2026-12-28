@@ -16,22 +16,25 @@ transport_types: ["metro", "walk", "bus", "train"]
 booking_status: "planned"
 ---
 
-# 🗓️ День 06 — 🌿 Southern Ridges и Сентоса
+# 🗓️ День 06 · 4 января, понедельник — Southern Ridges и Сентоса
+
+[[05 Сингапур (вс) 🌺 Орхидеи и Чайнатаун|← 03.01]] · [[Personal Note/Travel/06 Singapore-Malaysia/02 - Маршрутный план/Маршрутный план#🗓️ Сводная таблица|Все дни]] · [[07 Пенанг (вт) ✈️ Перелёт и первый вечер|05.01 →]]
 
 ---
 
 ## Перед выходом
 
 > [!SUMMARY] Фокус дня
-> * **14:00 · VivoCity** — за обедом решить, идти ли на Сентосу. Пеший вход через Lobby F на первом этаже.
-> * **При отставании на 30–40 минут** сократить Palawan Beach. Если к 16:40 ещё далеко до Siloso Point, пропустить Fort Siloso и вернуться к Beach Station. На сборы в The Pod оставить час.
+> * **09:45** · От HarbourFront, выход D, идти по Marang Trail. На Mount Faber и в Telok Blangah следовать обходам NParks.
+> * **14:00** · В VivoCity проверить грозу. На Сентосу идти через Lobby F, этаж 1.
+> * **16:40** · Если ещё далеко до Siloso Point, пропустить форт. При отставании сократить Palawan Beach.
 > * **17:10 · Siloso Point** — начать возвращение. Beach Shuttle до Beach Station → Sentosa Express до VivoCity → MRT HarbourFront.
 > * **Завтра в 07:00** — выйти из The Pod с багажом. Вечером сохранить документы офлайн.
 
-> [!IMPORTANT] Southern Ridges · обходы и выход с тропы
-> * При досрочном завершении трека у Henderson Waves сесть на автобус с Henderson Road до HarbourFront.
+> [!IMPORTANT]- Southern Ridges · обходы и выход с тропы
+> * **Если закончить у моста** · Спуститься по указателям на Henderson Road. На остановке [Bef Telok Blangah Hts, 14059](https://maps.google.com/?q=1.2756178,103.8153768) сесть на [автобус 124](https://travelguide.simplygo.com.sg/Bus/Info/124) до конечной HarbourFront Int. Оттуда по указателям к VivoCity.
 > * Сохранить [схему Southern Ridges](https://www.nparks.gov.sg/docs/default-source/parks-docs/shared/hortpark-southern-ridges-diy-walk.pdf#page=3) и оба обхода NParks — [Mount Faber](https://www.nparks.gov.sg/docs/default-source/notices-docs/31-jan-2025-mfp-footpath-closure-at-mt-faber-loop_updated.pdf#page=1) и [Telok Blangah](https://www.nparks.gov.sg/docs/default-source/notices-docs/temporary-closure-of-telok-blangah-hill-park-path_13-jun-2025---31-mar-2028.pdf#page=1). В грозу переждать под крышей, на мост не выходить.
-> * От выхода D в HarbourFront до Telok Blangah MRT запланировано 3 ч 15 мин с остановками. Взять воду, перекус и обувь с хорошим сцеплением.
+> * От HarbourFront D до Telok Blangah A заложено 3 ч 15 мин. По четырём трекам около **3,8 км** плюс выход на террасы. Вода, перекус и обувь с хорошим сцеплением. При расхождении карты и ограждений идти по открытому обходу.
 
 > [!TIP]- Как выбрать поезд
 > На табло искать **Loop**. [Обозначения LTA](https://www.lta.gov.sg/content/dam/ltagov/upcoming_projects/rail_expansion/circle_line_6/pdf/CCL_Wayfinding_FAQs.pdf#page=1) · [Схема Circle Line](https://www.lta.gov.sg/map/mrt/CCL/station_list.html). Если линия недоступна на участке через Marina Bay, запасной путь утром — Bugis EW12 → Outram Park EW16/NE3 → HarbourFront NE1. Обратно от CC28 доехать до HarbourFront и через Outram Park вернуться к Bugis.
@@ -53,8 +56,8 @@ booking_status: "planned"
     * Позавтракать в отеле или взять перекус на Beach Road до выхода на станцию. [[04 Сингапур (сб) 🛬 Прилёт и Marina Bay#Marina Bay · от старого причала к стеклянным куполам|Как заказать тосты и кофе]].
 
 * **08:45 - 08:55** — Пешком от The Pod до Nicoll Highway:
-    * От The Pod на Beach Road дойти до входа на станцию Nicoll Highway CC5.
-    * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Nicoll Highway](https://www.google.com/maps/dir/1.300817,103.860678/1.2997277,103.8634922/?travelmode=walking)
+    * От The Pod на Beach Road дойти до входа A на станцию Nicoll Highway CC5.
+    * _Маршрут на карте (пешком)_: [Google Maps: The Pod → Nicoll Highway](https://www.google.com/maps/dir/1.300817,103.860678/1.3000416,103.8636748/?travelmode=walking)
 
 * **08:55 - 09:45** — MRT Nicoll Highway → HarbourFront:
     * Платформа B, **Clockwise Loop** через Promenade и Bayfront. Проверить, что состав идёт через Bayfront без поворота к Dhoby Ghaut. Через семь остановок выйти на HarbourFront CC29.
@@ -76,23 +79,23 @@ routes:
 ### Southern Ridges · из гавани на холмы и мост Henderson Waves
 
 * **09:45 - 10:45** — Подъём на Mount Faber:
-    * От HarbourFront [выйти через D к Marang Road и началу тропы](https://www.nparks.gov.sg/docs/default-source/parks-docs/shared/hortpark-southern-ridges-diy-walk.pdf#page=3). Подняться по тенистым ступеням к вершине. На Faber Point сделать остановку для панорамы гавани и Сентосы.
+    * От HarbourFront [выйти через D к Marang Road и началу тропы](https://www.nparks.gov.sg/docs/default-source/parks-docs/shared/hortpark-southern-ridges-diy-walk.pdf#page=3). От лестницы Marang Trail подняться к верхней дороге. Пройти мимо станции канатной дороги Faber Peak и продолжить подъём. До вершины от метро около 1,2 км. На Faber Point сделать остановку для панорамы гавани и Сентосы.
     * У самой смотровой стоит оглянуться и на склон. Чуть ниже площадки [серия панно](https://www.nparks.gov.sg/visit/parks/park-detail/mount-faber-park/) рассказывает, как менялся Сингапур. После вчерашней Beach Road интересно сравнить старые виды побережья с портом внизу. Запомнить, куда над водой уходит вереница кабинок.
-    * _Хайкинг-трек_: [Google Maps: HarbourFront → Marang Road → Faber Point](https://www.google.com/maps/dir/1.2659055,103.8215438/1.2669739,103.8214442/1.2718234,103.8175338/?travelmode=walking)
+    * _Хайкинг-трек_: [[sgmy27-06-05-faber.gpx|HarbourFront D → Marang Trail → Faber Point]]
 
 ```gallery
 title: "Mount Faber · карта и панорама"
 images: [
-"sgmy-05-southern-ridges-04.png",
-"sgmy-05-southern-ridges-03.png"
+"sgmy-05-southern-ridges-04.webp",
+"sgmy-05-southern-ridges-03.webp"
 ]
 ```
 
 * **10:45 - 11:30** — Faber Walk → Henderson Waves:
-    * От Faber Point продолжить прогулку к мосту по разметке Faber Walk. На [схеме обхода Mount Faber](https://www.nparks.gov.sg/docs/default-source/notices-docs/31-jan-2025-mfp-footpath-closure-at-mt-faber-loop_updated.pdf#page=1) оранжевый путь без ступеней, чёрный — со ступенями. На месте следовать открытым указателям. [Henderson Waves у NParks](https://www.nparks.gov.sg/visit/parks/telok-blangah-hill-park/special-features/henderson-waves)
+    * От вершины идти по [чёрному обходу NParks со ступенями](https://www.nparks.gov.sg/docs/default-source/notices-docs/31-jan-2025-mfp-footpath-closure-at-mt-faber-loop_updated.pdf#page=1) к Henderson Waves. У Mount Faber Loop пересечь дорогу по разметке. Красный участок закрыт из-за повреждения склона. До дальнего конца моста около 630 м.
     * У [Henderson Waves](https://www.nparks.gov.sg/visit/parks/telok-blangah-hill-park/special-features/henderson-waves) семь изогнутых рёбер. На подходе получается одна длинная волна, а на самом мосту внутри неё обнаруживаются тенистые ниши со скамейками. Здесь ещё хорошо слышны машины на Henderson Road. Дальше за поворотом шум постепенно стихает.
-    * _Ссылка на локацию_: [Google Maps: Henderson Waves](https://www.google.com/maps/search/?api=1&query=Henderson+Waves%2C+Singapore)
-    * _Хайкинг-трек_: [Google Maps: Faber Point → Henderson Waves](https://www.google.com/maps/dir/Faber+Point+Mount+Faber+Park%2C+Singapore/Henderson+Waves%2C+Singapore/data=!4m2!4m1!3e2)
+    * _Ссылка на локацию_: [Google Maps: Henderson Waves](https://maps.google.com/?q=1.2761445,103.8152767)
+    * _Хайкинг-трек_: [[sgmy27-06-06-waves.gpx|Faber Point → лестницы → Henderson Waves]]
 
 > [!TIP] Где закончить прогулку
 > Если жарко или мало сил, идти по указателям к остановкам на Henderson Road и вернуться к HarbourFront. Оттуда ехать на Anticlockwise Loop к Nicoll Highway. Если силы остались, после моста идти в парк.
@@ -109,14 +112,15 @@ images: [
 > [Roots Singapore](https://www.roots.gov.sg/collection-landing/listing/1019145)
 
 * **11:30 - 12:30** — Telok Blangah Hill Park:
-    * После моста идти к Terrace Garden и Alkaff Mansion, затем к Carpark 2 на Telok Blangah Green. До 31 марта 2028 года на участке тропы запланированы работы. Следовать [оранжевому обходу NParks](https://www.nparks.gov.sg/docs/default-source/notices-docs/temporary-closure-of-telok-blangah-hill-park-path_13-jun-2025---31-mar-2028.pdf#page=1) и указателям на месте.
-    * _Хайкинг-трек_: [Google Maps: Henderson Waves → Terrace Garden → Alkaff Mansion → Carpark 2](https://www.google.com/maps/dir/1.2760507,103.8154142/1.278892,103.810508/1.2788927,103.813222/1.2782266,103.812331/?travelmode=walking)
+    * С дальнего конца моста подняться по указателям к **Alkaff Mansion**. Посмотреть на фасад, вернуться по лестнице к Telok Blangah Green, затем к **Carpark 2**. У Therapeutic Garden держаться [оранжевого обхода NParks](https://www.nparks.gov.sg/docs/default-source/notices-docs/temporary-closure-of-telok-blangah-hill-park-path_13-jun-2025---31-mar-2028.pdf#page=1). На нижней поперечной дорожке ремонт склона запланирован до 31 марта 2028 года.
+    * **Если у Carpark 2 до 12:05** · По указателям прогуляться к [полукруглым террасам Terrace Garden](https://maps.google.com/?q=1.2788817,103.8105159) и обратно, примерно полкилометра сверх трека. В 12:15 развернуться. При задержке пропустить террасы.
+    * _Хайкинг-трек_: [[sgmy27-06-07-alkaff.gpx|Henderson Waves → Alkaff Mansion → Carpark 2]]
 
 ```gallery
 title: "Telok Blangah Hill Park · Terrace Garden"
 images: [
-"sgmy-05-telok-blangah-01.png",
-"sgmy-05-telok-blangah-02.png"
+"sgmy-05-telok-blangah-01.webp",
+"sgmy-05-telok-blangah-02.webp"
 ]
 ```
 
@@ -126,14 +130,14 @@ images: [
 ```gallery
 title: "Southern Ridges · дополнительные лесные дорожки"
 images: [
-"sgmy-05-southern-ridges-01.png",
+"sgmy-05-southern-ridges-01.webp",
 "sgmy-05-southern-ridges-02.webp"
 ]
 ```
 
 * **12:30 - 13:00** — Спуск к Telok Blangah CC28:
-    * От Carpark 2 спуститься по открытым дорожкам в сторону Telok Blangah Heights и дальше к станции CC28. Если спуск затянулся, спокойно пообедать и сократить прогулку на острове.
-    * _Маршрут на карте (пешком)_: [Google Maps: Telok Blangah Green · Carpark 2 → Telok Blangah CC28](https://www.google.com/maps/dir/Telok+Blangah+Green+Carpark+2%2C+Singapore/Telok+Blangah+Station%2C+Singapore/data=!4m2!4m1!3e2)
+    * От Carpark 2 вернуться вдоль Telok Blangah Green к лестнице в сторону **Telok Blangah Heights**. На развилке у ограждения продолжить спуск к жилым домам. К станции **Telok Blangah CC28, вход A** около 1,4 км. Если спуск затянулся, сократить Сентосу после обеда.
+    * _Маршрут на карте (пешком)_: [[sgmy27-06-08-cc28.gpx|Carpark 2 → Telok Blangah Heights → MRT CC28]]
 
 ### Обед в VivoCity и выбор маршрута
 
@@ -161,7 +165,7 @@ routes:
 ```gallery
 title: "VivoCity · Food Republic на третьем этаже и заказ в Sergeant"
 images: [
-"sgmy27-06-vivocity-food-republic.jpg",
+"sgmy27-06-vivocity-food-republic.webp",
 "sgmy27-06-vivocity-sergeant-order.png"
 ]
 ```
@@ -172,7 +176,7 @@ images: [
 ### Сентоса · по желанию после трека
 
 * **14:00 - 14:35** — VivoCity → Sentosa Boardwalk → Resorts World:
-    * Из Food Republic спуститься на **Level 1, Lobby F**, выйти к воде и перейти пролив по крытому настилу. На открытом участке посмотреть в сторону Mount Faber и найти над проливом кабинки канатной дороги. На острове идти к [пешеходному входу Resorts World](https://www.rwsentosa.com/en/about/getting-here), спуститься на эскалаторе или лифте на **B1** и следовать указателям **Sentosa Express / Resorts World Station**. На карте отрезок от конца настила до станции показан схематично.
+    * Внутри VivoCity спуститься от Food Republic на **Level 1** и идти по указателям **Lobby F / Sentosa Boardwalk**. Линия на карте начинается у выхода к воде. Перейти пролив по крытому настилу. На открытом участке посмотреть в сторону Mount Faber и найти над проливом кабинки канатной дороги. На острове идти к [пешеходному входу Resorts World](https://www.rwsentosa.com/en/about/getting-here), спуститься на эскалаторе или лифте на **B1** и следовать указателям **Sentosa Express / Resorts World Station**. На карте отрезок от конца настила до станции показан схематично.
     * Пеший вход бесплатный. Посадка на монорельс на третьем этаже VivoCity платная и в план не входит.
     * _Маршрут на карте (пешком)_: [[sgmy27-06-10-boardwalk.gpx|VivoCity Lobby F → Sentosa Boardwalk → Resorts World Station]]
 
@@ -190,13 +194,13 @@ images: [
 ```gallery
 title: "Sentosa Boardwalk · выход к воде и переход через пролив"
 images: [
-"sgmy-05-sentosa-start.jpg",
+"sgmy-05-sentosa-start.webp",
 "sgmy-05-sentosa-boardwalk.jpg"
 ]
 ```
 
-* **14:35 - 14:45** — Sentosa Express → Imbiah:
-    * На Resorts World Station сесть в сторону Beach Station. Через одну остановку выйти на **Imbiah** и идти к Lookout Loop. Если очередь длинная, идти пешком по указателям Sensoryscape.
+* **14:35 - 14:45** — Поезд Sentosa Express · Resorts World → Imbiah:
+    * На станции Resorts World сесть на монорельс в сторону Beach Station. Выйти на следующей станции **Imbiah** и идти к Lookout Loop. Если очередь длинная, идти пешком по указателям Sensoryscape.
     * _Маршрут на карте_: [[sgmy27-06-11-train-1.gpx|Sentosa Express · Resorts World → Imbiah]]
 
 * **14:45 - 15:10** — Sensoryscape · от Lookout Loop к Glow Garden:
@@ -207,8 +211,8 @@ images: [
 ```gallery
 title: "Sensoryscape · узоры дневного света и праздничная подсветка"
 images: [
-"sgmy-05-sentosa-sensoryscape-day.png",
-"sgmy-05-sentosa-sensoryscape.jpg"
+"sgmy-05-sentosa-sensoryscape-day.webp",
+"sgmy-05-sentosa-sensoryscape.webp"
 ]
 ```
 
@@ -224,8 +228,8 @@ images: [
 ```gallery
 title: "Palawan Beach · подвесной мост и вид на берег"
 images: [
-"sgmy-05-sentosa-palawan-bridge.png",
-"sgmy-05-sentosa-palawan-beach.png"
+"sgmy-05-sentosa-palawan-bridge.webp",
+"sgmy-05-sentosa-palawan-beach.webp"
 ]
 ```
 
@@ -235,24 +239,24 @@ images: [
 
 * **16:05 - 16:40** — Siloso Beach → Siloso Point:
     * От Beach Station продолжить на запад по Siloso Beach Walk. У пляжа выйти на песок к лагуне, затем вернуться на дорожку и идти к Siloso Point. У дальнего конца пляжа искать башню с лифтом Fort Siloso Skywalk.
-    * _Маршрут на карте (пешком)_: [Google Maps: Beach Station → Siloso Beach → Skywalk](https://www.google.com/maps/dir/1.2512942,103.8177659/1.2521121,103.817529/1.2581583,103.810586/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Beach Station → Siloso Beach → Skywalk](https://www.google.com/maps/dir/1.2512942,103.8177659/1.2521121,103.817529/1.258163,103.810578/data=!4m2!4m1!3e2)
 
 ```gallery
 title: "Siloso Beach · бухта за пальмами"
 images: [
-"sgmy-05-sentosa-siloso-lagoon.png",
-"sgmy-05-sentosa-siloso.jpg"
+"sgmy-05-sentosa-siloso-lagoon.webp",
+"sgmy-05-sentosa-siloso.webp"
 ]
 ```
 
 > [!TIP] Если к 16:15 ещё на Beach Station
 > Пропустить пеший участок вдоль Siloso. На остановке Beach Station (Transfer Hub) сесть на Bus A до Siloso Point. Если к 16:45 ещё не у лифта, пропустить Skywalk и возвращаться.
 
-* **16:40 - 17:10** — Fort Siloso Skywalk:
+* **16:40 - 17:10** — Прогулка по мосту Fort Siloso Skywalk:
     * Подняться на лифте у Siloso Point. Пройти 181 м над кронами до входа в форт. На обратном пути остановиться там, где открывается вид на берег и канатную дорогу. Спуститься тем же лифтом.
     * [Skywalk](https://www.sentosa.com.sg/en/things-to-do/attractions/fort-siloso-skywalk/) открыт ежедневно с 09:00 до 22:00, вход свободный. Последний вход в сам форт в 17:30. На экспозицию нужно ещё 1,5–2 часа, сегодня разворачиваемся у входа.
     * С этой стороны особенно хорошо видно, как узок вход в гавань между Сентосой и главным островом. Отсюда [батареи форта Силосо](https://www.roots.gov.sg/-/media/Roots/Files/Sentosa-Heritage-Trails/Sentosa-Heritage-Trail_Map_English.pdf#page=1) прикрывали западный вход в Keppel Harbour. Теперь можно найти вдалеке утренний Mount Faber и проследить взглядом весь путь над проливом.
-    * _Ссылка на локацию_: [Google Maps: Fort Siloso Skywalk](https://maps.google.com/?q=Fort+Siloso+Skywalk+Sentosa%2C+Singapore)<iframe src="https://maps.google.com/maps?q=Fort+Siloso+Skywalk+Sentosa%2C+Singapore&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Fort Siloso Skywalk](https://maps.google.com/?q=1.258163,103.810578)<iframe src="https://maps.google.com/maps?q=1.258163,103.810578&amp;output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 > [!NOTE]- История
 > **В какую сторону смотрели пушки**
@@ -268,8 +272,8 @@ images: [
 ```gallery
 title: "Fort Siloso Skywalk · башня лифта, мост и вид на пролив"
 images: [
-"sgmy-05-fort-siloso-lift.png",
-"sgmy-05-fort-siloso-skywalk.png",
+"sgmy-05-fort-siloso-lift.webp",
+"sgmy-05-fort-siloso-skywalk.webp",
 "sgmy-05-sentosa-view.jpg"
 ]
 ```
@@ -278,10 +282,10 @@ images: [
 
 * **17:10 - 17:15** — Пешком от Fort Siloso Skywalk до Siloso Point:
     * От лифта пройти к остановке Beach Shuttle у разворота на Siloso Beach Walk.
-    * _Маршрут на карте (пешком)_: [Google Maps: Fort Siloso Skywalk → Siloso Point · Beach Shuttle](https://www.google.com/maps/dir/1.2581583,103.810586/1.2568784,103.8115749/?travelmode=walking)
+    * _Маршрут на карте (пешком)_: [Google Maps: Fort Siloso Skywalk → Siloso Point · Beach Shuttle](https://www.google.com/maps/dir/1.258163,103.810578/1.2568784,103.8115749/?travelmode=walking)
 
 * **17:15 - 17:40** — Beach Shuttle → Beach Station:
-    * Сесть на бесплатный **Beach Shuttle** в сторону Beach Station. Уточнить у водителя, что едет к монорельсу. От остановки Beach Station пройти к платформе Sentosa Express. Заложить около 15 минут на ожидание. [Остановки и расписание](https://www.sentosa.com.sg/getting-around/). Если шаттл не ходит, вернуться по Siloso Beach Walk.
+    * Сесть на бесплатный **Beach Shuttle** в сторону Beach Station. Уточнить у водителя, что едет к монорельсу. От остановки Beach Station пройти к платформе Sentosa Express. Заложить около 15 минут на ожидание. [Остановки и расписание](https://www.sentosa.com.sg/getting-around/). Если поймать шаттл не удалось, сесть на Bus A к Beach Station или вернуться по Siloso Beach Walk и сдвинуть ужин.
     * _Маршрут на карте_: [[sgmy27-06-18-bus-1.gpx|Beach Shuttle · Siloso Point → Beach Station]]
 
 ```transport
@@ -295,7 +299,7 @@ routes:
     direction: "Beach Station"
 ```
 
-* **17:40 - 18:00** — Sentosa Express → VivoCity:
+* **17:40 - 18:00** — Поезд Sentosa Express · Beach Station → VivoCity:
     * На Beach Station сесть на [монорельс](https://www.sentosa.com.sg/en/things-to-do/attractions/sentosa-express/) до конечной VivoCity через Imbiah и Resorts World. Выезд с острова бесплатный. С уровня 3 по указателям MRT спуститься к Circle Line.
     * _Маршрут на карте_: [[sgmy27-06-19-train-1.gpx|Sentosa Express · Beach Station → VivoCity]]
 
@@ -318,7 +322,7 @@ routes:
 
 * **18:45 - 19:00** — Пешком от Nicoll Highway до The Pod:
     * Дойти до The Pod на Beach Road, оставить вещи и освежиться перед ужином.
-    * _Маршрут на карте (пешком)_: [Google Maps: Nicoll Highway → The Pod](https://www.google.com/maps/dir/1.2997277,103.8634922/1.300817,103.860678/?travelmode=walking)
+    * _Маршрут на карте (пешком)_: [Google Maps: Nicoll Highway → The Pod](https://www.google.com/maps/dir/1.3000416,103.8636748/1.300817,103.860678/?travelmode=walking)
 
 * **19:00 - 19:10** — Пешком до Golden Mile:
     * От The Pod пройти по Beach Road до Golden Mile Food Centre.
@@ -331,8 +335,8 @@ routes:
 ```gallery
 title: "Golden Mile · вход с Beach Road, зал, заказ и пример лапши с креветками в 2012 году"
 images: [
-"sgmy27-06-golden-mile-front.jpg",
-"sgmy27-06-golden-mile-food-centre.jpg",
+"sgmy27-06-golden-mile-front.webp",
+"sgmy27-06-golden-mile-food-centre.webp",
 "sgmy27-06-golden-mile-order.png",
 "sgmy27-06-golden-mile-prawn-noodles.jpg"
 ]
@@ -343,7 +347,7 @@ images: [
     * _Маршрут на карте (пешком)_: [Google Maps: Golden Mile Food Centre → The Pod](https://www.google.com/maps/dir/1.3031546,103.8638712/1.300817,103.860678/data=!4m2!4m1!3e2)
 
 * **20:12 - 21:00** — Сборы в The Pod:
-    * Собрать чемодан и сверить норму багажа AK1720. Сохранить билет, MDAC и адрес Capri by Fraser Penang офлайн. К 22:00 лечь спать. Будильник на 06:20, [[07 Пенанг (вт) ✈️ Перелёт и первый вечер|выход завтра в 07:00]].
+    * Проверить баланс EZ-Link на завтра, при необходимости пополнить на станции. Взвесить чемодан (до 20 кг) и обе вещи в салон вместе (до 7 кг). Сохранить билет, MDAC и адрес Capri by Fraser Penang офлайн. К 22:00 лечь спать. Будильник на 06:20, [[07 Пенанг (вт) ✈️ Перелёт и первый вечер|выход завтра в 07:00]].
 
 ---
 

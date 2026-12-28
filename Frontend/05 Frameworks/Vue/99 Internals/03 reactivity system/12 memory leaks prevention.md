@@ -14,7 +14,7 @@ canonical: "[[Reactivity in Depth]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · dep.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/dep.ts). Примеры показывают поведение этой версии.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
@@ -43,24 +43,24 @@ graph TD
 ```
 
 ## 3. Ссылки на исходный код
-- `packages/reactivity/src/dep.ts` (`WeakMap targetMap`)
-- `packages/runtime-core/src/apiWatch.ts` (привязка к `currentInstance`)
+- [`packages/reactivity/src/dep.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/dep.ts) (`WeakMap targetMap`)
+- [`packages/runtime-core/src/apiWatch.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiWatch.ts) (привязка к `currentInstance`)
 - Канон темы: [[Reactivity in Depth]]
 
 ## 4. Разбор реализации (Code Deep Dive)
 
-Ключевой механизм безопасности ядра — `WeakMap`. 
+Ключевой механизм безопасности ядра — `WeakMap`.
 
 ```typescript
 // packages/reactivity/src/dep.ts
 
-// targetMap использует объект в качестве ключа. 
-// Если на 'target' больше нет ссылок, сборщик мусора V8 уничтожает 
+// targetMap использует объект в качестве ключа.
+// Если на 'target' больше нет ссылок, сборщик мусора V8 уничтожает
 // всю внутреннюю Map (KeyToDepMap), очищая Deps.
 export const targetMap = new WeakMap<any, KeyToDepMap>()
 ```
 
-Создание `ReactiveEffect` учитывает `activeEffectScope` в `packages/reactivity/src/effect.ts`. При размонтировании компонента рендерер вызывает `instance.scope.stop()`. Отдельный scope можно создать и остановить вручную.
+Создание `ReactiveEffect` учитывает `activeEffectScope` в [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts). При размонтировании компонента рендерер вызывает `instance.scope.stop()`. Отдельный scope можно создать и остановить вручную.
 
 ```ts
 import { effectScope, ref, watch } from 'vue'

@@ -71,7 +71,7 @@
 * [[01 Next.js]] — App Router, 4-уровневое кэширование, SSR/SSG/ISR, Edge Computing.
 * [[02 Remix]] — Web Standards, упор на HTTP-кэширование, отсутствие SSG.
 * [[03 Expo (React Native)]] — Continuous Native Generation (CNG), EAS Updates (OTA-релизы).
-* [[04 Vite]] — Замена Webpack, Native ESM, Esbuild vs Rollup.
+* [[04 Vite]] — разработка и сборка приложения, различия версий инструментов.
 
 ### 💾 11. Data Fetching & Caching
 * [[01 TanStack Query (React Query)]] — Управление серверным стейтом, `staleTime` vs `gcTime`, зависимые запросы.
@@ -85,9 +85,11 @@
 * [[04 Internationalization (i18n)]] — Плюрализация (ICU), Cumulative Layout Shift (CLS).
 * [[05 Authentication & Authorization]] — Где хранить JWT (LocalStorage vs HttpOnly Cookie). Route Guards, RBAC на бекенде.
 
----
-> **Совет:** Используйте этот файл как оглавление. Заходите в нужный раздел, повторяйте материал перед интервью или при проектировании архитектуры приложения. Удачи!
 
-### 🔗 Несвязанные файлы (Unlinked Context)
-- [[01 Core Concepts/05 JSX.Element ~ ReactNode ~ React Component|05 JSX.Element ~ ReactNode ~ React Component]]
-- [[История версий (React)]]
+### 13. Справочник React
+
+- [[01 Core Concepts/05 JSX.Element ~ ReactNode ~ React Component|JSX.Element, ReactNode и React Component]] — выбор типа для компонента и его содержимого.
+- [[Handbook (React)|Рецепты React]] — пользовательские хуки и их связь с API браузера.
+- [[История версий (React)]] — что изменилось между версиями.
+
+[[Frameworks|Карта фреймворков]]

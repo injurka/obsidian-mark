@@ -18,7 +18,9 @@ transport_types:
 booking_status: planned
 ---
 
-# 🗓️ День 16: Четверг (14 января) — Chinatown и REXKL
+# 🗓️ День 16 · 14 января, четверг — Чайнатаун и REXKL
+
+[[15 Куала-Лумпур (ср) 💻 Тропы Taman Tugu|← 13.01]] · [[Personal Note/Travel/06 Singapore-Malaysia/02 - Маршрутный план/Маршрутный план#🗓️ Сводная таблица|Все дни]] · [[17 Куала-Лумпур (пт) 💻 Сады Перданы|15.01 →]]
 
 ---
 
@@ -27,14 +29,10 @@ booking_status: planned
 > [!SUMMARY] Фокус дня
 > * **TRX** · Туда пересесть на Kajang Line, обратно на Putrajaya Line к Kwasa Damansara.
 > * **12:00** · Если ещё в очереди, взять еду с собой. В 12:20 выйти к Pasar Seni.
+> * **13:30** · Плановое возвращение в ibis. Если задержался, взять обед с собой. В номере до 14:15.
 
 > [!IMPORTANT] Рынок и книжный лабиринт
 > Central Market и BookXcess в четверг открываются в 10:00. На пересадке в TRX следовать указателям Kajang Line. При ливне сократить уличную часть, переждать под крышей.
-
-> [!NOTE]- Если вышли с рынка раньше
-> [Квартал Kwai Chai Hong](https://maps.google.com/?q=Kwai+Chai+Hong+Kuala+Lumpur) добавить только при запасе времени. К 11:00 быть на Jalan Sultan.
-
----
 
 ## Маршрут
 
@@ -48,7 +46,7 @@ booking_status: planned
 
 * **08:45 - 08:55** — Пешком к станции:
     * Идти по Jalan Cempaka SD 12/5 к входу A.
-    * _Маршрут на карте (пешком)_: [Google Maps: ibis Styles Kuala Lumpur Sri Damansara → Sri Damansara Barat Station Pintu A](https://www.google.com/maps/dir/ibis+Styles+Kuala+Lumpur+Sri+Damansara/Sri+Damansara+Barat+Station+Pintu+A/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: ibis Styles Kuala Lumpur Sri Damansara → Sri Damansara Barat Station Pintu A](https://www.google.com/maps/dir/3.1978355,101.6076512/3.1978429,101.6083453/?travelmode=walking)
 
 * **08:55 - 09:50** — MRT через TRX до Pasar Seni:
     * В сторону Putrajaya Sentral ехать 17 остановок. На TRX перейти на Kajang Line к Kwasa Damansara, ещё три остановки.
@@ -73,13 +71,13 @@ routes:
 ```
 
 * **09:50 - 10:00** — Пешком к фасаду рынка:
-    * По Jalan Hang Kasturi выйти к голубому фасаду. Снять здание до открытия.
-    * _Маршрут на карте (пешком)_: [Google Maps: Pasar Seni Station → Central Market](https://www.google.com/maps/dir/Pasar+Seni+Station+Kuala+Lumpur/Central+Market+Kuala+Lumpur/data=!4m2!4m1!3e2)
+    * От выхода **B** у автобусных платформ идти по Jalan Hang Kasturi к голубому фасаду рынка. Если поезд задержался, сократить время у прилавков.
+    * _Маршрут на карте (пешком)_: [Google Maps: Pasar Seni B → Central Market](https://www.google.com/maps/dir/3.1421773,101.6955663/3.1451249,101.6956458/?travelmode=walking)
 
 * **10:00 - 10:35** — Central Market · ремёсла:
     * На голубом фасаде найти надпись **Pasar Seni**, «рынок искусств». [История рынка](https://centralmarket.com.my/about/) началась в 1888 году с торговли свежими продуктами. Сегодня за этими дверями можно провести всё утро, перебирая яркие отрезы ткани.
     * У прилавка с батиком выбрать два похожих растительных узора и спросить, как их наносили. **Canting** — маленький инструмент с носиком, которым ведут по ткани горячую восковую линию. При технике **cap** мастер раз за разом [оттискивает рисунок штампом](https://batikboutique.com/pages/art-of-batik). Интересно сравнить края лепестков и места, где сходятся повторы. Выходить на Jalan Hang Kasturi.
-    * _Ссылка на локацию_: [Google Maps: Central Market Kuala Lumpur](https://maps.google.com/?q=Central+Market+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Central+Market+Kuala+Lumpur&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Central Market Kuala Lumpur](https://maps.google.com/?q=3.1451249,101.6956458)<iframe src="https://maps.google.com/maps?q=3.1451249,101.6956458&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 > [!NOTE]- История
 > **Как рынок пережил собственное закрытие**
@@ -95,13 +93,13 @@ routes:
 ```gallery
 title: "Central Market (Pasar Seni)"
 images: [
-"sgmy-15-central-market.jpg"
+"sgmy-15-central-market.webp"
 ]
 ```
 
 * **10:35 - 11:00** — Прогулка через Petaling Street:
     * Пройти через ворота, свернуть к Jalan Sultan и найти бывший кинотеатр Rex. В толпе держать телефон и кошелёк ближе к себе.
-    * _Маршрут на карте (пешком)_: [Google Maps: Central Market → Petaling Street Market → REXKL](https://www.google.com/maps/dir/Central+Market+Kuala+Lumpur/Petaling+Street+Market+Kuala+Lumpur/REXKL+Kuala+Lumpur/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Central Market → Petaling Street Market → REXKL](https://www.google.com/maps/dir/3.1451249,101.6956458/3.14482,101.69740/3.1449157,101.6982503/?travelmode=walking)
 
 > [!NOTE]- История
 > **Улица крахмальной фабрики**
@@ -117,14 +115,14 @@ images: [
 ```gallery
 title: "Ворота Petaling Street"
 images: [
-"sgmy-15-petaling-street.jpg"
+"sgmy-15-petaling-street.webp"
 ]
 ```
 
 * **11:00 - 11:30** — Книжный лабиринт REXKL:
     * Войти с Jalan Sultan, 80 и подняться на второй этаж в [**BookXcess**](https://www.bookxcess.com/pages/rex-kl). Сначала пройти вглубь между высокими стеллажами. За очередным узким проходом полки вдруг расступаются, и видно сразу несколько уровней бывшего кинотеатра.
     * С верхнего яруса попробовать мысленно убрать книжные ряды. Где сидел бы зритель с билетом на балкон и куда он смотрел? На обратном пути можно полистать альбом о Малайзии. К 11:30 спуститься на улицу.
-    * _Ссылка на локацию_: [Google Maps: REXKL Kuala Lumpur](https://maps.google.com/?q=REXKL+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=REXKL+Kuala+Lumpur&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: REXKL Kuala Lumpur](https://maps.google.com/?q=3.1449157,101.6982503)<iframe src="https://maps.google.com/maps?q=3.1449157,101.6982503&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 > [!NOTE]- История
 > **Куда смотрела тысяча зрителей**
@@ -140,7 +138,7 @@ images: [
 ```gallery
 title: "REXKL · вход со стороны зала и книжные галереи BookXcess"
 images: [
-"sgmy-15-rexkl-entrance.jpg",
+"sgmy-15-rexkl-entrance.webp",
 "sgmy-15-rexkl-hall.jpg",
 "sgmy-15-rexkl-aisle.jpg"
 ]
@@ -148,11 +146,11 @@ images: [
 
 * **11:30 - 11:40** — Пешком до Lai Foong:
     * По Jalan Sultan дойти до дома 99.
-    * _Маршрут на карте (пешком)_: [Google Maps: REXKL → Lai Foong Lala Noodles](https://www.google.com/maps/dir/REXKL+Kuala+Lumpur/Lai+Foong+Lala+Noodles+Kuala+Lumpur/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: REXKL → Lai Foong Lala Noodles](https://www.google.com/maps/dir/3.1449157,101.6982503/3.1445988,101.6987064/?travelmode=walking)
 
 * **11:40 - 12:20** — Обед в Lai Foong:
     * У дома **99 Jalan Sultan** ищи [неоновую миску над белой вывеской](https://www.kl-lifestyle.com.my/wp-content/uploads/2025/11/KL-Lifestyle-Nov-2025-Issue-Free-e-copy.pdf#page=22). **Lala** означает моллюсков. В [Lai Foong](https://guide.michelin.com/my/en/kuala-lumpur-region/kuala-lumpur/restaurant/lai-fong-lala-noodles) их подают с лапшой в бульоне с имбирём и китайским жёлтым вином. Закажи **Lala Noodle Soup**. В [фотообзоре этого филиала](https://danielfooddiary.com/2024/02/03/laifoonglalanoodles/) в 2024 году суп и жареная лапша стоили по RM17. Сначала попробуй бульон, затем вылови из него тонкую лапшу. При аллергии выбрать другое блюдо в [REXKL](https://rexkl.com/). Если к полудню ещё нет столика, сменить место.
-    * _Ссылка на локацию_: [Google Maps: Lai Foong Lala Noodles Kuala Lumpur](https://maps.google.com/?q=Lai+Foong+Lala+Noodles+Kuala+Lumpur)<iframe src="https://maps.google.com/maps?q=Lai+Foong+Lala+Noodles+Kuala+Lumpur&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Lai Foong Lala Noodles Kuala Lumpur](https://maps.google.com/?q=3.1445988,101.6987064)<iframe src="https://maps.google.com/maps?q=3.1445988,101.6987064&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
 title: "Lai Foong на Jalan Sultan · суп с моллюсками и жареная лапша"
@@ -162,8 +160,8 @@ images: [
 ```
 
 * **12:20 - 12:30** — Пешком до Pasar Seni:
-    * Вернуться к входу со стороны Chinatown.
-    * _Маршрут на карте (пешком)_: [Google Maps: Lai Foong Lala Noodles → Pasar Seni Station](https://www.google.com/maps/dir/Lai+Foong+Lala+Noodles+Kuala+Lumpur/Pasar+Seni+Station+Kuala+Lumpur/data=!4m2!4m1!3e2)
+    * По Jalan Sultan вернуться к входу **A** со стороны Chinatown.
+    * _Маршрут на карте (пешком)_: [Google Maps: Lai Foong Lala Noodles → Pasar Seni A](https://www.google.com/maps/dir/3.1445988,101.6987064/3.1424829,101.6968069/?travelmode=walking)
 
 * **12:30 - 13:20** — MRT до Sri Damansara Barat:
     * По Kajang Line три остановки до TRX. На Putrajaya Line ехать 17 остановок в сторону Kwasa Damansara.
@@ -189,7 +187,7 @@ routes:
 
 * **13:20 - 13:30** — Пешком в гостиницу:
     * На выходе A повернуть на Jalan Cempaka SD 12/5. Нужен дом 5.
-    * _Маршрут на карте (пешком)_: [Google Maps: Sri Damansara Barat Station Pintu A → ibis Styles Kuala Lumpur Sri Damansara](https://www.google.com/maps/dir/Sri+Damansara+Barat+Station+Pintu+A/ibis+Styles+Kuala+Lumpur+Sri+Damansara/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Sri Damansara Barat Station Pintu A → ibis Styles Kuala Lumpur Sri Damansara](https://www.google.com/maps/dir/3.1978429,101.6083453/3.1978355,101.6076512/?travelmode=walking)
 
 ### Работа в ibis
 

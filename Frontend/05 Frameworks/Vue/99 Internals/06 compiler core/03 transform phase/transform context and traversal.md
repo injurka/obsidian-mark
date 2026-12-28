@@ -12,6 +12,8 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 
 # Контекст Трансформации и Обход (Transform Context & Traversal)
 
+> Версия исходников · [Vue 3.5.47 · transform.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/transform.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
 > Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
@@ -37,18 +39,18 @@ sequenceDiagram
     T1-->>Traverse: Returns Exit Function 1
     Traverse->>T2: Call (Down / Enter phase)
     T2-->>Traverse: Returns Exit Function 2
-    
+
     Traverse->>Child: Process Children recursively
     Child-->>Traverse: Children Transformed
-    
+
     Traverse->>T2: Call Exit Function 2 (Up / Exit phase)
     Traverse->>T1: Call Exit Function 1 (Up / Exit phase)
 ```
 
 ## Ссылки на исходный код
 
-- **Ядро трансформации:** `packages/compiler-core/src/transform.ts` (функции `transform`, `traverseNode`)
-- **Контекст:** `packages/compiler-core/src/transform.ts` (интерфейс `TransformContext` и функция `createTransformContext`)
+- **Ядро трансформации:** [`packages/compiler-core/src/transform.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/transform.ts) (функции `transform`, `traverseNode`)
+- **Контекст:** [`packages/compiler-core/src/transform.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/transform.ts) (интерфейс `TransformContext` и функция `createTransformContext`)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -61,7 +63,7 @@ export function traverseNode(
   context: TransformContext
 ) {
   context.currentNode = node
-  
+
   // 1. Enter Phase (сверху вниз)
   const { nodeTransforms } = context
   const exitFns = []
@@ -111,7 +113,7 @@ const myTransform: NodeTransform = (node, context) => {
   if (node.type === NodeTypes.ELEMENT) {
     console.log('Entering element:', node.tag)
   }
-  
+
   return () => {
     // Exit: Делаем что-то ПОСЛЕ того, как дети (node.children) трансформированы
     // Здесь мы можем безопасно читать сгенерированные codegenNode у детей.

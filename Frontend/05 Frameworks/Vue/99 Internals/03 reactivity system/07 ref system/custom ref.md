@@ -10,90 +10,77 @@ vue_version: "3.5.47"
 canonical: "[[Reactivity in Depth]]"
 ---
 
-# Custom Ref (Пользовательские рефы)
+# Как customRef разделяет запись и уведомление
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · ref.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/ref.ts). Примеры показывают поведение этой версии.
 
-## 1. Концепция и Архитектура (Mental Model)
+## Публикация значения по подтверждению
 
-- **`CustomRefImpl`** хранит только `dep` и две функции `_get`/`_set`, полученные из фабрики.
-- **Фабрика вызывается в конструкторе** с `() => trackRefValue(this)` и `() => triggerRefValue(this)`; геттер и сеттер `.value` сами `track`/`trigger` не вызывают.
-- **`__v_isRef = true`** — чтобы `isRef`, `unref` и `proxyRefs` работали с кастомным рефом как с обычным.
-- **Инвариант:** `get` обязан быть чистым (только `track`), иначе `trigger` из геттера даёт бесконечный цикл.
-- **Нет `onScopeDispose`-хука:** таймеры и подписки, созданные фабрикой, надо снимать вручную или через `effectScope`.
+В фильтре каталога полезно отделить ввод текста от применения фильтра. Внешний потребитель видит только опубликованную строку. Фабрика управляет тем, когда зарегистрировать чтение и когда сообщить о новом результате.
 
-## 2. Визуализация (Mermaid)
+```js
+import { customRef, watchSyncEffect } from 'vue'
+
+function stagedRef(initial) {
+  let draft = initial
+  let published = initial
+  let commit
+  const value = customRef((track, trigger) => {
+    commit = () => {
+      if (Object.is(published, draft)) return
+      published = draft
+      trigger()
+    }
+    return {
+      get() { track(); return published },
+      set(next) { draft = next }
+    }
+  })
+  return { value, commit }
+}
+
+const filter = stagedRef('')
+const seen = []
+const stop = watchSyncEffect(() => { seen.push(filter.value.value) })
+filter.value.value = 'рюк'
+filter.value.value = 'рюкзак'
+filter.commit()
+filter.commit()
+stop()
+console.log(seen)
+```
+
+Результат — `['', 'рюкзак']`. Обе записи изменяли только черновик. Первый `commit()` изменил опубликованное значение, второй обнаружил совпадение. Для самого поля ввода нужен доступ к черновику, например отдельная локальная модель формы.
+
+## Что создаётся в ядре
+
+Схема показывает разделение записи черновика и публикации.
 
 ```mermaid
-sequenceDiagram
-    participant UI as Component Render
-    participant CR as CustomRefImpl
-    participant Factory as Factory()
-    participant T as Timer (setTimeout)
-
-    UI->>CR: reads `.value`
-    CR->>Factory: get()
-    Factory->>CR: track()
-    CR-->>UI: returns cached value
-    
-    UI->>CR: sets `.value = 'A'`
-    CR->>Factory: set('A')
-    Factory->>T: starts timer (300ms)
-    
-    T-->>Factory: timer resolves
-    Factory->>CR: trigger()
-    CR-->>UI: Forces re-render
+flowchart LR
+  A["new CustomRefImpl"] --> B["Создать Dep"]
+  B --> C["Передать фабрике связанные track и trigger"]
+  C --> D["Сохранить функции get и set"]
+  D --> E["Чтение value вызывает пользовательский get"]
+  D --> F["Запись value вызывает пользовательский set"]
+  F --> G["Черновик"]
+  G --> H["commit вызывает trigger"]
 ```
 
-## 3. Ссылки на исходный код
-- `packages/reactivity/src/ref.ts` (Класс `CustomRefImpl`)
-- Канон темы: [[Reactivity in Depth]]
+Конструктор создаёт `new Dep()` и вызывает фабрику с `dep.track.bind(dep)` и `dep.trigger.bind(dep)`. Геттер `value` вызывает `_get()` и сохраняет возвращённое значение в `_value`. Сеттер вызывает `_set(newVal)`. Сравнение в `commit` добавлено самим примером, ядро такой проверки за пользовательскую фабрику не делает.
 
-## 4. Разбор реализации (Code Deep Dive)
+## Две частые ошибки
 
-Реализация `customRef` предельно лаконична. Это класс, который принимает фабрику и вызывает её в конструкторе, передавая функции-обёртки.
+Если забыть `track()`, первое чтение вернёт строку, но наблюдатель не получит последующее уведомление. Если создавать новый объект при каждом чтении, дочерний компонент может получить новую ссылку при любом обновлении родителя.
 
-```typescript
-// packages/reactivity/src/ref.ts
+В реализации с задержкой вместо ручного `commit` понадобится ещё и отмена таймера. Если фабрика работает в активном scope, зарегистрируй её через `onScopeDispose`. Для отдельного сервиса верни явный метод завершения.
 
-class CustomRefImpl<T> {
-  public dep?: Dep = undefined
-  public readonly __v_isRef = true
+[[10 effect scopes]] · [[ref vs reactive internals]] · [[on cleanup]]
 
-  private readonly _get: ReturnType<CustomRefFactory<T>>['get']
-  private readonly _set: ReturnType<CustomRefFactory<T>>['set']
+## Ссылки на исходный код
 
-  constructor(factory: CustomRefFactory<T>) {
-    // Вызываем фабрику, инжектируя track и trigger
-    const { get, set } = factory(
-      () => trackRefValue(this),
-      () => triggerRefValue(this)
-    )
-    this._get = get
-    this._set = set
-  }
-
-  get value() {
-    // В отличие от обычного RefImpl, мы НЕ вызываем track() здесь!
-    // Мы ожидаем, что пользователь вызовет track() внутри _get().
-    return this._get()
-  }
-
-  set value(newVal) {
-    // И trigger() мы здесь тоже НЕ вызываем.
-    this._set(newVal)
-  }
-}
-
-export function customRef<T>(factory: CustomRefFactory<T>): Ref<T> {
-  return new CustomRefImpl(factory) as any
-}
-```
-
-## 5. Оптимизации и Edge Cases (Подводные камни)
-
-- **Интеграция с внешними стейт-менеджерами:** `customRef` — идеальный инструмент для связывания Vue с RxJS Observables, Redux сторами или XState машинами. Вы подписываетесь на внешний стор внутри сеттера/конструктора, и вызываете `trigger()`, когда стор пушит новое значение.
-- **Риск бесконечного цикла:** Если в кастомном `get()` вызвать `trigger()`, произойдёт бесконечный цикл. `get()` должен быть идемпотентным (pure) и содержать только `track()`.
-- **Захват памяти:** Если фабрика создает таймеры или подписки, `customRef` не имеет встроенного хука `onScopeDispose` (как у `watch`). Придется вручную управлять отписками, если реф уничтожается (или использовать `effectScope`).
+- [`packages/reactivity/src/ref.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/ref.ts)
+- [`packages/reactivity/src/dep.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/dep.ts)
+- [`packages/reactivity/src/effectScope.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effectScope.ts)

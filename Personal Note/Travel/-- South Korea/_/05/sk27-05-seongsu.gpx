@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Сонгсу · выход 2 → На запад к лесу</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="37.5444263" lon="127.0570324"><name>Сонгсу · выход 2</name></wpt>
+<wpt lat="37.5446389" lon="127.0580088"><name>Onion</name></wpt>
+<wpt lat="37.5429850" lon="127.0535371"><name>Мастерские</name></wpt>
+<wpt lat="37.5440275" lon="127.0483633"><name>На запад к лесу</name></wpt>
+<trk><name>Сонгсу · выход 2 → На запад к лесу</name><type>walk</type><trkseg>
+<trkpt lat="37.5444263" lon="127.0570324"/>
+<trkpt lat="37.5444346" lon="127.0570461"/>
+<trkpt lat="37.5445969" lon="127.0570652"/>
+<trkpt lat="37.5448258" lon="127.0571547"/>
+<trkpt lat="37.5448795" lon="127.0571693"/>
+<trkpt lat="37.5448544" lon="127.0572516"/>
+<trkpt lat="37.5448295" lon="127.0573393"/>
+<trkpt lat="37.5446389" lon="127.0580088"/>
+<trkpt lat="37.5441879" lon="127.0578034"/>
+<trkpt lat="37.5443330" lon="127.0573220"/>
+<trkpt lat="37.5442820" lon="127.0573002"/>
+<trkpt lat="37.5441575" lon="127.0572469"/>
+<trkpt lat="37.5440772" lon="127.0572125"/>
+<trkpt lat="37.5440690" lon="127.0571782"/>
+<trkpt lat="37.5440128" lon="127.0571170"/>
+<trkpt lat="37.5437209" lon="127.0569961"/>
+<trkpt lat="37.5437454" lon="127.0569090"/>
+<trkpt lat="37.5437693" lon="127.0568236"/>
+<trkpt lat="37.5437331" lon="127.0568081"/>
+<trkpt lat="37.5436935" lon="127.0567920"/>
+<trkpt lat="37.5438268" lon="127.0563210"/>
+<trkpt lat="37.5438802" lon="127.0562505"/>
+<trkpt lat="37.5442633" lon="127.0549362"/>
+<trkpt lat="37.5435300" lon="127.0545990"/>
+<trkpt lat="37.5436177" lon="127.0542952"/>
+<trkpt lat="37.5436593" lon="127.0541509"/>
+<trkpt lat="37.5429001" lon="127.0537904"/>
+<trkpt lat="37.5429850" lon="127.0535371"/>
+<trkpt lat="37.5430913" lon="127.0532201"/>
+<trkpt lat="37.5432045" lon="127.0528295"/>
+<trkpt lat="37.5434699" lon="127.0519139"/>
+<trkpt lat="37.5434902" lon="127.0518432"/>
+<trkpt lat="37.5436494" lon="127.0512907"/>
+<trkpt lat="37.5438007" lon="127.0507653"/>
+<trkpt lat="37.5440705" lon="127.0498285"/>
+<trkpt lat="37.5441435" lon="127.0495752"/>
+<trkpt lat="37.5440048" lon="127.0495190"/>
+<trkpt lat="37.5443816" lon="127.0486257"/>
+<trkpt lat="37.5440275" lon="127.0483633"/>
+</trkseg></trk>
+</gpx>

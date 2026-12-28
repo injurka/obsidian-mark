@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Метро Мёндон → Euljiro 1-ga · у входа 6</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="37.5609141" lon="126.9857556"><name>Метро Мёндон</name></wpt>
+<wpt lat="37.5656441" lon="126.9828580"><name>Euljiro 1-ga · у входа 6</name></wpt>
+<trk><name>Метро Мёндон → Euljiro 1-ga · у входа 6</name><type>walk</type><trkseg>
+<trkpt lat="37.5609141" lon="126.9857556"/>
+<trkpt lat="37.5609413" lon="126.9859968"/>
+<trkpt lat="37.5616494" lon="126.9858753"/>
+<trkpt lat="37.5620978" lon="126.9856349"/>
+<trkpt lat="37.5628110" lon="126.9854229"/>
+<trkpt lat="37.5629055" lon="126.9853949"/>
+<trkpt lat="37.5632512" lon="126.9852921"/>
+<trkpt lat="37.5633933" lon="126.9852498"/>
+<trkpt lat="37.5638495" lon="126.9851142"/>
+<trkpt lat="37.5646752" lon="126.9847960"/>
+<trkpt lat="37.5649801" lon="126.9844668"/>
+<trkpt lat="37.5652013" lon="126.9842380"/>
+<trkpt lat="37.5654291" lon="126.9841893"/>
+<trkpt lat="37.5654211" lon="126.9835367"/>
+<trkpt lat="37.5654495" lon="126.9826596"/>
+<trkpt lat="37.5655515" lon="126.9826840"/>
+<trkpt lat="37.5656441" lon="126.9828580"/>
+</trkseg></trk>
+</gpx>

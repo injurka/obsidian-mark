@@ -14,7 +14,7 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · index.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/vue/src/index.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
 
 ## Концепция и Архитектура (Mental Model)
 
@@ -41,11 +41,11 @@ flowchart TD
     subgraph "Compiler Layer"
         CDOM["@vue/compiler-dom<br/>HTML/v-model handling"] --> CCORE["@vue/compiler-core<br/>AST & Codegen"]
     end
-    
+
     subgraph "Shared Utils"
         SH["@vue/shared<br/>Utilities & Constants"]
     end
-    
+
     RDOM -.-> SH
     RCORE -.-> SH
     REA -.-> SH
@@ -58,14 +58,14 @@ flowchart TD
 ```
 
 ## Ссылки на исходный код
-- `packages/vue/src/index.ts` — фасад (точка сборки).
-- `packages/runtime-core/src/renderer.ts` — платформо-независимый движок VDOM.
-- `packages/runtime-dom/src/index.ts` — имплементация DOM-методов и вызов `createRenderer`.
+- [`packages/vue/src/index.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/vue/src/index.ts) — фасад (точка сборки).
+- [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts) — платформо-независимый движок VDOM.
+- [`packages/runtime-dom/src/index.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/index.ts) — имплементация DOM-методов и вызов `createRenderer`.
 - Канон темы: [[Monorepo (pnpm workspace, Turborepo)]]
 
 ## Разбор реализации (Code Deep Dive)
 
-В `packages/runtime-core` определен интерфейс рендерера. Он принимает объект `NodeOps`, который описывает, как работать с реальным окружением:
+В [`packages/runtime-core`](https://github.com/vuejs/core/tree/v3.5.47/packages/runtime-core) определен интерфейс рендерера. Он принимает объект `NodeOps`, который описывает, как работать с реальным окружением:
 
 ```typescript
 // packages/runtime-core/src/renderer.ts
@@ -97,7 +97,7 @@ export const nodeOps: Omit<RendererOptions<Node, Element>, 'patchProp'> = {
     if (parent) parent.removeChild(child)
   },
   createElement: (tag, isSVG, is, props) => {
-    return isSVG 
+    return isSVG
       ? document.createElementNS(svgNS, tag)
       : document.createElement(tag, is ? { is } : undefined)
   }

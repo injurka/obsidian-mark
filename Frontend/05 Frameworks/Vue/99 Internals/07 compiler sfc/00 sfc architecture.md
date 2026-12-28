@@ -12,6 +12,8 @@ canonical: "[[SFC]]"
 
 # SFC Compiler Architecture
 
+> Версия исходников · [Vue 3.5.47 · parse.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/parse.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[SFC]].
 > Здесь — устройство `@vue/compiler-sfc` и ссылки на исходники.
@@ -32,15 +34,15 @@ flowchart TD
     C --> D[compileScript]
     C --> E[compileTemplate]
     C --> F[compileStyle]
-    
+
     D -->|Babel AST/Transform| G(Script Block)
     D -.->|Bindings/Macros| E
-    
+
     F -->|PostCSS| H(Style Block CSS)
     F -.->|CSS Vars injection| D
-    
+
     E -->|compiler-core/dom| I(Render Function Code)
-    
+
     G --> J[SFC Facade Module]
     H --> J
     I --> J
@@ -48,10 +50,10 @@ flowchart TD
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- `packages/compiler-sfc/src/parse.ts` — парсер исходного `.vue` файла.
-- `packages/compiler-sfc/src/compileScript.ts` — компиляция `<script setup>` и макросов.
-- `packages/compiler-sfc/src/compileTemplate.ts` — обертка над `@vue/compiler-dom` для шаблонов.
-- `packages/compiler-sfc/src/compileStyle.ts` — скоупинг и CSS Variables (PostCSS).
+- [`packages/compiler-sfc/src/parse.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/parse.ts) — парсер исходного `.vue` файла.
+- [`packages/compiler-sfc/src/compileScript.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/compileScript.ts) — компиляция `<script setup>` и макросов.
+- [`packages/compiler-sfc/src/compileTemplate.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/compileTemplate.ts) — обертка над `@vue/compiler-dom` для шаблонов.
+- [`packages/compiler-sfc/src/compileStyle.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/compileStyle.ts) — скоупинг и CSS Variables (PostCSS).
 
 ## 4. Разбор реализации (Code Deep Dive)
 Процесс сборки начинается с функции `parse`.
@@ -82,7 +84,7 @@ export function compileScript(
 ): SFCScriptBlock {
   const scriptAst = babelParse(sfc.scriptSetup.content);
   const bindings = analyzeBindings(scriptAst); // 'msg': SetupBinding
-  
+
   // Трансформация макросов (defineProps, etc.)
   const content = transformMacros(scriptAst);
 

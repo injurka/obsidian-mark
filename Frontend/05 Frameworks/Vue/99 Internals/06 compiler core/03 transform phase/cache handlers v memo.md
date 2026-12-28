@@ -12,6 +12,8 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 
 # Кеширование обработчиков и v-memo
 
+> Версия исходников · [Vue 3.5.47 · vMemo.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/transforms/vMemo.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
 > Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
@@ -21,7 +23,7 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 - **Общий кеш:** оба механизма пишут в массив `_cache`; индекс выдаёт `context.cached++` на этапе компиляции, в рантайме это стабильный слот, переживающий ре-рендеры.
 - **`cacheHandlers`:** в `transformOn` инлайн-обработчик оборачивается в `createCacheExpression` → `_cache[n] || (_cache[n] = $event => ...)`; кешируются только статические имена событий (`@[event]` — нет, имя может измениться).
 - **`v-memo`:** `transformMemo` (structural transform) на Exit оборачивает `codegenNode` в `withMemo(deps, () => vnode, _cache, index)`; сравнение зависимостей — строгое `===` поэлементно.
-- **Эффект `withMemo`:** при совпадении массива возвращается `_cache[index]` с `patchFlag = HOISTED`; ленивая функция `() => createVNode(...)` вообще не вызывается, поэтому экономия идёт не только на diff, но и на создании VNode.
+- **Эффект `withMemo`:** при совпадении массива возвращается `_cache[index]` с `patchFlag = CACHED`; ленивая функция `() => createVNode(...)` вообще не вызывается, поэтому экономия идёт не только на diff, но и на создании VNode.
 
 ## Визуализация (Mermaid)
 
@@ -45,9 +47,9 @@ flowchart TD
 
 ## Ссылки на исходный код
 
-- **Трансформация v-memo:** `packages/compiler-core/src/transforms/vMemo.ts`
-- **Рантайм-хелпер withMemo:** `packages/runtime-core/src/helpers/withMemo.ts`
-- **Трансформация v-on (кеширование):** `packages/compiler-core/src/transforms/vOn.ts`
+- **Трансформация v-memo:** [`packages/compiler-core/src/transforms/vMemo.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/transforms/vMemo.ts)
+- **Рантайм-хелпер withMemo:** [`packages/runtime-core/src/helpers/withMemo.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/helpers/withMemo.ts)
+- **Трансформация v-on (кеширование):** [`packages/compiler-core/src/transforms/vOn.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/transforms/vOn.ts)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -60,7 +62,7 @@ flowchart TD
 if (context.cacheHandlers && !isDynamicEvent) {
   // Выделяем уникальный индекс в массивом _cache для этого обработчика
   const cacheIndex = context.cached++
-  
+
   // Создаем AST-узел для кеширующего выражения:
   // _cache[1] || (_cache[1] = $event => _ctx.count++)
   exp = createCacheExpression(
@@ -86,7 +88,7 @@ export const transformMemo = createStructuralDirectiveTransform(
     return () => {
       // На фазе Exit оборачиваем сгенерированный codegenNode в вызов withMemo
       const codegenNode = node.codegenNode || context.currentNode.codegenNode
-      
+
       node.codegenNode = createCallExpression(
         context.helper(WITH_MEMO), // импорт хелпера _withMemo
         [
@@ -101,7 +103,7 @@ export const transformMemo = createStructuralDirectiveTransform(
 )
 ```
 
-В рантайме функция `withMemo` сверяет старый массив зависимостей с новым (через строгое равенство `===` каждого элемента). Если они равны, она просто возвращает `_cache[index]` и ставит флаг `patchFlag = HOISTED`, блокируя дальнейший diffing.
+В рантайме функция `withMemo` сверяет старый массив зависимостей с новым (через строгое равенство `===` каждого элемента). Если они равны, она просто возвращает `_cache[index]` и ставит флаг `patchFlag = CACHED`, блокируя дальнейший diffing.
 
 ## Оптимизации и Edge Cases (Подводные камни)
 

@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · vnode.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/vnode.ts). Листинги упрощены для разбора.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -37,18 +37,18 @@ flowchart TD
     end
 
     subgraph "Block Tree (Runtime)"
-        B[Block: div <br/>dynamicChildren: Array] 
+        B[Block: div <br/>dynamicChildren: Array]
         B -.->|Рекурсивный diff пропущен| S1[h1 - Static]
         B -.->|Рекурсивный diff пропущен| S2[p - Static Shell]
         B -.->|Рекурсивный diff пропущен| S3[i - Static]
-        
+
         B -->|"O(1) Flat diff"| D[span - Dynamic]
     end
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Управление блоками:** `packages/runtime-core/src/vnode.ts` (функции `openBlock`, `setupBlock`, `createBlock`)
-- **Патчинг блоков:** `packages/runtime-core/src/renderer.ts` (функция `patchBlockChildren`)
+- **Управление блоками:** [`packages/runtime-core/src/vnode.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/vnode.ts) (функции `openBlock`, `setupBlock`, `createBlock`)
+- **Патчинг блоков:** [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts) (функция `patchBlockChildren`)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -75,19 +75,19 @@ export function createBlock(
 ): VNode {
   // Создаем обычный VNode
   const vnode = createBaseVNode(type, props, children, patchFlag, dynamicProps, true)
-  
+
   // Присваиваем собранные динамические узлы этому блоку
   // currentBlock был заполнен дочерними динамическими VNode (через createVNode)
   vnode.dynamicChildren = currentBlock || (EMPTY_ARR as any)
-  
+
   // Закрываем блок и возвращаем его
   closeBlock()
-  
+
   // Вставляем этот блок как динамический ребенок в родительский блок (если он есть)
   if (currentBlock) {
     currentBlock.push(vnode)
   }
-  
+
   return vnode
 }
 ```

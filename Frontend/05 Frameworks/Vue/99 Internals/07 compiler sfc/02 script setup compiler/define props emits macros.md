@@ -12,6 +12,8 @@ canonical: "[[SFC]]"
 
 # `defineProps` and `defineEmits` Macros
 
+> Версия исходников · [Vue 3.5.47 · resolveType.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/script/resolveType.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[SFC]].
 > Здесь — устройство `@vue/compiler-sfc` и ссылки на исходники.
@@ -28,20 +30,20 @@ canonical: "[[SFC]]"
 ```mermaid
 flowchart TD
     A[defineProps] --> B{Has TS Type Argument?}
-    
+
     B -->|"Yes: defineProps<Type>()"| C[Type AST Resolution]
     C --> D[Generate Runtime Object from Type AST]
     D --> E[Inject into Component `props` Option]
-    
+
     B -->|"No: defineProps({...})"| F[Extract AST Node]
     F --> G[Move argument to `props` Option]
-    
+
     E & G --> H["Remove macro from setup() body"]
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- `packages/compiler-sfc/src/script/resolveType.ts` — движок вычисления TS-типов (Type Resolver).
-- `packages/compiler-sfc/src/compileScript.ts` — обработка макросов.
+- [`packages/compiler-sfc/src/script/resolveType.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/script/resolveType.ts) — движок вычисления TS-типов (Type Resolver).
+- [`packages/compiler-sfc/src/compileScript.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/compileScript.ts) — обработка макросов.
 
 ## 4. Разбор реализации (Code Deep Dive)
 При парсинге AST файла, компилятор ищет узлы `CallExpression` с идентификаторами `defineProps` или `defineEmits`.
@@ -49,12 +51,12 @@ flowchart TD
 ```typescript
 // script/context.ts
 if (
-  node.type === 'CallExpression' && 
-  node.callee.type === 'Identifier' && 
+  node.type === 'CallExpression' &&
+  node.callee.type === 'Identifier' &&
   node.callee.name === 'defineProps'
 ) {
   // Нашли макрос!
-  
+
   if (node.typeParameters) {
     // 1. Type-only декларация (TS)
     // defineProps<{ msg: string }>()

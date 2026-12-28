@@ -14,7 +14,7 @@ canonical: "[[Vue Router 5]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Router 5]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · apiInject.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiInject.ts). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 - `createRouter` отдаёт объект `Router` с `install(app)`: `app.provide(routerKey, router)`, `app.provide(routeLocationKey, reactive(computed(() => currentRoute.value)))` и регистрация `RouterView`/`RouterLink` глобальными компонентами.
@@ -43,7 +43,7 @@ sequenceDiagram
 - `vue-router/src/router.ts` (Основной класс роутера и метод `install`)
 - `vue-router/src/matcher/index.ts` (Система матчинга маршрутов, основанная на Radix Tree / Prefix Tree)
 - `vue-router/src/components/View.ts` (Реализация `<RouterView>`)
-- `packages/runtime-core/src/apiInject.ts` (Механизмы Provide/Inject в ядре Vue)
+- [`packages/runtime-core/src/apiInject.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiInject.ts) (Механизмы Provide/Inject в ядре Vue)
 - Канон: [[Vue Router 5]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
@@ -60,11 +60,11 @@ export function createRouter(options: RouterOptions): Router {
       // 1. Провайдим инстанс роутера и текущий реактивный маршрут
       app.provide(routerKey, router)
       app.provide(routeLocationKey, reactive(computed(() => currentRoute.value)))
-      
+
       // 2. Регистрация глобальных компонентов
       app.component('RouterView', RouterView)
       app.component('RouterLink', RouterLink)
-      
+
       // 3. Интеграция с Vue Devtools
       if (isBrowser) setupDevtools(app, router)
     },

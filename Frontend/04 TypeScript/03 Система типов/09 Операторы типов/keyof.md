@@ -1,81 +1,50 @@
-В _TypeScript_ существует возможность выводить все публичные, нестатические, принадлежащие типу ключи и на их основе создавать литеральный объединенный тип (`Union`). Для получения ключей нужно указать оператор `keyof`, после которого указывается тип, чьи ключи будут объединены в тип объединение `keyof Type`.
+# keyof — какие ключи разрешены типом
 
-Оператор `keyof` может применяться к любому типу данных.
-
-```ts
-type AliasType = { f1: number; f2: string };
-
-interface IInterfaceType {
-  f1: number;
-  f2: string;
-}
-
-class ClassType {
-  f1: number;
-  f2: string;
-}
-
-let v1: keyof AliasType; // v1: "f1" | "f2"
-let v2: keyof IInterfaceType; // v2: "f1" | "f2"
-let v3: keyof ClassType; // v3: "f1" | "f2"
-let v4: keyof number; // v4: "toString" | "toFixed" | "toExponential" | "toPrecision" | "valueOf" | "toLocaleString"
-```
-
-Как уже было замечено, оператор `keyof` выводит только публичные нестатические ключи типа.
-```ts
-class Type {
-  public static fieldClass: number;
-  public static methodClass(): void {}
-
-  private privateField: number;
-  protected protectedField: string;
-  public publicField: boolean;
-
-  public constructor() {}
-
-  public get property(): number {
-    return NaN;
-  }
-  public set property(value: number) {}
-  public instanceMethod(): void {}
-}
-
-let v1: keyof Type; // a: "publicField" | "property" | "instanceMethod"
-```
-
-В случае, если тип данных не содержит публичных ключей, оператор `keyof` выведет тип `never`.
-```ts
-type AliasType = {};
-
-interface IInterfaceType {}
-
-class ClassType {
-  private f1: number;
-  protected f2: string;
-}
-
-let v1: keyof AliasType; // v1: never
-let v2: keyof IInterfaceType; // v2: never
-let v3: keyof ClassType; // v3: never
-let v4: keyof object; // v4: never
-```
-
-Оператор `keyof` также может использоваться в объявлении обобщенного типа данных. Точнее, с помощью оператора `keyof` можно получить тип, а затем расширить его параметром типа. Важно понимать, что в качестве значения по умолчанию может выступать только тип, совместимый с объединенным типом, полученным на основе ключей.
+Оператор `keyof` получает тип допустимых ключей. Для обычной модели с явно описанными полями это объединение литералов. Среди ключей встречаются строки, числа и символы.
 
 ```ts
-function f1<T, U extends keyof T = keyof T>(): void {}
-```
-
-Напоследок стоит упомянуть об одном неочевидном моменте: оператор `keyof` можно совмещать с оператором `typeof` (_Type Queries_).
-
-```ts
-class Animal {
-  public name: string;
-  public age: number;
+const internal = Symbol('internal')
+type Product = {
+  title: string
+  price: number
+  0: string
+  [internal]: boolean
 }
 
-let animal = new Animal();
-
-let type: typeof animal; // type: { name: string; age: number; }
-let union: keyof typeof animal; // union: "name" | "age"
+type Key = keyof Product // 'title' | 'price' | 0 | typeof internal
+const id: Key = internal
+// @ts-expect-error Поля stock нет
+const missing: Key = 'stock'
 ```
+
+## Чем отличаются модели
+
+| Выражение | Результат |
+| --- | --- |
+| `keyof { [i: number]: string }` | `number` |
+| `keyof { [s: string]: number }` | `string` и `number` из-за преобразования числовых ключей в строки |
+| `keyof unknown` | `never`, до проверки нет гарантированных ключей |
+| `keyof any` | `string`, `number` и `symbol` |
+| `keyof (A \| B)` | Ключи, доступные в обоих вариантах |
+
+У экземпляра класса видны публичные члены экземпляра. Статические свойства относятся к типу конструктора.
+
+```ts
+class Product {
+  static currency = 'RUB'
+  private revision = 1
+  constructor(public title: string) {}
+  label() { return this.title }
+}
+
+type InstanceKey = keyof Product // 'title' | 'label'
+type ClassKey = keyof typeof Product // 'prototype' | 'currency'
+```
+
+## Почему Object.keys даёт другой результат
+
+`Object.keys` во время выполнения перечисляет собственные перечисляемые строковые ключи. Метод прототипа `label` и ключ-символ в такой список не попадут. При этом у фактического объекта могут быть дополнительные поля, потерянные при присваивании более узкому контракту. Приведение результата к `Array<keyof T>` требует отдельного обоснования.
+
+[[keyof в ограничениях|Использование в getProperty]] · [[Index Signatures]] · [[Indexed Access Types]] · [[typeof в позиции типа]]
+
+[TypeScript Handbook об операторе keyof](https://www.typescriptlang.org/docs/handbook/2/keyof-types.html)

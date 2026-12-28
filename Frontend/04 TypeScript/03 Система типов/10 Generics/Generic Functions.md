@@ -33,4 +33,4 @@ const result = mapPair([10, "20"], (num, str) => num + Number(str)); // number
 - Благодаря выводу типов (Type Inference), компилятору в большинстве случаев удается определить тип самостоятельно, избавляя от необходимости писать `<T>` явно.
 
 ## Связанные темы
-- [[Карта знаний TypeScript]]
+[[Generics|Пример getProperty]] · [[Generic Inference]] · [[Generic Constraints]] · [[Карта знаний TypeScript]]

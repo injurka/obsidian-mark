@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · apiInject.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiInject.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -51,7 +51,7 @@ flowchart BT
     C_provides --> B_provides_mod
     B_provides_mod --> A_provides_mod
     A_provides_mod --> App_provides
-    
+
     %% Поиск foo из компонента C
     inject_foo -.->|Не найдено в C| B_provides_mod
     B_provides_mod -.->|Не найдено в B| A_provides_mod
@@ -59,8 +59,8 @@ flowchart BT
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Provide/Inject API:** `packages/runtime-core/src/apiInject.ts`
-- **Инициализация в компоненте:** `packages/runtime-core/src/component.ts` (функция `createComponentInstance`)
+- **Provide/Inject API:** [`packages/runtime-core/src/apiInject.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiInject.ts)
+- **Инициализация в компоненте:** [`packages/runtime-core/src/component.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/component.ts) (функция `createComponentInstance`)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -75,20 +75,20 @@ export function provide<T>(key: InjectionKey<T> | string | number, value: T) {
     if (__DEV__) warn(`provide() can only be used inside setup().`)
     return
   }
-  
+
   let provides = currentInstance.provides
   // По умолчанию инстанс компонента наследует provides родителя.
   // Но если компонент хочет сделать свой provide, он должен создать свой собственный
   // объект provides, где прототипом будет объект provides родителя.
   const parentProvides =
     currentInstance.parent && currentInstance.parent.provides
-  
+
   // Проверка: мы мутируем ли мы уже собственный объект или всё ещё ссылаемся на родительский?
   if (parentProvides === provides) {
     // Создаем новый объект с прототипом родителя! (Ключевая логика)
     provides = currentInstance.provides = Object.create(parentProvides)
   }
-  
+
   // Сохраняем значение
   provides[key as string] = value
 }

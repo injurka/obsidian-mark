@@ -1,14 +1,14 @@
 # Web
 
-Навигация по базе знаний Web.
+Начни с [[Карта знаний Web|маршрутов по задачам]] или найди конкретный механизм ниже.
 
 ## Разделы
 
 ### [[Общее о Web|01. Основы Web]]
 Как работает Web: браузер, HTTP, доставка ресурсов.
-- [[Обзор Web|Обзор Web]] — [[Виды веб-приложений]], [[MPA]], [[SPA]], [[PWA]], [[Web 1.0, Web 2.0 и Web 3.0]]
-- [[Как работает браузер|Как работает Web]] — [[Что происходит при открытии URL]], [[Браузерный event loop]], [[Справочник браузерных событий]]
-- [[HTTP-кэширование|HTTP и доставка ресурсов]] — [[HTTP]], [[HTTP methods и status codes]], [[HTTP headers]], [[Cookies]], [[CDN и edge delivery]]
+- [[Виды веб-приложений]] — [[MPA]], [[SPA]], [[PWA]], [[Web 1.0, Web 2.0 и Web 3.0]]
+- [[Как работает браузер|Как работает Web]] — [[Архитектура браузера]], [[Что происходит при открытии URL]], [[Браузерный event loop]], [[Справочник браузерных событий]]
+- [[HTTP (HTTP и доставка ресурсов)|Протокол HTTP]] — [[HTTP methods и status codes]], [[HTTP headers]], [[Cookies]], [[HTTP-кэширование]], [[CDN и edge delivery]]
 
 ### [[Рендеринг|02. Рендеринг браузера]]
 Как браузер строит и отображает страницу.
@@ -24,28 +24,28 @@
 
 ### [[Архитектура клиентского приложения|04. Архитектура клиентских приложений]]
 Как устроены SPA, PWA, роутинг и UI.
-- **Роутинг:** [[Архитектура роутинга]], [[File-based Routing]], [[Dynamic Routes]], [[Nested Routes]], [[Layout Routes]], [[Route Guards]], [[Data Loaders]], [[Route-level Code Splitting]], [[Redirects]], [[404 Routes]], [[Error Routes]], [[Deep Linking]]
-- **UI-архитектура:** [[Virtual DOM]], [[Состояние приложения]], [[Управление состоянием]], [[Компонентная архитектура]]
+- **Роутинг:** [[Архитектура роутинга]], [[Client-side и server-side routing]], [[Configuration-based Routing]], [[File-based Routing]], [[Dynamic Routes]], [[Nested Routes]], [[Layout Routes]], [[Route Guards]], [[Data Loaders]], [[Route-level Code Splitting]], [[Redirects]], [[404 Routes]], [[Error Routes]], [[Deep Linking]]
+- **UI-архитектура:** [[Virtual DOM (UI-архитектура)|Virtual DOM]], [[Состояние приложения]], [[Управление состоянием]], [[Компонентная архитектура]]
 - **PWA:** [[PWA]], [[Web App Manifest]], [[Service Workers]], [[Offline-first]]
 
 ### [[Производительность Web|05. Производительность]]
 Как измерять и улучшать скорость.
 - [[Core Web Vitals]] — LCP, CLS, INP
-- **Загрузка:** [[Code Splitting]], [[Lazy Loading]], [[Оптимизация JavaScript]], [[Оптимизация CSS]], [[Оптимизация изображений]], [[Оптимизация шрифтов]]
-- **Рендеринг:** [[Reflow, Repaint и Composite]], [[Long Tasks]], [[Main Thread]]
-- **Кэширование:** [[HTTP-кэширование]], [[Кэширование на клиенте]], [[CDN-кэширование]]
+- **Загрузка:** [[Code Splitting]], [[Lazy Loading]], [[Оптимизация JavaScript]], [[Оптимизация CSS (Производительность загрузки)|Оптимизация CSS]], [[Оптимизация изображений]], [[Оптимизация шрифтов]]
+- **Рендеринг:** [[Reflow, Repaint и Composite (Производительность рендеринга)|Reflow, Repaint и Composite]], [[Long Tasks]], [[Main Thread]]
+- **Кэширование:** [[HTTP-кэширование (Кэширование)|HTTP-кэширование]], [[Кэширование на клиенте]], [[CDN-кэширование]]
 - **Измерение:** [[Performance API]], [[Chrome DevTools Performance]], [[Lighthouse]]
 
 ### [[Безопасность Web|06. Безопасность и приватность]]
 Как защищать приложение и данные.
-- [[Same-Origin Policy]], [[CORS]], [[CSP]], [[Modern Web Security]]
-- **Уязвимости:** [[Уязвимости Web|XSS, CSRF]], [[Clickjacking]], [[Open Redirect]], [[Supply Chain Security]]
+- [[Модель безопасности браузера]], [[Same-Origin Policy]], [[CORS (Безопасность и приватность)|CORS]], [[CSP]], [[Modern Web Security]]
+- **Уязвимости:** [[Уязвимости Web|Обзор]], [[XSS (Уязвимости Web)|XSS]], [[CSRF (Уязвимости Web)|CSRF]], [[Clickjacking]], [[Open Redirect]], [[Supply Chain Security]]
 - **Защита данных:** [[Cookies: Secure, HttpOnly, SameSite]], [[Хранение токенов в браузере]], [[Privacy Sandbox]]
 
 ### [[IAM: обзор|07. Identity и Access Management]]
 Как устроены вход, токены, OAuth, SSO и права.
 - **Аутентификация:** [[Basic Authentication]], [[Digest Authentication]], [[Kerberos]], [[LDAP]], [[WebAuthn и Passkeys]], [[Многофакторная аутентификация (MFA)]]
-- **Токены и сессии:** [[JWT]], [[JWT Auth]], [[Refresh Tokens]], [[Сессии и cookies]], [[Access Token vs ID Token]]
+- **Токены и сессии:** [[JWT]], [[Refresh Tokens]], [[Сессии и cookies]], [[Access Token vs ID Token]]
 - **Делегирование и федерация:** [[OAuth 1.0]], [[OAuth 2.0]], [[OpenID Connect]], [[SAML]], [[SSO]]
 - **Авторизация доступа:** [[Авторизация: роли и permissions]], [[RBAC]], [[ABAC]], [[Route Guards и авторизация]]
 
@@ -64,8 +64,8 @@
 
 ## Служебное
 
-- [[Карта знаний Web]]
+- [[Web MOC|Структура раздела]]
 - [[Глоссарий Web]]
-- [[Полезные ссылки]]
+- [[Полезные ссылки (Web)]]
 - [[Правила оформления заметок]]
-- [[История миграции]]
+- [[Web Prompt|Шаблон запроса для подготовки заметок]]

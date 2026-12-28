@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Остановка 01313 → Хванниданниль</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="35.8398752" lon="129.2113020"><name>Остановка 01313</name></wpt>
+<wpt lat="35.8394076" lon="129.2122449"><name>Хваннамдэчхон</name></wpt>
+<wpt lat="35.8384446" lon="129.2104614"><name>Чхонмачхон</name></wpt>
+<wpt lat="35.8389695" lon="129.2098657"><name>Хванниданниль</name></wpt>
+<trk><name>Остановка 01313 → Хванниданниль</name><type>walk</type><trkseg>
+<trkpt lat="35.8398752" lon="129.2113020"/>
+<trkpt lat="35.8397501" lon="129.2108000"/>
+<trkpt lat="35.8395725" lon="129.2108665"/>
+<trkpt lat="35.8391174" lon="129.2110308"/>
+<trkpt lat="35.8392721" lon="129.2113742"/>
+<trkpt lat="35.8394183" lon="129.2115985"/>
+<trkpt lat="35.8394896" lon="129.2118052"/>
+<trkpt lat="35.8394860" lon="129.2120163"/>
+<trkpt lat="35.8394076" lon="129.2122449"/>
+<trkpt lat="35.8394860" lon="129.2120163"/>
+<trkpt lat="35.8394896" lon="129.2118052"/>
+<trkpt lat="35.8394183" lon="129.2115985"/>
+<trkpt lat="35.8392721" lon="129.2113742"/>
+<trkpt lat="35.8391174" lon="129.2110308"/>
+<trkpt lat="35.8389325" lon="129.2108059"/>
+<trkpt lat="35.8388846" lon="129.2107867"/>
+<trkpt lat="35.8385034" lon="129.2108940"/>
+<trkpt lat="35.8384292" lon="129.2108456"/>
+<trkpt lat="35.8383301" lon="129.2107533"/>
+<trkpt lat="35.8382743" lon="129.2106133"/>
+<trkpt lat="35.8382941" lon="129.2105297"/>
+<trkpt lat="35.8383445" lon="129.2104596"/>
+<trkpt lat="35.8384446" lon="129.2104614"/>
+<trkpt lat="35.8383445" lon="129.2104596"/>
+<trkpt lat="35.8382941" lon="129.2105297"/>
+<trkpt lat="35.8382743" lon="129.2106133"/>
+<trkpt lat="35.8383301" lon="129.2107533"/>
+<trkpt lat="35.8384292" lon="129.2108456"/>
+<trkpt lat="35.8385034" lon="129.2108940"/>
+<trkpt lat="35.8388846" lon="129.2107867"/>
+<trkpt lat="35.8389325" lon="129.2108059"/>
+<trkpt lat="35.8391174" lon="129.2110308"/>
+<trkpt lat="35.8395725" lon="129.2108665"/>
+<trkpt lat="35.8397501" lon="129.2108000"/>
+<trkpt lat="35.8395246" lon="129.2099179"/>
+<trkpt lat="35.8389695" lon="129.2098657"/>
+</trkseg></trk>
+</gpx>

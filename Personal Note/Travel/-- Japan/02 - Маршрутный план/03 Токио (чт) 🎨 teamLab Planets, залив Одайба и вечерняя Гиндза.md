@@ -70,7 +70,7 @@ routes:
 ```gallery
 title: "Фасад teamLab Planets"
 images: [
-"jp27-03-planets.jpg"
+"jp27-03-planets.webp"
 ]
 ```
 
@@ -83,7 +83,7 @@ images: [
 ```gallery
 title: "Поезд над заливом"
 images: [
-"jp27-03-yurikamome.jpg"
+"jp27-03-yurikamome.webp"
 ]
 ```
 
@@ -99,7 +99,7 @@ images: [
 ```gallery
 title: "Одайба и Радужный мост"
 images: [
-"jp27-03-liberty.jpg",
+"jp27-03-liberty.webp",
 "jp27-03-odaiba.jpg"
 ]
 ```
@@ -140,7 +140,7 @@ routes:
 ```gallery
 title: "Часы Wako"
 images: [
-"jp27-03-ginza.jpg"
+"jp27-03-ginza.webp"
 ]
 ```
 

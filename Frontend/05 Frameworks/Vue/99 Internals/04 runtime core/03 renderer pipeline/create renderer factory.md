@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · renderer.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -46,8 +46,8 @@ flowchart TD
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Точка создания:** `packages/runtime-core/src/renderer.ts`
-- **Адаптер для DOM:** `packages/runtime-dom/src/index.ts`
+- **Точка создания:** [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts)
+- **Адаптер для DOM:** [`packages/runtime-dom/src/index.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/index.ts)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -88,7 +88,7 @@ function baseCreateRenderer(
   // 2. Определение сотен внутренних функций (patch, mount, unmount, diff...)
   // Эти функции ИСПОЛЬЗУЮТ hostInsert, hostCreateElement и т.д.
   const patch = (...) => { ... }
-  const mountElement = (...) => { 
+  const mountElement = (...) => {
      const el = hostCreateElement(vnode.type)
      hostInsert(el, container)
   }

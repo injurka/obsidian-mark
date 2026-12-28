@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · vnode.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/vnode.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -39,18 +39,18 @@ classDiagram
         +Object el
         +Object appContext
     }
-    
+
     class ElementVNode {
         type: 'div'
         shapeFlag: ELEMENT
     }
-    
+
     class ComponentVNode {
         type: ComponentOptions
         shapeFlag: STATEFUL_COMPONENT
         component: ComponentInternalInstance
     }
-    
+
     class TextVNode {
         type: Symbol(Text)
         children: 'Hello'
@@ -62,7 +62,7 @@ classDiagram
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Определение VNode:** `packages/runtime-core/src/vnode.ts` (интерфейс `VNode` и фабрика `createVNode`)
+- **Определение VNode:** [`packages/runtime-core/src/vnode.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/vnode.ts) (интерфейс `VNode` и фабрика `createVNode`)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -87,15 +87,15 @@ export interface VNode<
   el: HostNode | null
   // Дочерние элементы
   children: VNodeNormalizedChildren
-  
+
   // --- Оптимизации компилятора (Block Tree) ---
   patchFlag: number
   dynamicProps: string[] | null
   dynamicChildren: VNode[] | null
-  
+
   // --- Битовые маски для быстрой маршрутизации в patch() ---
   shapeFlag: number
-  
+
   // Ссылка на инстанс компонента (если VNode описывает компонент)
   component: ComponentInternalInstance | null
   // Ссылка на контекст (нужно для Provide/Inject и плагинов)

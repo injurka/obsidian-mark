@@ -10,92 +10,68 @@ vue_version: "3.5.47"
 canonical: "[[Reactivity in Depth]]"
 ---
 
-# Effect Scopes (Области видимости эффектов)
+# Как effectScope владеет ресурсами
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · effectScope.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effectScope.ts). Примеры показывают поведение этой версии.
 
-## 1. Концепция и Архитектура (Mental Model)
+## Остановить группу и сохранить независимый эффект
 
-- **`activeEffectScope`** — глобальная переменная-стек: `scope.run(fn)` ставит себя активным и восстанавливает предыдущий в `finally`.
-- **Конструктор `ReactiveEffect`** при активном скоупе пушит себя в `scope.effects`; `effectScope(true)` создаёт detached-скоуп, не привязанный к родителю.
-- **`scope.stop()`** проходит `effects` (`effect.stop()` → unlink) и `cleanups` (`onScopeDispose`), затем выставляет `_active = false`.
-- **Вложенные скоупы** собираются в `scope.scopes`, и `stop()` останавливает детей.
-- **У компонента свой `EffectScope`** (`instance.scope`), поэтому `watch`/`computed` из `setup` умирают при unmount.
-- **`onScopeDispose`** — тот же механизм очистки, но без привязки к инстансу компонента (для библиотек и сторов).
+```js
+import { effectScope, ref, watchSyncEffect, onScopeDispose } from 'vue'
 
-## 2. Визуализация (Mermaid)
+const quantity = ref(1)
+const parent = effectScope()
+const events = []
+let detached
+parent.run(() => {
+  watchSyncEffect(() => { events.push('card ' + quantity.value) })
+  onScopeDispose(() => events.push('close card'))
+  effectScope().run(() => onScopeDispose(() => events.push('close child')))
+  detached = effectScope(true)
+  detached.run(() => {
+    watchSyncEffect(() => { events.push('cart ' + quantity.value) })
+  })
+})
+parent.stop()
+quantity.value++
+detached.stop()
+console.log(events)
+```
+
+Сначала оба наблюдателя выводят единицу. При остановке родителя появляются «close card» и «close child». После изменения количества осталась только запись «cart 2». Отдельную область корзины завершает её собственный владелец.
+
+## Как собираются эффекты
+
+Схема показывает регистрация и завершение эффектов одной области.
 
 ```mermaid
-classDiagram
-    class EffectScope {
-        +boolean active
-        +ReactiveEffect[] effects
-        +EffectScope[] scopes
-        +run(fn)
-        +stop()
-    }
-    
-    class GlobalState {
-        +EffectScope activeEffectScope
-    }
-    
-    EffectScope --> EffectScope : nested scopes
-    GlobalState --> EffectScope : current context
+flowchart TD
+  A["scope.run активирует область"] --> B["Создание ReactiveEffect в этой области"]
+  B --> C["Добавить эффект в scope.effects"]
+  C --> D["Восстановить прежнюю область в finally"]
+  D --> E["scope.stop помечает область неактивной"]
+  E --> F["Остановить эффекты"]
+  F --> G["Вызвать зарегистрированные очистки"]
+  G --> H["Остановить присоединённые дочерние области"]
 ```
 
-## 3. Ссылки на исходный код
-- `packages/reactivity/src/effectScope.ts`
-- Канон темы: [[Reactivity in Depth]]
+`activeEffectScope` указывает на текущую область. При вложенном вызове `run` предыдущее значение сохраняется и восстанавливается после синхронного выхода. Область с `detached: true` не добавляется в обычный список потомков. У неё остаётся собственный жизненный цикл.
 
-## 4. Разбор реализации (Code Deep Dive)
+В `stop` флаг `_active` снимается **до** обхода эффектов. После остановки эффектов очищаются списки, выполняются обработчики `onScopeDispose` и останавливаются связанные дочерние области. При самостоятельной остановке дочерняя область также убирается из списка родителя.
 
-Модель `EffectScope` поразительно похожа на модель самих эффектов: она использует стек (через глобальную переменную) для отслеживания вложенности.
+## Наблюдатели и вычисляемые значения
 
-```typescript
-// packages/reactivity/src/effectScope.ts
+В обычном `setup` наблюдатели и эффект рендера связаны с областью компонента. В Vue 3.5 `ComputedRefImpl` сам является подписчиком. Если ссылка на вычисление сохранилась, оно может быть прочитано и после завершения области. Потеря последнего активного читателя отключает отслеживание его входов по отдельному механизму.
 
-export let activeEffectScope: EffectScope | undefined
+Обычный `scope.run(async () => ...)` не распространяет контекст автоматически на произвольное продолжение после `await`. Для таймера или внешней подписки зарегистрируй очистку, пока владелец известен. Остановка реактивного эффекта сама по себе не удаляет слушатель DOM.
 
-export class EffectScope {
-  private _active = true
-  effects: ReactiveEffect[] = []
-  cleanups: (() => void)[] = []
+[[on cleanup]] · [[12 memory leaks prevention]] · [[unmount and teardown]]
 
-  run<T>(fn: () => T): T | undefined {
-    if (this._active) {
-      const currentEffectScope = activeEffectScope
-      activeEffectScope = this // Делаем себя активным
-      try {
-        return fn() // Все created эффекты попадут в this.effects!
-      } finally {
-        activeEffectScope = currentEffectScope // Восстанавливаем
-      }
-    }
-  }
+## Ссылки на исходный код
 
-  stop(fromParent?: boolean) {
-    if (this._active) {
-      // 1. Останавливаем все эффекты (вызовет unlink зависимостей)
-      for (let i = 0, l = this.effects.length; i < l; i++) {
-        this.effects[i].stop()
-      }
-      // 2. Вызываем пользовательские onScopeDispose
-      for (let i = 0, l = this.cleanups.length; i < l; i++) {
-        this.cleanups[i]()
-      }
-      this._active = false
-    }
-  }
-}
-
-// В конструкторе ReactiveEffect есть такая логика:
-// if (activeEffectScope) { activeEffectScope.effects.push(this) }
-```
-
-## 5. Оптимизации и Edge Cases (Подводные камни)
-
-- **Использование в Pinia:** Хранилища Pinia (Stores) под капотом создают собственный `effectScope(true)` (detached scope, независимый от текущего компонента). Поэтому computed-свойства в сторе не умирают вместе с компонентом, который первым их использовал.
-- **Detached Scopes:** Если вызвать `effectScope(true)`, новый скоуп не будет добавлен в массив потомков текущего активного скоупа. Это полезно для создания глобальных синглтонов реактивности, которые должны жить вечно (или управляться вручную), даже если инициализируются внутри компонента.
-- **Хук `onScopeDispose`:** Аналог `onUnmounted`, но для скоупов. Позволяет сторонним библиотекам очищать свои подписки (например, WebSocket соединения), не привязываясь к архитектуре компонентов.
+- [`packages/reactivity/src/effectScope.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effectScope.ts)
+- [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts)
+- [`packages/reactivity/src/computed.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/computed.ts)
+- [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts)

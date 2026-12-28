@@ -12,6 +12,8 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 
 # Трансформация выражений (Expression Transformation)
 
+> Версия исходников · [Vue 3.5.47 · transformExpression.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/transforms/transformExpression.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
 > Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
@@ -44,8 +46,8 @@ flowchart TD
 
 ## Ссылки на исходный код
 
-- **Главный трансформер:** `packages/compiler-core/src/transforms/transformExpression.ts`
-- **Парсер выражений:** `packages/compiler-core/src/babelUtils.ts` (используется `@babel/parser` для `parseExpression`)
+- **Главный трансформер:** [`packages/compiler-core/src/transforms/transformExpression.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/transforms/transformExpression.ts)
+- **Парсер выражений:** [`packages/compiler-core/src/babelUtils.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/babelUtils.ts) (используется `@babel/parser` для `parseExpression`)
 
 ## Разбор реализации (Code Deep Dive)
 

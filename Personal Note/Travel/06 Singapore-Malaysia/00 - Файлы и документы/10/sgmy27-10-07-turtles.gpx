@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Pantai Kerachut → черепаший центр → пляж · по OSM</name>
+    <desc>Расчёт по соединённым тропам OpenStreetMap, 28.12.2026. Состояние тропы и моста уточнить в Park HQ. Линии OSM 42746446, 1151491079.</desc>
+    <copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright>
+    <link href="https://www.wildlife.gov.my/en/taman-negara-pulau-pinang/"><text>PERHILITAN</text></link>
+    <link href="https://www.openstreetmap.org/way/42746446"><text>OpenStreetMap</text></link>
+  </metadata>
+  <wpt lat="5.4527147" lon="100.1840148"><name>Pantai Kerachut</name></wpt>
+  <wpt lat="5.4496668" lon="100.1825264"><name>Turtle Conservation Centre</name></wpt>
+  <wpt lat="5.4527147" lon="100.1840148"><name>Pantai Kerachut</name></wpt>
+  <trk>
+    <name>Pantai Kerachut → черепаший центр → пляж · по OSM</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="5.4527147" lon="100.1840148"/>
+      <trkpt lat="5.4523749" lon="100.1837645"/>
+      <trkpt lat="5.4521015" lon="100.1836100"/>
+      <trkpt lat="5.4518846" lon="100.1835000"/>
+      <trkpt lat="5.4515581" lon="100.1834048"/>
+      <trkpt lat="5.4512627" lon="100.1831743"/>
+      <trkpt lat="5.4511509" lon="100.1831038"/>
+      <trkpt lat="5.4509732" lon="100.1830094"/>
+      <trkpt lat="5.4509110" lon="100.1831178"/>
+      <trkpt lat="5.4503143" lon="100.1827155"/>
+      <trkpt lat="5.4501687" lon="100.1827155"/>
+      <trkpt lat="5.4499818" lon="100.1827329"/>
+      <trkpt lat="5.4498497" lon="100.1826927"/>
+      <trkpt lat="5.4496668" lon="100.1825264"/>
+      <trkpt lat="5.4498497" lon="100.1826927"/>
+      <trkpt lat="5.4499818" lon="100.1827329"/>
+      <trkpt lat="5.4501687" lon="100.1827155"/>
+      <trkpt lat="5.4503143" lon="100.1827155"/>
+      <trkpt lat="5.4509110" lon="100.1831178"/>
+      <trkpt lat="5.4509732" lon="100.1830094"/>
+      <trkpt lat="5.4511509" lon="100.1831038"/>
+      <trkpt lat="5.4512627" lon="100.1831743"/>
+      <trkpt lat="5.4515581" lon="100.1834048"/>
+      <trkpt lat="5.4518846" lon="100.1835000"/>
+      <trkpt lat="5.4521015" lon="100.1836100"/>
+      <trkpt lat="5.4523749" lon="100.1837645"/>
+      <trkpt lat="5.4527147" lon="100.1840148"/>
+    </trkseg>
+  </trk>
+</gpx>

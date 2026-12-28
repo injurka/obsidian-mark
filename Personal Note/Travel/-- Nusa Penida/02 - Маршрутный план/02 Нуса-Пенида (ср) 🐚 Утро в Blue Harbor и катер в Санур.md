@@ -65,8 +65,8 @@ is_ready: false
 ```gallery
 title: "Берег Санура · пирс, лодки и прибой"
 images: [
-"np-boat-01.jpg",
-"np-boat-02.jpg",
+"np-boat-01.webp",
+"np-boat-02.webp",
 "np-boat-03.jpg"
 ]
 ```

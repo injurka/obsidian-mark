@@ -19,7 +19,7 @@ mindmap
         ["Тайваньская рапсодия · ноябрь 2026"]
     🧭 Планы и наброски
       🇷🇺 Россия и Арктика
-        ["🌲 Алтайский Меридиан (10 дней)"]
+        ["🌲 Алтайский Меридиан (4–13 августа 2027)"]
         ["🌌 Мурманск и Териберка (4 дня)"]
         ["🌊 Владивосток и Японское море (7 дней)"]
       🇨🇳 Китай
@@ -62,7 +62,7 @@ mindmap
 
 |  Флаг / Направление  | Название экспедиции                                                                                         | Дней   | Ключевой акцент маршрута                                                                                                  |
 | :------------------: | :---------------------------------------------------------------------------------------------------------- | :----: | :------------------------------------------------------------------------------------------------------------------------ |
-|    🌲 **Россия**     | **[[Personal Note/Travel/-- Altai/Altai\|Алтайский Меридиан]]**                                             | **10** | Телецкое озеро, Чемал, Караколы, Чуйский тракт, Марс, Ретранслятор 3038 м                                                 |
+|    🌲 **Россия**     | **[[Personal Note/Travel/-- Altai/Altai\|Алтайский Меридиан · 4–13 августа 2027]]**                                             | **10** | Телецкое озеро, Чемал, Караколы, Чуйский тракт, Марс, Ретранслятор 3038 м                                                 |
 |    🌌 **Россия**     | **[[Personal Note/Travel/-- Murmansk/Murmansk\|Мурманск и Арктика]]**                                       | **4**  | Ледокол Ленин, Алёша, Териберка, Баренцево море, Саамы, Северное сияние                                                   |
 |    🌊 **Россия**     | **[[Personal Note/Travel/-- Владивосток/Владивосток\|Владивосток и Японское море]]**                        | **7**  | Мыс Тобизина, мыс Вятлина, катер к ларгам, Токаревский маяк, Океанариум, сопки и морепродукты                             |
 |    🇯🇵 **Япония**    | **[[Personal Note/Travel/-- Japan/Japan\|Путь восходящего солнца]]**                                        | **14** | Токио, Камакура (океан), Хаконэ (онсэн), Киото (3д), Нара, каньон Миноо, Осака, Хиросима, Ономити, замок Химэдзи, Осака |
@@ -146,7 +146,18 @@ bunx --bun @limiteddissolve/obsidian-importer \
   --api-url "https://trip-scheduler-api.limited-dissolve.ru" \
   --dir "~/Documents/obsidian-mark/Personal Note/Travel/-- South Korea" \
   --start-date "2027-10-17" \
-  --status draft \
+  --status planned \
+  --visibility public \
+  --validate
+```
+
+### 🇸🇬 🇲🇾 Сингапур и Малайзия (Singapore-Malaysia)
+```bash
+bunx --bun @limiteddissolve/obsidian-importer \
+  --api-url "https://trip-scheduler-api.limited-dissolve.ru" \
+  --dir "~/Documents/obsidian-mark/Personal Note/Travel/06 Singapore-Malaysia" \
+  --start-date "2026-12-30" \
+  --status planned \
   --visibility public \
   --validate
 ```
@@ -157,7 +168,7 @@ bunx --bun @limiteddissolve/obsidian-importer \
   --api-url "https://trip-scheduler-api.limited-dissolve.ru" \
   --dir "~/Documents/obsidian-mark/Personal Note/Travel/-- Murmansk" \
   --start-date "2027-01-29" \
-  --status draft \
+  --status planned \
   --visibility public \
   --validate
 ```
@@ -167,8 +178,8 @@ bunx --bun @limiteddissolve/obsidian-importer \
 bunx --bun @limiteddissolve/obsidian-importer \
   --api-url "https://trip-scheduler-api.limited-dissolve.ru" \
   --dir "~/Documents/obsidian-mark/Personal Note/Travel/-- Altai" \
-  --start-date "2026-08-05" \
-  --status draft \
+  --start-date "2027-08-04" \
+  --status planned \
   --visibility public \
   --validate
 ```

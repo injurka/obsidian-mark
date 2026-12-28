@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx version="1.1" creator="Altai travel notes" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Эстюба · от причала к водопаду и обратно</name>
+    <desc>По данным OpenStreetMap · 28.12.2026 · © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</desc>
+    <link href="https://www.openstreetmap.org/copyright" />
+  </metadata>
+  <wpt lat="51.7444178" lon="87.4445119">
+    <name>Тропа над причалом</name>
+  </wpt>
+  <wpt lat="51.7427488" lon="87.4417546">
+    <name>Водопад · разворот</name>
+  </wpt>
+  <wpt lat="51.7444178" lon="87.4445119">
+    <name>Возвращение к причалу</name>
+  </wpt>
+  <trk>
+    <name>Эстюба · от причала к водопаду и обратно</name>
+    <type>foot</type>
+    <trkseg>
+      <trkpt lat="51.7444178" lon="87.4445119" />
+      <trkpt lat="51.7443872" lon="87.4445067" />
+      <trkpt lat="51.7443547" lon="87.4445012" />
+      <trkpt lat="51.7443298" lon="87.4443322" />
+      <trkpt lat="51.7442933" lon="87.4441874" />
+      <trkpt lat="51.7442352" lon="87.4440908" />
+      <trkpt lat="51.7442003" lon="87.4439862" />
+      <trkpt lat="51.7441172" lon="87.4438548" />
+      <trkpt lat="51.7440990" lon="87.4436724" />
+      <trkpt lat="51.7439528" lon="87.4434793" />
+      <trkpt lat="51.7438980" lon="87.4433184" />
+      <trkpt lat="51.7438964" lon="87.4431333" />
+      <trkpt lat="51.7438333" lon="87.4427873" />
+      <trkpt lat="51.7437668" lon="87.4426076" />
+      <trkpt lat="51.7437419" lon="87.4423917" />
+      <trkpt lat="51.7437490" lon="87.4423038" />
+      <trkpt lat="51.7435111" lon="87.4419853" />
+      <trkpt lat="51.7430809" lon="87.4417654" />
+      <trkpt lat="51.7427488" lon="87.4417546" />
+      <trkpt lat="51.7430809" lon="87.4417654" />
+      <trkpt lat="51.7435111" lon="87.4419853" />
+      <trkpt lat="51.7437490" lon="87.4423038" />
+      <trkpt lat="51.7437419" lon="87.4423917" />
+      <trkpt lat="51.7437668" lon="87.4426076" />
+      <trkpt lat="51.7438333" lon="87.4427873" />
+      <trkpt lat="51.7438964" lon="87.4431333" />
+      <trkpt lat="51.7438980" lon="87.4433184" />
+      <trkpt lat="51.7439528" lon="87.4434793" />
+      <trkpt lat="51.7440990" lon="87.4436724" />
+      <trkpt lat="51.7441172" lon="87.4438548" />
+      <trkpt lat="51.7442003" lon="87.4439862" />
+      <trkpt lat="51.7442352" lon="87.4440908" />
+      <trkpt lat="51.7442933" lon="87.4441874" />
+      <trkpt lat="51.7443298" lon="87.4443322" />
+      <trkpt lat="51.7443547" lon="87.4445012" />
+      <trkpt lat="51.7443872" lon="87.4445067" />
+      <trkpt lat="51.7444178" lon="87.4445119" />
+    </trkseg>
+  </trk>
+</gpx>

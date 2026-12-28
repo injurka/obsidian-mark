@@ -14,7 +14,7 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · packages](https://github.com/vuejs/core/tree/v3.5.47/packages).
 
 Памятка по тому, где искать реализацию ключевых механизмов в репозитории `vuejs/core`.
 
@@ -33,24 +33,24 @@ flowchart TD
   K --> K1["component.ts<br/>инстанс и setup"]
   K1 --> K2["apiLifecycle.ts<br/>onMounted и другие хуки"]
   Q --> C["Компилятор"]
-  C --> C1["packages/compiler-core/src<br/>parse.ts, transform.ts, codegen.ts"]
+  C --> C1["packages/compiler-core/src<br/>parser.ts, transform.ts, codegen.ts"]
 ```
 
 ## Где искать:
 
-- **Реактивность**: `packages/reactivity/src`
+- **Реактивность**: [`packages/reactivity/src`](https://github.com/vuejs/core/tree/v3.5.47/packages/reactivity/src)
   - `reactive.ts`, `ref.ts` — создание реактивных объектов.
   - `effect.ts` — логика `track` и `trigger`, а также класс `ReactiveEffect`.
-  
-- **Виртуальный DOM и Рендеринг**: `packages/runtime-core/src`
+
+- **Виртуальный DOM и Рендеринг**: [`packages/runtime-core/src`](https://github.com/vuejs/core/tree/v3.5.47/packages/runtime-core/src)
   - `renderer.ts` — самая большая часть кода. Здесь находится функция `render`, функция `patch` и алгоритм сравнения (Diff algorithm).
   - `vnode.ts` — создание и структура VNode (`createVNode`).
-  
-- **Компоненты**: `packages/runtime-core/src`
+
+- **Компоненты**: [`packages/runtime-core/src`](https://github.com/vuejs/core/tree/v3.5.47/packages/runtime-core/src)
   - `component.ts` — создание инстанса компонента, вызов `setup()`.
   - `apiLifecycle.ts` — хуки жизненного цикла (`onMounted` и др.).
 
-- **Компилятор**: `packages/compiler-core/src`
+- **Компилятор**: [`packages/compiler-core/src`](https://github.com/vuejs/core/tree/v3.5.47/packages/compiler-core/src)
   - `parse.ts` — парсинг строки шаблона в AST.
   - `transform.ts` — оптимизация и преобразование AST.
   - `codegen.ts` — генерация JavaScript кода render-функции из AST.

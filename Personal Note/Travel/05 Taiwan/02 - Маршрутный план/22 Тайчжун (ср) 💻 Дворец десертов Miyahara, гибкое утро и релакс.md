@@ -56,9 +56,9 @@ booking_status: confirmed
 ```gallery
 title: "Liuchuan Riverside Walk"
 images: [
-  "Pasted image 20261006114522.png",
-  "Pasted image 20261006114558.png",
-  "Pasted image 20261006114618.png"
+  "Pasted image 20261006114522.webp",
+  "Pasted image 20261006114558.webp",
+  "Pasted image 20261006114618.webp"
 ]
 ```
 
@@ -80,9 +80,9 @@ images: [
 ```gallery
 title: "Liuchuan Riverside Walk"
 images: [
-  "Pasted image 20261006114732.png",
-  "Pasted image 20261006115048.png",
-  "Pasted image 20261006115025.png"
+  "Pasted image 20261006114732.webp",
+  "Pasted image 20261006115048.webp",
+  "Pasted image 20261006115025.webp"
 ]
 ```
 

@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx version="1.1" creator="Altai travel notes" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Третья речка · до каскада и обратно по карте OSM</name>
+    <desc>OpenStreetMap · 28.12.2026 · © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</desc>
+    <link href="https://www.openstreetmap.org/copyright" />
+  </metadata>
+  <wpt lat="51.7892676" lon="87.3196852">
+    <name>Вход с Телецкой улицы</name>
+  </wpt>
+  <wpt lat="51.7920607" lon="87.3234599">
+    <name>Каскад · разворот</name>
+  </wpt>
+  <wpt lat="51.7892676" lon="87.3196852">
+    <name>Такси у входа на Телецкой</name>
+  </wpt>
+  <trk>
+    <name>Третья речка · до каскада и обратно по карте OSM</name>
+    <type>foot</type>
+    <trkseg>
+      <trkpt lat="51.7892676" lon="87.3196852" />
+      <trkpt lat="51.7893283" lon="87.3197383" />
+      <trkpt lat="51.7896286" lon="87.3198053" />
+      <trkpt lat="51.7897414" lon="87.3198576" />
+      <trkpt lat="51.7898509" lon="87.3199515" />
+      <trkpt lat="51.7900549" lon="87.3199300" />
+      <trkpt lat="51.7901014" lon="87.3199837" />
+      <trkpt lat="51.7901777" lon="87.3199381" />
+      <trkpt lat="51.7903420" lon="87.3199863" />
+      <trkpt lat="51.7904000" lon="87.3199461" />
+      <trkpt lat="51.7906223" lon="87.3200186" />
+      <trkpt lat="51.7908093" lon="87.3202355" />
+      <trkpt lat="51.7909068" lon="87.3204992" />
+      <trkpt lat="51.7910383" lon="87.3206417" />
+      <trkpt lat="51.7911698" lon="87.3206784" />
+      <trkpt lat="51.7912714" lon="87.3206680" />
+      <trkpt lat="51.7914220" lon="87.3207428" />
+      <trkpt lat="51.7916542" lon="87.3209681" />
+      <trkpt lat="51.7916891" lon="87.3213409" />
+      <trkpt lat="51.7917274" lon="87.3215209" />
+      <trkpt lat="51.7915684" lon="87.3219973" />
+      <trkpt lat="51.7916591" lon="87.3222397" />
+      <trkpt lat="51.7918285" lon="87.3223000" />
+      <trkpt lat="51.7920467" lon="87.3226910" />
+      <trkpt lat="51.7920308" lon="87.3228075" />
+      <trkpt lat="51.7919895" lon="87.3229713" />
+      <trkpt lat="51.7920425" lon="87.3231749" />
+      <trkpt lat="51.7920579" lon="87.3234156" />
+      <trkpt lat="51.7920607" lon="87.3234599" />
+      <trkpt lat="51.7920579" lon="87.3234156" />
+      <trkpt lat="51.7920425" lon="87.3231749" />
+      <trkpt lat="51.7919895" lon="87.3229713" />
+      <trkpt lat="51.7920308" lon="87.3228075" />
+      <trkpt lat="51.7920467" lon="87.3226910" />
+      <trkpt lat="51.7918285" lon="87.3223000" />
+      <trkpt lat="51.7916591" lon="87.3222397" />
+      <trkpt lat="51.7915684" lon="87.3219973" />
+      <trkpt lat="51.7917274" lon="87.3215209" />
+      <trkpt lat="51.7916891" lon="87.3213409" />
+      <trkpt lat="51.7916542" lon="87.3209681" />
+      <trkpt lat="51.7914220" lon="87.3207428" />
+      <trkpt lat="51.7912714" lon="87.3206680" />
+      <trkpt lat="51.7911698" lon="87.3206784" />
+      <trkpt lat="51.7910383" lon="87.3206417" />
+      <trkpt lat="51.7909068" lon="87.3204992" />
+      <trkpt lat="51.7908093" lon="87.3202355" />
+      <trkpt lat="51.7906223" lon="87.3200186" />
+      <trkpt lat="51.7904000" lon="87.3199461" />
+      <trkpt lat="51.7903420" lon="87.3199863" />
+      <trkpt lat="51.7901777" lon="87.3199381" />
+      <trkpt lat="51.7901014" lon="87.3199837" />
+      <trkpt lat="51.7900549" lon="87.3199300" />
+      <trkpt lat="51.7898509" lon="87.3199515" />
+      <trkpt lat="51.7897414" lon="87.3198576" />
+      <trkpt lat="51.7896286" lon="87.3198053" />
+      <trkpt lat="51.7893283" lon="87.3197383" />
+      <trkpt lat="51.7892676" lon="87.3196852" />
+    </trkseg>
+  </trk>
+</gpx>

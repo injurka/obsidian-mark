@@ -12,6 +12,8 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 
 # Preamble и Хелперы (Preamble & Helpers)
 
+> Версия исходников · [Vue 3.5.47 · codegen.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/codegen.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
 > Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
@@ -30,21 +32,21 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 flowchart TD
     A["Transform Phase"] -->|"Encounter v-on"| B["context.helper(RESOLVE_COMPONENT)"]
     A -->|"Encounter {{ }}"| C["context.helper(TO_DISPLAY_STRING)"]
-    
+
     B & C --> D["AST contains Set of required helpers"]
-    
+
     D --> E["Codegen Phase"]
     E --> F["Generate Preamble"]
     F --> G["import { resolveComponent as _resolveComponent, toDisplayString as _toDisplayString } from 'vue'"]
-    
+
     E --> H["Generate render() function"]
     H --> I["Uses _resolveComponent and _toDisplayString"]
 ```
 
 ## Ссылки на исходный код
 
-- **Кодогенератор:** `packages/compiler-core/src/codegen.ts` (функции `generate`, `genModulePreamble`, `genFunctionPreamble`)
-- **Справочник хелперов:** `packages/compiler-core/src/runtimeHelpers.ts`
+- **Кодогенератор:** [`packages/compiler-core/src/codegen.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/codegen.ts) (функции `generate`, `genModulePreamble`, `genFunctionPreamble`)
+- **Справочник хелперов:** [`packages/compiler-core/src/runtimeHelpers.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/runtimeHelpers.ts)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -63,7 +65,7 @@ function genModulePreamble(
   genScopeId: boolean
 ) {
   const { push, helpers } = context
-  
+
   if (helpers.size > 0) {
     // 1. Собираем имена импортов на основе Symbol'ов из ast.helpers
     const imports = Array.from(helpers).map(s => {

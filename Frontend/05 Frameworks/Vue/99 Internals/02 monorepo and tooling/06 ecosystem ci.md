@@ -14,7 +14,7 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · ecosystem-ci-trigger.yml](https://github.com/vuejs/core/blob/v3.5.47/.github/workflows/ecosystem-ci-trigger.yml).
 
 ## Концепция и Архитектура (Mental Model)
 
@@ -36,14 +36,14 @@ sequenceDiagram
     PR->>ECI: Trigger /ecosystem-ci
     ECI->>B: Build vue, @vue/reactivity, etc.
     B-->>ECI: Local tarballs / linked packages
-    
+
     par Run Downstream Tests
         ECI->>D: Inject custom Vue build into Nuxt
         D->>D: Run Nuxt test suite
         ECI->>D: Inject into Vue Router
         D->>D: Run Router test suite
     end
-    
+
     D-->>ECI: Test Results (Pass/Fail)
     ECI->>PR: Post Report Comment
 ```

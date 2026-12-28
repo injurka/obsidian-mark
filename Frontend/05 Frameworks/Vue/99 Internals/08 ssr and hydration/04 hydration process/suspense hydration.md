@@ -14,7 +14,7 @@ canonical: "[[Server-Side Rendering (SSR)]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Server-Side Rendering (SSR)]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · Suspense.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/components/Suspense.ts). Листинги упрощены для разбора.
 
 ## Концепция и Архитектура (Mental Model)
 
@@ -31,17 +31,17 @@ sequenceDiagram
     participant Suspense as <Suspense>
     participant AsyncComp as Async Component (async setup)
     participant Hydration as Hydrator
-    
+
     Hydration->>Suspense: hydrateNode()
     Suspense->>Suspense: Enter 'hydrating' state
     Suspense->>AsyncComp: Initialize component
     AsyncComp->>AsyncComp: Execute async setup()
     AsyncComp-->>Suspense: Returns Promise
-    
+
     Note over Suspense,DOM: DOM remains intact (No Fallback shown!)
-    
+
     Suspense->>Hydration: Return nextSibling (skip children for now)
-    
+
     AsyncComp->>AsyncComp: Promise Resolves (Data ready)
     AsyncComp-->>Suspense: Trigger patch
     Suspense->>Suspense: Resume Hydration of subtree
@@ -50,8 +50,8 @@ sequenceDiagram
 
 ## Списки исходного кода
 
-- `packages/runtime-core/src/components/Suspense.ts` (SSR и гидратация логика)
-- `packages/runtime-core/src/hydration.ts`
+- [`packages/runtime-core/src/components/Suspense.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/components/Suspense.ts) (SSR и гидратация логика)
+- [`packages/runtime-core/src/hydration.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/hydration.ts)
 
 ## Разбор реализации
 
@@ -63,7 +63,7 @@ Suspense содержит специальный флаг состояния г�
 export const SuspenseImpl = {
   hydrate(vnode, domNode, context) {
     const suspense = vnode.suspense = createSuspenseBoundary(vnode)
-    
+
     // Помечаем, что Suspense находится в процессе гидратации.
     // Это предотвращает показ fallback контента.
     suspense.isHydrating = true

@@ -14,7 +14,7 @@ canonical: "[[Server-Side Rendering (SSR)]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Server-Side Rendering (SSR)]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · hydration.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/hydration.ts). Листинги упрощены для разбора.
 
 ## Концепция и Архитектура (Mental Model)
 
@@ -30,13 +30,13 @@ flowchart TD
     A["Start Hydration: app.mount('#app')"] --> B{Is Server Rendered?}
     B -- Yes --> C["hydrate(vnode, container)"]
     B -- No --> D["mount(vnode, container)"]
-    
+
     C --> E["hydrateNode(node, vnode)"]
     E --> F{Node Type Match?}
     F -- Yes (Element) --> G[hydrateElement]
     F -- Yes (Text/Comment) --> H[Bind text/comment]
     F -- No --> I[Mismatch Recovery: Patch / Replace]
-    
+
     G --> J[Attach Event Listeners]
     G --> K[hydrateChildren loop]
     K --> E
@@ -44,7 +44,7 @@ flowchart TD
 
 ## Списки исходного кода
 
-- `packages/runtime-core/src/hydration.ts`: Главный модуль гидратации.
+- [`packages/runtime-core/src/hydration.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/hydration.ts): Главный модуль гидратации.
 - Функции: `hydrateNode`, `hydrateElement`, `hydrateChildren`.
 
 ## Разбор реализации
@@ -76,7 +76,7 @@ function hydrateNode(
     // Текстовые узлы
     return node.nextSibling
   }
-  
+
   return node.nextSibling
 }
 
@@ -102,14 +102,14 @@ function hydrateElement(
       nextNode = hydrateNode(nextNode, vnode.children[i], parentComponent)
     }
   }
-  
+
   return el.nextSibling
 }
 ```
 
 ## Оптимизации и Edge Cases
 
-1.  **Пропуск статики (Static Hoisting):** Если компилятор пометил поддерево как статическое (`ShapeFlags.HOISTED`), гидрататор может смело пропустить глубокий обход этого куска DOM, так как там гарантированно нет биндингов и событий. Он просто проскакивает к следующему динамическому узлу.
+1. **Кэшированные узлы.** В `hydrateElement` проверяется `patchFlag` и значение `PatchFlags.CACHED`. Условия проверки расхождений зависят и от режима сборки. Не стоит ожидать полного пропуска гидратации для любой статической ветви.
 2.  **Двусвязные списки:** Обход DOM идет с помощью `node.nextSibling` и `el.firstChild`. Это максимально быстрый способ итерации по DOM-дереву (быстрее, чем `childNodes[i]`), который не аллоцирует новые массивы.
 3.  **Комментарии как маркеры:** Vue часто использует пустые HTML-комментарии `<!-- -->` как якоря (anchors) для условного рендеринга (`v-if="false"`), чтобы при гидратации знать, где именно в DOM находится "пустой" VNode.
 

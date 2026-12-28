@@ -1,3 +1,5 @@
+# Promise.allSettled
+
 Метод **`Promise.allSettled()`** возвращает промис, который исполняется когда все полученные промисы завершены (исполнены или отклонены), содержащий массив результатов исполнения полученных промисов.
 
 Всегда ждёт завершения всех промисов. В массиве результатов будет
@@ -7,7 +9,7 @@
 
 ---
 
-## Примеры использования 
+## Примеры использования
 
 ```javascript
 let urls = [
@@ -29,63 +31,35 @@ Promise.allSettled(urls.map(url => fetch(url)))
   });
 ```
 
-Массив `results` в строке `(*)` будет таким:
+HTTP 404 сам по себе даёт исполненный `fetch` с `response.ok === false`. Если нужен статус rejected для HTTP-ошибок, выбрасывайте ошибку до передачи результата в комбинатор. См. [[Fetch API]].
 
-```javascript
-[
-  {status: 'fulfilled', value: ...объект ответа...},
-  {status: 'fulfilled', value: ...объект ответа...},
-  {status: 'rejected', reason: ...объект ошибки...}
-]
-```
+## Граница поведения
 
----
+Пустой набор даёт `[]`. Для двух независимых виджетов можно отобразить успешный результат рядом с ошибкой второго. Поле `status` позволяет TypeScript выбрать между `value` и `reason`.
 
-## Полифил
+## Учебная реализация
 
-### JS + `Promise.all`
-
-```javascript
-Promise.allSettled = function (promises) {
-  return Promise.all(promises.map(p => Promise.resolve(p).then(value => ({
-    status: 'fulfilled',
-    value,
-  }), error => ({
-    status: 'rejected',
-    reason: error,
-  }))))
-}
-```
-
-### TS
+Для наглядности материализуем конечный iterable внутри исполнителя. Статический тип рассчитан на однородные значения и обычные промисы, без точного вывода кортежей и поддержки подклассов Promise.
 
 ```typescript
-type PromiseSettledResult<T> = {
-    status: 'fulfilled' | 'rejected';
-    value?: T;
-    reason?: any;
-};
-
-function promiseAllSettled<T>(promises: Promise<T>[]): Promise<PromiseSettledResult<T>[]> {
-    return new Promise((resolve) => {
-        const results: PromiseSettledResult<T>[] = [];
-        let completedCount = 0;
-
-        promises.forEach((promise, index) => {
-            promise.then(
-                (value) => {
-                    results[index] = { status: 'fulfilled', value };
-                },
-                (reason) => {
-                    results[index] = { status: 'rejected', reason };
-                }
-            ).finally(() => {
-                completedCount++;
-                if (completedCount === promises.length) {
-                    resolve(results);
-                }
-            });
-        });
-    });
+function promiseAllSettled<T>(input: Iterable<T | PromiseLike<T>>): Promise<PromiseSettledResult<T>[]> {
+  return new Promise((resolve) => {
+    const list = Array.from(input)
+    const results: PromiseSettledResult<T>[] = []
+    let left = list.length
+    if (!left) return resolve([])
+    function finish(index: number, entry: PromiseSettledResult<T>) {
+      results[index] = entry
+      if (--left === 0) resolve(results)
+    }
+    list.forEach((value, index) => {
+      Promise.resolve(value).then(
+        item => finish(index, { status: 'fulfilled', value: item }),
+        reason => finish(index, { status: 'rejected', reason })
+      )
+    })
+  })
 }
 ```
+
+[[Promise]] · [MDN · Promise.allSettled](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled)

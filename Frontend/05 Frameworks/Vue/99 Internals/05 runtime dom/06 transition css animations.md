@@ -12,6 +12,8 @@ canonical: "[[Rendering Mechanism]]"
 
 # 06. Транзиции и CSS-Анимации (Transition & CSS Animations)
 
+> Версия исходников · [Vue 3.5.47 · BaseTransition.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/components/BaseTransition.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
 > Здесь — устройство `runtime-dom` и ссылки на исходники.
@@ -34,24 +36,24 @@ sequenceDiagram
 
     Note over Vue,DOM: 1. Перед вставкой в DOM (beforeEnter)
     Vue->>DOM: el.classList.add('v-enter-from', 'v-enter-active')
-    
+
     Note over Vue,Browser: 2. Вставка в DOM (mounted)
     Vue->>Browser: Вызов reflow (чтение offsetHeight)
-    
+
     Note over Vue,DOM: 3. Следующий кадр (enter)
     Vue->>DOM: el.classList.remove('v-enter-from')
     Vue->>DOM: el.classList.add('v-enter-to')
-    
+
     Note over DOM,Browser: Браузер анимирует CSS свойства
-    
+
     Browser->>Vue: Событие 'transitionend'
     Note over Vue,DOM: 4. Завершение (afterEnter)
     Vue->>DOM: el.classList.remove('v-enter-to', 'v-enter-active')
 ```
 
 ## Ссылки на исходный код
-- Ядро (стейт-машина): `packages/runtime-core/src/components/BaseTransition.ts`
-- DOM-реализация (CSS-классы, события): `packages/runtime-dom/src/components/Transition.ts`
+- Ядро (стейт-машина): [`packages/runtime-core/src/components/BaseTransition.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/components/BaseTransition.ts)
+- DOM-реализация (CSS-классы, события): [`packages/runtime-dom/src/components/Transition.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/components/Transition.ts)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -64,7 +66,7 @@ sequenceDiagram
 export const Transition = (props, { slots }) => {
   // Разрешение имен классов (e.g. name="fade" -> "fade-enter-active")
   const { name = 'v', type, css = true, ... } = props
-  
+
   if (css) {
     // Внедряем DOM-специфичные хуки в базовый компонент
     return h(BaseTransition, {
@@ -77,12 +79,12 @@ export const Transition = (props, { slots }) => {
       onEnter(el, done) {
         // Вызываем Reflow для гарантии старта анимации
         forceReflow()
-        
+
         // В следующем кадре (nextFrame) убираем 'from' и добавляем 'to'
         nextFrame(() => {
           removeTransitionClass(el, enterFromClass)
           addTransitionClass(el, enterToClass)
-          
+
           // Ждем завершения (прослушиваем transitionend/animationend)
           whenTransitionEnds(el, type, done)
         })

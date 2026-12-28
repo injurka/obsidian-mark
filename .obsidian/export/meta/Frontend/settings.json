@@ -6,7 +6,8 @@
   },
   "plugins": [
     "meta/Frontend/plugins/ai-assistant.js",
-    "meta/Frontend/plugins/reading-tracker.js"
+    "meta/Frontend/plugins/reading-tracker.js",
+    "meta/Frontend/plugins/frontend-roadmap.js"
   ],
   "styles": [
     "frontend-theme.css"

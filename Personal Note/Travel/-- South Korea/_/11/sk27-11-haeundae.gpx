@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Haeundae · выход 5 → Мипо · Sky Capsule</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="35.1633603" lon="129.1588707"><name>Haeundae · выход 5</name></wpt>
+<wpt lat="35.1593381" lon="129.1621765"><name>Пляж</name></wpt>
+<wpt lat="35.1592534" lon="129.1701549"><name>Поворот к Мипо</name></wpt>
+<wpt lat="35.1583511" lon="129.1725126"><name>Мипо · Sky Capsule</name></wpt>
+<trk><name>Haeundae · выход 5 → Мипо · Sky Capsule</name><type>walk</type><trkseg>
+<trkpt lat="35.1633603" lon="129.1588707"/>
+<trkpt lat="35.1631091" lon="129.1590718"/>
+<trkpt lat="35.1630433" lon="129.1591316"/>
+<trkpt lat="35.1630091" lon="129.1591656"/>
+<trkpt lat="35.1626890" lon="129.1594318"/>
+<trkpt lat="35.1626531" lon="129.1594702"/>
+<trkpt lat="35.1626195" lon="129.1594986"/>
+<trkpt lat="35.1625957" lon="129.1595192"/>
+<trkpt lat="35.1623054" lon="129.1597710"/>
+<trkpt lat="35.1622541" lon="129.1598216"/>
+<trkpt lat="35.1622230" lon="129.1598494"/>
+<trkpt lat="35.1619473" lon="129.1600816"/>
+<trkpt lat="35.1618877" lon="129.1601300"/>
+<trkpt lat="35.1618506" lon="129.1601698"/>
+<trkpt lat="35.1617676" lon="129.1602361"/>
+<trkpt lat="35.1617809" lon="129.1602606"/>
+<trkpt lat="35.1618029" lon="129.1603059"/>
+<trkpt lat="35.1618337" lon="129.1603626"/>
+<trkpt lat="35.1614718" lon="129.1606720"/>
+<trkpt lat="35.1607131" lon="129.1613119"/>
+<trkpt lat="35.1603206" lon="129.1616430"/>
+<trkpt lat="35.1602744" lon="129.1616820"/>
+<trkpt lat="35.1602357" lon="129.1617146"/>
+<trkpt lat="35.1599425" lon="129.1619619"/>
+<trkpt lat="35.1599219" lon="129.1619805"/>
+<trkpt lat="35.1598636" lon="129.1620332"/>
+<trkpt lat="35.1598087" lon="129.1620829"/>
+<trkpt lat="35.1597160" lon="129.1621667"/>
+<trkpt lat="35.1595792" lon="129.1622846"/>
+<trkpt lat="35.1595497" lon="129.1622230"/>
+<trkpt lat="35.1595049" lon="129.1621774"/>
+<trkpt lat="35.1594505" lon="129.1621532"/>
+<trkpt lat="35.1593927" lon="129.1621529"/>
+<trkpt lat="35.1593381" lon="129.1621765"/>
+<trkpt lat="35.1592948" lon="129.1622192"/>
+<trkpt lat="35.1592652" lon="129.1622767"/>
+<trkpt lat="35.1592524" lon="129.1623429"/>
+<trkpt lat="35.1592579" lon="129.1624106"/>
+<trkpt lat="35.1592811" lon="129.1624724"/>
+<trkpt lat="35.1593194" lon="129.1625216"/>
+<trkpt lat="35.1593688" lon="129.1625530"/>
+<trkpt lat="35.1594237" lon="129.1625630"/>
+<trkpt lat="35.1594419" lon="129.1627069"/>
+<trkpt lat="35.1595498" lon="129.1635573"/>
+<trkpt lat="35.1596877" lon="129.1647037"/>
+<trkpt lat="35.1596877" lon="129.1650899"/>
+<trkpt lat="35.1596596" lon="129.1656438"/>
+<trkpt lat="35.1596496" lon="129.1658238"/>
+<trkpt lat="35.1596396" lon="129.1660691"/>
+<trkpt lat="35.1596197" lon="129.1665561"/>
+<trkpt lat="35.1595976" lon="129.1673463"/>
+<trkpt lat="35.1596004" lon="129.1678488"/>
+<trkpt lat="35.1595561" lon="129.1684480"/>
+<trkpt lat="35.1594026" lon="129.1693255"/>
+<trkpt lat="35.1593061" lon="129.1697171"/>
+<trkpt lat="35.1592502" lon="129.1698211"/>
+<trkpt lat="35.1593233" lon="129.1699091"/>
+<trkpt lat="35.1592534" lon="129.1701549"/>
+<trkpt lat="35.1593377" lon="129.1702393"/>
+<trkpt lat="35.1594801" lon="129.1703356"/>
+<trkpt lat="35.1599632" lon="129.1706719"/>
+<trkpt lat="35.1600221" lon="129.1707129"/>
+<trkpt lat="35.1600643" lon="129.1707423"/>
+<trkpt lat="35.1600317" lon="129.1707776"/>
+<trkpt lat="35.1584089" lon="129.1725366"/>
+<trkpt lat="35.1583511" lon="129.1725126"/>
+</trkseg></trk>
+</gpx>

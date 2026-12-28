@@ -40,18 +40,20 @@ useSeoMeta({
 
 ## Динамический SEO
 
-Часто SEO-данные зависят от полученных данных API (например, статья в блоге):
+В каталоге при переходе между рюкзаком и сумкой должен меняться и заголовок вкладки. Ниже расширенный вариант вызова из [[Routing]]. Здесь `data` уже получено через `useProduct`.
 
-```vue
-<script setup>
-const { data: post } = await useFetch(`/api/posts/${route.params.id}`)
-
+```ts
 useSeoMeta({
-  title: post.value?.title,
-  description: post.value?.excerpt
+  title: () => data.value?.name ?? 'Каталог',
+  description: () => data.value
+    ? data.value.name + ' за ' + data.value.priceRub + ' ₽'
+    : 'Каталог товаров'
 })
-</script>
 ```
+
+Функции читают текущее значение при обновлении. Проверь тег `title` в исходном HTML при прямом входе и значение `document.title` после перехода. Если первый вариант верный, а второй устарел, проверь, не передано ли статическое значение `data.value?.name` вместо функции.
+
+[Nuxt · useSeoMeta](https://nuxt.com/docs/4.x/api/composables/use-seo-meta)
 
 ## Конфигурация по умолчанию
 

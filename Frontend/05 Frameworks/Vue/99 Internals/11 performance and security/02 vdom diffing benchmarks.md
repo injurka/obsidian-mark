@@ -14,7 +14,7 @@ canonical: "[[Performance Optimization]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Performance Optimization]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · renderer.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
@@ -37,7 +37,7 @@ sequenceDiagram
     participant O as Old VNodes
     participant N as New VNodes
     participant A as Algorithm
-    
+
     A->>O: 1. Sync from start (a, b)
     A->>N: 1. Sync from start (a, b)
     A->>O: 2. Sync from end (y, z)
@@ -50,7 +50,7 @@ sequenceDiagram
 ```
 
 ## 3. Ссылки на исходный код
-- `packages/runtime-core/src/renderer.ts` (Функция `patchKeyedChildren`)
+- [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts) (Функция `patchKeyedChildren`)
 
 ## 4. Разбор реализации (Code Deep Dive)
 
@@ -71,14 +71,14 @@ const patchKeyedChildren = (c1, c2, container, parentAnchor) => {
   while (i <= e1 && i <= e2 && isSameVNodeType(c1[e1], c2[e2])) { patch(c1[e1], c2[e2]); e1--; e2-- }
 
   // ... 3. Обработка неизвестной середины ...
-  
+
   // 5. Вычисление Наибольшей возрастающей подпоследовательности (LIS)
   // Это массив индексов новых элементов, которые УЖЕ идут в правильном порядке.
   // Их не нужно двигать в DOM!
   const increasingNewIndexSequence = moved
     ? getSequence(newIndexToOldIndexMap)
     : EMPTY_ARR
-    
+
   // 6. Итерация с конца для перемещения/вставки
   let j = increasingNewIndexSequence.length - 1
   for (let i = toBePatched - 1; i >= 0; i--) {

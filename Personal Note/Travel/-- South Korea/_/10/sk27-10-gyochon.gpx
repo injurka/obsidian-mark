@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Хванниданниль → Обратно к роще</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="35.8389695" lon="129.2098657"><name>Хванниданниль</name></wpt>
+<wpt lat="35.8299703" lon="129.2142341"><name>Кёчхон</name></wpt>
+<wpt lat="35.8295629" lon="129.2181419"><name>Северный вход</name></wpt>
+<wpt lat="35.8289504" lon="129.2181317"><name>Южный берег</name></wpt>
+<wpt lat="35.8295629" lon="129.2181419"><name>Обратно к роще</name></wpt>
+<trk><name>Хванниданниль → Обратно к роще</name><type>walk</type><trkseg>
+<trkpt lat="35.8389695" lon="129.2098657"/>
+<trkpt lat="35.8386237" lon="129.2098328"/>
+<trkpt lat="35.8381552" lon="129.2102973"/>
+<trkpt lat="35.8381011" lon="129.2103168"/>
+<trkpt lat="35.8372807" lon="129.2106124"/>
+<trkpt lat="35.8372247" lon="129.2106326"/>
+<trkpt lat="35.8368187" lon="129.2107386"/>
+<trkpt lat="35.8366654" lon="129.2107750"/>
+<trkpt lat="35.8366225" lon="129.2109011"/>
+<trkpt lat="35.8364825" lon="129.2109173"/>
+<trkpt lat="35.8364531" lon="129.2109624"/>
+<trkpt lat="35.8364316" lon="129.2110288"/>
+<trkpt lat="35.8364262" lon="129.2110707"/>
+<trkpt lat="35.8364095" lon="129.2110928"/>
+<trkpt lat="35.8363769" lon="129.2110928"/>
+<trkpt lat="35.8362610" lon="129.2111208"/>
+<trkpt lat="35.8361582" lon="129.2111163"/>
+<trkpt lat="35.8361550" lon="129.2111342"/>
+<trkpt lat="35.8354692" lon="129.2111200"/>
+<trkpt lat="35.8353897" lon="129.2111183"/>
+<trkpt lat="35.8352359" lon="129.2111305"/>
+<trkpt lat="35.8349997" lon="129.2111302"/>
+<trkpt lat="35.8345514" lon="129.2111297"/>
+<trkpt lat="35.8346204" lon="129.2104836"/>
+<trkpt lat="35.8345514" lon="129.2111297"/>
+<trkpt lat="35.8344658" lon="129.2120569"/>
+<trkpt lat="35.8344410" lon="129.2123249"/>
+<trkpt lat="35.8344015" lon="129.2127531"/>
+<trkpt lat="35.8338324" lon="129.2129789"/>
+<trkpt lat="35.8337051" lon="129.2130294"/>
+<trkpt lat="35.8332281" lon="129.2131774"/>
+<trkpt lat="35.8331511" lon="129.2132013"/>
+<trkpt lat="35.8327673" lon="129.2133124"/>
+<trkpt lat="35.8322770" lon="129.2134544"/>
+<trkpt lat="35.8320720" lon="129.2135096"/>
+<trkpt lat="35.8317588" lon="129.2135873"/>
+<trkpt lat="35.8315892" lon="129.2136329"/>
+<trkpt lat="35.8314718" lon="129.2137080"/>
+<trkpt lat="35.8313805" lon="129.2137483"/>
+<trkpt lat="35.8312826" lon="129.2137590"/>
+<trkpt lat="35.8312067" lon="129.2137351"/>
+<trkpt lat="35.8311259" lon="129.2138937"/>
+<trkpt lat="35.8310617" lon="129.2140726"/>
+<trkpt lat="35.8310472" lon="129.2141968"/>
+<trkpt lat="35.8304078" lon="129.2143458"/>
+<trkpt lat="35.8299457" lon="129.2144535"/>
+<trkpt lat="35.8299137" lon="129.2142475"/>
+<trkpt lat="35.8299703" lon="129.2142341"/>
+<trkpt lat="35.8299137" lon="129.2142475"/>
+<trkpt lat="35.8299457" lon="129.2144535"/>
+<trkpt lat="35.8297316" lon="129.2145034"/>
+<trkpt lat="35.8298076" lon="129.2149334"/>
+<trkpt lat="35.8298392" lon="129.2150191"/>
+<trkpt lat="35.8298900" lon="129.2150724"/>
+<trkpt lat="35.8300481" lon="129.2155522"/>
+<trkpt lat="35.8301579" lon="129.2158715"/>
+<trkpt lat="35.8302083" lon="129.2160228"/>
+<trkpt lat="35.8302696" lon="129.2164496"/>
+<trkpt lat="35.8303541" lon="129.2164252"/>
+<trkpt lat="35.8307417" lon="129.2171836"/>
+<trkpt lat="35.8307672" lon="129.2172335"/>
+<trkpt lat="35.8305186" lon="129.2173645"/>
+<trkpt lat="35.8303599" lon="129.2174262"/>
+<trkpt lat="35.8303046" lon="129.2174387"/>
+<trkpt lat="35.8303414" lon="129.2176709"/>
+<trkpt lat="35.8303859" lon="129.2178415"/>
+<trkpt lat="35.8302765" lon="129.2178265"/>
+<trkpt lat="35.8302572" lon="129.2179641"/>
+<trkpt lat="35.8298125" lon="129.2179641"/>
+<trkpt lat="35.8298110" lon="129.2181446"/>
+<trkpt lat="35.8297513" lon="129.2181439"/>
+<trkpt lat="35.8295629" lon="129.2181419"/>
+<trkpt lat="35.8289504" lon="129.2181317"/>
+<trkpt lat="35.8295629" lon="129.2181419"/>
+</trkseg></trk>
+</gpx>

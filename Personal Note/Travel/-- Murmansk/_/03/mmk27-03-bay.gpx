@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>К бухте «Яйца дракона» по настилу и обратно</name>
+    <desc>План на 2027 г. по данным © участники OpenStreetMap (ODbL), 28.12.2026. Верхний подход по OSM 84508185. Спуск на валуны не включён. Идти только с гидом, если проход открыт.</desc>
+    <link href="https://www.openstreetmap.org/copyright"><text>© OpenStreetMap contributors</text></link>
+  </metadata>
+  <wpt lat="69.2032043" lon="35.0962282"><name>Ответвление от дороги</name></wpt>
+  <wpt lat="69.2038446" lon="35.0960641"><name>Конец отмеченного настила</name></wpt>
+  <wpt lat="69.2032043" lon="35.0962282"><name>Назад к группе</name></wpt>
+  <trk>
+    <name>К бухте «Яйца дракона» по настилу и обратно</name>
+    <type>walking</type>
+    <trkseg>
+      <trkpt lat="69.2032043" lon="35.0962282"/>
+      <trkpt lat="69.2032447" lon="35.0962405"/>
+      <trkpt lat="69.2034097" lon="35.0962570"/>
+      <trkpt lat="69.2036450" lon="35.0962319"/>
+      <trkpt lat="69.2038446" lon="35.0960641"/>
+      <trkpt lat="69.2036450" lon="35.0962319"/>
+      <trkpt lat="69.2034097" lon="35.0962570"/>
+      <trkpt lat="69.2032447" lon="35.0962405"/>
+      <trkpt lat="69.2032043" lon="35.0962282"/>
+    </trkseg>
+  </trk>
+</gpx>

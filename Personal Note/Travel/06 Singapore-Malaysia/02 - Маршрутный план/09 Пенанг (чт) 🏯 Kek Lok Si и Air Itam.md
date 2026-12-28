@@ -16,21 +16,23 @@ transport_types: [bus, walk]
 booking_status: planned
 ---
 
-# 🗓️ День 09 — Kek Lok Si и рынок Air Itam
+# 🗓️ День 09 · 7 января, четверг — Кек Лок Си, Air Itam и особняк перанаканов
+
+[[08 Пенанг (ср) 🏮 Старый Джорджтаун|← 06.01]] · [[Personal Note/Travel/06 Singapore-Malaysia/02 - Маршрутный план/Маршрутный план#🗓️ Сводная таблица|Все дни]] · [[10 Пенанг (пт) 🌿 Penang National Park|08.01 →]]
+
+---
 
 ## Перед выходом
 
 > [!SUMMARY] Фокус дня
 > * **08:25** · Выйти к KOMTAR. До Air Itam ехать в сторону Bukit Bendera, обратно — к Jeti.
-> * **11:55** · Начать спуск к рынку. Если очередь к лифту, пропустить верхнюю площадку.
+> * **11:10** · Если у лифта очередь, пропустить верхнюю площадку. Начать спуск к рынку не позже 11:55.
 > * **14:50–15:10** · Church Street Pier. При задержке 204 после 14:50 пропустить прогулку по пирсу. К **15:25** дойти до особняка на 29 Church Street. Вечером подготовиться к тропе и согласовать такси на 9 января.
 
 > [!IMPORTANT] Автобус 204 и время спуска
 > * Мелкие наличные без сдачи для автобуса, до RM20 на пагоду и подъёмник. [Схема 204](https://busminute.com/malaysia/penang/lines/204-rapid-penang/)
 > * [Kek Lok Si](https://mypenang.gov.my/view_directory.php?id=c2pkMG9tMEw2UUwzUk1hVTNWV3ZXZz09) · ориентир 08:30–17:30. [Фуникулёр Penang Hill](https://corporate.penanghill.gov.my/images/images/Press_Release/2026/ENG_-_PENYELENGARAAN_BERJADUAL_TAHUNAN_KALI_PERTAMA_2027.pdf#page=1) закрыт 4–10 января.
 > * [Pinang Peranakan Mansion](https://www.pinangperanakanmansion.com.my/) · 09:30–17:30, RM30. Вечером купить еду на завтра и проверить способ оплаты в парке.
-
----
 
 ## Маршрут
 
@@ -49,13 +51,13 @@ booking_status: planned
 ```gallery
 title: "KOMTAR · сначала вход к платформам, затем башня"
 images: [
-"sgmy-08-komtar-01.png",
-"sgmy-08-komtar-02.png"
+"sgmy-08-komtar-01.webp",
+"sgmy-08-komtar-02.webp"
 ]
 ```
 
 * **08:45 - 10:00** — 204 → Air Itam:
-    * У водителя уточнить выход у **Pejabat Pos Ayer Itam**. Ожидание включено. При опоздании сократить верхнюю часть храма.
+    * У водителя уточнить выход у **Pejabat Pos Ayer Itam**. Ожидание включено. При опоздании сократить верхнюю часть храма. Если к 09:30 автобус ещё не пришёл, сверить стоимость Grab и время до храма.
     * _Маршрут на карте_: [[sgmy27-09-04-bus-1.gpx|204 · KOMTAR → Pejabat Pos Ayer Itam]]
 
 ```transport
@@ -77,7 +79,7 @@ routes:
 * **10:20 - 11:10** — Террасы и пагода Kek Lok Si:
     * От пруда с черепахами пройти через нижние дворы к семиярусной пагоде Ban Po Thar. Вход в пагоду ориентировочно RM2. При сильном дожде остаться на нижнем уровне.
     * **Пагоду Десяти тысяч Будд** лучше впервые рассмотреть снизу, пока она целиком помещается в кадр. Где меняется её силуэт? Восьмигранное основание выдержано в китайском стиле, средние ярусы — в тайском, а навершие напоминает бирманскую ступу.
-    * _Ссылка на локацию_: [Google Maps: Kek Lok Si Temple Penang](https://maps.google.com/?q=Kek+Lok+Si+Temple+Penang)<iframe src="https://maps.google.com/maps?q=Kek+Lok+Si+Temple+Penang&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Kek Lok Si Temple Penang](https://maps.google.com/?q=5.3997214,100.2738891)<iframe src="https://maps.google.com/maps?q=5.3997214,100.2738891&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 > [!NOTE]- История
 > **Монах с Улицы Гармонии**
@@ -105,8 +107,8 @@ routes:
 ```gallery
 title: "Kek Lok Si · ярусы пагоды и дворы"
 images: [
-"sgmy-08-kek-lok-si-01.png",
-"sgmy-08-kek-lok-si-02.png"
+"sgmy-08-kek-lok-si-01.webp",
+"sgmy-08-kek-lok-si-02.webp"
 ]
 ```
 
@@ -140,7 +142,7 @@ images: [
 ```gallery
 title: "Гуаньинь · верхний павильон"
 images: [
-"sgmy-08-kek-lok-si-guanyin.png",
+"sgmy-08-kek-lok-si-guanyin.webp",
 "sgmy-08-kek-lok-si-03.webp"
 ]
 ```
@@ -148,27 +150,27 @@ images: [
 ### От лотков Air Itam к пирсу и зелёному особняку на Church Street
 
 * **11:55 - 12:15** — Спуск к Air Itam:
-    * Вернуться по торговой лестнице и идти к Sister Curry Mee.
-    * _Маршрут на карте (пешком)_: [Google Maps: Kek Lok Si Temple Penang → Air Itam Market Penang → Sister Curry Mee Air Itam Penang](https://www.google.com/maps/dir/Kek+Lok+Si+Temple+Penang/Air+Itam+Market+Penang/Sister+Curry+Mee+Air+Itam+Penang/data=!4m2!4m1!3e2)
+    * Спуститься по торговой лестнице в сторону рынка. У моста найти [сам лоток](https://makansifu.com/venue/air-itam-sisters-curry-mee). Мурал с портретом сестёр расположен дальше по улице.
+    * _Маршрут на карте (пешком)_: [Google Maps: Kek Lok Si → Sister Curry Mee у моста](https://www.google.com/maps/dir/5.3997214,100.2738891/5.400357,100.2782872/data=!4m2!4m1!3e2)
 
 * **12:15 - 13:15** — Обед в Air Itam:
     * [Sister Curry Mee](https://guide.michelin.com/my/en/pulau-pinang/my-george-town/restaurant/air-itam-sister-curry-mee) у моста, **612 T Jalan Air Itam**. Заказать **curry mee**. В [июне 2025 года](https://sethlui.com/air-itam-sister-curry-mee-co-founder-passes-away-penang-malaysia-jun-2025/) миска стоила RM8. В четверг открыто до 13:00, лапша может закончиться раньше. Запасной вариант — ряды на Jalan Pasar. В конце обеда проверить ближайший 204.
     * Сёстры, давшие имя [этому лотку](https://guide.michelin.com/my/en/pulau-pinang/my-george-town/restaurant/air-itam-sister-curry-mee), начали готовить здесь в 1946 году. Теперь у плиты уже третье поколение семьи. Попробовать ложку кокосового бульона, пока в нём ещё не разошлась вся паста чили. Пористый жареный тофу впитывает суп, а полоски кальмара остаются упругими.
-    * _Ссылка на локацию_: [Google Maps: Sister Curry Mee Air Itam Penang](https://maps.google.com/?q=Sister+Curry+Mee+Air+Itam+Penang)<iframe src="https://maps.google.com/maps?q=Sister+Curry+Mee+Air+Itam+Penang&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Sister Curry Mee Air Itam Penang](https://maps.google.com/?q=5.400357,100.2782872)<iframe src="https://maps.google.com/maps?q=5.400357,100.2782872&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
 title: "Sister Curry Mee · вывеска в 2016 году, миска лапши, заказ и сёстры за работой"
 images: [
-"sgmy27-09-sister-curry-mee-front.jpg",
-"sgmy27-09-sister-curry-mee.jpg",
+"sgmy27-09-sister-curry-mee-front.webp",
+"sgmy27-09-sister-curry-mee.webp",
 "sgmy27-09-sister-curry-order.png",
-"sgmy27-09-sister-curry-mee-2016.jpg"
+"sgmy27-09-sister-curry-mee-2016.webp"
 ]
 ```
 
 * **13:15 - 13:25** — Пешком к остановке 204:
-    * У почты проверить сторону посадки в направлении Jeti.
-    * _Маршрут на карте (пешком)_: [Google Maps: Sister Curry Mee Air Itam Penang → Pejabat Pos Ayer Itam Penang](https://www.google.com/maps/dir/5.4024184,100.2779861/5.4038,100.27982/?travelmode=walking)
+    * У почты найти остановку напротив утренней. Уточнить направление Jeti / Weld Quay.
+    * _Маршрут на карте (пешком)_: [Google Maps: Sister Curry Mee → рынок → Pejabat Pos Ayer Itam](https://www.google.com/maps/dir/5.400357,100.2782872/5.401216,100.2778828/5.4038,100.27982/?travelmode=walking)
 
 * **13:25 - 14:50** — 204 → Church Street Pier:
     * Время включает ожидание. Дневной интервал может достигать 45 минут. Направление — Weld Quay, выйти у Church Street Pier.
@@ -187,9 +189,9 @@ routes:
 ```
 
 * **14:50 - 15:10** — Прогулка по Church Street Pier:
-    * От остановки на Weld Quay выйти к широкой лестнице [Church Street Pier](https://gtwhi.com.my/church-street-pier/). Снизу хорошо видны две арки и надпись «est. 1897». Для кадра с обеими башенками встать напротив середины лестницы.
-    * Подняться под крышу и пройти вдоль колонн к воде. Сравнить вид на пролив со вчерашним у Chew Jetty. Если проход перекрыт, остаться у фасада. При задержке автобуса сократить прогулку и в 15:10 идти к особняку.
-    * _Ссылка на локацию_: [Google Maps: Church Street Pier](https://maps.google.com/?q=5.41664,100.34413)
+    * От остановки на Weld Quay пройти около 130 м в сторону паромного терминала к широкой лестнице [Church Street Pier](https://gtwhi.com.my/church-street-pier/). Снизу хорошо видны две арки и надпись «est. 1897». Для кадра с обеими башенками встать напротив середины лестницы.
+    * Посмотреть на фасад. Пройти вдоль колонн к воде только при открытом проходе. Если автобус пришёл позже 14:50, от остановки идти сразу к особняку.
+    * _Маршрут на карте (пешком)_: [Google Maps: остановка Church Street Pier → лестница пирса](https://www.google.com/maps/dir/5.41664,100.34413/5.4155838,100.3437389/?travelmode=walking)
 
 > [!NOTE]- История
 > **По этому пирсу ездили автомобили**
@@ -205,19 +207,19 @@ routes:
 ```gallery
 title: "Church Street Pier · фасад с Weld Quay и крытая галерея"
 images: [
-"sgmy-08-church-street-pier-front.png",
-"sgmy-08-church-street-pier-arches.png"
+"sgmy-08-church-street-pier-front.webp",
+"sgmy-08-church-street-pier-arches.webp"
 ]
 ```
 
 * **15:10 - 15:25** — Пешком к особняку:
     * От пирса перейти Weld Quay по переходу. Идти по Lebuh Gereja вглубь квартала до зелёного фасада по адресу 29 Church Street.
-    * _Маршрут на карте (пешком)_: [Google Maps: Church Street Pier Penang → Pinang Peranakan Mansion Penang](https://www.google.com/maps/dir/5.41664,100.34413/5.4177917,100.3411285/?travelmode=walking)
+    * _Маршрут на карте (пешком)_: [Google Maps: Church Street Pier Penang → Pinang Peranakan Mansion Penang](https://www.google.com/maps/dir/5.4155838,100.3437389/5.4177917,100.3411285/?travelmode=walking)
 
 * **15:25 - 16:55** — Музей Pinang Peranakan Mansion:
     * За зелёным фасадом [дома Чун Кен Кви](https://www.pinangperanakanmansion.com.my/) собрали обстановку богатой перанаканской семьи. Сам владелец, у которого в этом доме были и жилые комнаты, и контора, к перанаканам не принадлежал.
     * Во внутреннем дворе опустить взгляд на английскую напольную плитку, потом рассмотреть китайские резные панели и шотландское чугунное литьё. После блеска золота в Khoo Kongsi особенно интересно разглядывать вещи вблизи — узор на краю фарфоровой чашки, застёжку украшения, тонкие перемычки в резьбе. Вход RM30, закрытие в 17:30.
-    * _Ссылка на локацию_: [Google Maps: Pinang Peranakan Mansion Penang](https://maps.google.com/?q=Pinang+Peranakan+Mansion+Penang)<iframe src="https://maps.google.com/maps?q=Pinang+Peranakan+Mansion+Penang&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Pinang Peranakan Mansion Penang](https://maps.google.com/?q=5.4177917,100.3411285)<iframe src="https://maps.google.com/maps?q=5.4177917,100.3411285&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 > [!NOTE]- История
 > **Чей дом и чья жизнь за зелёным фасадом**
@@ -233,44 +235,44 @@ images: [
 ```gallery
 title: "Pinang Peranakan Mansion · фасад, двор, интерьер"
 images: [
-"sgmy-08-peranakan-mansion-01.png",
-"sgmy-08-peranakan-mansion-03.png",
-"sgmy-08-peranakan-mansion-02.png"
+"sgmy-08-peranakan-mansion-01.webp",
+"sgmy-08-peranakan-mansion-03.webp",
+"sgmy-08-peranakan-mansion-02.webp"
 ]
 ```
 
 * **16:55 - 17:25** — Пешком в Capri:
     * Вернуться с Church Street к отелю.
-    * _Маршрут на карте (пешком)_: [Google Maps: Pinang Peranakan Mansion Penang → Capri by Fraser Penang](https://www.google.com/maps/dir/Pinang+Peranakan+Mansion+Penang/Capri+by+Fraser+Penang/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Pinang Peranakan Mansion Penang → Capri by Fraser Penang](https://www.google.com/maps/dir/5.4177917,100.3411285/5.411945,100.332656/data=!4m2!4m1!3e2)
 
 ### Вечер · подготовка к треку и New Lane
 
 * **17:25 - 18:15** — Отдых и сборы в Capri:
-    * Купить воду и еду на утро и на тропу. Проверить погоду, скачать схему и приготовить паспорт. Для входа взять банковскую карту, работающую в Малайзии, для проезда — наличные. Сверить развилку на Kerachut Beach.
-    * Согласовать [[Транспорт#9 января · Пенанг → Ипох|обе поездки в Гопенге на 9 января]] и общую цену. От Stesen Bas Gopeng к Gua Tempurung в 12:45, от касс обратно в 15:40. Уточнить время последнего входа на Tour 2 и проверить ответ mù petite о хранении чемодана с 11:05.
+    * Купить воду и еду на утро и на тропу. Проверить погоду и доступ к Pantai Kerachut. Сохранить офлайн схему парка и три трека GPX из [[10 Пенанг (пт) 🌿 Penang National Park|завтрашнего маршрута]]. Приготовить паспорт. Для входа взять банковскую карту, работающую в Малайзии, для проезда — наличные. Сверить развилку на Kerachut Beach.
+    * Согласовать [[Personal Note/Travel/06 Singapore-Malaysia/03 - Бронирования/Транспорт#9 января · Пенанг → Ипох|обе поездки в Гопенге на 9 января]] и общую цену. От Stesen Bas Gopeng к Gua Tempurung в 12:45, от касс обратно в 15:40. Уточнить время последнего входа на Tour 2 и проверить ответ mù petite о хранении чемодана с 11:05.
 
 * **18:15 - 18:45** — Пешком на New Lane:
     * Идти к лоткам на Lorong Baru.
-    * _Маршрут на карте (пешком)_: [Google Maps: Capri by Fraser Penang → New Lane Hawker Centre Lorong Baru Penang](https://www.google.com/maps/dir/Capri+by+Fraser+Penang/New+Lane+Hawker+Centre+Lorong+Baru+Penang/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Capri by Fraser Penang → New Lane Hawker Centre Lorong Baru Penang](https://www.google.com/maps/dir/5.411945,100.332656/5.41486,100.32654/data=!4m2!4m1!3e2)
 
 * **18:45 - 20:00** — Ужин на New Lane:
     * Ориентир — [оранжевая стена 118 Hotel с рисунком мальчика](https://idealmagazine.co.uk/ideal-eats-new-lane-george-town-penang/). Сегодня можно выбрать рис по звуку. Если на сковороде шипят кубики рисового пирога с яйцом, это **char koay kak**, [около RM5–7](https://www.visitpenang.com/food/price-index). Если на тарелку нарезают мягкие рулеты, это [**chee cheong fun**](https://mypenang.gov.my/uploads/downloads/SFA_Penang-Street-Food_V04Sep24-EN.pdf#page=1). На Пенанге к ним часто добавляют густую креветочную пасту **hae ko**. Если льёт, выбрать крытое кафе поблизости.
-    * _Ссылка на локацию_: [Google Maps: New Lane Hawker Centre Lorong Baru Penang](https://maps.google.com/?q=New+Lane+Hawker+Centre+Lorong+Baru+Penang)<iframe src="https://maps.google.com/maps?q=New+Lane+Hawker+Centre+Lorong+Baru+Penang&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: New Lane Hawker Centre Lorong Baru Penang](https://maps.google.com/?q=5.41486,100.32654)<iframe src="https://maps.google.com/maps?q=5.41486,100.32654&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
 title: "New Lane · фасад 118 Hotel, лоток, цены и пример chee cheong fun на Пенанге"
 images: [
-"sgmy-08-hawker-centres-02.png",
-"sgmy27-09-new-lane-lorong-baru.jpg",
+"sgmy-08-hawker-centres-02.webp",
+"sgmy27-09-new-lane-lorong-baru.webp",
 "sgmy27-09-new-lane-order.png",
 "sgmy27-09-chee-cheong-fun.jpg",
-"sgmy27-09-new-lane-tables.jpg"
+"sgmy27-09-new-lane-tables.webp"
 ]
 ```
 
 * **20:00 - 20:30** — Пешком в Capri:
     * Вернуться на Jalan Magazine.
-    * _Маршрут на карте (пешком)_: [Google Maps: New Lane Hawker Centre Lorong Baru Penang → Capri by Fraser Penang](https://www.google.com/maps/dir/New+Lane+Hawker+Centre+Lorong+Baru+Penang/Capri+by+Fraser+Penang/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: New Lane Hawker Centre Lorong Baru Penang → Capri by Fraser Penang](https://www.google.com/maps/dir/5.41486,100.32654/5.411945,100.332656/data=!4m2!4m1!3e2)
 
 * **20:30 - 20:50** — Сборы в Capri перед выездом в Ипох:
     * Если вносили залог сами, уточнить на стойке, как получить его до выхода в 06:15 **9 января**. Сохранить офлайн билет ETS, адрес Raja Tun Uda, номер брони пещеры и контакт водителя.
@@ -283,7 +285,7 @@ images: [
 * Транспорт: `202 ₽`.
 * Питание: `907 ₽`.
 * Входные билеты и активности (Kek Lok Si RM20 + Pinang Peranakan Mansion RM30): `1 008 ₽`.
-* **Итого за день:** `2 117 ₽`. [[Финансы]]
+* **Итого за день:** `2 117 ₽`. [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы|Финансы]]
 * При выборе Blue Mansion (RM25) вместо Pinang Peranakan Mansion (RM30): экономия ~101 ₽.
 
 ---

@@ -14,12 +14,12 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · shapeFlags.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/shared/src/shapeFlags.ts). Листинги упрощены для разбора.
 
 
 ## Концепция и Архитектура (Mental Model)
 
-- **`enum ShapeFlags` в `packages/shared/src/shapeFlags.ts`:** `ELEMENT = 1`, `FUNCTIONAL_COMPONENT = 1 << 1`, `STATEFUL_COMPONENT = 1 << 2`, `TEXT_CHILDREN = 1 << 3`, `ARRAY_CHILDREN = 1 << 4`, `SLOTS_CHILDREN = 1 << 5`, `TELEPORT = 1 << 6`, `SUSPENSE = 1 << 7`, `COMPONENT_SHOULD_KEEP_ALIVE = 1 << 8`, `COMPONENT_KEPT_ALIVE = 1 << 9`.
+- **`enum ShapeFlags` в [`packages/shared/src/shapeFlags.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/shared/src/shapeFlags.ts):** `ELEMENT = 1`, `FUNCTIONAL_COMPONENT = 1 << 1`, `STATEFUL_COMPONENT = 1 << 2`, `TEXT_CHILDREN = 1 << 3`, `ARRAY_CHILDREN = 1 << 4`, `SLOTS_CHILDREN = 1 << 5`, `TELEPORT = 1 << 6`, `SUSPENSE = 1 << 7`, `COMPONENT_SHOULD_KEEP_ALIVE = 1 << 8`, `COMPONENT_KEPT_ALIVE = 1 << 9`.
 - **`COMPONENT` — не бит, а маска** `STATEFUL_COMPONENT | FUNCTIONAL_COMPONENT` (= 6): одна проверка `shapeFlag & 6` покрывает оба вида компонентов.
 - **Флаг собирается при создании VNode** побитовым `|=`: тип узла (`isString` → `ELEMENT`, объект → `STATEFUL_COMPONENT`, функция → `FUNCTIONAL_COMPONENT`) плюс тип детей (`TEXT_CHILDREN` / `ARRAY_CHILDREN` / `SLOTS_CHILDREN`).
 - **Инвариант: один `number` кодирует две независимые оси** — вид узла (младшие биты) и вид детей (старшие), поэтому проверки не пересекаются и не требуют ветвления.
@@ -42,8 +42,8 @@ flowchart TD
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Определение флагов:** `packages/shared/src/shapeFlags.ts`
-- **Использование в рендерере:** `packages/runtime-core/src/renderer.ts` (функции `patch`, `mountElement`)
+- **Определение флагов:** [`packages/shared/src/shapeFlags.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/shared/src/shapeFlags.ts)
+- **Использование в рендерере:** [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts) (функции `patch`, `mountElement`)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -91,7 +91,7 @@ if (isString(children)) {
 
 const patch = (n1, n2, container, ...) => {
   const { type, shapeFlag } = n2
-  
+
   // Побитовое И. Проверяем, является ли узел компонентом (Stateful или Functional)
   if (shapeFlag & ShapeFlags.COMPONENT) {
     processComponent(n1, n2, container, ...)

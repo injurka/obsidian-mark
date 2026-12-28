@@ -8,7 +8,7 @@ location: "mù petite ➔ Kek Lok Tong ➔ Tasik Cermin 1 ➔ mù petite ➔ Ipo
 phase: "🌴 Отпуск"
 accommodation: "Residence KL City Centre - 2mins MRT, 10–12 января"
 highlight: >-
-  Вчера с верхней площадки Gua Tempurung мы спускались к подземной реке. Сегодня в конце пещеры покажется зелёный сад. А за коротким шахтным тоннелем у соседней скалы откроется озеро, в котором гора отражается целиком.
+  В конце пещеры Кек Лок Тонг откроется зелёная долина. За коротким шахтным тоннелем у соседней скалы — озеро, в котором гора отражается целиком. Вечером из окна поезда увидим первые высотки Куала-Лумпура.
 is_ready: false
 mode: transit
 base_city: Куала-Лумпур
@@ -16,33 +16,30 @@ transport_types: [car, train, metro, walk]
 booking_status: planned
 ---
 
-# 🗓️ День 12 — Kek Lok Tong, Зеркальное озеро и поезд в Куала-Лумпур
+# 🗓️ День 12 · 10 января, воскресенье — Kek Lok Tong, Зеркальное озеро и поезд в KL
+
+[[11 Ипох (сб) 🚆 Поезд и Старый город|← 09.01]] · [[Personal Note/Travel/06 Singapore-Malaysia/02 - Маршрутный план/Маршрутный план#🗓️ Сводная таблица|Все дни]] · [[13 Куала-Лумпур (пн) 💻 Свободное утро в Кампунг-Бару|11.01 →]]
+
+---
 
 ## Перед выходом
 
 > [!SUMMARY] Фокус дня
-> * **08:15** · Выехать к Kek Lok Tong. Если чемодан остался в номере, в 10:30 ехать обратно и выселиться до 12:00.
-> * **11:00** · Если ключ сдан, крайнее время вызвать Grab у Tasik Cermin 1. К 11:50 вернуться в mù petite.
-> * **13:10** · С багажом на вокзал. В 15:00 ждать посадки, проход закроют в 15:25. EP9031 в 15:30.
-> * **17:55** · С KL Sentral пройти к Muzium Negara. К 19:15 быть у студии.
-> * **До 21:00** · Заселиться на Lorong Raja Uda 1. При задержке связаться с Dion Homestay через заказ.
+> * **08:05** · Сдать ключ и оставить чемодан до 13:00 только по договорённости. В 08:15 ехать к Kek Lok Tong.
+> * **Обратно от озера** · Если ключ на руках, вызвать машину в **10:30**, если сдан — до **11:00**.
+> * **13:10** · С багажом на вокзал. EP9031 в 15:30, в зоне ожидания к 15:00. Проход до **15:25**.
+> * **17:55** · С KL Sentral к MRT Muzium Negara. В Residence к 19:15. При задержке предупредить Dion Homestay до **21:00**.
 
-> [!IMPORTANT] Багаж, озеро и поезд
-> * **EP9031 · Ipoh → KL Sentral, 15:30–17:55**. Открыть [[Транспорт#10 января · Ипох → Куала-Лумпур|билет и данные посадки]], сверить платформу на табло.
-> * **Багаж** · в брони выезд 11:00–12:00. Сдать номер в 08:05 и оставить вещи до 13:00 только по договорённости. Без подтверждения следовать плану ниже.
-> * **Kek Lok Tong** · Утром проверить доступ в грот и сад. В [плохую погоду](https://www.thestar.com.my/news/nation/2026/11/09/gunung-rapat-returns-with-safety-in-mind) посещение приостанавливают. При грозе или ливне остаться в городе.
-> * **Tasik Cermin 1** · Вход 09:00–17:45, ориентир RM12 без лодки. [Онлайн-билет](https://tasikcermin.com/termscondition/) оформляется за день. Из-за погоды деньги не возвращают.
+> [!IMPORTANT] Если ключ остался у тебя
+> Чемодан остаётся в номере. В **09:25** выехать из грота. Если не успеваешь к кассе озера до 10:00, из [Kek Lok Tong ехать сразу в отель](https://www.google.com/maps/dir/4.558964,101.129404/4.590590,101.085732/data=!4m2!4m1!3e0). К 11:30 вернуться в mù petite, выезд по брони 11:00–12:00.
 
-> [!NOTE]- Заселение в Куала-Лумпуре
-> К вечеру протестировать Wi-Fi и раздачу с телефона в **Residence KL City Centre - 2mins MRT** (Lorong Raja Uda 1). Заезд с 15:00 до 21:00; ETS прибывает в 17:55, расчётное время у студии — около 19:15. Инструкции по заезду и контакт хоста Dion Homestay открыть в заказе Trip.com до выезда из Ипоха; при задержке поезда предупредить хозяина. Возвратный залог 200 MYR. Первая рабочая смена 11 января в 16:00 MYT.
+> [!NOTE]- Погода и вход на озеро
+> * Утром проверить доступ в грот и сад. В [плохую погоду](https://www.thestar.com.my/news/nation/2026/11/09/gunung-rapat-returns-with-safety-in-mind) возможны ограничения. При грозе или ливне остаться в городе.
+> * Tasik Cermin 1 открыт 09:00–17:45. Вход RM12 без лодки. [Онлайн-билет](https://tasikcermin.com/termscondition/) покупать минимум за день. При неустойчивой погоде лучше касса, при отмене из-за погоды деньги не возвращают.
+> * Если грот закрыт в сухую погоду, выбрать [[Ипох — старый город и пещерные храмы#Sam Poh Tong|Sam Poh Tong]] или ехать на озеро к открытию. При закрытом озере пройти сад. После 09:00 оставить одну точку.
 
-> [!IMPORTANT]- Если ранний выезд или хранение не согласованы
-> В 08:05 оставить чемодан в номере. Сократить прогулку по саду и в 09:25 выехать из Kek Lok Tong. Ехать на озеро только при возможности попасть к кассе к 10:00. На тоннель и площадку останется полчаса. В 10:30 вызвать Grab, к 11:30 вернуться и до 12:00 сдать номер. Если есть задержка, из [Kek Lok Tong ехать сразу в отель](https://www.google.com/maps/dir/Kek+Lok+Tong+Ipoh/32+Jalan+Che+Wan+Ipoh/data=!4m2!4m1!3e0).
-
-> [!NOTE]- Если открыта только часть маршрута
-> Если грот закрыт в сухую погоду, выбрать [[Ипох — старый город и пещерные храмы#Sam Poh Tong|Sam Poh Tong]] в то же время или ехать сразу на озеро к открытию. Если закрыто озеро, спокойно пройти сад Kek Lok Tong. При позднем старте после 09:00 оставить только одну точку. Время обратной машины сохранить.
-
----
+> [!NOTE]- Поезд и заселение в Куала-Лумпуре
+> [[Personal Note/Travel/06 Singapore-Malaysia/03 - Бронирования/Транспорт#10 января · Ипох → Куала-Лумпур|билет и данные посадки]] · EP9031, 15:30–17:55. До выезда из Ипоха сохранить инструкцию хозяина. Residence KL City Centre, **Lorong Raja Uda 1**. Заезд 15:00–21:00, залог RM200. Studio Dualkey — отдельная комната в общем объекте. Проверить [[Воркейшн в Куала-Лумпуре|рабочее место]] до первой смены 11 января.
 
 ## Маршрут
 
@@ -56,14 +53,14 @@ booking_status: planned
 
 * **08:05 - 08:15** — Багаж в отеле:
     * Если стойка подтвердила оба условия, сдать ключ и чемодан до 13:00. Взять бирку. Иначе оставить вещи в номере и вернуться до полудня.
-    * _Ссылка на локацию_: [Google Maps: mù petite](https://maps.google.com/?q=32+Jalan+Che+Wan+Ipoh)
+    * _Ссылка на локацию_: [Google Maps: mù petite](https://maps.google.com/?q=4.590590,101.085732)
 
 * **08:15 - 08:45** — Grab → Kek Lok Tong:
     * В приложении выбрать **Kek Lok Tong Cave Temple** в Gunung Rapat, подъезд с Persiaran Sepakat 3. Сохранить точку высадки на парковке перед входом. Время на ожидание машины включено.
-    * _Маршрут на карте (машина)_: [Google Maps: 32 Jalan Che Wan Ipoh → Kek Lok Tong Persiaran Sepakat 3 Ipoh](https://www.google.com/maps/dir/4.5902642,101.0860456/4.558964,101.129404/?travelmode=driving)
+    * _Маршрут на карте (машина)_: [Google Maps: 32 Jalan Che Wan Ipoh → Kek Lok Tong Persiaran Sepakat 3 Ipoh](https://www.google.com/maps/dir/4.590590,101.085732/4.558964,101.129404/?travelmode=driving)
 
-* **08:45 - 09:40** — Kek Lok Tong · сквозь гору в сад:
-    * У входа задержаться там, где кончается дневной свет. Под ногами гладкий пол, над алтарями со свода свисают тяжёлые каменные складки. Вчера после каждого поворота приходилось искать огоньки следующей лестницы. Здесь через весь зал уже видна зелень.
+* **08:45 - 09:40** — Пещерный храм Kek Lok Tong · сквозь гору в сад:
+    * У входа задержаться там, где кончается дневной свет. Под ногами гладкий пол, над алтарями со свода свисают тяжёлые каменные складки. Через весь зал уже видна зелень.
     * Пройти к дальнему проёму. Сначала из темноты виден маленький кусочек пруда. Ещё несколько шагов, и за скалой открывается целая долина с садом. Если дорожки открыты, спуститься к воде и оглянуться оттуда на арку. На обратном пути пройти через тот же зал.
     * К 09:30 развернуться к парковке и вызвать Grab. В 09:40 закончить прогулку. Если ключ на руках, вернуться к машине на 15 минут раньше, к 09:25.
     * _Ссылка на локацию_: [Google Maps: Kek Lok Tong](https://maps.google.com/?q=4.558964,101.129404)<iframe src="https://maps.google.com/maps?q=4.558964,101.129404&output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
@@ -82,7 +79,7 @@ booking_status: planned
 ```gallery
 title: "Kek Lok Tong · арка и сад"
 images: [
-"sgmy-11-kek-lok-tong-entrance.png",
+"sgmy-11-kek-lok-tong-entrance.webp",
 "sgmy-11-kek-lok-tong-garden.jpg"
 ]
 ```
@@ -111,21 +108,21 @@ images: [
 ```gallery
 title: "Tasik Cermin 1 · тоннель, берег и отражения"
 images: [
-"sgmy-11-tasik-cermin-tunnel.png",
-"sgmy-11-tasik-cermin-lake.png",
-"sgmy-11-tasik-cermin-reflections.jpg"
+"sgmy-11-tasik-cermin-tunnel.webp",
+"sgmy-11-tasik-cermin-lake.webp",
+"sgmy-11-tasik-cermin-reflections.webp"
 ]
 ```
 
 * **11:00 - 11:50** — Grab → mù petite:
     * С учётом ожидания машины вернуться к 11:50. При выезде в 10:30 цель — 11:30. Если номер ещё за тобой и расчётное прибытие позже 11:30, позвонить на стойку по номеру +60 5 245 7888.
-    * _Маршрут на карте (машина)_: [Google Maps: Tasik Cermin 1 Ipoh → 32 Jalan Che Wan Ipoh](https://www.google.com/maps/dir/4.55983,101.11864/4.5902642,101.0860456/?travelmode=driving)
+    * _Маршрут на карте (машина)_: [Google Maps: Tasik Cermin 1 Ipoh → 32 Jalan Che Wan Ipoh](https://www.google.com/maps/dir/4.55983,101.11864/4.590590,101.085732/?travelmode=driving)
 
 ### День · обед и прямой поезд в Куала-Лумпур
 
 * **11:50 - 12:00** — Пешком до Yong Suan:
     * Если ключ уже сдан, пройти от mù petite до 2 Jalan Yang Kalsom. Если чемодан остался в номере, в 11:30–12:00 выселиться и идти с вещами.
-    * _Маршрут на карте (пешком)_: [Google Maps: mù petite → Yong Suan](https://www.google.com/maps/dir/4.5902642,101.0860456/4.5926845,101.084727/?travelmode=walking)
+    * _Маршрут на карте (пешком)_: [Google Maps: mù petite → Yong Suan](https://www.google.com/maps/dir/4.590590,101.085732/4.5926845,101.084727/?travelmode=walking)
 
 * **12:00 - 12:45** — Обед в Taman Jubilee:
     * На углу у дома **2 Jalan Yang Kalsom** зайди в [Kedai Kopi Yong Suan](https://where2go.com.my/ipoh/hawker-food/nasi-ganja/). Внутри ищи лоток **Nasi Kandar Ayam Merah**. В [июле 2026 года](https://pixietail78.blogspot.com/2026/07/malaysia-road-trip-day-19-ipoh.html) порция риса с курицей и солёным яйцом обошлась в **RM12,50**. Мясные добавки считают отдельно. При длинной очереди выбрать кафе поблизости. Если задержались с выездом, взять еду навынос.
@@ -135,22 +132,22 @@ images: [
 ```gallery
 title: "Yong Suan · вход, стойка, заказ, пример nasi ganja в Ипохе и зал"
 images: [
-"sgmy27-12-yong-suan-shopfront.jpg",
-"sgmy27-12-yong-suan-counter.jpg",
+"sgmy27-12-yong-suan-shopfront.webp",
+"sgmy27-12-yong-suan-counter.webp",
 "sgmy27-12-yong-suan-order.png",
-"sgmy27-12-ipoh-nasi-ganja.jpg",
-"sgmy27-12-yong-suan-inside.jpg"
+"sgmy27-12-ipoh-nasi-ganja.webp",
+"sgmy27-12-yong-suan-inside.webp"
 ]
 ```
 
 * **12:45 - 13:10** — Пешком за багажом:
     * К 13:00 вернуться в mù petite, показать бирку и получить чемодан. Если вещи уже с собой, можно вызвать машину прямо к Yong Suan.
     * Сохранить из заказа инструкцию Dion Homestay с фотографией входа, кодом и контактом хозяина. Проверить QR билета и паспорт.
-    * _Маршрут на карте (пешком)_: [Google Maps: Kedai Kopi Yong Suan 2 Jalan Yang Kalsom Ipoh → 32 Jalan Che Wan Ipoh](https://www.google.com/maps/dir/Kedai+Kopi+Yong+Suan+2+Jalan+Yang+Kalsom+Ipoh/32+Jalan+Che+Wan+Ipoh/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Kedai Kopi Yong Suan 2 Jalan Yang Kalsom Ipoh → 32 Jalan Che Wan Ipoh](https://www.google.com/maps/dir/4.5926845,101.084727/4.590590,101.085732/data=!4m2!4m1!3e2)
 
 * **13:10 - 13:45** — Grab → вокзал Ипоха:
     * С чемоданом ехать к главному зданию Ipoh Railway Station. При выезде от Yong Suan изменить точку посадки.
-    * _Маршрут на карте (машина)_: [Google Maps: 32 Jalan Che Wan Ipoh → Ipoh Railway Station](https://www.google.com/maps/dir/32+Jalan+Che+Wan+Ipoh/Ipoh+Railway+Station/data=!4m2!4m1!3e0)
+    * _Маршрут на карте (машина)_: [Google Maps: 32 Jalan Che Wan Ipoh → Ipoh Railway Station](https://www.google.com/maps/dir/4.590590,101.085732/4.5970418,101.0735662/data=!4m2!4m1!3e0)
 
 ```gallery
 title: "Главный вход на вокзал Ипоха"
@@ -164,16 +161,16 @@ images: [
 
 * **14:55 - 15:30** — Посадка на поезд EP9031:
     * В зале ETS проверить табло, открыть QR и подготовить паспорт. К **15:00** быть у зоны посадки, пройти сразу после объявления. По [правилам KTMB](https://www.ktmb.com.my/wp-content/uploads/2026/12/Terms-Conditions-ETS-Intercity-Tickets-Jan-2027.pdf#page=7) проход закрывается в **15:25**.
-    * _Ссылка на локацию_: [Google Maps: Ipoh Railway Station](https://maps.google.com/?q=Ipoh+Railway+Station)
+    * _Ссылка на локацию_: [Google Maps: Ipoh Railway Station](https://maps.google.com/?q=4.5970418,101.0735662)
 
-* **15:30 - 17:55** — EP9031 · Ipoh → KL Sentral:
+* **15:30 - 17:55** — Поезд EP9031 · Ipoh → KL Sentral:
     * На станции Kuala Lumpur не выходить. Остаться в вагоне до **KL Sentral в 17:55**. Сохранить QR для выхода.
     * _Маршрут на карте_: [[sgmy27-12-14-train-1.gpx|ETS EP9031 · Ipoh → KL Sentral]]<iframe src="https://maps.google.com/maps?q=3.1352656,101.6857595&output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ### Вечер · от поезда к студии
 
 * **17:55 - 18:25** — От платформы ETS к Muzium Negara:
-    * На KL Sentral выйти по QR билета. По указателям MRT пройти по крытому переходу, с багажом использовать лифт. При задержке предупредить хозяина до выезда.
+    * На KL Sentral выйти по QR билета. По указателям **MRT Muzium Negara** пройти по крытому переходу к входу C, с багажом использовать лифт. В Muzium Negara проверить баланс Touch ’n Go или купить жетон сразу до Raja Uda. Если поезд опаздывает и есть риск приехать после 21:00, ещё в дороге связаться с хозяином и согласовать получение ключа.
     * _Маршрут на карте (пешком)_: [Google Maps: KL Sentral KTM ETS → Muzium Negara Station](https://www.google.com/maps/dir/3.1352656,101.6857595/3.1371006,101.6873833/?travelmode=walking)
 
 ```gallery
@@ -206,21 +203,21 @@ routes:
 ```
 
 * **19:05 - 19:15** — Пешком к Armani Residence:
-    * Пройти около 280 м до Lorong Raja Uda 1. Вход сверить по фотографии из инструкции Dion Homestay.
-    * _Маршрут на карте (пешком)_: [Google Maps: Raja Uda Station → Armani Residence Lorong Raja Uda 1](https://www.google.com/maps/dir/Raja+Uda+Station+Kuala+Lumpur/Armani+Residence+Lorong+Raja+Uda+1+Kuala+Lumpur/data=!4m2!4m1!3e2)
+    * Выбрать [выход D на Lorong Raja Uda 1](https://www.klia2.info/rail/mrt-ssp/raja-uda-mrt-station-putrajaya-line/). По фотографии из инструкции Dion Homestay найти вход в **Armani Residence Raja Uda**. В районе есть другой Armani Residence, сверить улицу.
+    * _Маршрут на карте (пешком)_: [Google Maps: Raja Uda Station → Armani Residence Lorong Raja Uda 1](https://www.google.com/maps/dir/3.167741,101.7124702/3.16718,101.71225/data=!4m2!4m1!3e2)
 
-* **19:15 - 19:55** — Заселение в студию Residence KL City Centre:
-    * Получить ключи до 21:00, уточнить возврат залога, проверить стол, розетки и Wi-Fi. При позднем приезде взять еду с собой.
+* **19:15 - 19:55** — Заселение в апартаменты Residence KL City Centre:
+    * Получить ключи до 21:00. Внести возвратный залог RM200, сохранить квитанцию. Уточнить, как вернуть ключи и забрать залог до полудня 12 января. Сразу проверить стол, розетки и Wi-Fi.
     * _Ссылка на локацию_: [Google Maps: Armani Residence · Lorong Raja Uda 1](https://maps.google.com/?q=3.16718,101.71225)
 
-* **19:55 - 20:05** — Пешком на Jalan Raja Muda Musa:
-    * Идти в сторону Jalan Raja Muda Musa. Если путь займёт дольше, выбрать место поближе.
-    * _Маршрут на карте (пешком)_: [Google Maps: Armani Residence Lorong Raja Uda 1 → Jalan Raja Muda Musa Kampung Baru](https://www.google.com/maps/dir/Armani+Residence+Lorong+Raja+Uda+1+Kuala+Lumpur/Jalan+Raja+Muda+Musa+Kampung+Baru/data=!4m2!4m1!3e2)
+* **19:55 - 20:20** — Пешком на Jalan Raja Muda Musa:
+    * На карте отмечен Wanjo, 8 Jalan Raja Muda Musa. От дома чуть больше километра. Если заселение затянулось или темно на подходах, выбрать освещённую лавку ближе к дому.
+    * _Маршрут на карте (пешком)_: [Google Maps: Armani Residence Lorong Raja Uda 1 → Jalan Raja Muda Musa Kampung Baru](https://www.google.com/maps/dir/3.16718,101.71225/3.1624352,101.704428/data=!4m2!4m1!3e2)
 
-* **20:05 - 21:05** — Ужин в Кампунг-Бару:
-    * На Jalan Raja Muda Musa присмотреть место, куда захочется вернуться утром. Если по пути попадётся [синяя вывеска Wanjo у дома 8](https://kltheguide.com.my/assets/pdf/ebook/kltg/KLTG_49_EBOOK_2025.pdf#page=62), здесь подают **nasi lemak**. В [меню Wanjo](https://ayampanas.com/spot/nasi-lemak-wanjo-kampung-baru) порция с яйцом стоит около RM5,50, с жареной курицей или рендангом — RM11,50. Сначала попробовать тёплый рис с кокосовым молоком, потом собрать в ложке понемногу самбала, хрустящих анчоусов и арахиса. Огурец оставить на случай, если перца окажется много.
+* **20:20 - 21:00** — Ужин в Кампунг-Бару:
+    * На Jalan Raja Muda Musa присмотреть место, куда захочется вернуться утром. Ориентир — [синяя вывеска Wanjo у дома 8](https://kltheguide.com.my/assets/pdf/ebook/kltg/KLTG_49_EBOOK_2025.pdf#page=62). Здесь подают **nasi lemak**. В [меню Wanjo](https://ayampanas.com/spot/nasi-lemak-wanjo-kampung-baru) порция с яйцом стоит около RM5,50, с жареной курицей или рендангом — RM11,50. Сначала попробовать тёплый рис с кокосовым молоком, потом собрать в ложке понемногу самбала, хрустящих анчоусов и арахиса. Огурец оставить на случай, если перца окажется много.
     * Если хочется самому выбрать гарниры, подойдёт **nasi campur**. Мост Saloma оставить на завтра.
-    * _Ссылка на локацию_: [Google Maps: Jalan Raja Muda Musa Kampung Baru](https://maps.google.com/?q=Jalan+Raja+Muda+Musa+Kampung+Baru)<iframe src="https://maps.google.com/maps?q=Jalan+Raja+Muda+Musa+Kampung+Baru&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: Wanjo · 8 Jalan Raja Muda Musa](https://maps.google.com/?q=3.1624352,101.704428)<iframe src="https://maps.google.com/maps?q=3.1624352,101.704428&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 ```gallery
 title: "Кампунг-Бару · заказ в Wanjo и пример подачи nasi lemak с курицей"
@@ -230,11 +227,11 @@ images: [
 ]
 ```
 
-* **21:05 - 21:20** — Пешком от Кампунг-Бару до Armani Residence:
-    * Вернуться от Jalan Raja Muda Musa в студию на Lorong Raja Uda.
-    * _Маршрут на карте (пешком)_: [Google Maps: Jalan Raja Muda Musa Kampung Baru → Armani Residence Lorong Raja Uda 1](https://www.google.com/maps/dir/Jalan+Raja+Muda+Musa+Kampung+Baru/Armani+Residence+Lorong+Raja+Uda+1+Kuala+Lumpur/data=!4m2!4m1!3e2)
+* **21:00 - 21:25** — Пешком от Кампунг-Бару до Armani Residence:
+    * Вернуться по знакомому пути к Armani Residence на Lorong Raja Uda 1.
+    * _Маршрут на карте (пешком)_: [Google Maps: Wanjo · 8 Jalan Raja Muda Musa → Armani Residence Lorong Raja Uda 1](https://www.google.com/maps/dir/3.1624352,101.704428/3.16718,101.71225/data=!4m2!4m1!3e2)
 
-* **21:20 - 21:35** — Проверка связи в студии:
+* **21:25 - 21:45** — Проверка связи в студии:
     * Проверить видеозвонок с VPN через Wi-Fi и мобильный интернет.
 
 ---
@@ -244,7 +241,7 @@ images: [
 * Транспорт: `2 399,24 ₽`. EP9031 оплачен (RM64). На четыре Grab в Ипохе и метро в Куала-Лумпуре заложено RM55.
 * Питание: `907 ₽`.
 * Входные билеты и активности (Tasik Cermin, RM12): `242 ₽`.
-* **Итого за день:** `3 548,24 ₽`. [[Финансы]]
+* **Итого за день:** `3 548,24 ₽`. [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы|Финансы]]
 
 ---
 

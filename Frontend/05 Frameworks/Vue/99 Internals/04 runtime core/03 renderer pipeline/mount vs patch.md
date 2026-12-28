@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · renderer.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -30,25 +30,25 @@ canonical: "[[Rendering Mechanism]]"
 ```mermaid
 flowchart TD
     A["patch(n1, n2, container)"] --> B{n1 == null?}
-    
+
     B -->|"Да (Mount)"| C{Тип n2?}
     C -->|Element| D[mountElement]
     C -->|Component| E[mountComponent]
     C -->|Text| F[HostCreateText -> HostInsert]
-    
+
     B -->|"Нет (Update)"| G{n1.type == n2.type?}
     G -->|"Нет (Типы разные)"| H["unmount(n1) <br/> n1 = null <br/> go to Mount"]
     G -->|Да| I{Тип n2?}
-    
+
     I -->|Element| J[patchElement]
     I -->|Component| K[updateComponent]
-    
+
     D --> L[Создание DOM, обработка props, рекурсивный mount children]
     J --> M[patchProps, patchChildren]
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Точка маршрутизации:** `packages/runtime-core/src/renderer.ts` (функция `patch`)
+- **Точка маршрутизации:** [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts) (функция `patch`)
 - **Монтирование:** `mountElement`, `mountComponent`
 - **Обновление:** `patchElement`, `updateComponent`
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.

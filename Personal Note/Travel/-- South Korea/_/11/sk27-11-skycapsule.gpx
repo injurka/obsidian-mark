@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Sky Capsule · Мипо → Чхонсапхо</name>
+    <desc>Расчёт по OpenStreetMap на 28.12.2026. Сверяйте маршрут с указателями на месте. Линии OSM 1302530367.</desc>
+    <copyright author="OpenStreetMap contributors">
+      <license>https://www.openstreetmap.org/copyright</license>
+    </copyright>
+    <link href="https://www.bluelinepark.com/eng/skyCapsuleCourse.do">
+      <text>Официальное описание</text>
+    </link>
+    <link href="https://www.openstreetmap.org/way/1302530367">
+      <text>OSM 1302530367</text>
+    </link>
+  </metadata>
+  <wpt lat="35.1583401" lon="129.1725777">
+    <name>Мипо · 미포</name>
+  </wpt>
+  <wpt lat="35.1613323" lon="129.1916898">
+    <name>Чхонсапхо · 청사포</name>
+  </wpt>
+  <trk>
+    <name>Sky Capsule · Мипо → Чхонсапхо</name>
+    <type>train</type>
+    <trkseg>
+      <trkpt lat="35.1583401" lon="129.1725777" />
+      <trkpt lat="35.1579597" lon="129.1730444" />
+      <trkpt lat="35.1579235" lon="129.1730914" />
+      <trkpt lat="35.1578314" lon="129.1732174" />
+      <trkpt lat="35.1577875" lon="129.1733743" />
+      <trkpt lat="35.1576790" lon="129.1735379" />
+      <trkpt lat="35.1571044" lon="129.1745049" />
+      <trkpt lat="35.1567086" lon="129.1751593" />
+      <trkpt lat="35.1561363" lon="129.1761249" />
+      <trkpt lat="35.1558238" lon="129.1766761" />
+      <trkpt lat="35.1557152" lon="129.1769249" />
+      <trkpt lat="35.1554954" lon="129.1775814" />
+      <trkpt lat="35.1553835" lon="129.1780809" />
+      <trkpt lat="35.1553315" lon="129.1786194" />
+      <trkpt lat="35.1552465" lon="129.1802669" />
+      <trkpt lat="35.1552531" lon="129.1807544" />
+      <trkpt lat="35.1553040" lon="129.1811936" />
+      <trkpt lat="35.1553972" lon="129.1816181" />
+      <trkpt lat="35.1554850" lon="129.1819333" />
+      <trkpt lat="35.1555836" lon="129.1822283" />
+      <trkpt lat="35.1557640" lon="129.1825777" />
+      <trkpt lat="35.1559570" lon="129.1829143" />
+      <trkpt lat="35.1564060" lon="129.1834480" />
+      <trkpt lat="35.1574180" lon="129.1842158" />
+      <trkpt lat="35.1584032" lon="129.1849514" />
+      <trkpt lat="35.1588291" lon="129.1852672" />
+      <trkpt lat="35.1592299" lon="129.1856495" />
+      <trkpt lat="35.1595155" lon="129.1860183" />
+      <trkpt lat="35.1598077" lon="129.1865125" />
+      <trkpt lat="35.1601147" lon="129.1872078" />
+      <trkpt lat="35.1602808" lon="129.1877389" />
+      <trkpt lat="35.1603872" lon="129.1881372" />
+      <trkpt lat="35.1607468" lon="129.1894951" />
+      <trkpt lat="35.1611684" lon="129.1909830" />
+      <trkpt lat="35.1611656" lon="129.1910963" />
+      <trkpt lat="35.1613323" lon="129.1916898" />
+    </trkseg>
+  </trk>
+</gpx>

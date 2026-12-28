@@ -1,6 +1,13 @@
-- ### [[Frontend/Frameworks/Nuxt/Handbook/Packages/Packages|Packages]]
-- ### [[ImageToBase64]]
-- ### [[Remove page from bundle]]
+# Рецепты Nuxt
 
-### 🔗 Несвязанные файлы (Unlinked Context)
-- [[Performance]]
+## Настроить проект
+
+- [[Packages (Handbook)|Модули и интеграции]] — шрифты, контент и диагностика.
+- [[ImageToBase64]] — порог встраивания изображений в сборку.
+- [[Remove page from bundle]] — изменение набора маршрутов при сборке.
+
+## Выпустить страницу
+
+Перед публикацией сопоставь [[Testing (Nuxt)|тестовое окружение]] с [[Deployment|режимом развёртывания]]. В [[Performance|разборе производительности]] посмотри, что именно загружает браузер.
+
+[[Nuxt]] · [[Essentials (Nuxt)|Основы]]

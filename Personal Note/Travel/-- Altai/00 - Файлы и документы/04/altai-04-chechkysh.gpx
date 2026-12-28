@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx version="1.1" creator="Altai travel notes" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Че-Чкыш · от стоянки к водопаду и смотровой</name>
+    <desc>По данным OpenStreetMap · 28.12.2026 · © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</desc>
+    <link href="https://www.openstreetmap.org/copyright" />
+  </metadata>
+  <wpt lat="51.2615259" lon="86.0693904">
+    <name>Стоянка у тракта</name>
+  </wpt>
+  <wpt lat="51.2614603" lon="86.0716965">
+    <name>Вход в ущелье</name>
+  </wpt>
+  <wpt lat="51.2640666" lon="86.0722759">
+    <name>Развилка</name>
+  </wpt>
+  <wpt lat="51.2645173" lon="86.0747831">
+    <name>Водопад</name>
+  </wpt>
+  <wpt lat="51.2636139" lon="86.0704210">
+    <name>Смотровая · только по сухой тропе</name>
+  </wpt>
+  <wpt lat="51.2615259" lon="86.0693904">
+    <name>К машине у тракта</name>
+  </wpt>
+  <trk>
+    <name>Че-Чкыш · от стоянки к водопаду и смотровой</name>
+    <type>foot</type>
+    <trkseg>
+      <trkpt lat="51.2615259" lon="86.0693904" />
+      <trkpt lat="51.2614723" lon="86.0695000" />
+      <trkpt lat="51.2613708" lon="86.0697074" />
+      <trkpt lat="51.2613076" lon="86.0699842" />
+      <trkpt lat="51.2612655" lon="86.0705341" />
+      <trkpt lat="51.2612865" lon="86.0710728" />
+      <trkpt lat="51.2613455" lon="86.0713917" />
+      <trkpt lat="51.2614603" lon="86.0716965" />
+      <trkpt lat="51.2615973" lon="86.0719796" />
+      <trkpt lat="51.2617074" lon="86.0721502" />
+      <trkpt lat="51.2619464" lon="86.0723228" />
+      <trkpt lat="51.2621224" lon="86.0724745" />
+      <trkpt lat="51.2623651" lon="86.0726170" />
+      <trkpt lat="51.2626373" lon="86.0725563" />
+      <trkpt lat="51.2628986" lon="86.0723374" />
+      <trkpt lat="51.2631777" lon="86.0721426" />
+      <trkpt lat="51.2634340" lon="86.0721171" />
+      <trkpt lat="51.2636888" lon="86.0721640" />
+      <trkpt lat="51.2639280" lon="86.0722172" />
+      <trkpt lat="51.2640666" lon="86.0722759" />
+      <trkpt lat="51.2643469" lon="86.0723242" />
+      <trkpt lat="51.2646332" lon="86.0726197" />
+      <trkpt lat="51.2647774" lon="86.0727559" />
+      <trkpt lat="51.2649700" lon="86.0730710" />
+      <trkpt lat="51.2649842" lon="86.0734325" />
+      <trkpt lat="51.2649863" lon="86.0736645" />
+      <trkpt lat="51.2648314" lon="86.0744599" />
+      <trkpt lat="51.2647053" lon="86.0748241" />
+      <trkpt lat="51.2646205" lon="86.0748326" />
+      <trkpt lat="51.2645173" lon="86.0747831" />
+      <trkpt lat="51.2646205" lon="86.0748326" />
+      <trkpt lat="51.2647053" lon="86.0748241" />
+      <trkpt lat="51.2648314" lon="86.0744599" />
+      <trkpt lat="51.2649863" lon="86.0736645" />
+      <trkpt lat="51.2649842" lon="86.0734325" />
+      <trkpt lat="51.2649700" lon="86.0730710" />
+      <trkpt lat="51.2647774" lon="86.0727559" />
+      <trkpt lat="51.2646332" lon="86.0726197" />
+      <trkpt lat="51.2643469" lon="86.0723242" />
+      <trkpt lat="51.2640666" lon="86.0722759" />
+      <trkpt lat="51.2642079" lon="86.0717028" />
+      <trkpt lat="51.2641139" lon="86.0715311" />
+      <trkpt lat="51.2641407" lon="86.0712522" />
+      <trkpt lat="51.2640485" lon="86.0710026" />
+      <trkpt lat="51.2637948" lon="86.0707241" />
+      <trkpt lat="51.2636853" lon="86.0705785" />
+      <trkpt lat="51.2636139" lon="86.0704210" />
+      <trkpt lat="51.2636853" lon="86.0705785" />
+      <trkpt lat="51.2637948" lon="86.0707241" />
+      <trkpt lat="51.2640485" lon="86.0710026" />
+      <trkpt lat="51.2641407" lon="86.0712522" />
+      <trkpt lat="51.2641139" lon="86.0715311" />
+      <trkpt lat="51.2642079" lon="86.0717028" />
+      <trkpt lat="51.2640666" lon="86.0722759" />
+      <trkpt lat="51.2639280" lon="86.0722172" />
+      <trkpt lat="51.2636888" lon="86.0721640" />
+      <trkpt lat="51.2634340" lon="86.0721171" />
+      <trkpt lat="51.2631777" lon="86.0721426" />
+      <trkpt lat="51.2628986" lon="86.0723374" />
+      <trkpt lat="51.2626373" lon="86.0725563" />
+      <trkpt lat="51.2623651" lon="86.0726170" />
+      <trkpt lat="51.2621224" lon="86.0724745" />
+      <trkpt lat="51.2619464" lon="86.0723228" />
+      <trkpt lat="51.2617074" lon="86.0721502" />
+      <trkpt lat="51.2615973" lon="86.0719796" />
+      <trkpt lat="51.2614603" lon="86.0716965" />
+      <trkpt lat="51.2613455" lon="86.0713917" />
+      <trkpt lat="51.2612865" lon="86.0710728" />
+      <trkpt lat="51.2612655" lon="86.0705341" />
+      <trkpt lat="51.2613076" lon="86.0699842" />
+      <trkpt lat="51.2613708" lon="86.0697074" />
+      <trkpt lat="51.2614723" lon="86.0695000" />
+      <trkpt lat="51.2615259" lon="86.0693904" />
+    </trkseg>
+  </trk>
+</gpx>

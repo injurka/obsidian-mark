@@ -10,7 +10,9 @@ vue_version: "3.5.47"
 canonical: "[[SFC]]"
 ---
 
-# Reactive Props Destructure 
+# Reactive Props Destructure
+
+> Версия исходников · [Vue 3.5.47 · definePropsDestructure.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/script/definePropsDestructure.ts). Листинги упрощены для разбора.
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[SFC]].
@@ -38,7 +40,7 @@ flowchart TD
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- `packages/compiler-sfc/src/script/reactiveDestructure.ts` (исторически, также интеграция прямо в `compileScript.ts`).
+- [`packages/compiler-sfc/src/script/definePropsDestructure.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/script/definePropsDestructure.ts) (исторически, также интеграция прямо в `compileScript.ts`).
 
 ## 4. Разбор реализации (Code Deep Dive)
 При парсинге AST `compiler-sfc` находит узел `VariableDeclarator`, у которого `init` (правая часть) — это вызов `defineProps`.
@@ -55,7 +57,7 @@ if (node.id.type === 'ObjectPattern') {
   for (const prop of node.id.properties) {
     const key = prop.key.name
     let localName = key
-    
+
     // Обработка значений по умолчанию: { bar = 1 }
     if (prop.value.type === 'AssignmentPattern') {
       localName = prop.value.left.name
@@ -64,7 +66,7 @@ if (node.id.type === 'ObjectPattern') {
 
     propsAliases.set(localName, key)
   }
-  
+
   // Удаляем деструктуризацию из рантайм-кода
   s.remove(node.start, node.end)
 }

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Кассы Вольджи → К такси</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="35.8333046" lon="129.2267613"><name>Кассы Вольджи</name></wpt>
+<wpt lat="35.8347027" lon="129.2258848"><name>Павильоны</name></wpt>
+<wpt lat="35.8348272" lon="129.2277168"><name>Восточный берег</name></wpt>
+<wpt lat="35.8333046" lon="129.2267613"><name>К такси</name></wpt>
+<trk><name>Кассы Вольджи → К такси</name><type>walk</type><trkseg>
+<trkpt lat="35.8333046" lon="129.2267613"/>
+<trkpt lat="35.8333821" lon="129.2267653"/>
+<trkpt lat="35.8334778" lon="129.2267534"/>
+<trkpt lat="35.8335154" lon="129.2267176"/>
+<trkpt lat="35.8337423" lon="129.2266960"/>
+<trkpt lat="35.8338424" lon="129.2266681"/>
+<trkpt lat="35.8340391" lon="129.2265886"/>
+<trkpt lat="35.8344296" lon="129.2265302"/>
+<trkpt lat="35.8344312" lon="129.2264939"/>
+<trkpt lat="35.8346960" lon="129.2264668"/>
+<trkpt lat="35.8347015" lon="129.2260198"/>
+<trkpt lat="35.8347027" lon="129.2258848"/>
+<trkpt lat="35.8351971" lon="129.2258777"/>
+<trkpt lat="35.8352016" lon="129.2259680"/>
+<trkpt lat="35.8356122" lon="129.2259683"/>
+<trkpt lat="35.8356551" lon="129.2260473"/>
+<trkpt lat="35.8356574" lon="129.2264702"/>
+<trkpt lat="35.8356137" lon="129.2265663"/>
+<trkpt lat="35.8356419" lon="129.2266831"/>
+<trkpt lat="35.8355136" lon="129.2267480"/>
+<trkpt lat="35.8354848" lon="129.2268155"/>
+<trkpt lat="35.8354537" lon="129.2272869"/>
+<trkpt lat="35.8354852" lon="129.2274571"/>
+<trkpt lat="35.8354377" lon="129.2275893"/>
+<trkpt lat="35.8354961" lon="129.2277461"/>
+<trkpt lat="35.8354889" lon="129.2278466"/>
+<trkpt lat="35.8354589" lon="129.2279217"/>
+<trkpt lat="35.8353866" lon="129.2279839"/>
+<trkpt lat="35.8352819" lon="129.2279935"/>
+<trkpt lat="35.8351610" lon="129.2278650"/>
+<trkpt lat="35.8350298" lon="129.2277171"/>
+<trkpt lat="35.8349617" lon="129.2276921"/>
+<trkpt lat="35.8348272" lon="129.2277168"/>
+<trkpt lat="35.8346695" lon="129.2277745"/>
+<trkpt lat="35.8345214" lon="129.2277434"/>
+<trkpt lat="35.8343172" lon="129.2277784"/>
+<trkpt lat="35.8341516" lon="129.2278053"/>
+<trkpt lat="35.8340614" lon="129.2278299"/>
+<trkpt lat="35.8339093" lon="129.2279340"/>
+<trkpt lat="35.8338310" lon="129.2279691"/>
+<trkpt lat="35.8337920" lon="129.2279866"/>
+<trkpt lat="35.8337455" lon="129.2279533"/>
+<trkpt lat="35.8337556" lon="129.2276822"/>
+<trkpt lat="35.8337473" lon="129.2272822"/>
+<trkpt lat="35.8337796" lon="129.2272648"/>
+<trkpt lat="35.8337423" lon="129.2266960"/>
+<trkpt lat="35.8335154" lon="129.2267176"/>
+<trkpt lat="35.8334778" lon="129.2267534"/>
+<trkpt lat="35.8333821" lon="129.2267653"/>
+<trkpt lat="35.8333046" lon="129.2267613"/>
+</trkseg></trk>
+</gpx>

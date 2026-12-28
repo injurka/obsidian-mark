@@ -10,83 +10,62 @@ vue_version: "3.5.47"
 canonical: "[[Reactivity in Depth]]"
 ---
 
-# Deep Traversal (Глубокое отслеживание)
+# Как глубина watch влияет на подписки
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · watch.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/watch.ts). Примеры показывают поведение этой версии.
 
-## 1. Концепция и Архитектура (Mental Model)
+## Замена строки и изменение её поля
 
-- **`traverse(value, seen)` рекурсивно читает все ключи:** `for...in` по plain object, индексы массива, `forEach` у `Set`/`Map`, `.value` у рефов.
-- **Каждое чтение проходит через `get`-трап и вызывает `track`,** поэтому вотчер подписывается на все вложенные свойства — O(N).
-- **`seen: Set`** защищает от циклов (A → B → A), `ReactiveFlags.SKIP` — от объектов, помеченных `markRaw`.
-- **`{ deep: true }` на 10 000 объектов** — подписка на все поля и спайк CPU на старте компонента.
-- **Реактивный объект, переданный в `watch` напрямую, включает deep неявно** (ссылка на Proxy не меняется); геттер `() => obj` — нет.
+```js
+import { reactive, watch } from 'vue'
 
-## 2. Визуализация (Mermaid)
+const rows = reactive([{ price: 4900 }])
+const hits = [0, 0]
+const shallow = watch(rows, () => { hits[0]++ }, { deep: 1, flush: 'sync' })
+const nested = watch(rows, () => { hits[1]++ }, { deep: 2, flush: 'sync' })
+rows[0].price = 5000
+console.log([...hits])
+rows[0] = { price: 5100 }
+console.log([...hits])
+shallow()
+nested()
+```
+
+После изменения поля результат `[0, 1]`, после замены элемента — `[1, 2]`. Глубина 1 охватывает сам массив, а 2 включает поля его непосредственных объектов. Наблюдение за переданным напрямую реактивным объектом по умолчанию глубокое. Геттер `() => rows` без чтения полей или явного `deep` ведёт себя иначе.
+
+## Как устроен traverse
+
+Схема показывает обход ветки с ограничением глубины.
 
 ```mermaid
 flowchart TD
-    Start["watch(obj, { deep: true })"] --> T["traverse(obj)"]
-    
-    T --> Obj{Это объект?}
-    Obj -->|Нет| End[Возврат]
-    Obj -->|Да| Loop[Цикл for...in]
-    
-    Loop --> Get[Чтение obj.key]
-    Get --> Proxy[Proxy 'get' Trap]
-    Proxy --> Track["track(obj, key) - подписка"]
-    
-    Track --> Recursive["traverse(obj[key])"]
-    Recursive -.-> Obj
+  A["traverse значения с остатком глубины"] --> B{"Предел, примитив или SKIP?"}
+  B -->|Да| X["Завершить ветку"]
+  B -->|Нет| C{"Уже видели с таким же или большим остатком?"}
+  C -->|Да| X
+  C -->|Нет| D["Запомнить остаток и уменьшить глубину"]
+  D --> E["Прочитать содержимое по типу объекта"]
+  E --> F["Рекурсивный обход вложенных значений"]
 ```
 
-## 3. Ссылки на исходный код
-- `packages/runtime-core/src/apiWatch.ts` (Функция `traverse`)
-- Канон темы: [[Reactivity in Depth]]
+В [`packages/reactivity/src/watch.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/watch.ts) параметр `seen` имеет тип `Map<unknown, number>`. Сохраняется наибольшая остаточная глубина для объекта. Это важно, если одна и та же карточка достижима и по длинному пути через категории, и по короткому пути через избранное. Вторая встреча с большим запасом глубины должна открыть ранее недоступные поля. Обычный набор посещённых объектов потерял бы такую возможность.
 
-## 4. Разбор реализации (Code Deep Dive)
+## Какие чтения выполняются
 
-Код функции `traverse` — это классический рекурсивный обход графа. Важнейшая деталь — передача `Set<any>` (визитора) для предотвращения зацикливания при циклических ссылках в объектах.
+- Ref раскрывается через `.value`. У `Map` и `Set` обходятся значения. Содержимое ключей объектов `Map` через этот обход не рекурсирует.
+- Для обычного объекта читаются перечисляемые строковые поля через `for...in` и собственные перечисляемые символы. `markRaw` останавливает обход ветки.
+- В 3.5.47 для изменяемого глубокого реактивного массива регистрируется `ARRAY_ITERATE_KEY`, затем читаются исходные элементы с восстановлением реактивной обёртки при спуске. Для других массивов предусмотрен поиндексный проход.
+- При нескольких источниках числовая глубина применяется к каждому источнику. Внутреннему массиву-обёртке добавляется один уровень.
 
-```typescript
-// Упрощенная реализация из packages/runtime-core/src/apiWatch.ts
+При глубоком изменении `newValue` и `oldValue` могут указывать на один объект. Обход собирает зависимости, копия прежнего дерева не создаётся. Если важна только сумма, явный геттер `() => rows.reduce((sum, row) => sum + row.price, 0)` точнее задаёт необходимые чтения.
 
-export function traverse(value: unknown, seen?: Set<unknown>) {
-  // 1. Игнорируем примитивы и замороженные/нереактивные объекты
-  if (!isObject(value) || (value as any)[ReactiveFlags.SKIP]) {
-    return value
-  }
-  
-  // 2. Защита от циклических ссылок (A -> B -> A)
-  seen = seen || new Set()
-  if (seen.has(value)) {
-    return value
-  }
-  seen.add(value)
+[[watch api scheduler]] · [[array instrumentations]] · [[collection handlers]]
 
-  // 3. Обход в зависимости от типа
-  if (isRef(value)) {
-    traverse(value.value, seen) // Разворачиваем рефы
-  } else if (isArray(value)) {
-    for (let i = 0; i < value.length; i++) {
-      traverse(value[i], seen) // Читаем индекс - трекаем
-    }
-  } else if (isSet(value) || isMap(value)) {
-    value.forEach((v: any) => {
-      traverse(v, seen) // Читаем элементы коллекций
-    })
-  } else if (isPlainObject(value)) {
-    for (const key in value) {
-      traverse((value as any)[key], seen) // Читаем ключи - трекаем
-    }
-  }
-  return value
-}
-```
+## Ссылки на исходный код
 
-## 5. Оптимизации и Edge Cases (Подводные камни)
-
-- **Trade-offs производительности:** Вызов `{ deep: true }` на массиве из 10 000 объектов подпишет эффект на все 10 000 элементов и их поля. При старте компонента это вызовет спайк CPU (задержку основного потока). **Рекомендация инженеров Vue:** всегда избегайте `{ deep: true }`, если можно наблюдать за специфичным полем (например, `watch(() => state.hugeArray[0].foo)`).
-- **Неявный Deep:** Если вы передаете в `watch` реактивный объект напрямую (`watch(reactiveObj, ...)`), Vue **автоматически** включает `deep: true` под капотом, потому что иначе такое наблюдение не имело бы смысла (ссылка на сам Proxy-объект никогда не меняется). Но если вы передаете getter-функцию (`watch(() => reactiveObj, ...)`), глубокого обхода не происходит.
+- [`packages/reactivity/src/watch.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/watch.ts)
+- [`packages/reactivity/src/dep.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/dep.ts)
+- [`packages/reactivity/src/reactive.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/reactive.ts)
+- [`packages/runtime-core/src/apiWatch.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiWatch.ts)

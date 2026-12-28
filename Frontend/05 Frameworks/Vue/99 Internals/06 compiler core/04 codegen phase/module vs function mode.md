@@ -12,6 +12,8 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 
 # Module Mode vs Function Mode
 
+> Версия исходников · [Vue 3.5.47 · options.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/options.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
 > Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
@@ -29,11 +31,11 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 ```mermaid
 flowchart TD
     A[Compiled Render String] --> B{Environment?}
-    
+
     B -- Node.js / SFC Build (Module Mode) --> C["import { toDisplayString } from 'vue'"]
     C --> D["export function render(_ctx) { return _toDisplayString(_ctx.msg) }"]
     D --> E["Processed by Bundler (Vite)"]
-    
+
     B -- Browser Runtime (Function Mode) --> F["const { toDisplayString } = Vue"]
     F --> G["return function render() { with(this) { return toDisplayString(msg) } }"]
     G --> H["Executed via new Function()"]
@@ -41,8 +43,8 @@ flowchart TD
 
 ## Ссылки на исходный код
 
-- **Опция mode:** `packages/compiler-core/src/options.ts` (Свойство `mode: 'module' | 'function'`)
-- **Кодогенератор Preamble:** `packages/compiler-core/src/codegen.ts` (Разделение логики на `genModulePreamble` и `genFunctionPreamble`)
+- **Опция mode:** [`packages/compiler-core/src/options.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/options.ts) (Свойство `mode: 'module' | 'function'`)
+- **Кодогенератор Preamble:** [`packages/compiler-core/src/codegen.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/codegen.ts) (Разделение логики на `genModulePreamble` и `genFunctionPreamble`)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -69,7 +71,7 @@ export function generate(
   // 2. Генерация функции рендера
   const functionName = `render`
   const args = ['_ctx', '_cache']
-  
+
   if (mode === 'function') {
     // В Function mode добавляется глобальная обертка with(this)
     // И возвращается сама функция (чтобы new Function её вернула)

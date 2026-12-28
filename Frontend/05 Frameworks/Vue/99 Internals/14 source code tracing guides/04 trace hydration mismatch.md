@@ -14,7 +14,7 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · hydration.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/hydration.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
 
 ## 1. Концепция и Архитектура (Mental Model)
 - `hydrateNode(node, vnode, parentComponent)` идёт по VNode и реальному DOM параллельно и возвращает `node.nextSibling`.
@@ -30,7 +30,7 @@ sequenceDiagram
     participant HTML as Server HTML
     participant Vue as Client Runtime
     participant Node as DOM Node
-    
+
     Vue->>HTML: render(vnode, rootContainer)
     Vue->>Node: hydrateNode(node, vnode)
     alt Совпадение (Match)
@@ -45,7 +45,7 @@ sequenceDiagram
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- Логика гидратации: `packages/runtime-core/src/hydration.ts`
+- Логика гидратации: [`packages/runtime-core/src/hydration.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/hydration.ts)
 - Обработка Mismatch: функции `hasMismatch`, `handleMismatch` внутри `hydration.ts`
 - Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
@@ -76,7 +76,7 @@ function hydrateNode(node: Node, vnode: VNode, parentComponent: ComponentInterna
     // 3. Рекурсивная гидратация детей
     hydrateChildren(node, vnode, parentComponent)
   }
-  
+
   // Привязываем VNode к реальному DOM элементу
   vnode.el = node
   return node.nextSibling

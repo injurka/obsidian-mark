@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Батарейский водопад · верхний подход от озера и обратно</name>
+    <desc>План на 2027 г. по данным © участники OpenStreetMap (ODbL), 28.12.2026. Ориентир по OSM 1311270226 и 1311451579. Только по открытому маршруту за инструктором. Без выхода на лёд, к кромке и спуска в каньон.</desc>
+    <link href="https://www.openstreetmap.org/copyright"><text>© OpenStreetMap contributors</text></link>
+  </metadata>
+  <wpt lat="69.2015988" lon="35.0712390"><name>У озера</name></wpt>
+  <wpt lat="69.2029828" lon="35.0701066"><name>Развилка у ручья</name></wpt>
+  <wpt lat="69.2031806" lon="35.0688985"><name>Верхний подход · разворот</name></wpt>
+  <wpt lat="69.2015988" lon="35.0712390"><name>Назад к саням</name></wpt>
+  <trk>
+    <name>Батарейский водопад · верхний подход от озера и обратно</name>
+    <type>walking</type>
+    <trkseg>
+      <trkpt lat="69.2015988" lon="35.0712390"/>
+      <trkpt lat="69.2018340" lon="35.0713377"/>
+      <trkpt lat="69.2020895" lon="35.0713321"/>
+      <trkpt lat="69.2023406" lon="35.0712915"/>
+      <trkpt lat="69.2024427" lon="35.0712000"/>
+      <trkpt lat="69.2025473" lon="35.0710601"/>
+      <trkpt lat="69.2027457" lon="35.0707882"/>
+      <trkpt lat="69.2029828" lon="35.0701066"/>
+      <trkpt lat="69.2030285" lon="35.0697871"/>
+      <trkpt lat="69.2031806" lon="35.0688985"/>
+      <trkpt lat="69.2030285" lon="35.0697871"/>
+      <trkpt lat="69.2029828" lon="35.0701066"/>
+      <trkpt lat="69.2027457" lon="35.0707882"/>
+      <trkpt lat="69.2025473" lon="35.0710601"/>
+      <trkpt lat="69.2024427" lon="35.0712000"/>
+      <trkpt lat="69.2023406" lon="35.0712915"/>
+      <trkpt lat="69.2020895" lon="35.0713321"/>
+      <trkpt lat="69.2018340" lon="35.0713377"/>
+      <trkpt lat="69.2015988" lon="35.0712390"/>
+    </trkseg>
+  </trk>
+</gpx>

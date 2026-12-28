@@ -1,24 +1,42 @@
-В TypeScript существует концепция "Mapped Types" или "Составляемые типы", которые позволяют создавать новые типы на основе существующих. Одним из способов использования этой концепции является создание нового типа, который может иметь произвольное количество свойств, каждое из которых может быть типа boolean или Horse.
+# Mapped Types — преобразование полей модели
 
-В данном примере, тип `OnlyBoolsAndHorses` определяется как объект, у которого ключи - строки, а значения - либо boolean, либо объект типа Horse.
+У товара есть название, цена и необязательная скидка. Для формы редактирования нужен отдельный признак изменения каждого поля. Если перечислить поля дважды, форма может отстать от модели.
 
 ```ts
-type OnlyBoolsAndHorses = {
-  [key: string]: boolean | Horse
+type Product = { readonly title: string; price: number; sale?: number }
+type DirtyFlags<T> = {
+  -readonly [K in keyof T]-?: boolean
+}
+
+const dirty: DirtyFlags<Product> = {
+  title: false,
+  price: true,
+  sale: false
+}
+
+dirty.title = true
+// @ts-expect-error Признак изменения нужен даже для необязательной скидки
+const incomplete: DirtyFlags<Product> = { title: true, price: false }
+```
+
+`K in keyof T` обходит ключи модели. Для каждого нового поля задаётся `boolean`. Модификаторы `-readonly` и `-?` снимают ограничения записи и необязательность. Если их опустить, классическое отображение по `keyof T` сохранит исходные модификаторы.
+
+## Как оставить связь с типом значения
+
+```ts
+type Validators<T> = {
+  [K in keyof T]: (value: T[K]) => boolean
+}
+
+type Product = { title: string; price: number }
+const rules: Validators<Product> = {
+  title: value => value.trim().length > 0,
+  price: value => Number.isFinite(value) && value >= 0
 }
 ```
 
-Здесь `[key: string]` - это синтаксис для создания индексированного типа, который позволяет определить тип для каждого ключа в объекте. В данном случае, ключ может быть любой строкой, а значение может быть либо boolean, либо объектом типа Horse.
+Для заголовка компилятор подставляет `string`, для цены — `number`. Если ключи должны стать другими, см. [[Key Remapping as]].
 
-После определения типа `OnlyBoolsAndHorses`, мы создаем объект `conforms`, который соответствует этому типу.
+Запись `{ [key: string]: boolean }` описывает словарь с произвольными строковыми ключами. Она не требует полного набора полей товара. Разницу разбирают [[Index Signatures]], [[Record]] и [[keyof]].
 
-```ts
-const conforms: OnlyBoolsAndHorses = {
-  del: true,
-  rodney: false
-}
-```
-
-В данном объекте `conforms`, ключи - это строки, а значения - либо boolean, либо объект типа Horse.
-
-Таким образом, составляемые типы в TypeScript позволяют гибко и эффективно определять новые типы на основе существующих.
+[TypeScript Handbook об отображаемых типах](https://www.typescriptlang.org/docs/handbook/2/mapped-types.html) · [[Операторы типов]]

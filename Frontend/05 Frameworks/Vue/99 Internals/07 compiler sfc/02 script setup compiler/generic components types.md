@@ -12,6 +12,8 @@ canonical: "[[SFC]]"
 
 # Generic Components Types (`<script setup generic>`)
 
+> Версия исходников · [Vue 3.5.47 · parse.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/parse.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[SFC]].
 > Здесь — устройство `@vue/compiler-sfc` и ссылки на исходники.
@@ -37,7 +39,7 @@ flowchart TD
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- `packages/compiler-sfc/src/parse.ts` — извлечение атрибута `generic`.
+- [`packages/compiler-sfc/src/parse.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/parse.ts) — извлечение атрибута `generic`.
 - Реализация типогенерации находится не в ядре Vue, а в **Vue Language Tools (Volar)** / **vue-tsc**.
 
 ## 4. Разбор реализации (Code Deep Dive)

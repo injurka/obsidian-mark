@@ -12,6 +12,8 @@ canonical: "[[SFC]]"
 
 # `v-bind` in CSS Variables
 
+> Версия исходников · [Vue 3.5.47 · cssVars.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/style/cssVars.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[SFC]].
 > Здесь — устройство `@vue/compiler-sfc` и ссылки на исходники.
@@ -38,15 +40,15 @@ flowchart TD
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- `packages/compiler-sfc/src/cssVars.ts` — парсер регулярных выражений для поиска `v-bind` в стилях.
-- `packages/compiler-sfc/src/compileStyle.ts` — замена `v-bind` на `var()`.
-- `packages/runtime-dom/src/helpers/useCssVars.ts` — рантайм механизм реактивного обновления переменных в DOM.
+- [`packages/compiler-sfc/src/style/cssVars.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/style/cssVars.ts) — парсер регулярных выражений для поиска `v-bind` в стилях.
+- [`packages/compiler-sfc/src/compileStyle.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/compileStyle.ts) — замена `v-bind` на `var()`.
+- [`packages/runtime-dom/src/helpers/useCssVars.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/helpers/useCssVars.ts) — рантайм механизм реактивного обновления переменных в DOM.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Первый шаг — извлечь все вызовы `v-bind` из секций `<style>`. Это делается простым RegExp'ом, так как это намного быстрее парсинга AST CSS.
 
 ```typescript
-// packages/compiler-sfc/src/cssVars.ts
+// packages/compiler-sfc/src/style/cssVars.ts
 const cssVarRE = /\bv-bind\(\s*(?:'([^']+)'|"([^"]+)"|([^'"][^)]*))\s*\)/g
 
 export function parseCssVars(sfc: SFCDescriptor): string[] {

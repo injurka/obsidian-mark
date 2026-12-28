@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · componentEmits.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/componentEmits.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -32,12 +32,12 @@ sequenceDiagram
     participant Compiler
     participant Parent
     participant Child
-    
+
     Compiler->>Parent: Компиляция: <Child @my-event="fn" /> <br/> -> h(Child, { onMyEvent: fn })
-    
+
     Note over Parent, Child: Mount Phase
     Parent->>Child: Передача props: { onMyEvent: fn }
-    
+
     Note over Child: Runtime Phase
     Child->>Child: emit('my-event', 42)
     Child->>Child: Форматирование: 'my-event' -> 'onMyEvent'
@@ -46,7 +46,7 @@ sequenceDiagram
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Функция Emit:** `packages/runtime-core/src/componentEmits.ts` (функция `emit`)
+- **Функция Emit:** [`packages/runtime-core/src/componentEmits.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/componentEmits.ts) (функция `emit`)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -101,7 +101,7 @@ export function emit(
       rawArgs
     )
   }
-  
+
   // 4. Одноразовые обработчики (Modifiers like .once)
   const onceHandler = props[handlerName + `Once`]
   if (onceHandler) {

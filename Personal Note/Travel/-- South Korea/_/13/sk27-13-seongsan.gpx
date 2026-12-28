@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Сонсан-Ильчхульбон · подъём и спуск к бухте</name>
+    <desc>Расчёт по OpenStreetMap на 28.12.2026. Сверяйте маршрут с указателями на месте. Линии OSM 75723344, 238167048, 75723346, 1303610094, 372804812, 372804811, 75723340, 1467268979, 343175929.</desc>
+    <copyright author="OpenStreetMap contributors">
+      <license>https://www.openstreetmap.org/copyright</license>
+    </copyright>
+    <link href="https://www.visitjeju.net/en/detail/view?contentsid=CONT_000000000500349">
+      <text>Официальное описание</text>
+    </link>
+    <link href="https://www.openstreetmap.org/way/75723344">
+      <text>OSM 75723344</text>
+    </link>
+    <link href="https://www.openstreetmap.org/way/238167048">
+      <text>OSM 238167048</text>
+    </link>
+    <link href="https://www.openstreetmap.org/way/75723346">
+      <text>OSM 75723346</text>
+    </link>
+    <link href="https://www.openstreetmap.org/way/1303610094">
+      <text>OSM 1303610094</text>
+    </link>
+    <link href="https://www.openstreetmap.org/way/372804812">
+      <text>OSM 372804812</text>
+    </link>
+    <link href="https://www.openstreetmap.org/way/372804811">
+      <text>OSM 372804811</text>
+    </link>
+    <link href="https://www.openstreetmap.org/way/75723340">
+      <text>OSM 75723340</text>
+    </link>
+    <link href="https://www.openstreetmap.org/way/1467268979">
+      <text>OSM 1467268979</text>
+    </link>
+    <link href="https://www.openstreetmap.org/way/343175929">
+      <text>OSM 343175929</text>
+    </link>
+  </metadata>
+  <wpt lat="33.4624788" lon="126.9363150">
+    <name>Старт у площади</name>
+  </wpt>
+  <wpt lat="33.4595479" lon="126.9397946">
+    <name>Площадка на краю кратера</name>
+  </wpt>
+  <wpt lat="33.4588048" lon="126.9394848">
+    <name>Деревянная лестница вниз</name>
+  </wpt>
+  <wpt lat="33.4625255" lon="126.9379222">
+    <name>Развилка над бухтой</name>
+  </wpt>
+  <wpt lat="33.4624788" lon="126.9363150">
+    <name>Возврат к площади</name>
+  </wpt>
+  <trk>
+    <name>Сонсан-Ильчхульбон · подъём и спуск к бухте</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="33.4624788" lon="126.9363150" />
+      <trkpt lat="33.4624048" lon="126.9366839" />
+      <trkpt lat="33.4623745" lon="126.9367981" />
+      <trkpt lat="33.4622172" lon="126.9373799" />
+      <trkpt lat="33.4621711" lon="126.9374394" />
+      <trkpt lat="33.4611530" lon="126.9380706" />
+      <trkpt lat="33.4610341" lon="126.9381327" />
+      <trkpt lat="33.4609928" lon="126.9381501" />
+      <trkpt lat="33.4607110" lon="126.9382319" />
+      <trkpt lat="33.4605251" lon="126.9382867" />
+      <trkpt lat="33.4604169" lon="126.9383181" />
+      <trkpt lat="33.4602109" lon="126.9383779" />
+      <trkpt lat="33.4601556" lon="126.9384163" />
+      <trkpt lat="33.4601041" lon="126.9384572" />
+      <trkpt lat="33.4599745" lon="126.9387688" />
+      <trkpt lat="33.4599715" lon="126.9388200" />
+      <trkpt lat="33.4599894" lon="126.9389058" />
+      <trkpt lat="33.4599329" lon="126.9390365" />
+      <trkpt lat="33.4599520" lon="126.9391264" />
+      <trkpt lat="33.4599195" lon="126.9392484" />
+      <trkpt lat="33.4599268" lon="126.9393360" />
+      <trkpt lat="33.4598423" lon="126.9394147" />
+      <trkpt lat="33.4598915" lon="126.9394818" />
+      <trkpt lat="33.4598652" lon="126.9395006" />
+      <trkpt lat="33.4597673" lon="126.9395147" />
+      <trkpt lat="33.4597427" lon="126.9395294" />
+      <trkpt lat="33.4597897" lon="126.9396179" />
+      <trkpt lat="33.4597780" lon="126.9396499" />
+      <trkpt lat="33.4596051" lon="126.9396025" />
+      <trkpt lat="33.4595733" lon="126.9395820" />
+      <trkpt lat="33.4595016" lon="126.9395100" />
+      <trkpt lat="33.4594067" lon="126.9394458" />
+      <trkpt lat="33.4593259" lon="126.9394488" />
+      <trkpt lat="33.4592868" lon="126.9395275" />
+      <trkpt lat="33.4592829" lon="126.9397123" />
+      <trkpt lat="33.4593271" lon="126.9397265" />
+      <trkpt lat="33.4593726" lon="126.9397479" />
+      <trkpt lat="33.4594989" lon="126.9397757" />
+      <trkpt lat="33.4595479" lon="126.9397946" />
+      <trkpt lat="33.4594989" lon="126.9397757" />
+      <trkpt lat="33.4593726" lon="126.9397479" />
+      <trkpt lat="33.4593271" lon="126.9397265" />
+      <trkpt lat="33.4592829" lon="126.9397123" />
+      <trkpt lat="33.4591934" lon="126.9396788" />
+      <trkpt lat="33.4591142" lon="126.9396349" />
+      <trkpt lat="33.4588048" lon="126.9394848" />
+      <trkpt lat="33.4587456" lon="126.9394432" />
+      <trkpt lat="33.4588631" lon="126.9393909" />
+      <trkpt lat="33.4587716" lon="126.9392954" />
+      <trkpt lat="33.4588486" lon="126.9392286" />
+      <trkpt lat="33.4589683" lon="126.9391897" />
+      <trkpt lat="33.4589562" lon="126.9390111" />
+      <trkpt lat="33.4590511" lon="126.9389174" />
+      <trkpt lat="33.4589962" lon="126.9388624" />
+      <trkpt lat="33.4590177" lon="126.9388086" />
+      <trkpt lat="33.4589907" lon="126.9387431" />
+      <trkpt lat="33.4589862" lon="126.9386036" />
+      <trkpt lat="33.4590443" lon="126.9385875" />
+      <trkpt lat="33.4591630" lon="126.9385835" />
+      <trkpt lat="33.4591921" lon="126.9385540" />
+      <trkpt lat="33.4592167" lon="126.9384883" />
+      <trkpt lat="33.4593106" lon="126.9383153" />
+      <trkpt lat="33.4594416" lon="126.9382657" />
+      <trkpt lat="33.4596060" lon="126.9382120" />
+      <trkpt lat="33.4596653" lon="126.9381651" />
+      <trkpt lat="33.4598600" lon="126.9380685" />
+      <trkpt lat="33.4600492" lon="126.9379435" />
+      <trkpt lat="33.4601142" lon="126.9379382" />
+      <trkpt lat="33.4602003" lon="126.9379556" />
+      <trkpt lat="33.4603154" lon="126.9379626" />
+      <trkpt lat="33.4604196" lon="126.9380201" />
+      <trkpt lat="33.4604586" lon="126.9380417" />
+      <trkpt lat="33.4605783" lon="126.9380980" />
+      <trkpt lat="33.4607473" lon="126.9381222" />
+      <trkpt lat="33.4608860" lon="126.9380859" />
+      <trkpt lat="33.4609928" lon="126.9381501" />
+      <trkpt lat="33.4610341" lon="126.9381327" />
+      <trkpt lat="33.4612473" lon="126.9382385" />
+      <trkpt lat="33.4613216" lon="126.9382625" />
+      <trkpt lat="33.4614547" lon="126.9382358" />
+      <trkpt lat="33.4614911" lon="126.9382195" />
+      <trkpt lat="33.4615193" lon="126.9381830" />
+      <trkpt lat="33.4615481" lon="126.9381508" />
+      <trkpt lat="33.4615978" lon="126.9381045" />
+      <trkpt lat="33.4616753" lon="126.9380540" />
+      <trkpt lat="33.4617181" lon="126.9380322" />
+      <trkpt lat="33.4617482" lon="126.9380232" />
+      <trkpt lat="33.4618333" lon="126.9380060" />
+      <trkpt lat="33.4620406" lon="126.9379590" />
+      <trkpt lat="33.4622605" lon="126.9379201" />
+      <trkpt lat="33.4625255" lon="126.9379222" />
+      <trkpt lat="33.4625417" lon="126.9378605" />
+      <trkpt lat="33.4623868" lon="126.9377064" />
+      <trkpt lat="33.4622088" lon="126.9375229" />
+      <trkpt lat="33.4621711" lon="126.9374394" />
+      <trkpt lat="33.4622172" lon="126.9373799" />
+      <trkpt lat="33.4623745" lon="126.9367981" />
+      <trkpt lat="33.4624048" lon="126.9366839" />
+      <trkpt lat="33.4624788" lon="126.9363150" />
+    </trkseg>
+  </trk>
+</gpx>

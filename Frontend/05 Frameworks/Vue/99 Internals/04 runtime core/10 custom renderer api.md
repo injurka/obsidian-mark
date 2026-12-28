@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · renderer.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -31,19 +31,19 @@ canonical: "[[Rendering Mechanism]]"
 flowchart LR
     A[Component Tree] -->|Render Function| B[Virtual DOM Tree]
     B --> C["runtime-core <br/>patch()"]
-    
+
     subgraph Custom Renderer
         C -->|insert, setElementText...| D[nodeOps]
     end
-    
+
     D --> E[DOM Browser <br/>runtime-dom]
     D --> F[WebGL / Canvas <br/>TresJS / TroisJS]
     D --> G[Terminal CLI]
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Интерфейс Custom Renderer:** `packages/runtime-core/src/renderer.ts` (interface `RendererOptions`)
-- **Реализация DOM рендерера (для примера):** `packages/runtime-dom/src/nodeOps.ts` и `packages/runtime-dom/src/patchProp.ts`
+- **Интерфейс Custom Renderer:** [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts) (interface `RendererOptions`)
+- **Реализация DOM рендерера (для примера):** [`packages/runtime-dom/src/nodeOps.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/nodeOps.ts) и [`packages/runtime-dom/src/patchProp.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/patchProp.ts)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)
@@ -60,26 +60,26 @@ const { render, createApp } = createRenderer({
     if (key === 'x') el.setX(nextValue)
     if (key === 'y') el.setY(nextValue)
   },
-  
+
   // Создание элемента
   createElement(type, isSVG, isCustomElement, vnodeProps) {
     return new CanvasNode(type) // Возвращаем инстанс хост-среды
   },
-  
+
   // Вставка элемента в родителя
   insert(el, parent, anchor) {
     parent.addChild(el, anchor)
   },
-  
+
   // Создание текстовой ноды
   createText(text) {
     return new CanvasTextNode(text)
   },
-  
+
   setElementText(node, text) {
     node.text = text
   },
-  
+
   // ... и другие базовые CRUD операции: remove, parentNode, nextSibling
 })
 

@@ -12,6 +12,8 @@ canonical: "[[Rendering Mechanism]]"
 
 # 02. Свойства DOM против Атрибутов (DOM Properties vs Attributes)
 
+> Версия исходников · [Vue 3.5.47 · patchProp.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/patchProp.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
 > Здесь — устройство `runtime-dom` и ссылки на исходники.
@@ -38,9 +40,9 @@ flowchart TD
 ```
 
 ## Ссылки на исходный код
-- Главная точка входа патчинга: `packages/runtime-dom/src/patchProp.ts`
-- Логика свойств (props): `packages/runtime-dom/src/modules/props.ts`
-- Логика атрибутов (attrs): `packages/runtime-dom/src/modules/attrs.ts`
+- Главная точка входа патчинга: [`packages/runtime-dom/src/patchProp.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/patchProp.ts)
+- Логика свойств (props): [`packages/runtime-dom/src/modules/props.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/modules/props.ts)
+- Логика атрибутов (attrs): [`packages/runtime-dom/src/modules/attrs.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/modules/attrs.ts)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -120,7 +122,7 @@ const shouldSetAsProp = (
 
   // <input type="file" value="..."> бросает ошибку DOMException
   if (key === 'type' && el.tagName === 'INPUT') return false
-  
+
   // Проверка через оператор 'in' - главный критерий!
   return key in el
 }

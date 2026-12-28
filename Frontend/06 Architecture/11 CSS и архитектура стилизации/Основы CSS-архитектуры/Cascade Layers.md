@@ -11,15 +11,15 @@ Cascade Layers (`@layer`) — это нативная функция CSS, кот
 
 ```mermaid
 graph TD
-    A[CSS Layers Declaration Order]
-    A --> B(@layer reset;)
-    A --> C(@layer bootstrap;)
-    A --> D(@layer components;)
-    A --> E(@layer utilities;)
+    A[CSS Layers · обычные декларации одного происхождения]
+    A --> B("@layer reset;")
+    A --> C("@layer bootstrap;")
+    A --> D("@layer components;")
+    A --> E("@layer utilities;")
     A --> F(Unlayered Styles - Без слоя)
-    
+
     style F fill:#f8d7da,stroke:#dc3545
-    
+
     B -.->|Lowest Priority| C
     C -.-> D
     D -.-> E

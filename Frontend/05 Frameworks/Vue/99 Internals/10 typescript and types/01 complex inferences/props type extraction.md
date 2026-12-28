@@ -14,7 +14,7 @@ canonical: "[[TypeScript with Vue]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[TypeScript with Vue]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · componentProps.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/componentProps.ts). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
@@ -28,28 +28,28 @@ canonical: "[[TypeScript with Vue]]"
 ```mermaid
 graph TD
     A["Runtime Prop: { type: String, required: true }"] --> B(ExtractPropTypes)
-    
+
     B --> C{"Is required: true?"}
     C -- "Yes" --> D["Add to Required Keys"]
     C -- "No" --> E["Add to Optional Keys"]
-    
+
     B --> F(InferPropType)
     F --> G{"Is PropType<T> used?"}
     G -- "Yes" --> H["Extract T"]
     G -- "No" --> I{"Constructor Match?"}
-    
+
     I -- "String" --> J["string"]
     I -- "Number" --> K["number"]
     I -- "Array" --> L["any[]"]
-    
+
     D & H & J --> M["Final TS Type: { propName: string }"]
     E & H & J --> N["Final TS Type: { propName?: string }"]
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
 
-- `packages/runtime-core/src/componentProps.ts` — Место обитания `ExtractPropTypes` и `InferPropType`.
-- `packages/shared/src/index.ts` — Вспомогательные типы для анализа массивов и объектов.
+- [`packages/runtime-core/src/componentProps.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/componentProps.ts) — Место обитания `ExtractPropTypes` и `InferPropType`.
+- [`packages/shared/src/index.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/shared/src/index.ts) — Вспомогательные типы для анализа массивов и объектов.
 
 ## 4. Разбор реализации (Code Deep Dive)
 

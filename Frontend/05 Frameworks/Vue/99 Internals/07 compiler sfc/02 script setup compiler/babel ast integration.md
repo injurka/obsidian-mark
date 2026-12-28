@@ -12,6 +12,8 @@ canonical: "[[SFC]]"
 
 # Babel AST Integration in `<script setup>`
 
+> Версия исходников · [Vue 3.5.47 · compileScript.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/compileScript.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[SFC]].
 > Здесь — устройство `@vue/compiler-sfc` и ссылки на исходники.
@@ -32,16 +34,16 @@ flowchart TD
     C -->|"ImportDeclaration"| D["Imports Set"]
     C -->|"VariableDeclaration"| E["Top-Level Bindings Set"]
     C -->|"ExpressionStatement"| F["Macros: defineProps/Emits"]
-    
+
     D & E & F --> G["AST Transformation"]
     G --> H["Code Generator / MagicString"]
     H --> I["Standard `setup()` Component Object"]
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- `packages/compiler-sfc/src/compileScript.ts` — основная точка входа.
-- `packages/compiler-sfc/src/script/analyzeScriptBindings.ts` — извлечение биндингов из AST.
-- `packages/compiler-sfc/src/script/context.ts` — `ScriptCompileContext` обертка для манипуляций с AST и MagicString.
+- [`packages/compiler-sfc/src/compileScript.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/compileScript.ts) — основная точка входа.
+- [`packages/compiler-sfc/src/script/analyzeScriptBindings.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/script/analyzeScriptBindings.ts) — извлечение биндингов из AST.
+- [`packages/compiler-sfc/src/script/context.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/script/context.ts) — `ScriptCompileContext` обертка для манипуляций с AST и MagicString.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Внутри `compileScript` исходный код скармливается Бабелю. Мы используем плагины для TypeScript и JSX.
@@ -70,8 +72,8 @@ for (const node of ast) {
       if (decl.id.type === 'Identifier') {
         const isLetOrConst = node.kind === 'let' || node.kind === 'const'
         // Регистрация биндинга
-        bindings[decl.id.name] = isLetOrConst 
-          ? BindingTypes.SETUP_LET 
+        bindings[decl.id.name] = isLetOrConst
+          ? BindingTypes.SETUP_LET
           : BindingTypes.SETUP_CONST
       }
     }

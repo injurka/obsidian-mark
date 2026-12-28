@@ -14,7 +14,7 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · vnode.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/vnode.ts). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 - Vue: `openBlock`/`createBlock` собирают `dynamicChildren` — плоский массив только динамических узлов; `patchBlockChildren` идёт синхронным `for` с `patch` внутри, сложность O(D).
@@ -41,8 +41,8 @@ graph TD
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- Vue: `packages/runtime-core/src/vnode.ts` (Block Trees: `openBlock`, `createBlock`)
-- Vue: `packages/runtime-core/src/renderer.ts` (Синхронный `patch`)
+- Vue: [`packages/runtime-core/src/vnode.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/vnode.ts) (Block Trees: `openBlock`, `createBlock`)
+- Vue: [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts) (Синхронный `patch`)
 - React (для сравнения): `react-reconciler/src/ReactFiberWorkLoop.js`
 - Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 

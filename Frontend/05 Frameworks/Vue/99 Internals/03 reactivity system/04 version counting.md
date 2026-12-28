@@ -10,91 +10,67 @@ vue_version: "3.5.47"
 canonical: "[[Reactivity in Depth]]"
 ---
 
-# Версионирование (Version Counting)
+# Три разных счётчика в графе зависимостей
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · dep.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/dep.ts). Примеры показывают поведение этой версии.
 
-## 1. Концепция и Архитектура (Mental Model)
+## Изменение входа и изменение результата
 
-- **`globalVersion`** (`dep.ts`) — глобальный счётчик; `Dep.trigger()` делает `this.version = ++globalVersion`.
-- **`Link.version`** фиксирует версию dep на момент подписки, сравнение `link.version !== dep.version` стоит одну проверку числа.
-- **`ComputedRefImpl`** хранит `_version` последнего успешного вычисления и сравнивает её с `globalVersion` до обхода зависимостей.
-- **Если ни одна зависимость не увеличила версию** — возврат кэша без запуска геттера (O(1) bailout).
-- **Diamonds:** после обхода `A` и `B` `C` пересчитывается один раз — повторный `trigger` в том же тике версию не двигает.
-- **Версия растёт только при реальном изменении:** `hasChanged` в `set` и `triggerRefValue` отсекает запись того же значения.
+Пусть признак скидки зависит от суммы заказа. Увеличение цены на один рубль может оставить этот признак прежним. Чтобы понять, почему пересчёт условия не всегда обновляет компонент, раздели версии источника, связи и результата.
 
-## 2. Визуализация (Mermaid)
+```js
+import { ref, computed, watchSyncEffect } from 'vue'
+
+const price = ref(4900)
+let calculations = 0
+const discount = computed(() => {
+  calculations++
+  return price.value >= 5000
+})
+const seen = []
+const stop = watchSyncEffect(() => { seen.push(discount.value) })
+price.value = 4901
+price.value = 4901
+price.value = 5000
+stop()
+console.log(calculations, seen)
+```
+
+Получится `3, [false, true]`. Повторная запись 4901 отсеяна сеттером обычного `ref`. Изменение 4900 → 4901 потребовало вычисления, но само логическое значение осталось прежним.
+
+## Что с чем сравнивают
+
+Схема показывает изменение цены и проверка версии вычисляемого результата.
 
 ```mermaid
-stateDiagram-v2
-    state "Global Version: 10" as GV
-    
-    state "Computed Property" as CP {
-        state "Check cached value" as check
-        state "Re-evaluate" as reval
-        
-        check --> check : Dep Version <= My Version (Cache hit!)
-        check --> reval : Dep Version > My Version (Cache miss)
-    }
-    
-    state "Dep: user.age" as Dep {
-        state "Set age=30" as set
-        set --> "version = ++globalVersion (11)"
-    }
-    
-    Dep --> GV
-    CP --> Dep : Reads
+flowchart TD
+  A["Изменилось значение price"] --> B["Dep.trigger увеличивает локальную и глобальную версии"]
+  B --> C["computed получает уведомление"]
+  C --> D["refreshComputed проверяет входы"]
+  D --> E{"Результат изменился?"}
+  E -->|Да| F["Увеличить версию dep результата"]
+  E -->|Нет| G["Оставить версию результата"]
+  F --> H["Читатель видит новую версию"]
+  G --> I["Читатель может пропустить запуск"]
 ```
 
-## 3. Ссылки на исходный код
-- `packages/reactivity/src/dep.ts` (`globalVersion`)
-- `packages/reactivity/src/computed.ts`
-- Канон темы: [[Reactivity in Depth]]
+- `Dep.version` — локальный номер изменения конкретной зависимости. `Dep.trigger` выполняет `this.version++` и отдельно `globalVersion++`. Одна операция над коллекцией способна затронуть несколько зависимостей.
+- `Link.version` — версия, уже учтённая этим читателем. Несовпадение с `link.dep.version` означает, что связь требует обновления. Во время сбора зависимостей −1 временно обозначает ещё не прочитанную связь.
+- `globalVersion` помогает быстро пропустить повторные проверки. `computed.globalVersion` хранит последний рассмотренный глобальный номер. Несовпадение возможно из-за изменения совершенно другого объекта.
 
-## 4. Разбор реализации (Code Deep Dive)
+## Почему счётчик результата отдельный
 
-В файле `dep.ts` определена глобальная переменная:
+У `computed` есть собственный `dep`. При первом вычислении, даже если результат равен `undefined`, его версия выходит из нуля. Последующие успешные вычисления увеличивают её при изменении результата. При исключении версия тоже увеличивается, затем ошибка пробрасывается дальше. Увеличение версии результата в `refreshComputed` само по себе не эквивалентно вызову `Dep.trigger`.
 
-```typescript
-// packages/reactivity/src/dep.ts
-export let globalVersion = 0
+Изменение версии и постановка задачи в очередь — разные события. Две записи подряд могут увеличить версии дважды и всё же привести к одному рендеру.
 
-export class Dep {
-  version = 0 // Локальная версия свойства
+[[05 dirty levels]] · [[computed in vue 3.4]] · [[job queue microtasks]]
 
-  trigger() {
-    // При изменении свойства - апаем глобальную версию и присваиваем себе
-    this.version = ++globalVersion
-    // Дальше идет оповещение (dirty levels)
-  }
-}
-```
+## Ссылки на исходный код
 
-Внутри `ComputedRefImpl`:
-
-```typescript
-// packages/reactivity/src/computed.ts
-class ComputedRefImpl {
-  public _value: any
-  public _version = 0 // Версия последнего успешного вычисления
-
-  get value() {
-    // Если мы знаем, что глобально что-то менялось...
-    // мы опрашиваем наши зависимости, поменялась ли ИХ версия?
-    if (this._isDirty || hasDependenciesChanged(this)) {
-      this._value = this.effect.run()!
-      // Запоминаем текущую версию после вычисления
-      this._version = globalVersion 
-      this._isDirty = false
-    }
-    return this._value
-  }
-}
-```
-
-## 5. Оптимизации и Edge Cases (Подводные камни)
-
-- **Решение проблемы "Diamond Problem" для Computed:** Если `C` зависит от `A` и `B`. А `A` и `B` зависят от `Source`. При изменении `Source`, `A` и `B` триггерят `C`. В старых системах `C` мог вычислиться дважды. С помощью системы версий и Dirty Levels (см. далее), `C` посмотрит на версии `A` и `B` и поймет, что нужно перевычислиться лишь один раз.
-- **Неявное переиспользование кэша:** Даже если эффект пометился как "возможно грязный" (MaybeDirty), если при обходе его зависимостей выяснится, что их версия не выросла (например, сеттер записал то же самое значение или изменения откатились), эффект "успокоится" (становится Clean) и не вызовет перерендер компонента. Это колоссальная экономия CPU в сложных формах.
+- [`packages/reactivity/src/dep.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/dep.ts)
+- [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts)
+- [`packages/reactivity/src/computed.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/computed.ts)
+- [`packages/reactivity/src/ref.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/ref.ts)

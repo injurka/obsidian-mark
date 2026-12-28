@@ -1,39 +1,44 @@
-> Это типы, способные принимать одно из двух значений, основываясь на принадлежности одного типу к другому. Условные типы семантически схожи с тернарным оператором.
+# Conditional Types — выбор типа по условию
+
+Условный тип `T extends U ? Yes : No` проверяет присваиваемость и выбирает ветку. Это полезно, когда форма результата зависит от типа аргумента. Например, колонка каталога для чисел показывает денежный формат, для текста — обычную подпись, для остальных значений редактор пока не доступен.
 
 ```ts
-T extends U ? T1 : T2
+type Editor<T> =
+  T extends number ? 'money' :
+  T extends string ? 'text' :
+  'unsupported'
+
+type Price = Editor<number> // 'money'
+type Title = Editor<string> // 'text'
+type Flag = Editor<boolean> // 'unsupported'
+type Mixed = Editor<number | string> // 'money' | 'text'
 ```
 
-В блоке выражения с помощью ключевого слова `extends` устанавливается принадлежность к заданному типу. Если тип, указанный слева от ключевого слова extends, совместим с типом, указанным по правую сторону, то условный тип будет принадлежать к типу `T1`, иначе — к типу `T2`. Стоит заметить, что в качестве типов `T1` и `T2` могут выступать, в том числе и другие условные типы, что в свою очередь создаст цепочку условий определения типа.
+## Проверять каждый вариант или всё объединение
 
-Помимо того, что невозможно переоценить пользу от условных типов, очень сложно придумать минимальный пример, который бы эту пользу проиллюстрировал. Поэтому в этой главе будут приведены лишь бессмысленные примеры, демонстрирующие принцип их работы.
+Когда слева от `extends` стоит сам параметр типа, условие применяется отдельно к членам объединения. Если положить оба операнда в кортежи, проверка будет единой.
 
-## Примеры
 ```ts
-type T0<T> = T extends number ? string : boolean;
+type Numeric<T> = T extends number ? T : never
+type AllNumeric<T> = [T] extends [number] ? true : false
 
-let v0: T0<5>; // let v0: string
-let v1: T0<'text'>; // let v1: boolean
-
-type T1<T> = T extends number | string ? object : never;
-
-let v2: T1<5>; // let v2: object
-let v3: T1<'text'>; // let v3: object
-let v4: T1<true>; // let v2: never
-
-type T2<T> = T extends number ? "Ok" : "Oops";
-
-let v5: T2<5>; // let v5: "Ok"
-let v6: T2<'text'>; // let v6: "oops"
-
-// вложенные условные типы
-
-type T3<T> =
-    T extends number ? "IsNumber" :
-    T extends string ? "IsString" :
-    "Oops";
-
-let v7: T3<5>; // let v7: "IsNumber"   
-let v8: T3<'text'>; // let v8: "IsString"
-let v9: T3<true>; // let v9: "Oops"
+type Values = Numeric<1 | 2 | 'unknown'> // 1 | 2
+type Complete = AllNumeric<1 | 2 | 'unknown'> // false
+type Empty = Numeric<never> // never
 ```
+
+В первом случае неподходящая ветка возвращает `never` и исчезает из результата. Во втором одна строка делает всё объединение несовместимым с `number`.
+
+## Извлечь часть совпавшего типа
+
+```ts
+type ItemOf<T> = T extends readonly (infer Item)[] ? Item : T
+type A = ItemOf<readonly number[]> // number
+type B = ItemOf<string> // string
+```
+
+Проверка типов исчезает после компиляции. Если интерфейс действительно выбирает редактор по данным, потребуется соответствующая логика в JavaScript.
+
+[[Union Distribution]] · [[infer]] · [[Exclude]] · [[Обобщения и infer]] · [[Операторы типов]]
+
+[TypeScript Handbook об условных типах](https://www.typescriptlang.org/docs/handbook/2/conditional-types.html)

@@ -10,8 +10,8 @@
 ```gallery
 title: "Xiangshan"
 images: [
-  "_/03/01_taipei101_sunset.jpg",
-  "_/03/20260825143131.png"
+  "_/03/01_taipei101_sunset.webp",
+  "_/03/20260825143131.webp"
 ]
 ```
 ````

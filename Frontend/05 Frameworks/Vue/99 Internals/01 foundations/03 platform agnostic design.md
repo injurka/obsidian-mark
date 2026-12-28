@@ -14,7 +14,7 @@ canonical: "[[Reactivity in Depth]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · renderer.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
 
 **Концепция и Архитектура (Mental Model)**
 
@@ -49,7 +49,7 @@ classDiagram
         +nodeOps (DOM API wraps)
         +patchProp (DOM Attributes/Properties)
     }
-    
+
     class CustomRenderers {
         <<Vue Native / TresJS (WebGL) / Terminal>>
         +canvasOps
@@ -63,10 +63,10 @@ classDiagram
 
 **Ссылки на исходный код**
 
-- `packages/runtime-core/src/renderer.ts` (Фабрика `createRenderer` и основной алгоритм patch)
-- `packages/runtime-dom/src/nodeOps.ts` (DOM-специфичные операции: `createElement`, `insert`, etc.)
-- `packages/runtime-dom/src/patchProp.ts` (Обработка классов, стилей, атрибутов, событий для DOM)
-- `packages/runtime-dom/src/index.ts` (Точка входа, создающая DOM-рендерер)
+- [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts) (Фабрика `createRenderer` и основной алгоритм patch)
+- [`packages/runtime-dom/src/nodeOps.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/nodeOps.ts) (DOM-специфичные операции: `createElement`, `insert`, etc.)
+- [`packages/runtime-dom/src/patchProp.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/patchProp.ts) (Обработка классов, стилей, атрибутов, событий для DOM)
+- [`packages/runtime-dom/src/index.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/index.ts) (Точка входа, создающая DOM-рендерер)
 - Канон темы: [[Reactivity in Depth]]
 
 **Разбор реализации (Code Deep Dive)**

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Начало Инсадон-гиль → Ssamzigil</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="37.5765164" lon="126.9854890"><name>Начало Инсадон-гиль</name></wpt>
+<wpt lat="37.5742430" lon="126.9849760"><name>Ssamzigil</name></wpt>
+<trk><name>Начало Инсадон-гиль → Ssamzigil</name><type>walk</type><trkseg>
+<trkpt lat="37.5765164" lon="126.9854890"/>
+<trkpt lat="37.5761783" lon="126.9848250"/>
+<trkpt lat="37.5760223" lon="126.9844309"/>
+<trkpt lat="37.5759937" lon="126.9843539"/>
+<trkpt lat="37.5755645" lon="126.9845476"/>
+<trkpt lat="37.5751478" lon="126.9845958"/>
+<trkpt lat="37.5751574" lon="126.9846333"/>
+<trkpt lat="37.5751056" lon="126.9846391"/>
+<trkpt lat="37.5751214" lon="126.9847926"/>
+<trkpt lat="37.5750961" lon="126.9847685"/>
+<trkpt lat="37.5750643" lon="126.9847494"/>
+<trkpt lat="37.5748996" lon="126.9847494"/>
+<trkpt lat="37.5748001" lon="126.9847048"/>
+<trkpt lat="37.5748611" lon="126.9849760"/>
+<trkpt lat="37.5745573" lon="126.9851119"/>
+<trkpt lat="37.5743995" lon="126.9852171"/>
+<trkpt lat="37.5743341" lon="126.9851027"/>
+<trkpt lat="37.5743124" lon="126.9851219"/>
+<trkpt lat="37.5742971" lon="126.9851033"/>
+<trkpt lat="37.5742478" lon="126.9850435"/>
+<trkpt lat="37.5742430" lon="126.9849760"/>
+</trkseg></trk>
+</gpx>

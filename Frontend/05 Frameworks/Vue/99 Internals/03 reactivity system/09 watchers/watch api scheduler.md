@@ -10,85 +10,70 @@ vue_version: "3.5.47"
 canonical: "[[Reactivity in Depth]]"
 ---
 
-# Watch API Scheduler (Планировщик вотчеров)
+# Как watch попадает в очередь
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · watch.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/watch.ts). Примеры показывают поведение этой версии.
 
-## 1. Концепция и Архитектура (Mental Model)
+## Два слоя одной подписки
 
-- **`watch`/`watchEffect` создают тот же `ReactiveEffect(getter, scheduler)`,** что и рендер; разница — в `job` и режиме `flush`.
-- **Выбор очереди:** `'sync'` → `scheduler = () => job()`, `'post'` → `queuePostRenderEffect(job, instance)`, `'pre'` (default) → `queueJob(job)`.
-- **`job()`** проверяет `effect.active`, запускает `effect.run()`, сравнивает `hasChanged(newValue, oldValue) || deep` и только тогда вызывает `cb`.
-- **Первый `effect.run()`** выполняется сразу в `doWatch` — это сбор начальных зависимостей; `immediate` влияет на вызов `cb`, не на подписку.
-- **Очереди живут в `runtime-core`** (`scheduler.ts`), `reactivity` о них не знает — поэтому её можно использовать без Vue.
-- **`queueJob`** дедуплицирует задачи (`includes`/`Set`) и считает глубину рекурсии (~100), прерывая «Maximum recursive updates».
+Пусть пользователь быстро переключает два товара. Для наблюдателя важны и момент чтения источника, и момент вызова пользовательской функции. Возможность поставить задачу в очередь ещё не означает, что callback будет вызван.
 
-## 2. Визуализация (Mermaid)
+```js
+import { watch, ref, nextTick } from 'vue'
+
+const id = ref('42')
+const values = []
+const stop = watch(id, (value, old) => values.push([old, value]))
+id.value = '43'
+id.value = '42'
+await nextTick()
+console.log(values.length)
+id.value = '44'
+await nextTick()
+stop()
+console.log(values)
+```
+
+Получатся 0 и `[['42', '44']]`. Первые две записи поставили одну задачу. Во время чтения итоговое значение совпало с прежним. Для обычного ref с примитивом не было причины вызывать callback.
+
+## Где создаётся эффект
+
+Схема показывает распределение обязанностей между двумя пакетами Vue.
 
 ```mermaid
 flowchart TD
-    Mut[Мутация Реактивного Состояния] --> T["trigger()"]
-    
-    T --> Effect["Watcher Effect (flush: 'pre')"]
-    
-    Effect -->|Добавляет в очередь| Queue[Pre-flush Queue]
-    
-    Queue -->|"Microtask (Promise.then)"| ExecutePre[Выполнение Watcher Callback]
-    
-    ExecutePre --> Render["Render Component (Patch DOM)"]
-    
-    Render --> ExecutePost["Post-flush Queue (flush: 'post')"]
+  A["runtime-core doWatch"] --> B["Настроить scheduler, call и augmentJob"]
+  B --> C["reactivity watch создаёт getter и job"]
+  C --> D["new ReactiveEffect с getter"]
+  D --> E["Назначить effect.scheduler"]
+  E --> F{"Режим следующего запуска"}
+  F -->|sync| G["job напрямую"]
+  F -->|pre| H["queueJob с PRE"]
+  F -->|post| I["queuePostRenderEffect с учётом Suspense"]
 ```
 
-## 3. Ссылки на исходный код
-- `packages/runtime-core/src/apiWatch.ts`
-- `packages/runtime-core/src/scheduler.ts`
-- Канон темы: [[Reactivity in Depth]]
+`runtime-core/src/apiWatch.ts` настраивает правила выполнения и передаёт их в базовый `watch` из `reactivity/src/watch.ts`. Эффект создаётся с одним аргументом `getter`, планировщик назначается отдельным полем. Для `watch(source, cb)` задача получает `ALLOW_RECURSE`. Это позволяет колбэку осознанно довести состояние до устойчивого значения.
 
-## 4. Разбор реализации (Code Deep Dive)
+## Первый запуск отличается от следующих
 
-В `apiWatch.ts` создается `ReactiveEffect`. В качестве функции-инициализатора передается `getter` (то, что мы отслеживаем), а самое интересное происходит в передаваемом `scheduler` хуке:
+| Вызов | Первое действие при обычном клиентском setup |
+| --- | --- |
+| `watch(source, cb)` | Синхронно прочитать источник в `oldValue` |
+| `watch(source, cb, { immediate: true })` | Выполнить `job(true)` и вызвать callback |
+| `watchEffect(fn)` | Выполнить тело сразу через ветку первого запуска |
+| `watchPostEffect(fn)` | Отложить даже первый запуск через очередь после рендера |
 
-```typescript
-// Упрощенная реализация из packages/runtime-core/src/apiWatch.ts
+В дальнейшем `job` пропускает неактивный или чистый эффект. Для `watch` после вычисления источника проверяются также `deep`, `forceTrigger` и изменение значений. У массива из нескольких источников сравниваются отдельные позиции. Активный `once` завершает наблюдение после callback.
 
-function doWatch(source, cb, { flush }) {
-  // ...
-  let scheduler: EffectScheduler
-  
-  if (flush === 'sync') {
-    // Синхронный вызов напрямую
-    scheduler = () => job() 
-  } else if (flush === 'post') {
-    // В очередь ПОСЛЕ обновления DOM
-    scheduler = () => queuePostRenderEffect(job, instance)
-  } else {
-    // По умолчанию ('pre'): В очередь ДО обновления DOM
-    scheduler = () => queueJob(job)
-  }
+Наблюдатели по умолчанию используют очередь компонента. Синхронный режим удобен для короткой проверки, но может показать каждое изменение в серии отдельных записей. В серверном `setup` есть дополнительные ветви, поскольку там нет обычного цикла обновления DOM.
 
-  const effect = new ReactiveEffect(getter, scheduler)
+[[pre flush vs post flush]] · [[on cleanup]] · [[deep traversal perf]] · [[recursive updates guard]]
 
-  const job = () => {
-    if (!effect.active) return
-    // Вызов геттера (трекаем заново)
-    const newValue = effect.run()
-    if (hasChanged(newValue, oldValue) || deep) {
-      // Вызов пользовательского callback!
-      cb(newValue, oldValue, onCleanup)
-      oldValue = newValue
-    }
-  }
+## Ссылки на исходный код
 
-  // Первоначальный запуск для сбора зависимостей
-  effect.run() 
-}
-```
-
-## 5. Оптимизации и Edge Cases (Подводные камни)
-
-- **Разрыв Reactivity System и Runtime Core:** Само ядро `reactivity` (и `ReactiveEffect`) ничего не знает про очереди, DOM или `Promise.then`. Очереди реализованы в пакете `runtime-core`. Это позволяет использовать `reactivity` отдельно от Vue (например, в Node.js серверах) без накладных расходов планировщика DOM-рендера.
-- **Дедупликация (Deduplication):** Функции `queueJob` проверяют массив на наличие дубликатов с помощью `Array.includes` (или `Set`). Если вотчер с одним и тем же ID триггерится 5 раз за один тик (Microtask), он будет добавлен в очередь только единожды.
-- **Бесконечные циклы:** Если внутри callback-а вотчера мутируется то же самое свойство, за которым он наблюдает, это вызовет новый триггер, новую постановку в очередь и краш приложения ("Maximum recursive updates exceeded"). Шедулер имеет встроенный счетчик глубины рекурсии (около 100), чтобы ловить и прерывать такие баги с человекопонятной ошибкой.
+- [`packages/reactivity/src/watch.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/watch.ts)
+- [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts)
+- [`packages/runtime-core/src/apiWatch.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiWatch.ts)
+- [`packages/runtime-core/src/scheduler.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/scheduler.ts)

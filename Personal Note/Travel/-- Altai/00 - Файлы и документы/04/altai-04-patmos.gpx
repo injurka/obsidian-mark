@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx version="1.1" creator="Altai travel notes" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Пешком · Советская → мост на Патмос</name>
+    <desc>По данным OpenStreetMap · 28.12.2026 · © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</desc>
+    <link href="https://www.openstreetmap.org/copyright" />
+  </metadata>
+  <wpt lat="51.3978335" lon="86.0028843">
+    <name>Советская · встреча с такси</name>
+  </wpt>
+  <wpt lat="51.3978945" lon="86.0013820">
+    <name>Берег у Патмоса</name>
+  </wpt>
+  <trk>
+    <name>Пешком · Советская → мост на Патмос</name>
+    <type>foot</type>
+    <trkseg>
+      <trkpt lat="51.3978335" lon="86.0028843" />
+      <trkpt lat="51.3978435" lon="86.0027279" />
+      <trkpt lat="51.3978418" lon="86.0026087" />
+      <trkpt lat="51.3978079" lon="86.0021622" />
+      <trkpt lat="51.3977995" lon="86.0020247" />
+      <trkpt lat="51.3977942" lon="86.0016768" />
+      <trkpt lat="51.3978945" lon="86.0013820" />
+    </trkseg>
+  </trk>
+</gpx>

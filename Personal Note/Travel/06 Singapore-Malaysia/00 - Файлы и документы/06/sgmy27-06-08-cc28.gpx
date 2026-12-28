@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Carpark 2 → Telok Blangah Heights → MRT CC28</name>
+    <desc>Расчёт по дорожкам OpenStreetMap на 28.12.2026. Сверяйтесь с открытыми проходами и указателями парка. Линии OSM 745517903, 253429075, 253429063, 539383659, 253429063, 754760464, 744520748, 744526314, 744519327, 744526313, 744525660, 744812265, 744807716, 744806617, 744806615, 805214987, 744533171, 744533632, 744533631, 744533630, 744548232, 537926835, 758644840, 481680201, 481680202, 1086949753, 1086949752.</desc>
+    <copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright>
+    <link href="https://www.nparks.gov.sg/docs/default-source/notices-docs/temporary-closure-of-telok-blangah-hill-park-path_13-jun-2025---31-mar-2028.pdf#page=1"><text>О парке</text></link>
+    <link href="https://www.openstreetmap.org/way/745517903"><text>OpenStreetMap</text></link>
+  </metadata>
+  <wpt lat="1.2783431" lon="103.8124324"><name>Carpark 2</name></wpt>
+  <wpt lat="1.2779528" lon="103.8131007"><name>Лестница от Telok Blangah Green</name></wpt>
+  <wpt lat="1.2772246" lon="103.8126982"><name>К Telok Blangah Heights · не сворачивать на закрытую тропу</name></wpt>
+  <wpt lat="1.2707388" lon="103.8098348"><name>Telok Blangah CC28 · вход A</name></wpt>
+  <trk>
+    <name>Carpark 2 → Telok Blangah Heights → MRT CC28</name>
+    <type>walking</type>
+    <trkseg>
+      <trkpt lat="1.2783431" lon="103.8124324"/>
+      <trkpt lat="1.2781248" lon="103.8128091"/>
+      <trkpt lat="1.2780170" lon="103.8129919"/>
+      <trkpt lat="1.2779528" lon="103.8131007"/>
+      <trkpt lat="1.2778438" lon="103.8130135"/>
+      <trkpt lat="1.2776556" lon="103.8128681"/>
+      <trkpt lat="1.2774826" lon="103.8127823"/>
+      <trkpt lat="1.2773194" lon="103.8127048"/>
+      <trkpt lat="1.2772246" lon="103.8126982"/>
+      <trkpt lat="1.2771702" lon="103.8126804"/>
+      <trkpt lat="1.2770871" lon="103.8126321"/>
+      <trkpt lat="1.2770308" lon="103.8125744"/>
+      <trkpt lat="1.2770087" lon="103.8125161"/>
+      <trkpt lat="1.2770316" lon="103.8124755"/>
+      <trkpt lat="1.2770685" lon="103.8123957"/>
+      <trkpt lat="1.2770768" lon="103.8123314"/>
+      <trkpt lat="1.2770852" lon="103.8122529"/>
+      <trkpt lat="1.2770863" lon="103.8121689"/>
+      <trkpt lat="1.2770926" lon="103.8121574"/>
+      <trkpt lat="1.2771384" lon="103.8120630"/>
+      <trkpt lat="1.2771876" lon="103.8119616"/>
+      <trkpt lat="1.2772077" lon="103.8118717"/>
+      <trkpt lat="1.2772024" lon="103.8117725"/>
+      <trkpt lat="1.2771715" lon="103.8116464"/>
+      <trkpt lat="1.2771313" lon="103.8115552"/>
+      <trkpt lat="1.2771193" lon="103.8114908"/>
+      <trkpt lat="1.2771193" lon="103.8114387"/>
+      <trkpt lat="1.2771193" lon="103.8113835"/>
+      <trkpt lat="1.2771045" lon="103.8113071"/>
+      <trkpt lat="1.2770616" lon="103.8112561"/>
+      <trkpt lat="1.2770088" lon="103.8112516"/>
+      <trkpt lat="1.2769729" lon="103.8112315"/>
+      <trkpt lat="1.2769049" lon="103.8113797"/>
+      <trkpt lat="1.2768034" lon="103.8113388"/>
+      <trkpt lat="1.2767133" lon="103.8112993"/>
+      <trkpt lat="1.2766382" lon="103.8112671"/>
+      <trkpt lat="1.2766680" lon="103.8112078"/>
+      <trkpt lat="1.2767215" lon="103.8110803"/>
+      <trkpt lat="1.2767861" lon="103.8109262"/>
+      <trkpt lat="1.2769175" lon="103.8106138"/>
+      <trkpt lat="1.2769965" lon="103.8104148"/>
+      <trkpt lat="1.2768266" lon="103.8103407"/>
+      <trkpt lat="1.2765441" lon="103.8102175"/>
+      <trkpt lat="1.2762377" lon="103.8100766"/>
+      <trkpt lat="1.2759578" lon="103.8099417"/>
+      <trkpt lat="1.2757125" lon="103.8098232"/>
+      <trkpt lat="1.2754587" lon="103.8097005"/>
+      <trkpt lat="1.2754002" lon="103.8096714"/>
+      <trkpt lat="1.2752093" lon="103.8095764"/>
+      <trkpt lat="1.2750069" lon="103.8094879"/>
+      <trkpt lat="1.2749392" lon="103.8094691"/>
+      <trkpt lat="1.2748842" lon="103.8094591"/>
+      <trkpt lat="1.2747984" lon="103.8094457"/>
+      <trkpt lat="1.2746717" lon="103.8094463"/>
+      <trkpt lat="1.2741997" lon="103.8094543"/>
+      <trkpt lat="1.2740804" lon="103.8094546"/>
+      <trkpt lat="1.2740777" lon="103.8093817"/>
+      <trkpt lat="1.2740797" lon="103.8093021"/>
+      <trkpt lat="1.2736748" lon="103.8092914"/>
+      <trkpt lat="1.2733009" lon="103.8092820"/>
+      <trkpt lat="1.2729668" lon="103.8092613"/>
+      <trkpt lat="1.2728856" lon="103.8092579"/>
+      <trkpt lat="1.2728860" lon="103.8092143"/>
+      <trkpt lat="1.2728395" lon="103.8092110"/>
+      <trkpt lat="1.2727518" lon="103.8092123"/>
+      <trkpt lat="1.2726498" lon="103.8092110"/>
+      <trkpt lat="1.2726503" lon="103.8091157"/>
+      <trkpt lat="1.2726505" lon="103.8090801"/>
+      <trkpt lat="1.2726517" lon="103.8090421"/>
+      <trkpt lat="1.2724254" lon="103.8090444"/>
+      <trkpt lat="1.2722940" lon="103.8090399"/>
+      <trkpt lat="1.2721911" lon="103.8090356"/>
+      <trkpt lat="1.2720809" lon="103.8090377"/>
+      <trkpt lat="1.2719996" lon="103.8090408"/>
+      <trkpt lat="1.2718951" lon="103.8090490"/>
+      <trkpt lat="1.2718152" lon="103.8090764"/>
+      <trkpt lat="1.2717337" lon="103.8091154"/>
+      <trkpt lat="1.2716163" lon="103.8091376"/>
+      <trkpt lat="1.2715406" lon="103.8091789"/>
+      <trkpt lat="1.2715230" lon="103.8092451"/>
+      <trkpt lat="1.2714721" lon="103.8092400"/>
+      <trkpt lat="1.2714306" lon="103.8091944"/>
+      <trkpt lat="1.2712011" lon="103.8091761"/>
+      <trkpt lat="1.2711795" lon="103.8094157"/>
+      <trkpt lat="1.2711837" lon="103.8094937"/>
+      <trkpt lat="1.2711852" lon="103.8095219"/>
+      <trkpt lat="1.2712454" lon="103.8095258"/>
+      <trkpt lat="1.2712384" lon="103.8096583"/>
+      <trkpt lat="1.2712360" lon="103.8097028"/>
+      <trkpt lat="1.2711982" lon="103.8097005"/>
+      <trkpt lat="1.2706859" lon="103.8096695"/>
+      <trkpt lat="1.2706814" lon="103.8097414"/>
+      <trkpt lat="1.2706760" lon="103.8098298"/>
+      <trkpt lat="1.2707388" lon="103.8098348"/>
+    </trkseg>
+  </trk>
+</gpx>

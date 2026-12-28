@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · BaseTransition.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/components/BaseTransition.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -54,8 +54,8 @@ sequenceDiagram
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Базовый класс:** `packages/runtime-core/src/components/BaseTransition.ts` (Core логика хуков)
-- **DOM Имплементация:** `packages/runtime-dom/src/components/Transition.ts` (CSS классы и события)
+- **Базовый класс:** [`packages/runtime-core/src/components/BaseTransition.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/components/BaseTransition.ts) (Core логика хуков)
+- **DOM Имплементация:** [`packages/runtime-dom/src/components/Transition.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/components/Transition.ts) (CSS классы и события)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)

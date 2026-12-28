@@ -49,7 +49,7 @@ flowchart TD
 
 ## Архитектура виртуальных часов и бинарного поиска
 
-В историческом треке точки распределены неравномерно по времени (на стоянках интервалы могут составлять часы, на трассе — секунды). 
+В историческом треке точки распределены неравномерно по времени (на трассе интервал может быть секундным, при потере сигнала возникает разрыв).
 Поэтому нельзя просто двигаться по индексам массива `points[index++]`. Движок воспроизведения должен оперировать **виртуальным временем (Virtual Timestamp)**.
 
 ### Алгоритм поиска текущего положения:
@@ -65,11 +65,15 @@ flowchart TD
 
 ---
 
-## Продакшн-код: TrackPlaybackEngine на TypeScript
+## Контракт воспроизведения
+
+Сохраните функции из [[Dead Reckoning и интерполяция на клиенте (Linear, Spline, Lerp)|интерполяции координат]] и [[Сглаживание курсора и угла поворота (Bearing) без переворотов через 360 градусов|курса]] как `DeadReckoning.ts` и `BearingSmoothing.ts`. Движок принимает метки в миллисекундах, координаты в градусах и скорость в км/ч. На интервале свыше 15 с или при смене сегмента часы продолжают идти. Внутри пропуска оставляем маркер на предыдущем измерении и показываем признак `gap`. У точной метки следующего измерения маркер снова отображает известную позицию.
+
+## TrackPlaybackEngine на TypeScript
 
 ```typescript
-import { lerpCoord, LngLat } from '../08 Frontend — Анимация и интерполяция движения/Dead Reckoning и интерполяция на клиенте (Linear, Spline, Lerp)';
-import { lerpAngle } from '../08 Frontend — Анимация и интерполяция движения/Сглаживание курсора и угла поворота (Bearing) без переворотов через 360 градусов';
+import { lerpCoord } from './DeadReckoning';
+import { lerpAngle } from './BearingSmoothing';
 
 export interface PlaybackPoint {
   timestamp: number; // UNIX ms
@@ -78,6 +82,8 @@ export interface PlaybackPoint {
   bearing: number;
   speedKmh: number;
   altitudeMeters?: number;
+  segment?: number;
+  stopped?: boolean;
 }
 
 export interface PlaybackState {
@@ -87,6 +93,7 @@ export interface PlaybackState {
   bearing: number;
   speedKmh: number;
   currentIndex: number;
+  gap: boolean;
   isPlaying: boolean;
 }
 
@@ -104,18 +111,22 @@ export class TrackPlaybackEngine {
   constructor(private readonly onUpdate: (state: PlaybackState) => void) {}
 
   public loadTrack(points: PlaybackPoint[]): void {
-    if (points.length < 2) {
-      throw new Error('Для воспроизведения требуется минимум 2 точки');
+    if (!points.every(p => [p.timestamp, p.lng, p.lat, p.bearing, p.speedKmh].every(Number.isFinite))) {
+      throw new RangeError("Некорректная точка");
     }
-    // Гарантируем сортировку по возрастанию времени
-    this.points = [...points].sort((a, b) => a.timestamp - b.timestamp);
+    const unique = [...new Map(points.map(p => [p.timestamp, p] as const)).values()];
+    if (unique.length < 2) throw new RangeError("Нужны две разные метки времени");
+    if (this.rafId !== null) cancelAnimationFrame(this.rafId);
+    this.rafId = null;
+    this.isPlaying = false;
+    this.points = unique.sort((a, b) => a.timestamp - b.timestamp);
     this.startTime = this.points[0].timestamp;
     this.endTime = this.points[this.points.length - 1].timestamp;
     this.seek(this.startTime);
   }
 
   public play(): void {
-    if (this.isPlaying) return;
+    if (this.isPlaying || !this.points.length) return;
     if (this.currentVirtualTime >= this.endTime) {
       this.currentVirtualTime = this.startTime;
     }
@@ -134,10 +145,13 @@ export class TrackPlaybackEngine {
   }
 
   public setSpeed(multiplier: number): void {
+    if (!Number.isFinite(multiplier) || multiplier <= 0) throw new RangeError("Скорость");
     this.playbackMultiplier = multiplier;
   }
 
   public seek(targetTimestamp: number): void {
+    if (!this.points.length || !Number.isFinite(targetTimestamp)) return;
+    if (this.isPlaying) this.lastRafTime = performance.now();
     this.currentVirtualTime = Math.max(this.startTime, Math.min(this.endTime, targetTimestamp));
     this.emitState();
   }
@@ -152,8 +166,8 @@ export class TrackPlaybackEngine {
     const tick = (now: number) => {
       if (!this.isPlaying) return;
 
-      const deltaRealMs = now - this.lastRafTime;
-      this.lastRafTime = now;
+      const deltaRealMs = Math.max(0, now - this.lastRafTime);
+      this.lastRafTime = Math.max(now, this.lastRafTime);
 
       // Продвигаем виртуальное время с учетом множителя скорости
       this.currentVirtualTime += deltaRealMs * this.playbackMultiplier;
@@ -165,7 +179,7 @@ export class TrackPlaybackEngine {
       }
 
       this.emitState();
-      this.rafId = requestAnimationFrame(tick);
+      if (this.isPlaying) this.rafId = requestAnimationFrame(tick);
     };
 
     this.rafId = requestAnimationFrame(tick);
@@ -173,30 +187,26 @@ export class TrackPlaybackEngine {
 
   // Быстрый бинарный поиск отрезка времени O(log N)
   private findSegmentIndex(time: number): number {
-    let low = 0;
-    let high = this.points.length - 2;
-
-    while (low <= high) {
-      const mid = (low + high) >> 1;
-      if (this.points[mid].timestamp <= time && time <= this.points[mid + 1].timestamp) {
-        return mid;
-      }
-      if (this.points[mid].timestamp < time) {
-        low = mid + 1;
-      } else {
-        high = mid - 1;
-      }
+    let low = 0, high = this.points.length;
+    while (low < high) {
+      const mid = Math.floor((low + high) / 2);
+      if (this.points[mid].timestamp <= time) low = mid + 1;
+      else high = mid;
     }
-    return Math.max(0, Math.min(this.points.length - 2, low));
+    return Math.max(0, low - 1);
   }
 
   private emitState(): void {
+    if (!this.points.length) return;
     const idx = this.findSegmentIndex(this.currentVirtualTime);
     const p1 = this.points[idx];
-    const p2 = this.points[idx + 1];
-
+    const p2 = this.points[idx + 1] ?? p1;
     const timeSpan = p2.timestamp - p1.timestamp;
-    const alpha = timeSpan > 0 ? (this.currentVirtualTime - p1.timestamp) / timeSpan : 0;
+    const gap = this.currentVirtualTime > p1.timestamp &&
+      (timeSpan > 15000 || p1.segment !== p2.segment);
+    const holding = !!p1.stopped && !!p2.stopped;
+    const alpha = !gap && !holding && timeSpan > 0
+      ? (this.currentVirtualTime - p1.timestamp) / timeSpan : 0;
 
     const interpolatedPos = lerpCoord(
       { lng: p1.lng, lat: p1.lat },
@@ -214,14 +224,17 @@ export class TrackPlaybackEngine {
       progress01,
       coords: [interpolatedPos.lng, interpolatedPos.lat],
       bearing: interpolatedBearing,
-      speedKmh: interpolatedSpeed,
+      speedKmh: holding ? 0 : interpolatedSpeed,
       currentIndex: idx,
+      gap,
       isPlaying: this.isPlaying
     });
   }
 
   public destroy(): void {
-    this.pause();
+    if (this.rafId !== null) cancelAnimationFrame(this.rafId);
+    this.rafId = null;
+    this.isPlaying = false;
     this.points = [];
   }
 }
@@ -246,6 +259,7 @@ export class TrackPlaybackEngine {
     
     <!-- Таймлайн слайдер -->
     <input
+      aria-label="Положение на треке"
       type="range"
       min="0"
       max="1"
@@ -254,13 +268,17 @@ export class TrackPlaybackEngine {
       @input="onSliderInput"
     />
     
-    <span class="telemetry-badge">{{ currentSpeed.toFixed(1) }} км/ч</span>
+    <span class="telemetry-badge">{{ gap ? "Нет данных" : currentSpeed.toFixed(1) + " км/ч" }}</span>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { TrackPlaybackEngine } from './TrackPlaybackEngine';
+import { onUnmounted, ref, watch } from 'vue';
+import { TrackPlaybackEngine, type PlaybackPoint } from './TrackPlaybackEngine';
+import type { Marker } from 'maplibre-gl';
+
+const props = defineProps<{ points: PlaybackPoint[]; carMarker: Marker }>();
+const gap = ref(false);
 
 const progress = ref(0);
 const isPlaying = ref(false);
@@ -273,8 +291,13 @@ const engine = new TrackPlaybackEngine((state) => {
   currentSpeed.value = state.speedKmh;
   
   // Обновляем маркер автомобиля на карте
-  carMarker.setLngLat(state.coords).setRotation(state.bearing);
+  gap.value = state.gap;
+  props.carMarker.setLngLat(state.coords).setRotation(state.bearing);
 });
+
+engine.setSpeed(speed.value);
+watch(() => props.points, points => engine.loadTrack(points), { immediate: true });
+onUnmounted(() => engine.destroy());
 
 function togglePlay() {
   if (isPlaying.value) engine.pause();
@@ -292,5 +315,10 @@ function onSpeedChange() {
 </script>
 ```
 
-> [!tip] Плавный скраббинг без лагов
-> При быстром перемещении пользователем ползунка слайдера (Scrubbing) вызов метода `seekProgress()` должен вызывать немедленный синхронный пересчет позиции маркера без ожидания следующего тика таймера. Это дает пользователю мгновенную тактильную отдачу (Zero Latency Scrubbing).
+## Проверка перемотки
+
+Используйте точки с метками 0, 2000 и 22000 мс и долготами 179°, −179°, −178°. В 1000 мс маркер находится на антимеридиане. В 2000 мс он показывает измерение −179°. В 10000 мс положение сохранено, скорость скрыта и `gap` равен `true`. На 22000 мс появляется последняя координата без признака пропуска. Если поступило несколько записей с одной меткой времени, движок берёт последнюю из входного массива.
+
+Передавайте в компонент новый массив как минимум из двух разных временных меток. На промежутке стоянки используйте заранее зафиксированные позиции из [[Фильтр Калмана (Kalman Filter, EKF) для сглаживания координат|фильтра]]. Линию и график в период пропуска разрывайте. Следующая точка после разрыва не доказывает траекторию между ними.
+
+[[Поворот, стоянка и разрыв GPS-трека]] · [[Детекция остановок (Stop Detection) и сегментация поездок]]

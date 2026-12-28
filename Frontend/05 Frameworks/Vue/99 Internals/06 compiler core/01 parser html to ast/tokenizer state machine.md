@@ -12,6 +12,8 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 
 # State Machine Токенизатора (Tokenizer State Machine)
 
+> Версия исходников · [Vue 3.5.47 · parser.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/parser.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
 > Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
@@ -31,28 +33,28 @@ stateDiagram-v2
     [*] --> Text
     Text --> TagOpen : "<"
     Text --> InterpolationOpen : "{{"
-    
+
     TagOpen --> EndTagOpen : "/"
     TagOpen --> TagName : [a-zA-Z]
     TagOpen --> Comment : "!--"
-    
+
     TagName --> TagName : [a-zA-Z0-9-]
     TagName --> BeforeAttributeName : " " (space)
     TagName --> SelfClosing : "/"
     TagName --> Text : ">"
-    
+
     BeforeAttributeName --> AttributeName : [^ \t\r\n/>]
     AttributeName --> AfterAttributeName : "="
     AfterAttributeName --> AttributeValueDoubleQuoted : "\""
     AfterAttributeName --> AttributeValueSingleQuoted : "'"
     AfterAttributeName --> AttributeValueUnquoted : [^"']
-    
+
     AttributeValueDoubleQuoted --> BeforeAttributeName : "\""
 ```
 
 ## Ссылки на исходный код
 
-- **Парсер:** `packages/compiler-core/src/parse.ts` (функции `parseChildren`, `parseElement`, `parseTag`, `parseAttributes`)
+- **Парсер:** [`packages/compiler-core/src/parser.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/parser.ts) (функции `parseChildren`, `parseElement`, `parseTag`, `parseAttributes`)
 - Vue не выносит токенизатор в отдельную сущность (как в некоторых компиляторах, где есть явные фазы Lexing -> Parsing). В Vue лексический анализ (чтение символов) и парсинг (построение AST) происходят **одновременно** в одном проходе.
 
 ## Разбор реализации (Code Deep Dive)
@@ -60,7 +62,7 @@ stateDiagram-v2
 В основе лежит объект `ParserContext`, который держит текущее состояние курсора: строку шаблона, текущую позицию, строку/колонку для `loc`.
 
 ```typescript
-// Упрощенная выдержка из compiler-core/src/parse.ts
+// Упрощенная выдержка из compiler-core/src/parser.ts
 function parseChildren(
   context: ParserContext,
   mode: TextModes,

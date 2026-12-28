@@ -14,7 +14,7 @@ canonical: "[[Reactivity in Depth]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · apiWatch.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiWatch.ts). Листинги упрощены для разбора.
 
 **Концепция и Архитектура (Mental Model)**
 
@@ -44,14 +44,14 @@ flowchart TD
         ImportStmt -->|Uses| Core
         Note1["Trans and Watch are NOT imported"] -.-> |Dead Code Elimination| Dropped
     end
-    
+
     Bundler --> ProdBundle["Production Bundle (Only Core + vModel)"]
 ```
 
 **Ссылки на исходный код**
 
-- Практически каждый файл ядра, например `packages/runtime-core/src/apiWatch.ts` (`export function watch`)
-- `packages/compiler-core/src/transforms/vModel.ts` (Трансформер компилятора, добавляющий импорт `vModelText`)
+- Практически каждый файл ядра, например [`packages/runtime-core/src/apiWatch.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiWatch.ts) (`export function watch`)
+- [`packages/compiler-core/src/transforms/vModel.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/transforms/vModel.ts) (Трансформер компилятора, добавляющий импорт `vModelText`)
 - `rollup.config.js` (Настройка генерации ESM билдов)
 - Канон темы: [[Reactivity in Depth]]
 
@@ -62,7 +62,7 @@ flowchart TD
 ```typescript
 // Плохо (Vue 2 стиль)
 // import Vue from 'vue'
-// Vue.component('MyComp', {}) 
+// Vue.component('MyComp', {})
 
 // Хорошо (Vue 3 стиль)
 import { createApp } from 'vue'

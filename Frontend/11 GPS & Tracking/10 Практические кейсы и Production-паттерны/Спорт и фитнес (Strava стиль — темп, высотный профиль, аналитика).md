@@ -46,15 +46,16 @@ $$\text{Pace}_{\text{sec/km}} = \frac{\Delta t_{\text{seconds}}}{\Delta d_{\text
 $$\text{Minutes} = \lfloor \text{Pace} / 60 \rfloor, \quad \text{Seconds} = \text{Pace} \pmod{60}$$
 
 ### Проблема мгновенного темпа (Instant Pace)
-Если считать темп между двумя соседними секундами, малейший скачок координаты вызовет хаотические прыжки от `2:30/км` до `15:00/км`. В продакшне всегда используется **скользящее среднее (Rolling Window Moving Average)** за последние 10–15 секунд или 50 метров.
+Если считать темп между двумя соседними секундами, малейший скачок координаты вызовет хаотические прыжки от `2:30/км` до `15:00/км`. Для сглаживания можно вычислять отношение времени к расстоянию в окне за последние 10–15 секунд. В примере `time` задаётся в миллисекундах, `distanceKm` — накопленный пробег в километрах. Разделите историю на непрерывные интервалы до расчёта.
 
 ```typescript
 export function formatPace(paceSecPerKm: number): string {
   if (!isFinite(paceSecPerKm) || paceSecPerKm <= 0 || paceSecPerKm > 1800) {
     return '--:--';
   }
-  const mins = Math.floor(paceSecPerKm / 60);
-  const secs = Math.round(paceSecPerKm % 60);
+  const wholeSeconds = Math.round(paceSecPerKm);
+  const mins = Math.floor(wholeSeconds / 60);
+  const secs = wholeSeconds % 60;
   return `${mins}:${secs.toString().padStart(2, '0')} /км`;
 }
 
@@ -80,7 +81,7 @@ export function calculateMovingPace(
     if (distDeltaKm > 0.005 && timeDeltaSec > 3) {
       paces.push(timeDeltaSec / distDeltaKm);
     } else {
-      paces.push(paces.length > 0 ? paces[paces.length - 1] : 0);
+      paces.push(Number.NaN); // нет надёжного темпа, форматтер покажет прочерк
     }
   }
 
@@ -89,6 +90,10 @@ export function calculateMovingPace(
 ```
 
 ---
+
+Проверка округления для `formatPace(299.8)` даёт `5:00 /км`. Окно из двух точек на расстоянии 50 м за 15 с даёт 300 с/км. При неизменном пробеге показывается прочерк. После разрыва начните новое окно. Подтверждённое время стоянки можно учитывать в общем времени тренировки и отдельно исключать из времени движения.
+
+[[Детекция остановок (Stop Detection) и сегментация поездок]]
 
 ## Высотный профиль и сглаживание общего набора высоты (Elevation Gain)
 

@@ -50,6 +50,8 @@ Lit-компонент остаётся настоящим Custom Element — е
 npm install lit
 ```
 
+В TypeScript-примерах ниже используется режим `experimentalDecorators: true` и `useDefineForClassFields: false`. Для стандартных декораторов Lit 3 нужно изменить объявление декорированных полей, например `@property() accessor name = 'World'`. Если поле экземпляра перекрывает реактивный аксессор, присваивание изменит значение в JavaScript, а интерфейс останется прежним. [Документация Lit по декораторам](https://lit.dev/docs/components/decorators/)
+
 ### Минимальный компонент
 
 ```typescript
@@ -258,10 +260,10 @@ class UserProfile extends LitElement {
 | Опция | Тип | По умолчанию | Описание |
 |---|---|---|---|
 | `type` | `String \| Number \| Boolean \| Array \| Object` | `String` | Тип для конвертации атрибута |
-| `attribute` | `string \| false` | имя свойства в kebab-case | Имя HTML-атрибута |
+| `attribute` | `string \| false` | имя свойства в нижнем регистре | Имя HTML-атрибута |
 | `reflect` | `boolean` | `false` | Отражать ли значение обратно в атрибут |
 | `converter` | `object` | встроенный | Кастомная конвертация атрибут ↔ свойство |
-| `hasChanged` | `function` | строгое `!==` | Кастомная проверка изменения |
+| `hasChanged` | `function` | `!Object.is(newValue, oldValue)` в Lit 3.3.3 | Кастомная проверка изменения |
 
 ### `@state()` — внутреннее состояние
 
@@ -590,7 +592,27 @@ class CountButton extends LitElement {
 }
 ```
 
-`composed: true` необходим, чтобы событие вышло из Shadow DOM. Без этого флага событие остановится на `shadow root` и не достигнет родительского дерева.
+Здесь `dispatchEvent` вызван на `this`, то есть на самом хосте. Слушатель на хосте получит событие и без `composed`. Если событие возникло **внутри** теневого дерева, для перехода через его границу нужен `composed: true`. Отдельно `bubbles: true` разрешает обычное всплытие события по предкам. [Lit · события](https://lit.dev/docs/components/events/)
+
+### От события к обновлённому тексту
+
+После регистрации `count-button` можно проверить порядок действий в браузере.
+
+```js
+const counter = document.createElement('count-button')
+document.body.append(counter)
+await counter.updateComplete
+const button = counter.shadowRoot.querySelector('button')
+counter.addEventListener('count-changed', event => {
+  console.log(event.detail.count, button.textContent.trim())
+})
+button.click()
+await counter.updateComplete
+console.log(button.textContent.trim())
+counter.remove()
+```
+
+Сначала слушатель получает новое число 1, но текст кнопки ещё содержит 0. Присваивание `count` запланировало обновление, а отправка события выполнилась синхронно. После `await counter.updateComplete` у этого компонента кнопка уже показывает 1. Если потребителю нужно измерить обновлённую кнопку, дождись этого момента. [Lit · жизненный цикл](https://lit.dev/docs/components/lifecycle/)
 
 ### Слушатели событий
 
@@ -650,7 +672,7 @@ render() {
 | **Рендеринг** | Virtual DOM + reconciliation | Lit-HTML — точечные DOM-обновления |
 | **Стили** | CSS Modules / styled-components / scoped | Shadow DOM — нативная инкапсуляция |
 | **Интероперабельность** | Сложно использовать вне экосистемы | Работает в любом фреймворке и без него |
-| **Размер runtime** | React ~40 КБ, Vue ~30 КБ | Lit ~5 КБ |
+| **Размер runtime** | Измеряй в сборке с нужными библиотеками | Учитывай общий код всех элементов на странице |
 | **State Management** | Redux / Pinia / Vuex / Context | Нет встроенного (внешние: MobX, Redux) |
 | **SSR** | Полная поддержка | Declarative Shadow DOM (частично) |
 
@@ -695,9 +717,11 @@ const props = defineProps({ name: { default: 'World' } });
 </script>
 ```
 
-Lit-компонент можно использовать как `<hello-world name="Lit">` в любом из вышеперечисленных фреймворков без какой-либо адаптации.
+После регистрации элемента проверь, передаёт ли приложение значения как атрибуты или как свойства DOM. Для объекта или массива важна передача именно свойства. Во Vue при компиляции шаблона укажи собственные теги в `compilerOptions.isCustomElement`, если они разрешаются как Vue-компоненты.
 
 ---
 
 ## Источники
-- #### [pwadev](https://pwadev.ru/lit/)
+[[Frameworks]] · [Lit · реактивные свойства](https://lit.dev/docs/components/properties/)
+
+- [pwadev](https://pwadev.ru/lit/)

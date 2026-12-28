@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · vnode.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/vnode.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -30,15 +30,15 @@ canonical: "[[Rendering Mechanism]]"
 ```mermaid
 flowchart TD
     A[Raw Input in children] --> B{"normalizeVNode(child)"}
-    
+
     B -->|null / boolean| C[Comment VNode 'v-if']
     B -->|Array| D[Fragment VNode]
     B -->|"Object (Уже VNode)"| E{Есть ли у него el?}
     B -->|String / Number| F[Text VNode]
-    
+
     E -->|"Да (Клонирование)"| G[Cloned VNode]
     E -->|Нет| H[Оригинальный VNode]
-    
+
     C --> I[Standard VNode Tree]
     D --> I
     F --> I
@@ -47,7 +47,7 @@ flowchart TD
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Нормализация:** `packages/runtime-core/src/vnode.ts` (функции `normalizeVNode` и `cloneIfMounted`)
+- **Нормализация:** [`packages/runtime-core/src/vnode.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/vnode.ts) (функции `normalizeVNode` и `cloneIfMounted`)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)

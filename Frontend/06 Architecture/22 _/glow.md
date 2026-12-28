@@ -1,3 +1,9 @@
+# Один API пользователя для двух независимых модулей
+
+В редакторе схем совместная работа показывает аватар рядом с курсором, а модуль геометрии пишет имя того, кто заблокировал фигуру. Сервер возвращает общий профиль. Если оба потребителя импортируют весь сетевой клиент, изменение его контракта затрагивает две независимые функции.
+
+Схема показывает место сборки приложения в `main.ts`. Сплошные стрелки ведут от создания адаптера к его передаче потребителям. Пунктир показывает совместимость типов при компиляции.
+
 
 ```mermaid
 flowchart TD
@@ -49,3 +55,31 @@ flowchart TD
     class CollabPort,GeomPort,DTO types
 ```
 
+
+
+## Что проверяет TypeScript
+
+```ts
+type Profile = { id: string; name: string; avatar: string; email: string }
+type ForCursor = (id: string) => Promise<{ id: string; avatar: string }>
+type ForLock = (id: string) => Promise<{ id: string; name: string }>
+
+function connect(fetchUser: (id: string) => Promise<Profile>) {
+  const cursor: ForCursor = fetchUser
+  const lock: ForLock = fetchUser
+  return { cursor, lock }
+}
+```
+
+Один адаптер удовлетворяет обоим портам благодаря структурной типизации. При изменении имени поля аватара ошибка появится у соответствующего присваивания. Узкий тип сам по себе не удаляет `email` из объекта во время выполнения. Если модулю действительно нельзя передавать дополнительные поля, на границе соберите новый объект из разрешённых значений.
+
+```ts
+function forCursor(load: (id: string) => Promise<Profile>): ForCursor {
+  return async id => {
+    const user = await load(id)
+    return { id: user.id, avatar: user.avatar }
+  }
+}
+```
+
+Отдельно решите, где объединять одновременные чтения профиля. Передача одной ссылки на функцию двум потребителям не уменьшает число вызовов. Сборку и замену адаптеров удобно держать в [[Composition Root]].

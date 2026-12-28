@@ -12,6 +12,8 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 
 # Обработка HTML Сущностей (Handling HTML Entities)
 
+> Версия исходников · [Vue 3.5.47 · ast.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/ast.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
 > Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
@@ -41,7 +43,7 @@ flowchart TD
 
 ## Ссылки на исходный код
 
-- **Декодер:** `packages/compiler-core/src/ast.ts` (функция `decodeHtml`)
+- **Декодер:** [`packages/compiler-core/src/ast.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/ast.ts) (функция `decodeHtml`)
 - **Словарь сущностей (Map/Trie):** В Vue 3 словарь именованных сущностей вынесен в отдельный инструмент или генерируется как константа для экономии бандла.
 
 ## Разбор реализации (Code Deep Dive)
@@ -67,7 +69,7 @@ export function decodeHtml(rawText: string, asAttr: boolean): string {
 
     // Добавляем обычный текст до сущности
     decodedText += rawText.slice(offset, offset + head.index)
-    
+
     if (head[1]) {
       // Шестнадцатеричная (Hex)
       decodedText += String.fromCodePoint(parseInt(head[1], 16))
@@ -76,7 +78,7 @@ export function decodeHtml(rawText: string, asAttr: boolean): string {
       decodedText += String.fromCodePoint(parseInt(head[2], 10))
     } else if (head[3]) {
       // Именованная (Named) - например, &amp;
-      decodedText += decodeNamedEntity(head[3], asAttr) 
+      decodedText += decodeNamedEntity(head[3], asAttr)
     }
 
     offset += head.index + head[0].length

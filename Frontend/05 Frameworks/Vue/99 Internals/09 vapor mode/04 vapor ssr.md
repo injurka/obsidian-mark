@@ -5,85 +5,53 @@ tags:
   - vue/internals/vapor
 level: internals
 status: experimental
-verified: 2026-12-13
+verified: 2026-12-28
 vue_version: "3.6.0-rc.19"
 canonical: "[[Vapor Mode (No Virtual DOM)]]"
 ---
 
-# 04 Vapor SSR & Hydration
+# Как серверный HTML становится интерактивным
 
 > [!info] Канон темы
-> Пользовательская семантика и примеры — в [[Vapor Mode (No Virtual DOM)]].
-> Здесь — устройство исходников и ссылки на код.
+> Пользовательский API и границы применения — [[Vapor Mode (No Virtual DOM)]]. Экспериментальная версия — [Vue 3.6.0-rc.19 · compileTemplate.ts](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/compiler-sfc/src/compileTemplate.ts).
 
-## Концепция и Архитектура (Mental Model)
+У одной карточки есть два результата компиляции. Серверный путь записывает HTML, а клиентский находит или создаёт узлы и устанавливает реактивные связи. Чтобы отличить их, сравним два вывода одного компилятора.
 
-- **SSR-кодоген Vapor возвращает строку:** HTML собирается конкатенацией, без VNode и без обёрток над элементами — по стоимости как шаблонизатор.
-- **Hydration non-destructive:** навигация по известным путям (`children(n0, 0)`) находит уже существующие узлы, `renderEffect` навешивается **без установки начальных значений**.
-- **Инвариант:** серверный HTML и клиентская навигация порождаются одним IR, поэтому пути к узлам совпадают по построению.
-- **Следствие:** расхождение структуры (условия, зависящие от окружения) ломает адресацию — навигации нужен ровно тот DOM, что отрендерил сервер.
-
-## Визуализация (Mermaid)
+Схема перехода от «Один SFC» к «Первое обновление».
 
 ```mermaid
-flowchart TD
-    subgraph SRV["Сервер: Node или Edge"]
-        A["Шаблон"] -->|"compile SSR"| B["Конкатенация строк"]
-        B -->|"execute"| C["HTML-строка"]
-        C -->|"отправка"| D["HTML-документ"]
-    end
-    subgraph CLI["Клиент: браузер"]
-        D -->|"vapor hydrate"| E["Поиск узлов по путям"]
-        E -->|"attach effects"| F["Реактивное приложение"]
-    end
+flowchart LR
+  A["Один SFC"] --> B["Серверный вывод HTML"] --> C["Разбор браузером"] --> D["Гидратация Vapor"] --> E["Первое обновление"]
 ```
 
-## Списки исходного кода (Source Code References)
-
-- `packages/compiler-vapor/src/generate.ts` — (Будущая поддержка SSR-генератора для Vapor).
-- `packages/runtime-vapor/src/ssr/hydration.ts` — (Спецификация гидратации Vapor).
-
-*(Примечание: На момент написания, SSR для Vapor находится в активной стадии R&D и архитектурного проектирования, но основные принципы уже заложены командой ядра).*
-
-## Разбор реализации (Code Deep Dive)
-
-В SSR Vapor компилятор генерирует код, который возвращает строку:
-
-```typescript
-// Сгенерированный код для SSR (псевдокод)
-export function ssrRender(_ctx, _push) {
-  _push(`<div id="app"><h1>`)
-  _push(_ctx.count) // Прямая вставка значения в буфер
-  _push(`</h1></div>`)
+```js
+import { parse, compileScript } from '@vue/compiler-sfc'
+const source = '<script setup vapor lang="ts">' +
+  'const { price } = defineProps<{ price: number }>()</script>' +
+  '<template><strong>{{ price }}</strong></template>'
+for (const ssr of [false, true]) {
+  const { descriptor, errors } = parse(source, { filename: 'Price.vue' })
+  if (errors.length) throw errors[0]
+  const result = compileScript(descriptor, {
+    id: 'price', inlineTemplate: true, templateOptions: { ssr }
+  })
+  console.log(ssr, result.content)
 }
 ```
 
-Никаких оберток над элементами, никаких VNode. Это работает так же быстро, как шаблонизаторы вроде EJS или Pug.
+При `ssr: true` для этого компонента получаются `_push` и `_ssrInterpolate`. В клиентской версии видны `_template`, `_txt` и `_renderEffect`. В `compileTemplate.ts` выбор SSR-компилятора имеет приоритет перед веткой Vapor. Из результата нельзя заключить, что обе стороны генерируются одним и тем же Vapor IR.
 
-**А что насчет Hydration на клиенте?**
+## Когда искать расхождение
 
-Код, который компилируется для клиента (Client-side), уже имеет навигацию по `children`:
-```typescript
-const n0 = t0() // На клиенте обычно клонирует
-const n1 = children(n0, 0) // H1
-```
+Если HTML сервера содержит стоимость в одной валюте, а клиент до гидратации выбрал другую, стартовые данные различаются. Сравните документ в Network с DOM до первого клиентского изменения. Проверьте локаль, форматирование и то, не перестроил ли браузер невалидную вложенность. В клиентском приложении на Vapor точка входа для гидратации — `createVaporSSRApp`. Обработка несовпадения зависит от вида узла и пути гидратации.
 
-При гидратации мы не вызываем `t0()`. Мы берем `document.getElementById('app')` (как `n0`) и используем ту же самую логику навигации `children(n0, 0)`, чтобы получить `n1`.
-Затем мы просто запускаем `renderEffect`:
+## Ссылки на исходный код
 
-```typescript
-renderEffect(() => {
-  // На первом запуске мы пропускаем setText, если мы в режиме гидратации
-  setText(n1, _ctx.count) 
-})
-```
-
-## Оптимизации и Edge Cases (Подводные камни)
-
-1. **Hydration Mismatch:** Если данные на клиенте (initial state) не совпадают с данными сервера, Vapor может просто перезаписать текст (или атрибут). Так как нет VDOM-дерева, которое нужно скрупулезно сравнивать с DOM, гидратация в Vapor более толерантна к мелким расхождениям (хотя предупреждения все равно будут выводиться в dev-режиме).
-2. **Нулевой оверхед на разметку (Zero markup overhead):** В отличие от React, который вставляет `<!--$-->` и другие маркеры, Vapor минимизирует количество комментариев-якорей, полагаясь на стабильные пути (indices) детей `[0, 1]`. Комментарии нужны только для структурных директив вроде `v-if`/`v-for`.
-3. **Partial Hydration (Острова):** Архитектура Vapor делает Vue идеальным кандидатом для архитектуры Islands (как в Astro или Nuxt). Так как каждый компонент независим и навешивает эффекты точечно, можно гидратировать только конкретные интерактивные куски страницы, оставляя остальное мертвым статичным HTML.
+- [`packages/compiler-sfc/src/compileTemplate.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/compiler-sfc/src/compileTemplate.ts)
+- [`packages/runtime-vapor/src/apiCreateApp.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/runtime-vapor/src/apiCreateApp.ts)
+- [`packages/runtime-vapor/src/dom/hydration.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/runtime-vapor/src/dom/hydration.ts)
+- [`packages/runtime-vapor/src/dom/template.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/runtime-vapor/src/dom/template.ts)
 
 ## Связанное
 
-- [[Vapor Mode (No Virtual DOM)]]
+[[static html hoisting]] · [[05 interop vdom and vapor]]

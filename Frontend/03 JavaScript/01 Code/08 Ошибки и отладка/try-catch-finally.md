@@ -193,7 +193,7 @@ try {
 ## 6. Связанные заметки
 - [[Пользовательские ошибки]] — Создание собственных классов ошибок.
 - [[async-await|async~await]] — Синтаксический сахар над промисами и обработка ошибок в них.
-- [[Асинхронность/Promise/Promise|Promise]] — Обработка ошибок с помощью метода `.catch()`.
+- [[Promise]] — Обработка ошибок с помощью метода `.catch()`.
 
 ## 7. Источники
 - [MDN Web Docs: Инструкция try...catch](https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Statements/try...catch)

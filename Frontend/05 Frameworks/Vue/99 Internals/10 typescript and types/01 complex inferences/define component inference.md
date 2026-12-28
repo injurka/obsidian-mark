@@ -14,7 +14,7 @@ canonical: "[[TypeScript with Vue]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[TypeScript with Vue]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · apiDefineComponent.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiDefineComponent.ts). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
@@ -27,27 +27,27 @@ canonical: "[[TypeScript with Vue]]"
 ```mermaid
 graph TD
     A[defineComponent Options] --> B{Overload Resolution}
-    
+
     B -- Setup API Signature --> C[Infer Setup Context & Returns]
     B -- Options API Signature --> D[Extract Types from Config]
-    
+
     subgraph OptionsAPI_Extraction [Options API Type Merging]
         D --> P[PropsType: ExtractPropTypes]
         D --> DT[DataType: ReturnType<data>]
         D --> CT["ComputedType: Unwrap get()"]
         D --> MT[MethodsType]
-        
+
         P & DT & CT & MT --> |Intersection & ThisType| TI(ComponentPublicInstance)
     end
-    
+
     C --> TI
     TI --> E[Return `DefineComponent<...>` Constructor Type]
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
 
-- `packages/runtime-core/src/apiDefineComponent.ts` — Все перегрузки (overloads) метода.
-- `packages/runtime-core/src/componentPublicInstance.ts` — `ComponentPublicInstance` (тип для `this`).
+- [`packages/runtime-core/src/apiDefineComponent.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiDefineComponent.ts) — Все перегрузки (overloads) метода.
+- [`packages/runtime-core/src/componentPublicInstance.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/componentPublicInstance.ts) — `ComponentPublicInstance` (тип для `this`).
 
 ## 4. Разбор реализации (Code Deep Dive)
 
@@ -57,7 +57,7 @@ graph TD
 // Сильно упрощенная суть из apiDefineComponent.ts
 
 // Тип для `this` внутри методов Options API
-export type CreateComponentPublicInstance<P, B, D, C, M> = 
+export type CreateComponentPublicInstance<P, B, D, C, M> =
   P & // Props
   B & // Setup bindings (вернул setup)
   D & // Data

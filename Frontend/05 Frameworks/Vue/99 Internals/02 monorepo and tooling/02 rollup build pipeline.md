@@ -14,15 +14,15 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · rollup.config.js](https://github.com/vuejs/core/blob/v3.5.47/rollup.config.js). Листинги упрощены для разбора.
 
 ## Концепция и Архитектура (Mental Model)
 
 - **`scripts/build.js`** — координатор: для каждого пакета и формата вызывает Rollup с конфигом из `rollup.config.js`.
 - **`rollup.config.js` — фабрика,** а не объект: `createConfig(format, output)` возвращает массив конфигов по списку `formats`.
-- **Транспиляция TS** — `rollup-plugin-esbuild` (`target: 'es2019'`, `minify: false`); замена констант — `@rollup/plugin-replace` (`__DEV__`, `__VUE_PROD_DEVTOOLS__`, `__BROWSER__`).
-- **Значения флагов зависят от формата:** в `esm-browser` `__DEV__: false`, в `esm-bundler` — `process.env.NODE_ENV !== 'production'` (замену делает сборщик пользователя).
-- **`.d.ts` генерируются отдельно:** `tsc --emitDeclarationOnly` + API Extractor (сворачивание типов в один файл, вырезание `@internal`).
+- **Транспиляция TS.** В этом теге плагин esbuild получает `es2019` для server-renderer или CJS, в остальных случаях `es2016`. Минификация вынесена в отдельный шаг на SWC.
+- **Флаги.** Значение `__DEV__` зависит от формата и режима сборки. Для bundler-версии проверку окружения может завершать сборщик приложения. Для готового браузерного файла существенна разница между обычной и production-сборкой.
+- **Декларации.** TypeScript генерирует декларации, а Rollup и `rollup-plugin-dts` объединяют их в отдельном проходе.
 
 ## Визуализация (Mermaid)
 
@@ -45,8 +45,8 @@ sequenceDiagram
 ```
 
 ## Ссылки на исходный код
-- `scripts/build.js` — точка входа для сборки всех пакетов (координатор).
-- `rollup.config.js` — динамическая генерация конфигураций Rollup для конкретного пакета.
+- [scripts/build.js](https://github.com/vuejs/core/blob/v3.5.47/scripts/build.js) — точка входа для сборки всех пакетов (координатор).
+- [rollup.config.js](https://github.com/vuejs/core/blob/v3.5.47/rollup.config.js) — динамическая генерация конфигураций Rollup для конкретного пакета.
 - Канон темы: [[Monorepo (pnpm workspace, Turborepo)]]
 
 ## Разбор реализации (Code Deep Dive)
@@ -88,5 +88,5 @@ function createConfig(format, output) {
 ## Оптимизации и Edge Cases (Подводные камни)
 
 - **Мертвый код (Dead Code Elimination):** Использование `@rollup/plugin-replace` — ключевой механизм. Переменные вроде `__DEV__` заменяются на `true` или `false`. Затем терсер или бандлер пользователя (Vite/Webpack) при визите `if (false) { ... }` полностью удаляет этот блок (Tree-Shaking). Таким образом, отладочные предупреждения (warnings) Vue никогда не попадают в production-бандл пользователя.
-- **Rollup vs Vite для ядра:** Несмотря на то, что Эван Ю создал Vite, само ядро Vue собирается Rollup. Vite — это инструмент для сборки *приложений*, а Rollup — идеальный инструмент для сборки *библиотек*. 
-- **Type Definitions (`.d.ts`):** Rollup с esbuild только удаляет типы. Для генерации деклараций (`.d.ts`) запускается отдельный процесс `api-extractor` (инструмент от Microsoft), который собирает все типы в один плоский файл (dts rollup), скрывая внутренние неэкспортируемые типы.
+- **Rollup vs Vite для ядра:** Несмотря на то, что Эван Ю создал Vite, само ядро Vue собирается Rollup. Vite — это инструмент для сборки *приложений*, а Rollup — идеальный инструмент для сборки *библиотек*.
+- **Проверка типов.** Транспиляция JS, генерация деклараций и проверка типов — отдельные задачи. Маршрут команд разобран в [[04 typescript internal setup]].

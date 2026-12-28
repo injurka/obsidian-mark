@@ -38,9 +38,7 @@ flowchart LR
 
 Для работы аппаратного градиента в MapLibre необходимо соблюдение двух условий:
 1. В источнике данных `GeoJSONSource` обязательно должен быть включен флаг:
-   ```typescript
-   lineMetrics: true
-   ```
+   `lineMetrics: true`
    Этот флаг заставляет движок рассчитать для каждой вершины нормализованную дистанцию вдоль полилинии от $0.0$ (начало трека) до $1.0$ (конец трека).
 2. В стиле слоя `line` используется выражение с ключевым словом `line-progress`:
 
@@ -78,7 +76,7 @@ map.addLayer({
 ## Генератор динамического градиента по реальной скорости
 
 Поскольку свойство `line-progress` оперирует абстрактной шкалой от $0.0$ до $1.0$, чтобы окрасить линию в соответствии с физической скоростью каждого отрезка, фронтенд должен выполнить предрасчет:
-1. Вычислить кумулятивную длину каждого сегмента трека (по формуле Хаверсина / Turf.js).
+1. Вычислить накопленную длину в координатах Web Mercator для непрерывного участка. Шкала `line-progress` привязана к длине линии в проекции. На больших перепадах широты доли длины на местности могут отличаться.
 2. Нормализовать расстояния точек в интервал $[0, 1]$.
 3. Сопоставить каждой точке ее цвет в зависимости от скорости.
 4. Динамически сгенерировать MapLibre Expression.
@@ -86,9 +84,6 @@ map.addLayer({
 ### TypeScript: Утилита построения градиента по скорости
 
 ```typescript
-import length from '@turf/length';
-import distance from '@turf/distance';
-import { point, lineString } from '@turf/helpers';
 
 export interface TrackPointTelemetry {
   coords: [number, number]; // [lng, lat]
@@ -118,9 +113,14 @@ export function buildSpeedGradientExpression(points: TrackPointTelemetry[]): any
   let cumulativeDistance = 0;
 
   for (let i = 1; i < totalPoints; i++) {
-    const pPrev = point(points[i - 1].coords);
-    const pCurr = point(points[i].coords);
-    const segDist = distance(pPrev, pCurr, { units: 'kilometers' });
+    const [lon1, lat1] = points[i - 1].coords;
+    const [lon2, lat2] = points[i].coords;
+    if (Math.abs(lon2 - lon1) > 180 || Math.max(Math.abs(lat1), Math.abs(lat2)) > 85.051129) {
+      throw new RangeError("Разделите линию на границе проекции");
+    }
+    const rad = Math.PI / 180;
+    const y = (lat: number) => Math.asinh(Math.tan(lat * rad));
+    const segDist = Math.hypot((lon2 - lon1) * rad, y(lat2) - y(lat1));
     cumulativeDistance += segDist;
     distances.push(cumulativeDistance);
   }
@@ -132,24 +132,26 @@ export function buildSpeedGradientExpression(points: TrackPointTelemetry[]): any
   // 2. Формирование пар [progress, color]
   const expression: any[] = ['interpolate', ['linear'], ['line-progress']];
 
-  // Для предотвращения перегрузки GLSL-шейдера берем выборку точек (Downsampling до ~100 стопов)
-  const step = Math.max(1, Math.floor(totalPoints / 100));
-
-  for (let i = 0; i < totalPoints; i += step) {
-    const progress = Number((distances[i] / cumulativeDistance).toFixed(4));
-    const color = getColorForSpeed(points[i].speedKmh);
-    expression.push(progress, color);
+  const step = Math.max(1, Math.ceil(totalPoints / 100));
+  let prev = -1;
+  for (let i = 0; i < totalPoints - 1; i += step) {
+    const progress = distances[i] / cumulativeDistance;
+    if (progress <= prev || progress >= 1) continue;
+    expression.push(progress, getColorForSpeed(points[i].speedKmh));
+    prev = progress;
   }
-
-  // Обязательно гарантируем конечный стоп 1.0
-  const lastPoint = points[totalPoints - 1];
-  expression.push(1.0, getColorForSpeed(lastPoint.speedKmh));
-
+  expression.push(1, getColorForSpeed(points[totalPoints - 1].speedKmh));
   return expression;
 }
 ```
 
 ---
+
+## Что проверить на остановке
+
+Для трёх координат с одинаковыми первыми двумя точками в выражении должны остаться две разные отметки `0` и `1`. Повторный `1` или одинаковые промежуточные значения нарушают требование строго возрастающих аргументов `interpolate`. Время стоянки нельзя выразить длиной нулевого отрезка. Покажите его отдельной меткой. Разрыв связи и пересечение антимеридиана обрабатывайте до построения каждой линии.
+
+[[Детекция остановок (Stop Detection) и сегментация поездок]] · [MapLibre о line-progress и interpolate](https://maplibre.org/maplibre-style-spec/expressions/)
 
 ## Альтернатива: Разбиение на отдельные сегменты (Segment-based styling)
 
@@ -186,7 +188,7 @@ export function buildSegmentedFeatureCollection(points: TrackPointTelemetry[]): 
 
 В слое MapLibre цвет задается элементарным выражением от свойства фичи:
 ```typescript
-paint: {
+const paint = {
   'line-color': ['get', 'color'],
   'line-width': 4
 }

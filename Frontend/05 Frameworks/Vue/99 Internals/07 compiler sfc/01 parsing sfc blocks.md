@@ -12,6 +12,8 @@ canonical: "[[SFC]]"
 
 # Parsing SFC Blocks
 
+> Версия исходников · [Vue 3.5.47 · parse.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/parse.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[SFC]].
 > Здесь — устройство `@vue/compiler-sfc` и ссылки на исходники.
@@ -39,8 +41,8 @@ stateDiagram-v2
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- `packages/compiler-sfc/src/parse.ts` — главный модуль парсинга.
-- `packages/compiler-core/src/parse.ts` — базовый HTML-парсер, из которого переиспользуются некоторые утилиты.
+- [`packages/compiler-sfc/src/parse.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/parse.ts) — главный модуль парсинга.
+- [`packages/compiler-core/src/parser.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/parser.ts) — базовый HTML-парсер, из которого переиспользуются некоторые утилиты.
 
 ## 4. Разбор реализации (Code Deep Dive)
 Функция `parse` создает `SFCDescriptor`. Парсинг происходит за один проход по строке (O(n) сложность).
@@ -51,7 +53,7 @@ export function parse(
   options: SFCParseOptions = {}
 ): SFCParseResult {
   const { sourceMap, filename, sourceRoot, pad, compilerParseOptions } = options
-  
+
   // Используется базовый компилятор Vue для парсинга тегов верхнего уровня
   const ast = compiler.parse(source, {
     ...compilerParseOptions,

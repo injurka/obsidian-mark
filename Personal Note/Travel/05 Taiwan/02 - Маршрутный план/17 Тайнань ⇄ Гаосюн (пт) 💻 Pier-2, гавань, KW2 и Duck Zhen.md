@@ -92,10 +92,10 @@ routes:
 ```gallery
 title: "Pier-2"
 images: [
-	"Pasted image 20260927184440.png",
-	"Pasted image 20260927184504.png",
-	"Pasted image 20260927184650.png",
-	"Pasted image 20260927184711.png"
+	"Pasted image 20260927184440.webp",
+	"Pasted image 20260927184504.webp",
+	"Pasted image 20260927184650.webp",
+	"Pasted image 20260927184711.webp"
 ]
 ```
 

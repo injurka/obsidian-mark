@@ -14,7 +14,7 @@ canonical: "[[Performance Optimization]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Performance Optimization]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · baseHandlers.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/baseHandlers.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
@@ -37,7 +37,7 @@ stateDiagram-v2
     state "Is key '__proto__'?" as CheckProto
     state "Skip Proxy, throw or reflect" as Guard
     state "Normal set" as NormalSet
-    
+
     SetTrap --> CheckProto
     CheckProto --> Guard: Да
     CheckProto --> NormalSet: Нет
@@ -45,8 +45,8 @@ stateDiagram-v2
 ```
 
 ## 3. Ссылки на исходный код
-- `packages/reactivity/src/baseHandlers.ts` (Обработчики Proxy)
-- `packages/shared/src/index.ts` (Словари встроенных символов)
+- [`packages/reactivity/src/baseHandlers.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/baseHandlers.ts) (Обработчики Proxy)
+- [`packages/shared/src/index.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/shared/src/index.ts) (Словари встроенных символов)
 
 ## 4. Разбор реализации (Code Deep Dive)
 
@@ -70,13 +70,13 @@ function createGetter(isReadonly = false, shallow = false) {
     if (key === ReactiveFlags.IS_REACTIVE) {
       return !isReadonly
     }
-    
+
     // ...
 
     const res = Reflect.get(target, key, receiver)
 
     // 2. ЗАЩИТА: Игнорируем __proto__ и встроенные символы.
-    // Если этого не сделать, трекинг __proto__ может привести к 
+    // Если этого не сделать, трекинг __proto__ может привести к
     // утечкам памяти или prototype pollution при глубоком мердже (merge).
     if (isSymbol(key) ? builtInSymbols.has(key) : isNonTrackableKeys(key)) {
       return res

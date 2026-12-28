@@ -10,101 +10,64 @@ vue_version: "3.5.47"
 canonical: "[[Reactivity in Depth]]"
 ---
 
-# Архитектура Реактивности (Reactivity Architecture)
+# Архитектура реактивности и путь одного изменения
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · reactive.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/reactive.ts). Примеры показывают поведение этой версии.
 
-## 1. Концепция и Архитектура (Mental Model)
+## Почему две записи дают один вывод
 
-- **Три сущности графа:** `Dep` (свойство), `Subscriber`/`ReactiveEffect` (читатель), `Link` (узел связи); сами deps хранятся в `targetMap: WeakMap<object, Map<key, Dep>>`.
-- **`activeSub`** — глобальная переменная, указывающая на выполняющийся эффект; её выставляет `effect.run()` (с восстановлением предыдущего значения в `finally`).
-- **`track()`** берёт `activeSub` и цепляет `Link` одновременно в `dep.subs` и `sub.deps`; без `activeSub` чтение ничего не подписывает.
-- **`trigger()`** увеличивает `dep.version` и идёт по `dep.subs`, поднимая `sub.dirtyLevel`; когда именно перезапускать эффект — решает `scheduler` из `runtime-core`, а не `reactivity`.
-- **Инвариант:** за один прогон эффекта набор `Link` пересобирается — не подтверждённые связи открепляются (prune), иначе `v-if`-ветки оставляли бы зомби-подписки.
-- **`WeakMap` для `targetMap`:** после удаления реактивного объекта его `depsMap` собирается GC без ручной очистки; сам модуль синхронный — очередей и микротасков внутри нет.
+```js
+import { reactive, computed, watchEffect, nextTick } from 'vue'
 
-## 2. Визуализация (Mermaid)
+const product = reactive({ price: 4900, quantity: 1 })
+const total = computed(() => product.price * product.quantity)
+const stop = watchEffect(() => console.log(total.value))
+product.quantity = 2
+product.quantity = 3
+await nextTick()
+stop()
+```
+
+Сначала в консоли 4900, затем 14700. Обе записи изменили состояние. Обычный наблюдатель получил одну задачу на повторное выполнение. Значение 9800 было бы доступно при явном чтении `total.value` между присваиваниями.
+
+## Какие объекты связаны
+
+Схема показывает направление уведомлений от полей карточки к задаче наблюдателя.
 
 ```mermaid
-flowchart TD
-    subgraph Data
-        A[Объект] -->|reactive| B[Proxy]
-    end
-    
-    subgraph Read / Track
-        B -->|get trap| C[track]
-        C --> D[Dep - Узел зависимости]
-    end
-
-    subgraph Effect
-        E[ActiveEffect] -.->|Читает| B
-        D -->|Подписка| E
-    end
-
-    subgraph Write / Trigger
-        B -->|set trap| F[trigger]
-        F --> D
-        D -->|Уведомляет| E
-        E -->|Постановка в очередь| G[Scheduler]
-        G -->|Re-run| E
-    end
+flowchart LR
+  P["Dep цены"] --> C["ComputedRefImpl total"]
+  Q["Dep количества"] --> C
+  C --> D["Собственный Dep total"]
+  D --> E["ReactiveEffect наблюдателя"]
+  E --> J["Задача runtime-core"]
 ```
 
-## 3. Ссылки на исходный код
-- `packages/reactivity/src/reactive.ts` — Точка входа для создания реактивных объектов.
-- `packages/reactivity/src/effect.ts` — Класс `ReactiveEffect` и функции трекинга/триггеринга.
-- `packages/reactivity/src/dep.ts` — Структура `Dep` (зависимости).
-- Канон темы: [[Reactivity in Depth]]
+На схеме стрелки показывают направление уведомлений. Во время чтения подписки собираются в обратной последовательности.
 
-## 4. Разбор реализации (Code Deep Dive)
+1. `ReactiveEffect.run()` делает наблюдателя текущим `activeSub`. Геттер `total.value` регистрирует эту связь через `this.dep.track()`.
+2. Во время вычисления суммы сам `ComputedRefImpl` становится `activeSub`. Чтение двух свойств прокси приводит в `track(target, type, key)`. Для сырого объекта создаётся или находится запись в `targetMap`, для каждого ключа — собственный `Dep`.
+3. `Link` хранит связь подписчика с зависимостью. При вложенных вычислениях предыдущий подписчик восстанавливается в `finally`. Для следующего чтения в наблюдателе владельцем снова будет наблюдатель.
 
-На уровне ядра концепция сводится к глобальной переменной `activeSub` (ранее `activeEffect`), которая указывает на выполняющийся в данный момент эффект.
+## Два механизма объединения
 
-```typescript
-// Упрощенная модель из packages/reactivity/src/effect.ts
-export let activeSub: Subscriber | undefined
+Изменение количества вызывает `Dep.trigger()`. Версия источника растёт, а обход подписчиков помечает вычисляемую сумму для проверки. Уведомление распространяется через её собственный `dep.notify()`. Новая версия суммы появится после вычисления, если результат изменился.
 
-export class ReactiveEffect<T = any> implements Subscriber {
-  // Связи с зависимостями (в 3.4+ это двусвязный список, см. след. разделы)
-  deps?: Link = undefined
-  
-  constructor(public fn: () => T) {}
+В `reactivity` функции `startBatch` и `endBatch` объединяют уведомления в пределах вложенной синхронной операции. В `runtime-core` функция `queueJob` дополнительно объединяет постановки одной задачи до обработки очереди. Наблюдатель с `flush: 'sync'` в этом примере увидит оба отдельных присваивания.
 
-  run() {
-    const prevSub = activeSub
-    activeSub = this // Устанавливаем себя глобально
-    try {
-      return this.fn() // При выполнении триггерятся get-ловушки Proxy
-    } finally {
-      activeSub = prevSub // Восстанавливаем предыдущий
-    }
-  }
-}
+## Где искать расхождение
 
-// При чтении (get)
-export function track(target: object, type: TrackOpTypes, key: unknown) {
-  if (activeSub) {
-    let depsMap = targetMap.get(target)
-    let dep = depsMap.get(key)
-    // Связываем activeSub и dep (создаем Link)
-    dep.track() 
-  }
-}
+Если наблюдатель читает ещё и `product.quantity` напрямую, он получает независимую подписку на это поле. Тогда стабильность результата `computed` сама по себе не защищает от повторного запуска. Проверь каждое чтение в активной ветке. `WeakMap` не удерживает ключ самостоятельно, но долгоживущий обработчик по-прежнему может удерживать исходный объект.
 
-// При записи (set)
-export function trigger(target: object, type: TriggerOpTypes, key: unknown) {
-  const depsMap = targetMap.get(target)
-  const dep = depsMap.get(key)
-  if (dep) {
-    dep.trigger() // Оповещаем все эффекты (вызываем effect.trigger())
-  }
-}
-```
+[[02 dependency tracking v3.4+]] · [[04 version counting]] · [[watch api scheduler]] · [[job queue microtasks]]
 
-## 5. Оптимизации и Edge Cases (Подводные камни)
+## Ссылки на исходный код
 
-- **Динамический сбор зависимостей:** Зависимости собираются заново при **каждом** запуске эффекта. Это нужно для корректной работы условного рендеринга (`v-if`). Если ветка меняется, старые зависимости должны быть отброшены (Clean-up), иначе будут утечки памяти и ложные срабатывания (zombie effects).
-- **Размер `targetMap`:** Это `WeakMap<any, KeyToDepMap>`. Использование `WeakMap` гарантирует, что как только реактивный объект удаляется, сборщик мусора (GC) автоматически очищает все связанные с ним `depsMap`, предотвращая утечки.
-- **Batched Updates:** Сам модуль reactivity синхронен. Асинхронность и батчинг (объединение изменений) добавляет `scheduler`, который живёт в `runtime-core`. Эффекты реактивности просто говорят "я грязный" (dirty), а шедулер решает, *когда* именно перерисовать компонент.
+- [`packages/reactivity/src/reactive.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/reactive.ts)
+- [`packages/reactivity/src/baseHandlers.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/baseHandlers.ts)
+- [`packages/reactivity/src/dep.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/dep.ts)
+- [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts)
+- [`packages/reactivity/src/computed.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/computed.ts)
+- [`packages/runtime-core/src/scheduler.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/scheduler.ts)

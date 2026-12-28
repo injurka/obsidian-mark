@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Нампо · мост Йондо → Хыннёль</name><desc>28.12.2026 · Расчёт по дорогам OSM через ориентиры маршрута. Точные остановки и объезды сверить в день поездки. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="35.0971126" lon="129.0358736"><name>Нампо · мост Йондо</name></wpt>
+<wpt lat="35.0930271" lon="129.0374503"><name>Управление полиции</name></wpt>
+<wpt lat="35.0828940" lon="129.0412406"><name>Школа 부산보건고</name></wpt>
+<wpt lat="35.0786631" lon="129.0453933"><name>Хыннёль</name></wpt>
+<trk><name>Нампо · мост Йондо → Хыннёль</name><type>bus</type><trkseg>
+<trkpt lat="35.0971126" lon="129.0358736"/>
+<trkpt lat="35.0965982" lon="129.0360479"/>
+<trkpt lat="35.0964697" lon="129.0361429"/>
+<trkpt lat="35.0962825" lon="129.0362102"/>
+<trkpt lat="35.0956046" lon="129.0364448"/>
+<trkpt lat="35.0955433" lon="129.0364654"/>
+<trkpt lat="35.0945868" lon="129.0367875"/>
+<trkpt lat="35.0942872" lon="129.0369074"/>
+<trkpt lat="35.0939559" lon="129.0370185"/>
+<trkpt lat="35.0935522" lon="129.0371748"/>
+<trkpt lat="35.0931645" lon="129.0373195"/>
+<trkpt lat="35.0930828" lon="129.0373728"/>
+<trkpt lat="35.0930271" lon="129.0374503"/>
+<trkpt lat="35.0927043" lon="129.0383182"/>
+<trkpt lat="35.0924240" lon="129.0390653"/>
+<trkpt lat="35.0922926" lon="129.0394101"/>
+<trkpt lat="35.0922288" lon="129.0395815"/>
+<trkpt lat="35.0921881" lon="129.0396907"/>
+<trkpt lat="35.0921482" lon="129.0397904"/>
+<trkpt lat="35.0920781" lon="129.0399655"/>
+<trkpt lat="35.0919960" lon="129.0401751"/>
+<trkpt lat="35.0917956" lon="129.0407161"/>
+<trkpt lat="35.0915871" lon="129.0412599"/>
+<trkpt lat="35.0913742" lon="129.0418056"/>
+<trkpt lat="35.0911700" lon="129.0423588"/>
+<trkpt lat="35.0909307" lon="129.0430610"/>
+<trkpt lat="35.0907611" lon="129.0435911"/>
+<trkpt lat="35.0898764" lon="129.0430964"/>
+<trkpt lat="35.0882018" lon="129.0421846"/>
+<trkpt lat="35.0870593" lon="129.0415625"/>
+<trkpt lat="35.0862389" lon="129.0411179"/>
+<trkpt lat="35.0859378" lon="129.0409547"/>
+<trkpt lat="35.0856934" lon="129.0408232"/>
+<trkpt lat="35.0854954" lon="129.0407167"/>
+<trkpt lat="35.0853141" lon="129.0406730"/>
+<trkpt lat="35.0837081" lon="129.0397699"/>
+<trkpt lat="35.0836272" lon="129.0399514"/>
+<trkpt lat="35.0835628" lon="129.0400879"/>
+<trkpt lat="35.0828940" lon="129.0412406"/>
+<trkpt lat="35.0822657" lon="129.0413273"/>
+<trkpt lat="35.0819127" lon="129.0413787"/>
+<trkpt lat="35.0818430" lon="129.0413868"/>
+<trkpt lat="35.0815273" lon="129.0414645"/>
+<trkpt lat="35.0812874" lon="129.0415846"/>
+<trkpt lat="35.0811550" lon="129.0416983"/>
+<trkpt lat="35.0811110" lon="129.0417409"/>
+<trkpt lat="35.0808472" lon="129.0421165"/>
+<trkpt lat="35.0805491" lon="129.0425488"/>
+<trkpt lat="35.0805312" lon="129.0425758"/>
+<trkpt lat="35.0805041" lon="129.0426166"/>
+<trkpt lat="35.0803747" lon="129.0428621"/>
+<trkpt lat="35.0802323" lon="129.0431578"/>
+<trkpt lat="35.0799461" lon="129.0437449"/>
+<trkpt lat="35.0798664" lon="129.0438303"/>
+<trkpt lat="35.0798201" lon="129.0439774"/>
+<trkpt lat="35.0798017" lon="129.0440585"/>
+<trkpt lat="35.0797765" lon="129.0440984"/>
+<trkpt lat="35.0797641" lon="129.0441465"/>
+<trkpt lat="35.0796667" lon="129.0442930"/>
+<trkpt lat="35.0796067" lon="129.0444184"/>
+<trkpt lat="35.0795418" lon="129.0445591"/>
+<trkpt lat="35.0793214" lon="129.0447662"/>
+<trkpt lat="35.0791216" lon="129.0449565"/>
+<trkpt lat="35.0786631" lon="129.0453933"/>
+</trkseg></trk>
+</gpx>

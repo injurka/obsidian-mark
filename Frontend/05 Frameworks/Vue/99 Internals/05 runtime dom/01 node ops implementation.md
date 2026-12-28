@@ -12,6 +12,8 @@ canonical: "[[Rendering Mechanism]]"
 
 # 01. Реализация Node Ops (Node Operations Implementation)
 
+> Версия исходников · [Vue 3.5.47 · nodeOps.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/nodeOps.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
 > Здесь — устройство `runtime-dom` и ссылки на исходники.
@@ -50,8 +52,8 @@ classDiagram
 ```
 
 ## Ссылки на исходный код
-- Реализация для браузера: `packages/runtime-dom/src/nodeOps.ts`
-- Интерфейс для ядра: `packages/runtime-core/src/renderer.ts` (тип `RendererOptions`)
+- Реализация для браузера: [`packages/runtime-dom/src/nodeOps.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/nodeOps.ts)
+- Интерфейс для ядра: [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts) (тип `RendererOptions`)
 
 ## Разбор реализации (Code Deep Dive)
 

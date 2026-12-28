@@ -1,45 +1,46 @@
-# Hydration (Гидратация)
+# Hydration · как сохранить первый снимок данных
 
-## Что это и какую боль решаем
-При Server-Side Rendering (SSR) клиент получает готовую HTML-разметку. Это отлично для SEO и First Contentful Paint (FCP), но эта разметка "мертва" — в ней нет JavaScript-обработчиков событий, стейта и интерактивности. 
-**Hydration** (гидратация) — это процесс "оживления" статического HTML. Фреймворк загружает JS-бандл, строит виртуальный DOM, сравнивает его с реальным DOM и навешивает обработчики событий без полной перерисовки страницы.
-
-## Как это работает
-1. Сервер рендерит HTML и сериализует начальный стейт (например, в `<script>` теге).
-2. Браузер быстро показывает HTML.
-3. Скачивается и выполняется JavaScript.
-4. Фреймворк (React/Vue/Angular) инициализируется, восстанавливает стейт и привязывает (bind) события к существующим DOM-узлам.
+Сервер отдал страницу с кнопкой «Добавить закладку». Браузер прочитал локальные данные и при первом рендере сразу вывел «Убрать закладку». Для React это разные деревья. Разногласие о состоянии нужно разрешить в понятный момент.
 
 ```mermaid
 sequenceDiagram
-    participant Browser
-    participant Server
-    Browser->>Server: GET /page
-    Server-->>Browser: HTML (Мертвый DOM)
-    Browser->>Browser: Отрисовка HTML (FCP)
-    Browser->>Server: Запрос JS бандлов
-    Server-->>Browser: JS бандлы
-    Browser->>Browser: Исполнение JS, построение VDOM
-    Browser->>Browser: Hydration (навешивание событий)
-    Browser->>Browser: Страница интерактивна (TTI)
+  participant S as Сервер
+  participant H as HTML
+  participant R as React в браузере
+  participant L as Локальные данные
+  S->>H: Текст и начальный снимок
+  H->>R: Те же bookId и saved
+  R->>R: hydrateRoot с исходным снимком
+  R->>L: Прочитать состояние после подключения
+  L-->>R: Локальная отметка
+  R->>R: Отдельное обновление интерфейса
 ```
 
-## Пример кода (React)
+## Пример локальной закладки
+
+Для примера закладка принадлежит конкретному браузеру. Сервер не знает её значения, поэтому обе стороны сначала показывают нейтральную подпись.
 
 ```tsx
-// Server (Node.js)
-import { renderToString } from 'react-dom/server';
-const html = renderToString(<App state={initialState} />);
-// Отправляем html + initialState клиенту
+import { useEffect, useState } from "react";
 
-// Client (Browser)
-import { hydrateRoot } from 'react-dom/client';
-// React оживляет существующий контейнер вместо замены (render)
-hydrateRoot(document.getElementById('root'), <App state={window.__INITIAL_STATE__} />);
+function LocalBookmark({ bookId }: { bookId: string }) {
+  const [saved, setSaved] = useState<boolean | null>(null);
+  const key = "bookmark:" + bookId;
+  useEffect(() => {
+    setSaved(localStorage.getItem(key) === "yes");
+  }, [key]);
+  if (saved === null) return <span>Проверяем закладку…</span>;
+  return <button onClick={() => {
+    localStorage.setItem(key, saved ? "no" : "yes");
+    setSaved(!saved);
+  }}>{saved ? "Убрать закладку" : "Добавить закладку"}</button>;
+}
 ```
 
-## Неочевидные нюансы и трейдоффы
-- **Hydration Mismatch:** Если отрендеренный на сервере HTML отличается от того, что генерирует JS на клиенте (например, использование `Date.now()` или `window.innerWidth`), гидратация сломается. Фреймворк будет вынужден удалить серверный DOM и отрендерить всё с нуля.
-- **Двойная работа:** Компонент фактически рендерится дважды — сначала на сервере (в строку), затем на клиенте (для инициализации стейта и сравнения с DOM).
-- **Time to Interactive (TTI) bottleneck:** JS бандл должен загрузиться, распарситься и выполниться. В это время пользователь видит кнопки, но клики по ним не работают (Uncanny Valley).
-- **Эволюция:** Для решения проблем классической гидратации появились *Progressive Hydration*, *Partial Hydration* (Astro Islands) и *Resumability* (Qwik), которые позволяют не гидрировать страницу целиком, а только нужные интерактивные части.
+Родитель выводит `<LocalBookmark key={bookId} bookId={bookId} />`, чтобы при смене книги не показывать предыдущее значение. Для рабочего приложения предусмотрите отказ локального хранилища. Если закладка синхронизируется с учётной записью, определите порядок согласования версий отдельно.
+
+## Диагностика
+
+Сравните исходный HTTP-ответ, DOM после HTML-парсера и значения первого клиентского рендера. Повторите с разным часовым поясом и сохранённой закладкой. Проверьте отсутствие предупреждений гидратации и работу первого клика. При ручном `hydrateRoot` соберите ошибки через `onRecoverableError`. Подавление предупреждения оставляет расхождение в модели.
+
+[[Hydration|Основы гидратации]] · [[SSR]] · [[Progressive Hydration (Rendering стратегии)]] · [[Performance и Rendering]] · [Контракт hydrateRoot](https://react.dev/reference/react-dom/client/hydrateRoot)

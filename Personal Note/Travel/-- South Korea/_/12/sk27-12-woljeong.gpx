@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel Vault" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>У парковки → К машине</name><desc>28.12.2026 · Расчёт по дорожкам и улицам OSM. Учитывать ограждения и знаки на месте. © OpenStreetMap contributors, ODbL 1.0.</desc><copyright author="OpenStreetMap contributors"><license>https://www.openstreetmap.org/copyright</license></copyright></metadata>
+<wpt lat="33.5567094" lon="126.7947462"><name>У парковки</name></wpt>
+<wpt lat="33.5556661" lon="126.7963007"><name>Пляж</name></wpt>
+<wpt lat="33.5549606" lon="126.7992267"><name>Восточный конец</name></wpt>
+<wpt lat="33.5567094" lon="126.7947462"><name>К машине</name></wpt>
+<trk><name>У парковки → К машине</name><type>walk</type><trkseg>
+<trkpt lat="33.5567094" lon="126.7947462"/>
+<trkpt lat="33.5567210" lon="126.7947761"/>
+<trkpt lat="33.5567400" lon="126.7948237"/>
+<trkpt lat="33.5565977" lon="126.7949150"/>
+<trkpt lat="33.5565079" lon="126.7950025"/>
+<trkpt lat="33.5563410" lon="126.7952302"/>
+<trkpt lat="33.5561258" lon="126.7955416"/>
+<trkpt lat="33.5559053" lon="126.7958758"/>
+<trkpt lat="33.5557458" lon="126.7961353"/>
+<trkpt lat="33.5556661" lon="126.7963007"/>
+<trkpt lat="33.5553872" lon="126.7969988"/>
+<trkpt lat="33.5551618" lon="126.7975444"/>
+<trkpt lat="33.5550513" lon="126.7978942"/>
+<trkpt lat="33.5550113" lon="126.7981138"/>
+<trkpt lat="33.5549895" lon="126.7983444"/>
+<trkpt lat="33.5549875" lon="126.7985203"/>
+<trkpt lat="33.5549964" lon="126.7988544"/>
+<trkpt lat="33.5550103" lon="126.7990600"/>
+<trkpt lat="33.5550323" lon="126.7992097"/>
+<trkpt lat="33.5549606" lon="126.7992267"/>
+<trkpt lat="33.5550323" lon="126.7992097"/>
+<trkpt lat="33.5550103" lon="126.7990600"/>
+<trkpt lat="33.5549964" lon="126.7988544"/>
+<trkpt lat="33.5549875" lon="126.7985203"/>
+<trkpt lat="33.5549895" lon="126.7983444"/>
+<trkpt lat="33.5550113" lon="126.7981138"/>
+<trkpt lat="33.5550513" lon="126.7978942"/>
+<trkpt lat="33.5551618" lon="126.7975444"/>
+<trkpt lat="33.5553872" lon="126.7969988"/>
+<trkpt lat="33.5556661" lon="126.7963007"/>
+<trkpt lat="33.5557458" lon="126.7961353"/>
+<trkpt lat="33.5559053" lon="126.7958758"/>
+<trkpt lat="33.5561258" lon="126.7955416"/>
+<trkpt lat="33.5563410" lon="126.7952302"/>
+<trkpt lat="33.5565079" lon="126.7950025"/>
+<trkpt lat="33.5565977" lon="126.7949150"/>
+<trkpt lat="33.5567400" lon="126.7948237"/>
+<trkpt lat="33.5567210" lon="126.7947761"/>
+<trkpt lat="33.5567094" lon="126.7947462"/>
+</trkseg></trk>
+</gpx>

@@ -12,6 +12,8 @@ canonical: "[[Rendering Mechanism]]"
 
 # 00. Архитектура DOM-рендерера (DOM Renderer Architecture)
 
+> Версия исходников · [Vue 3.5.47 · index.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/index.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
 > Здесь — устройство `runtime-dom` и ссылки на исходники.
@@ -38,9 +40,9 @@ flowchart TD
 ```
 
 ## Ссылки на исходный код
-- Точка входа для браузера: `packages/runtime-dom/src/index.ts`
-- Инициализация рендерера: `packages/runtime-core/src/renderer.ts`
-- Фабрика приложений: `packages/runtime-core/src/apiCreateApp.ts`
+- Точка входа для браузера: [`packages/runtime-dom/src/index.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/index.ts)
+- Инициализация рендерера: [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts)
+- Фабрика приложений: [`packages/runtime-core/src/apiCreateApp.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiCreateApp.ts)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -70,7 +72,7 @@ export const createApp = ((...args) => {
 
   // Кэшируем оригинальный метод mount (который ничего не знает про DOM)
   const { mount } = app
-  
+
   // 3. Переопределяем (Override) метод mount под браузерные нужды
   app.mount = (containerOrSelector: Element | ShadowRoot | string): any => {
     // Нормализация контейнера (поиск по строке-селектору)
@@ -80,10 +82,10 @@ export const createApp = ((...args) => {
     const component = app._component
     // Очищаем контейнер перед маунтом, если не настроен гидратационный рендеринг
     container.innerHTML = ''
-    
+
     // Вызываем оригинальный метод mount от runtime-core
     const proxy = mount(container, false, resolveRootNamespace(container))
-    
+
     return proxy
   }
 

@@ -14,7 +14,7 @@ canonical: "[[Performance Optimization]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Performance Optimization]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · props.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/modules/props.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
@@ -31,17 +31,17 @@ flowchart TD
     Condition -- "{{ text }}" --> Text[DOM node.textContent]
     Condition -- "v-bind:id" --> Attr[DOM node.setAttribute]
     Condition -- "v-html" --> Html[DOM node.innerHTML]
-    
+
     Text --> Safe["Безопасно (Escaped by Browser)"]
     Attr --> Safe
     Html --> Danger[Внимание: Прямая инъекция DOM!]
-    
+
     Danger --> UserSanitize[Требуется DOMPurify от разработчика]
 ```
 
 ## 3. Ссылки на исходный код
-- `packages/runtime-dom/src/modules/props.ts` (patchDOMProp)
-- `packages/server-renderer/src/helpers/escapeHtml.ts` (SSR escaping)
+- [`packages/runtime-dom/src/modules/props.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/modules/props.ts) (patchDOMProp)
+- [`packages/shared/src/escapeHtml.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/shared/src/escapeHtml.ts) (SSR escaping)
 
 ## 4. Разбор реализации (Code Deep Dive)
 
@@ -75,7 +75,7 @@ if (key === 'innerHTML' || key === 'textContent') {
 В контексте **SSR (Server-Side Rendering)** Vue должен вручную экранировать все атрибуты и текст, так как браузерного `textContent` на сервере не существует:
 
 ```typescript
-// packages/server-renderer/src/helpers/escapeHtml.ts
+// packages/shared/src/escapeHtml.ts
 const escapeRE = /["'&<>]/
 export function escapeHtml(string: unknown): string {
   const str = '' + string

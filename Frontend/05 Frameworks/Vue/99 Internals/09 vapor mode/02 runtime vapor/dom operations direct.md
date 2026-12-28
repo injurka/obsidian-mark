@@ -5,87 +5,48 @@ tags:
   - vue/internals/vapor
 level: internals
 status: experimental
-verified: 2026-12-13
+verified: 2026-12-28
 vue_version: "3.6.0-rc.19"
 canonical: "[[Vapor Mode (No Virtual DOM)]]"
 ---
 
-# 02 Runtime Vapor: Direct DOM Operations
+# Прямое обновление текста, значения и класса
 
 > [!info] Канон темы
-> Пользовательская семантика и примеры — в [[Vapor Mode (No Virtual DOM)]].
-> Здесь — устройство исходников и ссылки на код.
+> Пользовательский API и границы применения — [[Vapor Mode (No Virtual DOM)]]. Экспериментальная версия — [Vue 3.6.0-rc.19 · prop.ts](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/runtime-vapor/src/dom/prop.ts).
 
-## Концепция и Архитектура (Mental Model)
+Когда меняется цена в подписи, обновляется текстовый узел. При редактировании цены в поле меняется живое свойство контрола. Одинаковая строка на экране может быть результатом разных операций.
 
-- **DOM Ops** — низкоуровневый API рантайма (`insert`, `prepend`, `remove`, `setText`, `setProp`), который вызывает только сгенерированный код.
-- **Требования:** инлайнируемость и мономорфность для JIT — никакой логики и десятков проверок, как в `patch` у VDOM.
-- **`setText` нормализует значение** (`null`/массивы/объекты → строка), чтобы приведение типов не раздувало сгенерированный код.
-- **`setText` диффит по значению** (`if (node.textContent !== value)`): запись того же значения триггерит style recalculation.
-
-## Визуализация (Mermaid)
+Схема перехода от «Изменение данных» к «Свойство или узел DOM».
 
 ```mermaid
-classDiagram
-    class VaporRuntimeDOM {
-        +insert(node, parent, anchor)
-        +prepend(parent, ...nodes)
-        +remove(node, parent)
-        +setText(node, text)
-        +setHtml(node, html)
-        +setClass(node, value)
-        +setStyle(node, value)
-    }
-    
-    class VDOMPatching {
-        +patch(n1, n2, container)
-        +patchChildren(...)
-        +patchProps(...)
-    }
-    
-    note for VaporRuntimeDOM "Прямые C-like вызовы<br/>(O(1) complexity)"
-    note for VDOMPatching "Сложные деревья условий<br/>и рекурсия (O(N))"
+flowchart LR
+  A["Изменение данных"] --> B["Чтение выражения"] --> C["Выбор операции"] --> D["Свойство или узел DOM"]
 ```
 
-## Списки исходного кода (Source Code References)
-
-- `packages/runtime-vapor/src/dom/element.ts` — Вставка и удаление узлов (`insert`, `remove`).
-- `packages/runtime-vapor/src/dom/prop.ts` — Работа со свойствами.
-- `packages/runtime-vapor/src/dom/style.ts` — Работа со стилями (inline styles).
-
-## Разбор реализации (Code Deep Dive)
-
-Рассмотрим, как реализована простейшая операция — обновление текста:
-
-```typescript
-// packages/runtime-vapor/src/dom/element.ts (упрощенно)
-
-export function setText(node: Node, text: unknown) {
-  // Нормализация значения: null/undefined становятся пустой строкой
-  const value = text == null ? '' : String(text)
-  
-  // Прямое мутирование DOM
-  if (node.textContent !== value) {
-    node.textContent = value
-  }
-}
-
-export function insert(node: Node, parent: Node, anchor: Node | null = null) {
-  parent.insertBefore(node, anchor)
-}
+```html
+<input :value="price" :class="tone">
 ```
 
-Казалось бы, зачем нужна функция `setText`, если можно просто написать `node.textContent = value` в скомпилированном коде?
-Причины две:
-1. **Нормализация и приведение типов:** Шаблоны Vue допускают передачу `null`, массивов, объектов. Функция гарантирует безопасное приведение к строке, не раздувая скомпилированный код.
-2. **Diffing на уровне значения:** Проверка `if (node.textContent !== value)` предотвращает ненужные вызовы C++ API браузера. Изменение свойства DOM-узла (даже на такое же значение) может триггерить внутренние пересчеты стилей (Style Recalculation) в движке браузера.
+В проверенном результате одного `compileTemplate` на этот ввод есть `setClass` и `setValue` в одном эффекте. Для `<strong>{{ price }}</strong>` выбран `setText` с текстовым узлом. Внутри рантайма есть и отдельный `setElementText`, работающий с содержимым элемента. Подстановка одного вместо другого может уничтожить вложенную разметку.
 
-## Оптимизации и Edge Cases (Подводные камни)
+## Почему нельзя всюду вызывать setAttribute
 
-1. **Работа с Классами (`setClass`):** Во Vue классы могут быть массивами, объектами или строками. `setClass` в Vapor инкапсулирует логику нормализации и напрямую работает с `element.className` (что быстрее, чем `classList.add/remove` в массовых операциях, так как перезаписывает строку целиком).
-2. **Фрагменты (Fragments):** Вставка множества элементов. Если узел — это массив (результат `template()` с несколькими корневыми элементами), `insert` рекурсивно или через цикл вставит их все.
-3. **Мономорфизм:** Функции спроектированы так, чтобы принимать аргументы одного и того же типа. Это позволяет JIT-компилятору браузера (например, TurboFan в V8) оптимизировать эти функции до нативного машинного кода без проверок типов на лету.
+```js
+const input = document.createElement('input')
+input.setAttribute('value', '4900')
+input.value = '4500'
+console.log(input.getAttribute('value'), input.value) // 4900 4500
+```
+
+Пользователь видит текущее значение свойства. Для ошибки «в инспекторе старая цена» сначала сравните поле в Elements, свойство в консоли и значение модели. Затем проверьте, какой помощник выбрал компилятор. У `select` и `option` дополнительно важен порядок появления элементов.
+
+## Ссылки на исходный код
+
+- [`packages/runtime-vapor/src/dom/prop.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/runtime-vapor/src/dom/prop.ts)
+- [`packages/runtime-vapor/src/dom/node.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/runtime-vapor/src/dom/node.ts)
+- [`packages/compiler-vapor/src/generators/prop.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/compiler-vapor/src/generators/prop.ts)
 
 ## Связанное
 
-- [[Vapor Mode (No Virtual DOM)]]
+[[reactivity bindings no vdom]]

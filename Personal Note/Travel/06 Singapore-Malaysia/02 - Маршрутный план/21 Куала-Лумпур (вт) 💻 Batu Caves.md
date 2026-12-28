@@ -16,7 +16,9 @@ transport_types: ["metro", "train", "walk"]
 booking_status: "planned"
 ---
 
-# 🗓️ День 21 — 💻 Batu Caves
+# 🗓️ День 21 · 19 января, вторник — Пещеры Бату
+
+[[20 Куала-Лумпур (пн) 💻 Свободное утро|← 18.01]] · [[Personal Note/Travel/06 Singapore-Malaysia/02 - Маршрутный план/Маршрутный план#🗓️ Сводная таблица|Все дни]] · [[22 Куала-Лумпур (ср) 💻 FRIM Forest Skywalk|20.01 →]]
 
 ---
 
@@ -33,8 +35,6 @@ booking_status: "planned"
 > [!CAUTION] Лестница и пещера
 > Закрыть плечи и колени. Убрать еду, бутылки и пакеты в закрытый рюкзак до подъёма. Не кормить макак, держать дистанцию и соблюдать ограничения комплекса.
 
----
-
 ## Маршрут
 
 ### К храму Муругана за три дня до Тайпусама
@@ -47,7 +47,7 @@ booking_status: "planned"
 
 * **08:10 - 08:20** — Пешком к станции:
     * Идти по Jalan Cempaka SD 12/5 к входу A.
-    * _Маршрут на карте (пешком)_: [Google Maps: ibis Styles Kuala Lumpur Sri Damansara → Sri Damansara Barat Station Pintu A](https://www.google.com/maps/dir/ibis+Styles+Kuala+Lumpur+Sri+Damansara/Sri+Damansara+Barat+Station+Pintu+A/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: ibis Styles Kuala Lumpur Sri Damansara → Sri Damansara Barat Station Pintu A](https://www.google.com/maps/dir/3.1978355,101.6076512/3.1978429,101.6083453/?travelmode=walking)
 
 * **08:20 - 08:45** — MRT до Kampung Batu:
     * По Putrajaya Line в сторону Putrajaya Sentral семь остановок до PY13.
@@ -81,13 +81,13 @@ images: [
     * _Маршрут на карте_: [[sgmy27-21-06-train-1.gpx|KTM Komuter · Kampung Batu → Batu Caves]]
 
 * **09:19 - 09:28** — Пешком к статуе Муругана:
-    * От станции пройти к золотой статуе и проверить доступ на лестницу.
+    * От станции идти через площадь к золотой статуе, около 400 м. Проверить доступ. Если людно, ограничиться площадью и не задерживать возвращение в отель.
     * _Маршрут на карте (пешком)_: [Google Maps: Batu Caves KTM Station → Lord Murugan Statue Batu Caves](https://www.google.com/maps/dir/3.237796,101.681215/3.2374772,101.6839815/?travelmode=walking)
 
 * **09:28 - 09:45** — Площадь и лестница:
     * У подножия посмотреть на длинное копьё с наконечником в форме листа в руке Муругана. Это [**вел**](https://www.malaymail.com/amp/news/life/2021/01/27/covid-19-devotees-to-celebrate-thaipusam-with-simple-prayers-family-members/1944544). Согласно индуистскому мифу, это дар его матери, богини Парвати. С этим копьём Муруган отправился на битву с демонами. Через несколько дней на Тайпусам сюда придут люди, которые дали Муругану обет.
     * Снять лестницу снизу и начать подъём по **272 ступеням**. Останавливаться у края на площадках, оставляя проход паломникам.
-    * _Маршрут на карте (пешком)_: [Google Maps: Статуя Муругана → Храмовая пещера](https://www.google.com/maps/dir/3.2374772,101.6839815/3.2371177,101.6839653/?travelmode=walking)<iframe src="https://maps.google.com/maps?q=3.2371177,101.6839653&output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Маршрут на карте (пешком)_: [[sgmy27-21-08-steps.gpx|Batu Caves · 272 ступени к храмовой пещере]]
 
 > [!NOTE]- История
 > **Какого цвета были ступени на старых снимках**
@@ -103,15 +103,15 @@ images: [
 ```gallery
 title: "Подножие и цветные ступени"
 images: [
-"sgmy-20-batu-caves-steps.jpg",
-"sgmy27-21-batu-caves-colourful-stairs.png"
+"sgmy-20-batu-caves-steps.webp",
+"sgmy27-21-batu-caves-colourful-stairs.webp"
 ]
 ```
 
 * **09:45 - 10:55** — Храмовая пещера Batu Caves:
     * На верхней площадке дать глазам привыкнуть к полумраку. Под известняковым сводом стоят целые святилища со своими яркими башенками и крышами. Вспомнить утро в Ипохе, где в дальнем проёме Kek Lok Tong за алтарями показался залитый светом сад.
-    * Если дальняя часть открыта, пройти к ней под сводом. Здесь стоит посмотреть прямо вверх, откуда через разрыв в скале падает дневной свет. Несколько минут просто послушать, как под потолком расходится эхо шагов и голосов. Снимать до **11:00** только там, где разрешено, оставляя молящихся за кадром.
-    * _Ссылка на локацию_: [Google Maps: Batu Caves Temple](https://maps.google.com/?q=Batu+Caves+Temple)<iframe src="https://maps.google.com/maps?q=Batu+Caves+Temple&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * Если дальняя часть открыта, пройти к ней под сводом. Здесь стоит посмотреть прямо вверх, откуда через разрыв в скале падает дневной свет. Несколько минут просто послушать, как под потолком расходится эхо шагов и голосов. Снимать только там, где разрешено, оставляя молящихся за кадром. К **10:55** вернуться к верхней площадке.
+    * _Ссылка на локацию_: [Google Maps: Batu Caves Temple](https://maps.google.com/?q=3.2380276,101.6842053)<iframe src="https://maps.google.com/maps?q=3.2380276,101.6842053&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 > [!NOTE]- История
 > **Как два храма на время праздника становятся одним маршрутом**
@@ -127,14 +127,14 @@ images: [
 ```gallery
 title: "Внутри храмовой пещеры"
 images: [
-"sgmy27-21-batu-caves-temple-interior.png",
-"sgmy27-21-batu-caves-cavern-stairs.png"
+"sgmy27-21-batu-caves-temple-interior.webp",
+"sgmy27-21-batu-caves-cavern-stairs.webp"
 ]
 ```
 
 * **10:55 - 11:20** — Спуск и переход на станцию:
     * Спуститься к статуе и пройти обратно к платформе. При очереди начать спуск раньше.
-    * _Маршрут на карте (пешком)_: [Google Maps: Храмовая пещера → Статуя Муругана → KTM Batu Caves](https://www.google.com/maps/dir/3.2371177,101.6839653/3.2374772,101.6839815/3.237796,101.681215/?travelmode=walking)
+    * _Маршрут на карте (пешком)_: [Google Maps: Храмовая пещера → Статуя Муругана → KTM Batu Caves](https://www.google.com/maps/dir/3.2380276,101.6842053/3.2375023,101.6838848/3.237796,101.681215/?travelmode=walking)
 
 * **11:20 - 11:35** — Ожидание поезда KTM:
     * Проверить отправление и направление на табло. В случае отмены сравнить время следующего поезда и Grab до ibis.
@@ -166,7 +166,7 @@ routes:
 
 * **12:20 - 12:30** — Пешком в гостиницу:
     * На выходе A повернуть на Jalan Cempaka SD 12/5. Нужен дом 5.
-    * _Маршрут на карте (пешком)_: [Google Maps: Sri Damansara Barat Station Pintu A → ibis Styles Kuala Lumpur Sri Damansara](https://www.google.com/maps/dir/Sri+Damansara+Barat+Station+Pintu+A/ibis+Styles+Kuala+Lumpur+Sri+Damansara/data=!4m2!4m1!3e2)
+    * _Маршрут на карте (пешком)_: [Google Maps: Sri Damansara Barat Station Pintu A → ibis Styles Kuala Lumpur Sri Damansara](https://www.google.com/maps/dir/3.1978429,101.6083453/3.1978355,101.6076512/?travelmode=walking)
 
 * **12:30 - 13:20** — Обед рядом с гостиницей:
     * Обед на Jalan Cempaka SD 12/5. [[Где поесть — меню и адреса#Рядом с ibis|У лавок взять nasi campur с курицей или жареный рис nasi goreng]]. Если времени мало, взять еду в номер.

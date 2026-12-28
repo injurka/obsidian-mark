@@ -9,7 +9,7 @@
 > [!danger] КРИТИЧЕСКИ ВАЖНО
 > **Route Guard на клиенте — это исключительно UX-механизм (улучшение пользовательского опыта), а НЕ безопасность!**
 > Любой код на клиенте (JavaScript в браузере) может быть изменен пользователем через DevTools. Истинная защита данных и контроль доступа **всегда осуществляются на бэкенде / API**.
-> 
+>
 > Клиентский Guard нужен для того, чтобы:
 > 1. Не показывать пользователю пустые страницы и не слать заведомо провальные запросы к API.
 > 2. Удобно перенаправлять неавторизованных пользователей на `/login` с сохранением обратного пути (`returnUrl`).
@@ -22,26 +22,26 @@
 ```mermaid
 flowchart TD
     Nav["🌐 Переход на URL (/admin/dashboard)"]
-    
+
     AuthGuard{"1. Auth Guard<br/>Пользователь аутентифицирован?"}
     LoginRedirect["🔄 Редирект на /login?returnUrl=..."]
-    
+
     RoleGuard{"2. RBAC / ABAC Guard<br/>Есть ли необходимая роль / права?"}
     Forbidden403["⛔ Редирект на /403 Forbidden"]
-    
+
     DataGuard{"3. Resource Owner Guard<br/>Доступен ли конкретный объект?"}
     NotFound404["❓ Редирект на /404 Not Found"]
-    
+
     RenderPage["✨ Отрисовка защищенной страницы"]
 
     Nav --> AuthGuard
-    AuthGuard -->|НЕТ (401)| LoginRedirect
+    AuthGuard -->|"НЕТ (401)"| LoginRedirect
     AuthGuard -->|ДА| RoleGuard
-    
-    RoleGuard -->|НЕТ (403)| Forbidden403
+
+    RoleGuard -->|"НЕТ (403)"| Forbidden403
     RoleGuard -->|ДА| DataGuard
-    
-    DataGuard -->|НЕТ (404/403)| NotFound404
+
+    DataGuard -->|"НЕТ (404/403)"| NotFound404
     DataGuard -->|ДА| RenderPage
 ```
 
@@ -100,7 +100,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
   { path: '/forbidden', element: <Forbidden403Page /> },
-  
+
   // Защищенная зона для всех авторизованных пользователей
   {
     element: <ProtectedRoute />,

@@ -69,7 +69,7 @@ interface GeolocationCoordinates {
   readonly latitude: number;          // Десятичные градусы WGS84
   readonly longitude: number;         // Десятичные градусы WGS84
   readonly altitude: number | null;   // Высота над эллипсоидом WGS84 в метрах
-  readonly accuracy: number;          // Радиус доверительного интервала (метры, ~68% вероятность / 1-sigma)
+  readonly accuracy: number;          // Горизонтальная точность в метрах, уровень доверия 68%
   readonly altitudeAccuracy: number | null; // Точность высоты в метрах
   readonly heading: number | null;    // Направление движения в градусах (0..359.9, по часовой от севера)
   readonly speed: number | null;      // Скорость над землей в м/с (НЕ км/ч!)
@@ -84,7 +84,7 @@ interface GeolocationPosition {
 > [!caution] Подводные камни полей `heading` и `speed`
 > - Поле `heading` равно `NaN` или `null`, если устройство неподвижно (`speed === 0` или скорость ниже порога обнаружения) или на десктопе!
 > - Поле `speed` часто равно `null` при первом старте или если координаты получены по Wi-Fi/IP, а не по спутникам.
-> - `accuracy` измеряется строго в метрах. Если `accuracy > 50`, точка непригодна для автомобильной навигации.
+> - [W3C Geolocation](https://www.w3.org/TR/geolocation/) указывает для `accuracy` метры и уровень доверия 68%. Порог 50 м может подойти для грубого обзора района и оказаться слишком большим для привязки к полосе. Если поле выражает радиус покрытия, для [[Фильтр Калмана (Kalman Filter, EKF) для сглаживания координат|модели ошибки по осям]] уточните распределение и способ пересчёта.
 
 ---
 

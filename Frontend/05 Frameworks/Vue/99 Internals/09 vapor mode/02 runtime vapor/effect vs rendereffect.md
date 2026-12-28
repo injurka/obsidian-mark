@@ -5,98 +5,53 @@ tags:
   - vue/internals/vapor
 level: internals
 status: experimental
-verified: 2026-12-13
+verified: 2026-12-28
 vue_version: "3.6.0-rc.19"
 canonical: "[[Vapor Mode (No Virtual DOM)]]"
 ---
 
-# 02 Runtime Vapor: effect vs renderEffect
+# Почему renderEffect участвует в планировании
 
 > [!info] Канон темы
-> Пользовательская семантика и примеры — в [[Vapor Mode (No Virtual DOM)]].
-> Здесь — устройство исходников и ссылки на код.
+> Пользовательский API и границы применения — [[Vapor Mode (No Virtual DOM)]]. Экспериментальная версия — [Vue 3.6.0-rc.19 · renderEffect.ts](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/runtime-vapor/src/renderEffect.ts).
 
-## Концепция и Архитектура (Mental Model)
+Первый вывод цены нужен сразу. Два изменения цены в одном обработчике желательно довести до DOM согласованно с другими обновлениями компонента. Эти задачи разделены в реализации.
 
-- **Сырой `effect` не годится для DOM:** нет планировщика, нет привязки к инстансу компонента, нет хуков обновления.
-- **`renderEffect` — надстройка над `watchEffect`** из `runtime-core`, привязанная к владельцу/scope компонента.
-- **Планирование:** обновления батчатся через job queue в микротаске (`nextTick`) — N мутаций в одном тике дают один проход по DOM.
-- **Lifecycle:** эффект встроен в `onBeforeUpdate`/`onUpdated` и останавливается вместе со scope при размонтировании.
-- **Гранулярность:** в VDOM один render-effect на компонент, в Vapor — по эффекту на биндинг.
-
-## Визуализация (Mermaid)
+Схема перехода от «renderEffect» к «Обновление DOM».
 
 ```mermaid
-sequenceDiagram
-    participant State as Reactive State
-    participant RE as renderEffect
-    participant Scheduler as Scheduler (Queue)
-    participant DOM as Browser DOM
-
-    State->>RE: State Mutation (count++)
-    RE->>Scheduler: Queue job (async)
-    State->>RE: State Mutation (count++)
-    RE->>Scheduler: Queue job (deduplicated)
-    
-    note over Scheduler: Microtask (Promise.resolve)
-    
-    Scheduler->>RE: Execute queued jobs
-    RE->>DOM: setText(node, count)
+flowchart LR
+  A["renderEffect"] --> B["Первый run"] --> C["Изменение источника"] --> D["notify и очередь"] --> E["Обновление DOM"]
 ```
 
-## Списки исходного кода (Source Code References)
+## Порядок в исходнике
 
-- `packages/reactivity/src/effect.ts` — Базовый класс `ReactiveEffect`.
-- `packages/runtime-vapor/src/renderWatch.ts` — Реализация `renderEffect` в Vapor.
-- `packages/runtime-core/src/scheduler.ts` — Очередь микротасков (используется совместно).
+1. Функция `renderEffect` в обычном пути создаёт `RenderEffect` и вызывает `run()`. В области `v-once` код может быть выполнен напрямую без постоянной подписки.
+2. `RenderEffect` расширяет `ReactiveEffect`. Помимо функции важны владелец, порядок выполнения и участие в жизненном цикле.
+3. При уведомлении `notify` проверяет паузу и передаёт задачу в `queueJob`. Поэтому первое выполнение и следующее обновление проходят по разным путям.
 
-## Разбор реализации (Code Deep Dive)
-
-В Vapor Mode функция `renderEffect` является надстройкой над `watchEffect` из `runtime-core`.
-
-```typescript
-// packages/runtime-vapor/src/renderWatch.ts (упрощенно)
-
-import { effect, ReactiveEffect } from '@vue/reactivity'
-import { queuePostRenderEffect } from './scheduler'
-
-export function renderEffect(fn: () => void) {
-  // Получаем текущий Vapor компонент
-  const instance = currentInstance 
-  
-  // Создаем эффект с кастомным планировщиком
-  const _effect = new ReactiveEffect(
-    fn, 
-    () => {
-      // Это scheduler коллбэк. Он сработает при trigger()
-      // Вместо немедленного выполнения fn(), мы кладем задачу в очередь
-      queueJob(job)
-    }
-  )
-  
-  const job = () => {
-    // 1. Вызов onBeforeUpdate хуков
-    // 2. Выполнение самого эффекта (обновление DOM)
-    _effect.run()
-    // 3. Вызов onUpdated хуков
-  }
-  
-  // Инициализационный запуск
-  _effect.run()
-  
-  // Привязка к жизненному циклу компонента для сборки мусора
-  if (instance) {
-    instance.effects.push(_effect)
-  }
+```vue
+<script setup vapor>
+import { ref, nextTick } from 'vue'
+const price = ref(4900)
+async function discount() {
+  price.value = 4700
+  price.value = 4500
+  await nextTick()
+  console.log(price.value) // 4500
 }
+</script>
+<template><button @click="discount">{{ price }}</button></template>
 ```
 
-## Оптимизации и Edge Cases (Подводные камни)
+Лог показывает итоговое значение модели. Чтобы узнать число записей в DOM, поставьте точку останова в помощнике обновления текста. `nextTick` полезен для проверки после очереди Vue, он сам по себе не подтверждает, что кадр уже показан на экране. Не вызывайте внутренний `renderEffect` из обычного пользовательского компонента ради планирования.
 
-1. **Pre vs Post Flush:** Эффекты рендеринга во Vue обычно выполняются "pre-flush" (до того, как пользовательские `watch` эффекты отработают). Это гарантирует, что к моменту работы пользовательского кода DOM уже обновлен и консистентен.
-2. **Память (Memory Leaks):** Если бы `renderEffect` не привязывался к массиву `instance.effects`, он бы жил вечно в памяти (так как держал бы ссылку на реактивное состояние). При `unmount` компонента Vapor проходит по массиву `effects` и вызывает `effect.stop()`, отписывая их от всех зависимостей.
-3. **Error Handling:** Внутри `job` функции обернуты в `callWithErrorHandling` (глобальный перехватчик ошибок Vue), чтобы ошибка в одном элементе (например, вызов несуществующего метода при рендеринге) не "валила" весь цикл обновления всего приложения.
+## Ссылки на исходный код
+
+- [`packages/runtime-vapor/src/renderEffect.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/runtime-vapor/src/renderEffect.ts)
+- [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/reactivity/src/effect.ts)
+- [`packages/runtime-core/src/scheduler.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/runtime-core/src/scheduler.ts)
 
 ## Связанное
 
-- [[Vapor Mode (No Virtual DOM)]]
+[[reactivity bindings no vdom]] · [[nextTick()]]

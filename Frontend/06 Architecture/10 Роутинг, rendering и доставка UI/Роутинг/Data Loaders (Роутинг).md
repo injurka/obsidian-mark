@@ -1,59 +1,42 @@
-# Загрузчики данных (Data Loaders)
+# Data Loaders · конкурирующие переходы
 
-## Инженерная история
-Исторически в SPA данные загружались так: компонент рендерится -> срабатывает `useEffect`/`mounted` -> показывается спиннер -> приходят данные -> рендер контента (**Fetch-on-render**).
-**Какую боль решаем:** Waterfall (каскадная загрузка). Если страница состоит из родителя и ребенка, ребенок не начнет грузить свои данные, пока не отрендерится, а отрендерится он только после загрузки данных родителя. **Data Loaders** выносят загрузку данных на уровень роутера (**Fetch-before-render**).
-**Как работает:** При клике на ссылку роутер анализирует, какие компоненты будут отрендерены, параллельно запускает их функции `loader`, ждет разрешения всех промисов, и только потом переключает UI, сразу передавая данные в компоненты.
-
-**Где применимо:** Современные SSR фреймворки (Remix, Next.js App Router) и SPA роутеры нового поколения (React Router v6+, TanStack Router).
-**Где ломается:** Если один из лоадеров на тяжелой странице работает 5 секунд, весь переход блокируется на 5 секунд.
-
-## Визуализация
+Читатель открыл книгу 42, сразу перешёл к 43, а ответ для 42 пришёл позже. Если оба запроса записывают результат в один `currentBook`, заголовок и текст могут относиться к разным книгам. Вынесем загрузку в переход и свяжем запрос с его временем жизни.
 
 ```mermaid
-flowchart TD
-    Click["Click Link /dashboard/stats"] --> Router
-    
-    subgraph Parallel Fetching
-        Router --> L1["Dashboard Loader (User Data)"]
-        Router --> L2["Stats Loader (Heavy Metrics)"]
-    end
-    
-    L1 --> Wait((Wait All))
-    L2 --> Wait
-    
-    Wait --> Render["Render <Dashboard><Stats /></Dashboard>"]
+sequenceDiagram
+  participant R as Роутер
+  participant L as Загрузчик
+  participant A as API
+  R->>L: Переход к 42
+  L->>A: GET /api/books/42
+  R->>L: Отмена перехода и открытие 43
+  L->>A: GET /api/books/43
+  A-->>L: Книга 43
+  L-->>R: Подтвердить текущий переход
+  Note over A: Обработка 42 на сервере могла продолжиться
 ```
 
-## Примеры кода
+## Загрузчик React Router
 
-**Паттерн: React Router v6**
-```tsx
-// Определение лоадера параллельно компоненту
-export async function teamLoader({ params }) {
-  // Вызывается до рендера компонента
-  const team = await fetchTeam(params.teamId);
-  return json(team);
-}
+```ts
+import type { LoaderFunctionArgs } from "react-router-dom";
 
-// Компонент
-export function Team() {
-  const team = useLoaderData(); // Данные уже здесь, без useEffect и спиннеров!
-  return <h1>{team.name}</h1>;
+export async function loadBook({ params, request }: LoaderFunctionArgs) {
+  const id = params.bookId;
+  if (!id || !/^[1-9][0-9]*$/.test(id)) {
+    throw new Response("Неверный номер книги", { status: 404 });
+  }
+  const url = new URL("/api/books/" + id, request.url);
+  const response = await fetch(url, { signal: request.signal });
+  if (!response.ok) throw response;
+  return response.json();
 }
 ```
 
-**Антипаттерн: Возврат к водопадам в лоадерах**
-```tsx
-export async function badLoader() {
-  const user = await fetchUser(); // Ждем 1 сек
-  const config = await fetchConfig(); // Ждем еще 1 сек
-  return { user, config }; // Итого 2 сек
-}
-// Надо: Promise.all([fetchUser(), fetchConfig()])
-```
+Пример рассчитан на браузерный загрузчик публичной карточки. В серверном окружении адрес внутреннего API и передача контекста запроса требуют отдельной настройки. `fetch` сам не отклоняет обещание на 404. Ошибочный ответ передаётся [[Error Routes (Роутинг)|границе маршрута]].
 
-## Неочевидные нюансы (Трейдоффы)
-1. **Блокировка перехода (Stale UI):** Пока данные грузятся, пользователь видит старую страницу. Требуется глобальный индикатор (например, NProgress), иначе кажется, что клик не сработал.
-2. **Deferred Data (Streaming):** Чтобы решить проблему медленных лоадеров, современные роутеры позволяют возвращать не разрешенные промисы (deferred). Тогда роутер делает переход сразу с критическими данными, а второстепенные рендерятся через `Suspense` по мере готовности (например, `defer()` в Remix).
-3. **Кэширование:** Loaders не всегда имеют встроенный кэш. Переход "туда-обратно" по страницам может заново триггерить сетевые запросы, если не скрестить роутер с инструментами типа React Query или SWR.
+## Воспроизведение гонки
+
+Задержите ответ 42 в сетевом моке, откройте 43 и завершите оба ответа. В адресе, заголовке и тексте должна остаться книга 43. Отмена предыдущего чтения не должна показывать сообщение «Сеть недоступна». Если есть прикладной кэш, проверьте, что его ключ содержит идентификатор книги.
+
+[[Data Loaders|Основы загрузчиков]] · [[Race Conditions]] · [Сигнал отмены](https://reactrouter.com/6.30.3/route/loader) · [Конкуренция запросов](https://reactrouter.com/explanation/race-conditions)

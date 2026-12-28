@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx version="1.1" creator="Altai travel notes" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Пешком · Стоянка → «Грива»</name>
+    <desc>По данным OpenStreetMap · 28.12.2026 · © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright</desc>
+    <link href="https://www.openstreetmap.org/copyright" />
+  </metadata>
+  <wpt lat="51.7466563" lon="87.2941412">
+    <name>Стоянка</name>
+  </wpt>
+  <wpt lat="51.7462845" lon="87.2946261">
+    <name>«Грива»</name>
+  </wpt>
+  <trk>
+    <name>Пешком · Стоянка → «Грива»</name>
+    <type>foot</type>
+    <trkseg>
+      <trkpt lat="51.7466563" lon="87.2941412" />
+      <trkpt lat="51.7465820" lon="87.2941421" />
+      <trkpt lat="51.7465646" lon="87.2937884" />
+      <trkpt lat="51.7463410" lon="87.2937818" />
+      <trkpt lat="51.7463592" lon="87.2943611" />
+      <trkpt lat="51.7463254" lon="87.2943696" />
+      <trkpt lat="51.7462986" lon="87.2943925" />
+      <trkpt lat="51.7462761" lon="87.2944303" />
+      <trkpt lat="51.7462632" lon="87.2944742" />
+      <trkpt lat="51.7462593" lon="87.2945289" />
+      <trkpt lat="51.7462662" lon="87.2945790" />
+      <trkpt lat="51.7462845" lon="87.2946261" />
+    </trkseg>
+  </trk>
+</gpx>

@@ -59,8 +59,8 @@ transport_types:
 ```gallery
 title: "Большой Будда с двух сторон"
 images: [
-"jp27-05-daibutsu.jpg",
-"jp27-05-daibutsu-back.jpg"
+"jp27-05-daibutsu.webp",
+"jp27-05-daibutsu-back.webp"
 ]
 ```
 
@@ -72,8 +72,8 @@ images: [
 ```gallery
 title: "Хасэ-дэра и вид на берег"
 images: [
-"jp27-05-hasedera.jpg",
-"jp27-05-yuigahama.jpg"
+"jp27-05-hasedera.webp",
+"jp27-05-yuigahama.webp"
 ]
 ```
 
@@ -98,7 +98,7 @@ images: [
 ```gallery
 title: "Enoden у океана"
 images: [
-"jp27-05-enoden.jpg"
+"jp27-05-enoden.webp"
 ]
 ```
 

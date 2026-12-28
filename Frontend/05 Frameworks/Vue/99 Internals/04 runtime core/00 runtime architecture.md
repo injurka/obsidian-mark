@@ -14,7 +14,7 @@ canonical: "[[Rendering Mechanism]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · renderer.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts). Примеры показывают поведение этой версии.
 
 
 ## Концепция и Архитектура (Mental Model)
@@ -23,7 +23,7 @@ canonical: "[[Rendering Mechanism]]"
 - **`patch` — единственный маршрутизатор дерева.** Диспетчеризация сначала по `n2.type` (`Text`, `Comment`, `Fragment`, `Static`), затем по `shapeFlag & ShapeFlags.*` (`ELEMENT`, `COMPONENT`, `TELEPORT`, `SUSPENSE`). Инвариант входа: при `!isSameVNodeType(n1, n2)` старый узел сначала уходит в `unmount`, а `n1` обнуляется — дальше работает ветка mount.
 - **Корень живёт на контейнере.** `render(vnode, container)` сравнивает `container._vnode` с новым VNode и в конце всегда пишет `container._vnode = vnode`; при `vnode == null` — `unmount` предыдущего корня.
 - **`baseCreateRenderer` — одно мега-замыкание (~2000 строк).** `host*`-операции деструктурируются один раз и остаются в лексическом окружении `patch`/`mount`/`unmount`, чтобы не протаскивать `options` через каждый вызов (V8 читает замыкание быстрее, чем объект-аргумент).
-- **Связь с реактивностью — только через `setupRenderEffect`.** `component.ts` и `vnode.ts` о Proxy ничего не знают: рендерер — единственное место, где VNode-дерево превращается в отслеживаемый `ReactiveEffect`.
+- **Эффект рендера.** В `setupRenderEffect` рендерер связывает `componentUpdateFn` с `ReactiveEffect`. Реактивность задействована также при подготовке props, обработке результата setup и настройке наблюдателей.
 
 ## Визуализация (Mermaid)
 
@@ -31,16 +31,16 @@ canonical: "[[Rendering Mechanism]]"
 flowchart TD
     A[createRenderer] -->|Возвращает| B(render)
     A -->|Возвращает| C(createApp)
-    
+
     B --> D{VNode == null?}
     D -->|Да| E[unmount]
     D -->|Нет| F[patch]
-    
+
     F --> G{Тип VNode?}
     G -->|Component| H[processComponent]
     G -->|Element| I[processElement]
     G -->|Text/Comment| J[processText]
-    
+
     H --> K[mountComponent]
     K --> L[setupComponent]
     K --> M[setupRenderEffect]
@@ -48,9 +48,9 @@ flowchart TD
 ```
 
 ## Ссылки на исходный код (Source Code References)
-- **Точка входа рендерера:** `packages/runtime-core/src/renderer.ts`
-- **Компонентная модель:** `packages/runtime-core/src/component.ts`
-- **VNode API:** `packages/runtime-core/src/vnode.ts`
+- **Точка входа рендерера:** [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts)
+- **Компонентная модель:** [`packages/runtime-core/src/component.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/component.ts)
+- **VNode API:** [`packages/runtime-core/src/vnode.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/vnode.ts)
 - **Канон темы:** [[Rendering Mechanism]] — пользовательская семантика и примеры.
 
 ## Разбор реализации (Code Deep Dive)

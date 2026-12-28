@@ -70,9 +70,9 @@ booking_status: confirmed
 ```gallery
 title: "Прилет в Таоюань (TPE) и формальности в зале прилета"
 images: [
-  "Pasted image 20260825141150.png",
-  "Pasted image 20260825141200.png",
-  "Pasted image 20260825141550.png"
+  "Pasted image 20260825141150.webp",
+  "Pasted image 20260825141200.webp",
+  "Pasted image 20260825141550.webp"
 ]
 ```
 
@@ -159,9 +159,9 @@ routes:
 ```gallery
 title: "Xiangshan"
 images: [
-  "_/03/01_taipei101_sunset.jpg",
-  "_/03/20260825143131.png",
-  "_/03/Pasted image 20260825143148.png"
+  "_/03/01_taipei101_sunset.webp",
+  "_/03/20260825143131.webp",
+  "_/03/Pasted image 20260825143148.webp"
 ]
 ```
 
@@ -206,8 +206,8 @@ routes:
 ```gallery
 title: "Ночной рынок Тунхуа"
 images: [
-  "Pasted image 20261027222143.png",
-  "Pasted image 20261027221825.png"
+  "Pasted image 20261027222143.webp",
+  "Pasted image 20261027221825.webp"
 ]
 ```
 

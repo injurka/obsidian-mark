@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Часовня → скелет → трон → пляж → качели → часовня</name>
+    <desc>План на 2027 г. по данным © участники OpenStreetMap (ODbL), 28.12.2026. План прогулки. От проезда к морю ориентиры на открытой площадке. На песке идти по сухой верхней части с группой.</desc>
+    <link href="https://www.openstreetmap.org/copyright"><text>© OpenStreetMap contributors</text></link>
+  </metadata>
+  <wpt lat="69.1674510" lon="35.1359110"><name>Высадка у часовни</name></wpt>
+  <wpt lat="69.1680420" lon="35.1337455"><name>Скелет из «Левиафана»</name></wpt>
+  <wpt lat="69.1681788" lon="35.1341643"><name>Трон</name></wpt>
+  <wpt lat="69.1685800" lon="35.1341700"><name>Верхняя часть пляжа</name></wpt>
+  <wpt lat="69.1683357" lon="35.1327718"><name>Качели · разворот</name></wpt>
+  <wpt lat="69.1674510" lon="35.1359110"><name>К машине у часовни</name></wpt>
+  <trk>
+    <name>Часовня → скелет → трон → пляж → качели → часовня</name>
+    <type>walking</type>
+    <trkseg>
+      <trkpt lat="69.1674510" lon="35.1359110"/>
+      <trkpt lat="69.1674678" lon="35.1355125"/>
+      <trkpt lat="69.1674733" lon="35.1350833"/>
+      <trkpt lat="69.1674483" lon="35.1345059"/>
+      <trkpt lat="69.1675954" lon="35.1341236"/>
+      <trkpt lat="69.1676703" lon="35.1338349"/>
+      <trkpt lat="69.1677573" lon="35.1340030"/>
+      <trkpt lat="69.1680420" lon="35.1337455"/>
+      <trkpt lat="69.1681788" lon="35.1341643"/>
+      <trkpt lat="69.1685800" lon="35.1341700"/>
+      <trkpt lat="69.1687500" lon="35.1333500"/>
+      <trkpt lat="69.1683357" lon="35.1327718"/>
+      <trkpt lat="69.1681788" lon="35.1341643"/>
+      <trkpt lat="69.1680420" lon="35.1337455"/>
+      <trkpt lat="69.1677573" lon="35.1340030"/>
+      <trkpt lat="69.1676703" lon="35.1338349"/>
+      <trkpt lat="69.1675954" lon="35.1341236"/>
+      <trkpt lat="69.1674483" lon="35.1345059"/>
+      <trkpt lat="69.1674733" lon="35.1350833"/>
+      <trkpt lat="69.1674678" lon="35.1355125"/>
+      <trkpt lat="69.1674510" lon="35.1359110"/>
+    </trkseg>
+  </trk>
+</gpx>

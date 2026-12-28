@@ -12,6 +12,8 @@ canonical: "[[SFC]]"
 
 # CSS Modules (`<style module>`)
 
+> Версия исходников · [Vue 3.5.47 · compileStyle.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/compileStyle.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[SFC]].
 > Здесь — устройство `@vue/compiler-sfc` и ссылки на исходники.
@@ -31,19 +33,19 @@ flowchart TD
     B --> C[PostCSS / css-modules plugin]
     C --> D[Generate Hashed Classes CSS]
     C --> E[Generate Mapping Object JSON]
-    
+
     D --> F["CSS: ._btn_a8f2 { color: red; }"]
     E --> G["JSON: { btn: '_btn_a8f2' }"]
-    
+
     G --> H[compileScript]
     H --> I["Inject into `setup()` context"]
     I --> J["setup() { const $style = { btn: '_btn_a8f2' }; }"]
-    
+
     J -.-> K["Template: `<div :class='$style.btn'>`"]
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- `packages/compiler-sfc/src/compileStyle.ts` — опция `modules` для парсинга и бандлинга.
+- [`packages/compiler-sfc/src/compileStyle.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/compileStyle.ts) — опция `modules` для парсинга и бандлинга.
 - Vue использует сторонние PostCSS плагины для генерации CSS модулей (`postcss-modules`).
 
 ## 4. Разбор реализации (Code Deep Dive)
@@ -57,7 +59,7 @@ export function compileStyle(options: SFCStyleCompileOptions): SFCStyleCompileRe
   const moduleOptions = options.modulesOptions || {}
 
   let modulesExport = {} // Тот самый JSON объект
-  
+
   if (isModule) {
     plugins.push(
       require('postcss-modules')({
@@ -69,10 +71,10 @@ export function compileStyle(options: SFCStyleCompileOptions): SFCStyleCompileRe
       })
     )
   }
-  
+
   // Прогон через PostCSS
   const result = postcss(plugins).process(source)
-  
+
   return {
     code: result.css,
     map: result.map,

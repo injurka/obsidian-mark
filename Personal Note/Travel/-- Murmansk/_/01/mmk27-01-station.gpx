@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>AZIMUT → сквер на Ленинградской → левое крыло вокзала</name>
+    <desc>План на 2027 г. по данным © участники OpenStreetMap (ODbL), 28.12.2026. Расчёт пешком. На площади следовать открытым переходам.</desc>
+    <link href="https://www.openstreetmap.org/copyright"><text>© OpenStreetMap contributors</text></link>
+  </metadata>
+  <wpt lat="68.9711900" lon="33.0767600"><name>AZIMUT</name></wpt>
+  <wpt lat="68.9721213" lon="33.0753480"><name>Круглая аллея у памятника</name></wpt>
+  <wpt lat="68.9713662" lon="33.0693478"><name>Вдоль вокзала</name></wpt>
+  <wpt lat="68.9714800" lon="33.0691045"><name>Торец левого крыла</name></wpt>
+  <trk>
+    <name>AZIMUT → сквер на Ленинградской → левое крыло вокзала</name>
+    <type>walking</type>
+    <trkseg>
+      <trkpt lat="68.9711900" lon="33.0767600"/>
+      <trkpt lat="68.9711518" lon="33.0764571"/>
+      <trkpt lat="68.9710638" lon="33.0762213"/>
+      <trkpt lat="68.9712825" lon="33.0756282"/>
+      <trkpt lat="68.9713446" lon="33.0754735"/>
+      <trkpt lat="68.9714287" lon="33.0752639"/>
+      <trkpt lat="68.9716923" lon="33.0760934"/>
+      <trkpt lat="68.9717481" lon="33.0759555"/>
+      <trkpt lat="68.9717667" lon="33.0759097"/>
+      <trkpt lat="68.9718204" lon="33.0757770"/>
+      <trkpt lat="68.9719487" lon="33.0754605"/>
+      <trkpt lat="68.9719792" lon="33.0753696"/>
+      <trkpt lat="68.9719866" lon="33.0754123"/>
+      <trkpt lat="68.9720291" lon="33.0754517"/>
+      <trkpt lat="68.9720759" lon="33.0754517"/>
+      <trkpt lat="68.9721129" lon="33.0753880"/>
+      <trkpt lat="68.9721213" lon="33.0753480"/>
+      <trkpt lat="68.9721358" lon="33.0752787"/>
+      <trkpt lat="68.9721423" lon="33.0751573"/>
+      <trkpt lat="68.9721249" lon="33.0750056"/>
+      <trkpt lat="68.9721493" lon="33.0749446"/>
+      <trkpt lat="68.9724104" lon="33.0742758"/>
+      <trkpt lat="68.9724614" lon="33.0740992"/>
+      <trkpt lat="68.9724785" lon="33.0740511"/>
+      <trkpt lat="68.9725086" lon="33.0739662"/>
+      <trkpt lat="68.9725696" lon="33.0737927"/>
+      <trkpt lat="68.9726449" lon="33.0735821"/>
+      <trkpt lat="68.9724861" lon="33.0732599"/>
+      <trkpt lat="68.9724400" lon="33.0731439"/>
+      <trkpt lat="68.9723531" lon="33.0729392"/>
+      <trkpt lat="68.9723652" lon="33.0728502"/>
+      <trkpt lat="68.9724077" lon="33.0725916"/>
+      <trkpt lat="68.9724747" lon="33.0724151"/>
+      <trkpt lat="68.9722007" lon="33.0716470"/>
+      <trkpt lat="68.9720693" lon="33.0716496"/>
+      <trkpt lat="68.9718487" lon="33.0709240"/>
+      <trkpt lat="68.9717943" lon="33.0707449"/>
+      <trkpt lat="68.9717231" lon="33.0705082"/>
+      <trkpt lat="68.9716453" lon="33.0702511"/>
+      <trkpt lat="68.9716181" lon="33.0701654"/>
+      <trkpt lat="68.9713662" lon="33.0693478"/>
+      <trkpt lat="68.9714800" lon="33.0691045"/>
+    </trkseg>
+  </trk>
+</gpx>

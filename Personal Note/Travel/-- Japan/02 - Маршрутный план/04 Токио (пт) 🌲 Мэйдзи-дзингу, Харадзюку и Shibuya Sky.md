@@ -48,7 +48,7 @@ transport_types:
 ```gallery
 title: "Двор Мэйдзи-дзингу"
 images: [
-"jp27-04-meiji.jpg"
+"jp27-04-meiji.webp"
 ]
 ```
 
@@ -73,7 +73,7 @@ images: [
 ```gallery
 title: "Переулки Харадзюку"
 images: [
-"jp27-04-catstreet.jpg"
+"jp27-04-catstreet.webp"
 ]
 ```
 
@@ -85,8 +85,8 @@ images: [
 ```gallery
 title: "Башня и смотровая Shibuya Sky"
 images: [
-"jp27-04-sky-tower.jpg",
-"jp27-04-sky-deck.jpg"
+"jp27-04-sky-tower.webp",
+"jp27-04-sky-deck.webp"
 ]
 ```
 

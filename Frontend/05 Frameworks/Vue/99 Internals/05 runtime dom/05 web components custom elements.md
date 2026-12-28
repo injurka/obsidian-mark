@@ -12,6 +12,8 @@ canonical: "[[Rendering Mechanism]]"
 
 # 05. Web Components и Кастомные Элементы (Custom Elements API)
 
+> Версия исходников · [Vue 3.5.47 · apiCustomElement.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/apiCustomElement.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Rendering Mechanism]].
 > Здесь — устройство `runtime-dom` и ссылки на исходники.
@@ -53,8 +55,8 @@ classDiagram
 ```
 
 ## Ссылки на исходный код
-- Точка входа API: `packages/runtime-dom/src/apiCustomElement.ts`
-- Поддержка чужих компонентов (Compiler options): `packages/compiler-dom/src/index.ts` (`isCustomElement`)
+- Точка входа API: [`packages/runtime-dom/src/apiCustomElement.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-dom/src/apiCustomElement.ts)
+- Поддержка чужих компонентов (Compiler options): [`packages/compiler-dom/src/index.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-dom/src/index.ts) (`isCustomElement`)
 
 ## Разбор реализации (Code Deep Dive)
 
@@ -100,10 +102,10 @@ export class VueElement extends HTMLElement {
     if (!this._instance) {
       // Лениво создаем приложение Vue внутри Custom Element'а
       const app = createApp(this._def)
-      
+
       // Связываем стили (вставляем внутрь ShadowRoot)
       this._injectStyles(app, this._def.styles)
-      
+
       // Монтируем Vue приложение прямо в свой ShadowRoot
       this._instance = app.mount(this._renderRoot).$
     }
@@ -111,7 +113,7 @@ export class VueElement extends HTMLElement {
 
   // Хук нативного Web Component API: элемент удален из DOM
   disconnectedCallback() {
-    // Оптимизация: мы не уничтожаем инстанс сразу. 
+    // Оптимизация: мы не уничтожаем инстанс сразу.
     // Элемент могут перенести в другое место DOM дерева (сработает connected -> disconnected -> connected).
     // Поэтому используем микротаск.
     nextTick(() => {

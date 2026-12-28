@@ -14,7 +14,7 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · package.json](https://github.com/vuejs/core/blob/v3.5.47/packages/vue/package.json). Пути в `dist` относятся к результатам локальной сборки.
 
 ## Концепция и Архитектура (Mental Model)
 
@@ -29,18 +29,18 @@ canonical: "[[Vue Internals]]"
 ```mermaid
 graph LR
     SRC(Исходный код TS) --> R(Rollup)
-    
+
     R --> IIFE(vue.global.js<br>IIFE - для CDN/Browser)
     R --> IIFE_PROD(vue.global.prod.js<br>Minified IIFE)
-    
+
     R --> BUNDLER(vue.runtime.esm-bundler.js<br>ESM - для Vite/Webpack)
     R --> BROWSER(vue.esm-browser.js<br>ESM - для ES модулей в браузере)
-    
+
     R --> CJS(vue.cjs.js<br>CommonJS - Node.js SSR)
 ```
 
 ## Ссылки на исходный код
-- `packages/vue/package.json` — поля `main`, `module`, `exports`, определяющие резолв модулей.
+- [`packages/vue/package.json`](https://github.com/vuejs/core/blob/v3.5.47/packages/vue/package.json) — поля `main`, `module`, `exports`, определяющие резолв модулей.
 - `packages/vue/dist/` — директория со сгенерированными файлами (после запуска build).
 - Канон темы: [[Monorepo (pnpm workspace, Turborepo)]]
 
@@ -73,7 +73,7 @@ graph LR
 
 1. **`esm-bundler` (для Webpack/Vite/Rollup):**
    Содержит сырые проверки `process.env.NODE_ENV !== 'production'`. Сборщик пользователя (Vite) сам заменит это выражение и удалит мертвый код при production сборке.
-   
+
 2. **`esm-browser` (для `<script type="module">`):**
    Браузер не понимает `process.env`. В этой сборке Rollup жестко заменяет `process.env.NODE_ENV` на `'development'` или `'production'` (есть два файла).
 

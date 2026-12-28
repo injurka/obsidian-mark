@@ -14,7 +14,7 @@ canonical: "[[TypeScript with Vue]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[TypeScript with Vue]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · compileTemplate.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/compileTemplate.ts). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
@@ -30,24 +30,24 @@ sequenceDiagram
     participant Editor as VS Code / IDE
     participant Volar as Volar Language Server
     participant TSServer as TS Language Server
-    
+
     Editor->>Volar: User opens `App.vue` or types code
     Volar->>Volar: Parse SFC (Compiler Core)
-    
+
     Note over Volar: Generate Virtual Files
     Volar->>Volar: Create `App.vue.ts` (Script + Template mapped to TSX)
-    
+
     Volar->>TSServer: Send Virtual `App.vue.ts` for analysis
     TSServer-->>Volar: Diagnostics, completions, hover info
-    
+
     Volar->>Volar: Map TS locations back to `.vue` line/col
     Volar-->>Editor: Show errors, tooltips in `App.vue`
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
 
-- `vuejs/language-tools` (репозиторий Volar) — `packages/language-core/src/virtualFiles.ts`
-- `packages/compiler-sfc/src/compileTemplate.ts` — Связь компилятора Vue с генерацией Source Maps для Volar.
+- `vuejs/language-tools` (репозиторий Volar) — генерацию виртуального кода проверяйте в версии `@vue/language-core`, установленной в проекте
+- [`packages/compiler-sfc/src/compileTemplate.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-sfc/src/compileTemplate.ts) — Связь компилятора Vue с генерацией Source Maps для Volar.
 - `@vue/language-core` — Преобразование `<template>` в виртуальный TSX.
 
 ## 4. Разбор реализации (Code Deep Dive)
@@ -75,12 +75,12 @@ import { ref } from 'vue'
 // 1. Изоляция контекста <script setup>
 const __setup = () => {
   const count = ref(0)
-  
+
   // 2. Виртуальная функция рендеринга шаблона
   const __render = () => {
     // Внутренние макросы Volar для проверки типов
     const _ctx = { count } // Unwrapped context
-    
+
     // Преобразование шаблона в TSX-like структуры
     // Здесь TS проверит, что _ctx.count можно инкрементировать, и что onClick принимает функцию
     <button onClick={() => _ctx.count.value++}>{ _ctx.count.value }</button>

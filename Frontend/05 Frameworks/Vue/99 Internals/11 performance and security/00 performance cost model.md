@@ -14,7 +14,7 @@ canonical: "[[Performance Optimization]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Performance Optimization]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · vnode.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/vnode.ts). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 
@@ -41,16 +41,16 @@ flowchart TD
     Scheduler --> Render["render(): Create VNodes"]
     Render --> Patch["patch(): Diff VNodes"]
     Patch --> DOM[Update Real DOM]
-    
+
     style Patch fill:#f9f,stroke:#333,stroke-width:2px
     style Render fill:#f9f,stroke:#333,stroke-width:2px
     note[Vapor Mode полностью исключает<br>этапы Render и Patch] -.-> Patch
 ```
 
 ## 3. Ссылки на исходный код
-- `packages/runtime-core/src/vnode.ts` (Структура VNode, ShapeFlags)
-- `packages/runtime-core/src/renderer.ts` (Алгоритм патчинга)
-- `packages/compiler-core/src/transforms/hoistStatic.ts` (Static Hoisting)
+- [`packages/runtime-core/src/vnode.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/vnode.ts) (Структура VNode, ShapeFlags)
+- [`packages/runtime-core/src/renderer.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/renderer.ts) (Алгоритм патчинга)
+- [`packages/compiler-core/src/transforms/cacheStatic.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/transforms/cacheStatic.ts) (Static Hoisting)
 
 ## 4. Разбор реализации (Code Deep Dive)
 
@@ -75,9 +75,9 @@ export const enum ShapeFlags {
 // packages/runtime-core/src/renderer.ts (упрощенно)
 const patch = (n1, n2, container, anchor) => {
   if (n1 === n2) return
-  
+
   const { type, shapeFlag } = n2
-  
+
   // Быстрая побитовая проверка вместо сложных if-else и typeof
   if (shapeFlag & ShapeFlags.ELEMENT) {
     processElement(n1, n2, container, anchor)

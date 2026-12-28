@@ -1,2 +1,5 @@
-- ### [[Frontend/Frameworks/Nuxt/Architectural/Promt|Promt]]
-- ### [[Moduled.excalidraw]]
+# Архитектура проекта на Nuxt
+
+[[Moduled.excalidraw|Схема модулей]] показывает границы проекта. Чтобы проследить одну функцию от страницы до источника данных, открой [[Routing]], [[Data Fetching]] и [[Server (Nitro)]].
+
+[[Promt|Исходный запрос для разбора вертикальных модулей]] · [[Nuxt]]

@@ -30,4 +30,4 @@ Haus Nowhere известно своей футуристической атмо
 
 ![[nudakehausnowhere13.webp]]
 ![[nudakehausnowhere3.webp]]
-![[slide1f-1-pcmo-v1.avif]]
+![[slide1f-1-pcmo-v1.webp]]

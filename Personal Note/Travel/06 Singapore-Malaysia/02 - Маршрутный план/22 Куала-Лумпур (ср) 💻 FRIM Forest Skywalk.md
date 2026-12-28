@@ -16,24 +16,24 @@ transport_types: ["taxi", "walk"]
 booking_status: "planned"
 ---
 
-# 🗓️ День 22 — 💻 FRIM Forest Skywalk
+# 🗓️ День 22 · 20 января, среда — Мостки FRIM Forest Skywalk
+
+[[21 Куала-Лумпур (вт) 💻 Batu Caves|← 19.01]] · [[Personal Note/Travel/06 Singapore-Malaysia/02 - Маршрутный план/Маршрутный план#🗓️ Сводная таблица|Все дни]] · [[23 Куала-Лумпур (чт) 💻 Парк Titiwangsa|21.01 →]]
 
 ---
 
 ## Перед выходом
 
 > [!SUMMARY] Фокус дня
-> * **09:00** · Kepong Botanic Gardens, 3.2248955, 101.6231833. Сохранить место высадки.
+> * **09:00** · Выезд из ibis. К 09:30 у ворот Kepong Botanic Gardens. Сохранить место высадки.
 > * **Около 10:00** · Skywalk, время входа ещё нужно подтвердить. При громе сразу в укрытие.
-> * **11:30** · Вызвать обратную машину. При задержке сократить круг у воды.
+> * **11:10** · Уйти от озера. К 11:30 вернуться к воротам и вызвать машину. В номере до 14:15.
 
 > [!IMPORTANT] Точка высадки и время
-> [Бронирование Skywalk](https://skywalk.frim.gov.my/book.cfm). Сохранить билет офлайн. Для машины использовать [Location KBG от FRIM](http://tinyurl.com/GoogleMaps-KBG-FRIM) · 3.2248955, 101.6231833. Это подъезд к саду, до кассы пройти по указателям.
+> Проверить [слот Skywalk](https://skywalk.frim.gov.my/book.cfm) и сохранить билет офлайн. В среду утренние сеансы с 08:30 до 12:30 по погоде. Касса FRIM **+60 3 6279 7649**. Для водителя — [въезд в Kepong Botanic Gardens](https://maps.google.com/?q=3.2248955,101.6231833).
 
 > [!CAUTION] При громе
 > Прервать прогулку и укрыться в капитальном здании или закрытой машине. Не оставаться у озера. Возобновлять прогулку только через 30 минут после последнего грома, если нет иных ограничений. При нехватке времени уехать в ibis.
-
----
 
 ## Маршрут
 
@@ -50,9 +50,9 @@ booking_status: "planned"
     * _Маршрут на карте (такси)_: [Google Maps: ibis Styles Sri Damansara → Kepong Botanic Gardens](https://www.google.com/maps/dir/?api=1&origin=3.1978355,101.6076512&destination=3.2248955,101.6231833&travelmode=driving)
 
 * **09:30 - 10:00** — Касса сада и подход к Skywalk:
-    * Пройти от высадки по указателям к кассе, показать подтверждение. От офиса до мостков около 100 м по лесной дорожке. При задержке спросить о доступе на стойке.
+    * Оплатить вход в сад. По [схеме FRIM](https://skywalk.frim.gov.my/FRIMBROCHURESHARE.pdf#page=3) пройти через парковку к озеру, около **700 м**. Найти **Ticket counter / Jejantas Rimba**, показать подтверждение. От офиса до мостков ещё около 100 м по лесной дорожке. При задержке сверить время входа у сотрудников.
     * На этой короткой дорожке присмотреться к молодым деревцам под высокими стволами. В конце 1920-х годов лесоводы начали [большой эксперимент в Кепонге](https://www.frim.gov.my/about-us/history-of-frim/). На нарушенной добычей олова земле они испытывали, какие деревья приживутся вместе. В 1929 году здесь уже работал питомник.
-    * _Маршрут на карте (пешком)_: [Google Maps: Kepong Botanic Gardens → FRIM Forest Skywalk](https://www.google.com/maps/dir/?api=1&origin=3.2248955,101.6231833&destination=FRIM+Forest+Skywalk&travelmode=walking)
+    * _Маршрут на карте (пешком)_: [[sgmy27-22-04-kepong.gpx|Ворота KBG → парковка → подход к кассе у озера]]
 
 ```gallery
 title: "FRIM · касса и схема Skywalk"
@@ -65,7 +65,7 @@ images: [
 * **10:00 - 10:40** — Смотровая FRIM Forest Skywalk:
     * Пройти 250 м по восьми мостам между одиннадцатью башнями. Самый интересный момент — когда ветви, которые с земли казались недосягаемыми, оказываются на уровне глаз. Хорошо видно, как отличаются размер листьев, цвет молодой листвы и форма каждой кроны.
     * С ближайшей открытой площадки посмотреть, как отдельные кроны смыкаются до самого горизонта. Именно восстановление [тропического леса на месте выработок](https://whc.unesco.org/en/list/1734) принесло парку FRIM признание ЮНЕСКО. Дополнительная башня высотой 50 м по желанию.
-    * _Ссылка на локацию_: [Google Maps: FRIM Forest Skywalk](https://maps.google.com/?q=FRIM+Forest+Skywalk)<iframe src="https://maps.google.com/maps?q=FRIM+Forest+Skywalk&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+    * _Ссылка на локацию_: [Google Maps: FRIM Forest Skywalk · касса и подход](https://maps.google.com/?q=3.2269278,101.6187003)<iframe src="https://maps.google.com/maps?q=3.2269278,101.6187003&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
 
 > [!NOTE]- История
 > **Сто лет назад под мостками был бы совсем другой вид**
@@ -81,19 +81,19 @@ images: [
 ```gallery
 title: "Мостки, башня и просветы в кронах"
 images: [
-"sgmy27-22-frim-skywalk-canopy.png",
-"sgmy27-22-frim-suspension-bridge.png"
+"sgmy27-22-frim-skywalk-canopy.webp",
+"sgmy27-22-frim-suspension-bridge.webp"
 ]
 ```
 
-* **10:40 - 11:15** — Прогулка у озера:
+* **10:40 - 11:10** — Прогулка у озера:
     * Небольшой круг по открытой части сада только в безопасную погоду. Если мостки закрыты по технической причине, можно провести здесь больше времени. При громе сразу в укрытие.
     * С берега поискать глазами башни, между которыми только что шли. Интересно, сколько из них скроет листва, если отойти всего на несколько шагов от воды.
-    * _Ссылка на локацию_: [Google Maps: Kepong Botanic Gardens · выход от Skywalk](https://maps.google.com/?q=3.2275174,101.6190114)
+    * _Ссылка на локацию_: [Google Maps: Kepong Botanic Gardens · у озера](https://maps.google.com/?q=3.2265913,101.6184675)
 
-* **11:15 - 11:30** — Возврат к месту высадки:
+* **11:10 - 11:30** — Возврат к месту высадки:
     * Пройти по указателям к выходу. Сверить точку на телефоне с местом высадки, при необходимости отправить водителю геопозицию.
-    * _Маршрут на карте (пешком)_: [Google Maps: От Skywalk через сад к месту высадки](https://www.google.com/maps/dir/3.2275174,101.6190114/3.2248955,101.6231833/?travelmode=walking)
+    * _Маршрут на карте (пешком)_: [[sgmy27-22-07-kepong.gpx|От озера через сад к воротам KBG]]
 
 * **11:30 - 12:00** — Grab в ibis:
     * Время включает подачу. Если водитель подъехал к другому въезду, отправить сохранённую метку.
@@ -131,6 +131,6 @@ Skywalk без MyKad — RM40, вход в сад — около RM5. Подъё
 
 ## Источники
 
-Проверено 19 декабря 2026 года. [Подъезд к KBG](https://www.frim.gov.my/contact-us/address/) · [Условия доступа](https://www.frim.gov.my/attractions/nature-activities/forest-skywalk/) · [Тарифы](https://skywalk.frim.gov.my/ticket.cfm) · [Грозовая безопасность](https://www.weather.gov/safety/lightning-tips).
+Режим работы и тарифы проверены 28 декабря 2026 года. [Подъезд к KBG](https://www.frim.gov.my/contact-us/address/) · [Условия доступа](https://www.frim.gov.my/attractions/nature-activities/forest-skywalk/) · [Тарифы](https://skywalk.frim.gov.my/ticket.cfm) · [Грозовая безопасность](https://www.weather.gov/safety/lightning-tips).
 
 [FRIM · устройство Forest Skywalk](https://www.frim.gov.my/attractions/nature-activities/forest-skywalk/)

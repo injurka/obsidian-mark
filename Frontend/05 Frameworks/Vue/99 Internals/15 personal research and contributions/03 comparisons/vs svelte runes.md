@@ -6,7 +6,7 @@ tags:
 level: internals
 status: stable
 verified: 2026-12-13
-vue_version: "3.5.47"
+vue_version: "3.6.0-rc.19"
 canonical: "[[Vue Internals]]"
 ---
 
@@ -14,7 +14,7 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.6.0-rc.19 · generate.ts](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/compiler-vapor/src/generate.ts). Листинги в заметке иллюстрируют механизм. Точную реализацию сверяйте по ссылке.
 
 ## 1. Концепция и Архитектура (Mental Model)
 - Обе модели выбрасывают VDOM: компилятор генерирует императивные DOM-операции и точечные эффекты на конкретный узел или атрибут.
@@ -38,8 +38,8 @@ graph TD
 ```
 
 ## 3. Ссылки на исходный код (Source Code References)
-- Vue Vapor: `packages/compiler-vapor/src/generate.ts`
-- Vue Vapor: `packages/runtime-vapor/src/dom/template.ts`
+- Vue Vapor: [`packages/compiler-vapor/src/generate.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/compiler-vapor/src/generate.ts)
+- Vue Vapor: [`packages/runtime-vapor/src/dom/template.ts`](https://github.com/vuejs/core/blob/v3.6.0-rc.19/packages/runtime-vapor/src/dom/template.ts)
 - Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
@@ -67,16 +67,16 @@ const t0 = template(`<button></button>`);
 export default function render(_ctx) {
   // 2. Клонирование шаблона (очень быстро через cloneNode(true))
   const n0 = t0();
-  
+
   // 3. Делегирование событий (вместо addEventListener на каждый узел)
   on(n0, 'click', () => _ctx.count++);
   delegateEvents('click');
-  
+
   // 4. Точечный эффект, который обновит ТОЛЬКО текст в кнопке (без VDOM diffing)
   renderEffect(() => {
     setText(n0, _ctx.count);
   });
-  
+
   return n0;
 }
 ```

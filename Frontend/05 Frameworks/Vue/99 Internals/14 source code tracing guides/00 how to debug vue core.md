@@ -14,7 +14,7 @@ canonical: "[[Vue Internals]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Vue Internals]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · index.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/vue/src/index.ts). Листинги упрощены для разбора. Пути в `dist` относятся к результатам локальной сборки.
 
 ## 1. Концепция и Архитектура (Mental Model)
 - Монорепо на pnpm: у каждого пакета (`reactivity`, `runtime-core`, `compiler-core`) свои `__tests__` на Vitest — отладка начинается с изолированного `*.spec.ts` в нужном пакете.
@@ -39,7 +39,7 @@ flowchart TD
 ## 3. Ссылки на исходный код (Source Code References)
 - Конфигурация тестов: `vitest.config.ts`
 - Сборка бандлов: `scripts/build.js` / `rollup.config.js`
-- Входные точки для браузера: `packages/vue/src/index.ts`
+- Входные точки для браузера: [`packages/vue/src/index.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/vue/src/index.ts)
 - Канон: [[Vue Internals]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
@@ -59,7 +59,7 @@ const formats = {
 ```
 Для отладки в браузере мы собираем `global` билд с флагом sourcemap. Однако внутри команды мы предпочитаем писать изолированный тест в папке `packages/{module}/__tests__/` и использовать debugger:
 ```typescript
-// packages/reactivity/__tests__/custom.spec.ts
+// packages/reactivity/__tests__/ref.spec.ts
 import { ref, effect } from '../src'
 
 test('debug reactivity', () => {

@@ -245,9 +245,8 @@ self.addEventListener('message', function(e) {
 
 ---
 
-## Раздел из файла: `API браузера/Web Workers/Web Workers.md`
+## Виды воркеров
 
-- ### [[В общем о веб-воркерах]]
-- ### [[Dedicated Workers]]
-- ### [[Shared Workers]]
-- ### [[Service Workers (JavaScript)]]
+- [[Dedicated Workers]]
+- [[Shared Workers]]
+- [[Service Workers (Конкурентность и фоновые задачи)|Service Workers]]

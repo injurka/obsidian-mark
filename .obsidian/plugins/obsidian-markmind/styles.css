@@ -669,7 +669,7 @@ span.mm-sline .line {
     outline: 0
 }
 
-.theme-dark textarea {
+.theme-dark .mm-note textarea {
     color: #666
 }
 
@@ -1066,6 +1066,23 @@ th {
     word-wrap: break-word
 }
 
+.mm-node-edit code,
+.cm-node-text code {
+    word-break: break-all;
+    white-space: break-spaces;
+}
+
+.cm-node-text .contains-task-list li.task-list-item,
+.mm-node-edit .contains-task-list li.task-list-item {
+    display: flex;
+    align-items: center;
+}
+
+.cm-node-text .contains-task-list li.task-list-item>.task-list-item-checkbox,
+.mm-node-edit .contains-task-list li.task-list-item>.task-list-item-checkbox {
+    margin-inline-start: calc(var(--checkbox-size) * -1.2)
+}
+
 /* .cm-node-text mjx-math,
 .mm-node-edit mjx-math {
     max-width: 100%;
@@ -1291,7 +1308,7 @@ th {
     font-size: 16px;
     width: 8000px;
     height: 8000px;
-    transition: all 0.15s linear;
+    transition: all 0.05s linear;
 
 }
 
@@ -1373,6 +1390,29 @@ th {
     min-width: 300px
 }
 
+
+.cm-node-text>p,
+.cm-node-text>h1,
+.cm-node-text>h2,
+.cm-node-text>h3,
+.cm-node-text>h4,
+.cm-node-text>h5,
+.cm-node-text>h6,
+.cm-node-text>ol,
+.cm-node-text>ul {
+    padding: 0;
+    margin: 0;
+}
+
+.cm-node-text>ol,
+.cm-node-text>ul {
+    padding-left: 20px;
+}
+
+.cm-node-text audio {
+    min-width: 300px
+}
+
 /* 笔记渲染表格 */
 
 
@@ -1404,6 +1444,25 @@ th {
 .mm-node .mm-node-content table img,
 .mm-node-note-container table img {
     background-color: transparent;
+}
+
+.theme-dark .mm-node .mm-node-content table tr,
+.theme-dark .mm-node-note-container table tr {
+    background-color: #222;
+    border-top: 1px solid hsl(210deg 16.85% 50.93%);
+}
+
+.theme-dark .mm-node .mm-node-content table tr:nth-child(2n),
+.theme-dark .mm-node-note-container table tr:nth-child(2n) {
+    background-color: #222;
+    border-top: 1px solid hsl(210deg 16.85% 50.93%);
+}
+
+.theme-dark .mm-node .mm-node-content table th,
+.theme-dark .mm-node .mm-node-content table td,
+.theme-dark .mm-node-note-container table th,
+.theme-dark .mm-node-note-container table td {
+    border: 1px solid #3f3f3f;
 }
 
 /* .mm-node .mm-node-content img[align=right] {
@@ -2591,9 +2650,10 @@ th {
     box-shadow: 0 0 0 #fff;
 }
 
-.mm-mobile-app .mm-node .mm-node-content {
+/* .mm-mobile-app .mm-node .mm-node-edit,
+.mm-mobile-app .mm-node .cm-node-text {
     max-width: 400px;
-}
+} */
 
 .mm-note {
     position: absolute;
@@ -3316,6 +3376,41 @@ th {
     cursor: pointer;
 }
 
+.mm-embed-link {
+    position: absolute;
+    width: 182px;
+    height: 30px;
+    background-color: #333;
+    border: 1px solid #000;
+    border-radius: 3px;
+    z-index: 1000;
+    cursor: pointer;
+    color: #666;
+
+}
+
+.mm-embed-link div {
+    width: 90px;
+    float: left;
+    text-align: center;
+    line-height: 30px;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mm-embed-link div span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 2px;
+}
+
+.mm-embed-link div span svg {
+    fill: #666;
+}
+
 /* .mm-link-menu:before {
     width: 0;
     height: 0;
@@ -3339,6 +3434,10 @@ th {
 
 .theme-light .mm-link-menu svg {
     fill: #333;
+}
+
+.mm-node:hover .mm-node-cover {
+    display: none;
 }
 
 /* 遮挡文字节点 */
@@ -3626,7 +3725,7 @@ span.mm-sline .line {
 .cm-mindmap-ppt span {
     vertical-align: middle;
     display: inline-flex;
-    width: 24px;
+    min-width: 30px;
     height: 24px;
     align-items: center;
     justify-content: center;
@@ -3675,6 +3774,72 @@ span.mm-sline .line {
     align-items: center;
 }
 
+.mm-ppt-page .mm-ppt-resize {
+    position: absolute;
+    right: 6px;
+    display: block;
+
+    bottom: 0px;
+    background: transparent;
+    cursor: pointer;
+}
+
 .mm-node-embed {
     display: none !important;
+}
+
+
+.cm-mindmap-mobile {
+    position: fixed;
+    z-index: 1000;
+    height: 32px;
+    left: 10px;
+    bottom: 100px;
+    right: 10px;
+}
+
+.cm-mindmap-mobile div {
+    width: 40px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 4px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: #333;
+    box-sizing: 0 0 10px #222;
+    float: right;
+}
+
+.cm-mindmap-mobile div svg {
+    fill: #666;
+}
+
+
+.theme-light .cm-mindmap-mobile div {
+    background-color: #fff;
+    box-sizing: 0 0 10px #ccc;
+}
+
+.theme-light .cm-mindmap-mobile div svg {
+    fill: #333;
+}
+
+
+.mm-node-size .mm-node-edit {
+    max-width: none !important;
+}
+
+.mm-node-size .mm-node-icon {
+    display: flex;
+}
+
+.mm-assist-close {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 8px;
 }

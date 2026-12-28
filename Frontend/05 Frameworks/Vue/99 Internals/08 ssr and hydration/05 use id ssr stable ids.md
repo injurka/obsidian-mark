@@ -14,7 +14,7 @@ canonical: "[[Server-Side Rendering (SSR)]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Server-Side Rendering (SSR)]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · useId.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/helpers/useId.ts). Листинги упрощены для разбора.
 
 ## Концепция и Архитектура (Mental Model)
 
@@ -32,22 +32,22 @@ flowchart TD
         A --> C["Component B: useId() -> 'v-1'"]
         B --> D["Component C: useId() -> 'v-0-0'"]
     end
-    
+
     subgraph Client Hydration
         E[App Root] --> F["Component A: useId() -> 'v-0'"]
         E --> G["Component B: useId() -> 'v-1'"]
         F --> H["Component C: useId() -> 'v-0-0'"]
     end
-    
+
     B -. match .-> F
     D -. match .-> H
 ```
 
 ## Списки исходного кода
 
-- `packages/runtime-core/src/helpers/useId.ts` (Сам хук)
-- `packages/runtime-core/src/component.ts` (Связывание счетчика с инстансом компонента)
-- `packages/server-renderer/src/render.ts` (SSR имплементация генерации префикса)
+- [`packages/runtime-core/src/helpers/useId.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/helpers/useId.ts) (Сам хук)
+- [`packages/runtime-core/src/component.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/component.ts) (Связывание счетчика с инстансом компонента)
+- [`packages/server-renderer/src/render.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/server-renderer/src/render.ts) (SSR имплементация генерации префикса)
 
 ## Разбор реализации
 
@@ -59,24 +59,24 @@ ID формируется на основе "пути" (положения) ко
 export function useId(): string {
   const i = getCurrentInstance()
   if (!i) return ''
-  
-  // Каждый инстанс компонента имеет локальный счетчик (ids), 
+
+  // Каждый инстанс компонента имеет локальный счетчик (ids),
   // который увеличивается при каждом вызове useId() внутри него.
   // Это позволяет вызывать useId() несколько раз в одном компоненте.
-  const localId = i.ids[0]++ 
-  
+  const localId = i.ids[0]++
+
   // app.config.idPrefix - опциональный префикс для изоляции микрофронтендов
   const prefix = i.appContext.config.idPrefix || 'v'
 
   // На сервере и клиенте структура дерева (порядок создания компонентов)
   // должна быть строго идентичной. i.uid - это уникальный id компонента,
-  // но в SSR используется специальный tree-based id генератор, чтобы 
+  // но в SSR используется специальный tree-based id генератор, чтобы
   // uid компонента зависел от его предков.
   return `${prefix}-${i.uid}-${localId}`
 }
 ```
 
-Чтобы `i.uid` совпадал на сервере и клиенте, Vue использует детерминированный счетчик, привязанный к VNode дереву, а не глобальный `let uid = 0;`. 
+Чтобы `i.uid` совпадал на сервере и клиенте, Vue использует детерминированный счетчик, привязанный к VNode дереву, а не глобальный `let uid = 0;`.
 Во время SSR, родитель передает дочерним компонентам префикс, основанный на своем индексе.
 
 ```typescript

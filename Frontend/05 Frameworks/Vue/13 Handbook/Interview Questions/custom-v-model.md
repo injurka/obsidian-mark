@@ -9,7 +9,9 @@ verified: 2026-12-13
 vue_version: "3.5.47"
 ---
 
-# custom-v-model
+# Как реализовать v-model у поля и у компонента
+
+Ввод изменил текст внутри поля, но подпись рядом осталась прежней. Сначала определите, где хранится значение и какое событие обновляет его у владельца.
 
 Схема: двусторонняя связка — значение идёт вниз через prop или атрибут, событие возвращается наверх и пишется в `ref`.
 
@@ -24,97 +26,63 @@ flowchart TD
   U -->|"запись в ref"| S
 ```
 
-## Composition API
+## Обычный ввод
 
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 const value = ref('')
+function change(event: Event) {
+  if (event.target instanceof HTMLInputElement) value.value = event.target.value
+}
 </script>
 
 <template>
-  <input type="text">
-  <div>
-    <span>Значение: </span>
-    {{ value }}
-  </div>
+  <label>Название <input :value="value" @input="change"></label>
+  <p>Введено {{ value }}</p>
 </template>
 ```
 
-> [!INFO]- Ответ
-> >
-> ```ts
-> < script setup lang="ts">
-> import { ref, onMounted } from 'vue'
-> 
-> const value = ref('')
-> const inputRef = ref<HTMLInputElement | null>(null)
-> 
-> onMounted(() => {
->   if (inputRef.value) {
->     inputRef.value.value = value.value
->   }
-> })
-> 
-> const updateValue = (event: Event) => {
->   if (event.target) {
->     value.value = (event.target as HTMLInputElement).value
->   }
-> }
-> </.script>
-> 
-> < template>
->   < input type="text" ref="inputRef" @input="updateValue">
->   < div>
->     <span>Значение: </span>
->     {{ value }}
->   </ div>
-> </ template>
-> ```
+`value` получает строку из события, а Vue обновляет подпись. Это упрощённая модель текстового поля. Встроенный `v-model` учитывает и другие случаи, включая композиционный ввод. Для флажка и списка выбора правила отличаются.
 
-## Option API
+## Собственное поле NameField.vue
 
 ```vue
-<script lang="ts">
-const value = ref('')
+<script setup lang="ts">
+const name = defineModel<string>({ required: true })
 </script>
 
 <template>
-  <input type="text">
-  <div>
-    <span>Значение: </span>
-    {{ value }}
-  </div>
+  <label>Название <input v-model="name"></label>
 </template>
 ```
 
-> [!INFO]- Ответ
-> >
-> ```ts
-> < script>
-> export default {
->   name: 'VModel',
->   data() {
->     return {
->       value: '',
->     }
->   },
->   methods: {
->     updateValue(event) {
->       this.value = event.target.value;
->       this.$refs.value.textContent = this.value;
->     }
->   }
-> }
-> </ script>
-> 
-> < template>
->   < input type="text" @input="updateValue">
->   < div>
->     < span>Значение: </.span>
->     < span ref="value">{{ value }}</.span>
->   </ div>
-> </.template>
-> ```
+Родитель передаёт переменную через `<NameField v-model="title" />`. Начиная с Vue 3.4, `defineModel` описывает пару `modelValue` и `update:modelValue`. Объявление `required` здесь означает, что родитель должен передать значение.
+
+## Тот же контракт на Options API
+
+```vue
+<script>
+export default {
+  props: { modelValue: { type: String, required: true } },
+  emits: ['update:modelValue'],
+  computed: {
+    name: {
+      get() { return this.modelValue },
+      set(value) { this.$emit('update:modelValue', value) }
+    }
+  }
+}
+</script>
+
+<template>
+  <label>Название <input v-model="name"></label>
+</template>
+```
+
+Проверьте оба направления. Введите название и посмотрите, обновился ли `title` у родителя. Затем очистите `title` программно. Поле тоже должно опустеть. Если сохранилось старое название, проверьте, не создана ли независимая копия начального пропса.
+
+[Vue · Component v-model](https://vuejs.org/guide/components/v-model.html)
 
 ## Связанное
 

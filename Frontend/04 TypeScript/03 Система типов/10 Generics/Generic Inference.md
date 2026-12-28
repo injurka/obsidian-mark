@@ -1,47 +1,56 @@
-# Generic Inference
+# Generic Inference — вывод параметров типа
 
-## Описание
+В [[Generics|первой версии getProperty]] мы явно записали тип товара и имя поля. Оба уже известны из значений. Посмотрим, какую информацию компилятор сохранит без подсказок.
 
-> [!info] 
-> **Вывод типов обобщений (Generic Inference)** — это процесс, при котором компилятор TypeScript автоматически определяет (выводит) значения параметров типа на основе аргументов, переданных в функцию или класс, без необходимости явного указания `<T>`.
+## 2. Сравнить литерал и строку
 
-Это одна из самых мощных возможностей TypeScript, которая делает код чище и избавляет от избыточности. Компилятор анализирует типы фактических аргументов при вызове и пытается найти наиболее подходящий тип для `T`. 
-
-## Примеры использования
-
-```typescript
-function wrapInArray<T>(value: T): T[] {
-    return [value];
+```ts
+function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key]
 }
 
-// Явное указание типа (многословно)
-const a = wrapInArray<string>("hello");
+const product = { title: 'Рюкзак', price: 2400 }
+const column = 'price'
+const price = getProperty(product, column) // number
+const title = getProperty(product, 'title') // string
 
-// Вывод типа (лаконично)
-const b = wrapInArray(42);       // T выведено как number, результат number[]
-const c = wrapInArray(true);     // T выведено как boolean, результат boolean[]
-const d = wrapInArray({ id: 1}); // T выведено как { id: number }
-
-// Вывод из нескольких аргументов (берется объединение типов)
-function choose<T>(a: T, b: T): T {
-    return Math.random() > 0.5 ? a : b;
-}
-
-const e = choose(1, 2);       // T = number
-const f = choose(1, "hello"); // T = number | string
+let editable = 'price'
+// @ts-expect-error editable имеет тип string, в нём может быть любое имя
+getProperty(product, editable)
 ```
 
-## Особенности и нюансы
+У `const column` сохранился тип `'price'`. Изменяемая переменная `editable` расширилась до `string`. Поле `price` самого объекта тоже допускает последующее изменение, поэтому его тип `number`, хотя весь объект объявлен через `const`. Сравни [[Widening и Narrowing]] и [[as const]].
 
-- TypeScript использует все доступные аргументы, в которых участвует параметр типа, для выведения наилучшего общего типа. 
-- Иногда вывод может быть шире, чем хотелось бы. Например, пустой массив `[]` может вывести `T` как `any`.
-- Начиная с TypeScript 4.7, появился модификатор `in` (NoInfer) или использование утилиты `NoInfer<T>`, чтобы запретить компилятору выводить тип по определённому аргументу. Это полезно, когда один аргумент должен определять тип `T`, а другой — строго следовать ему.
-  ```typescript
-  // Встроенный тип NoInfer появился в TS 5.4+
-  function updateState<T>(initial: T, newState: NoInfer<T>) {}
-  updateState("red", "blue"); // OK
-  // updateState("red", "green"); // Ошибка, если тип initial был литералом
-  ```
+## Два аргумента не всегда дают объединение
 
-## Связанные темы
-- [[Карта знаний TypeScript]]
+```ts
+function choose<T>(a: T, b: T): T {
+  return Math.random() > 0.5 ? a : b
+}
+
+const id = choose(1, 2) // 1 | 2
+// @ts-expect-error Компилятор не выводит здесь смешанное объединение
+choose(1, 'draft')
+const key = choose<number | string>(1, 'draft') // string | number
+```
+
+Когда набор вариантов задаёт первый аргумент, второй можно исключить из кандидатов на вывод через `NoInfer`, встроенный начиная с TypeScript 5.4.
+
+```ts
+function initialColumn<K extends string>(
+  columns: readonly K[], initial: NoInfer<K>
+): K {
+  return initial
+}
+
+const columns = ['price', 'title'] as const
+const current = initialColumn(columns, 'price') // 'price' | 'title'
+// @ts-expect-error Значение discount не расширяет набор колонок
+initialColumn(columns, 'discount')
+```
+
+`NoInfer` управляет выводом на месте вызова. Модификаторы `in` и `out` описывают [[Variance Annotations|вариантность]] и решают другую задачу.
+
+Дальше — [[Generic Constraints|3. Понять, что гарантирует extends]] и [[keyof в ограничениях|4. Прочитать динамическую колонку]].
+
+[TypeScript 5.4 о NoInfer](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#the-noinfer-utility-type) · [[Вывод типов]]

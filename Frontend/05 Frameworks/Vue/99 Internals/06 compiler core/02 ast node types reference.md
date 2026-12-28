@@ -12,6 +12,8 @@ canonical: "[[Compiler Optimizations & Static Hoisting]]"
 
 # Справочник типов AST-узлов (AST Node Types Reference)
 
+> Версия исходников · [Vue 3.5.47 · ast.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/ast.ts). Листинги упрощены для разбора.
+
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Compiler Optimizations & Static Hoisting]].
 > Здесь — устройство `@vue/compiler-core` и ссылки на исходники.
@@ -52,7 +54,7 @@ classDiagram
         +NodeTypes.INTERPOLATION type
         +ExpressionNode content
     }
-    
+
     Node <|-- RootNode
     Node <|-- ElementNode
     Node <|-- DirectiveNode
@@ -61,8 +63,8 @@ classDiagram
 
 ## Ссылки на исходный код
 
-- **NodeTypes enum:** `packages/compiler-core/src/ast.ts`
-- **Фабрики узлов:** `packages/compiler-core/src/ast.ts` (функции `createRoot`, `createVNodeCall` и др.)
+- **NodeTypes enum:** [`packages/compiler-core/src/ast.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/ast.ts)
+- **Фабрики узлов:** [`packages/compiler-core/src/ast.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-core/src/ast.ts) (функции `createRoot`, `createVNodeCall` и др.)
 
 ## Разбор реализации (Code Deep Dive)
 

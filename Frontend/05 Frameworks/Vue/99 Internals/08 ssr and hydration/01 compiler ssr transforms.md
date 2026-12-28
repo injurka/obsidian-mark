@@ -14,7 +14,7 @@ canonical: "[[Server-Side Rendering (SSR)]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Server-Side Rendering (SSR)]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · index.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-ssr/src/index.ts). Листинги упрощены для разбора.
 
 ## Концепция и Архитектура (Mental Model)
 
@@ -31,7 +31,7 @@ sequenceDiagram
     participant Parser as Compiler Parser
     participant Transform as SSR Transform Phase
     participant Codegen as SSR Codegen
-    
+
     SFC->>Parser: <div>{{ msg }} <Comp/></div>
     Parser->>Transform: AST (Abstract Syntax Tree)
     Transform->>Transform: Hoist Static Strings
@@ -42,9 +42,9 @@ sequenceDiagram
 
 ## Списки исходного кода
 
-- `packages/compiler-ssr/src/index.ts`: Точка входа SSR компилятора.
-- `packages/compiler-ssr/src/transforms/ssrTransformComponent.ts`: Трансформация вызовов компонентов.
-- `packages/compiler-ssr/src/transforms/ssrTransformElement.ts`: Превращение обычных HTML-элементов в строковые литералы.
+- [`packages/compiler-ssr/src/index.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-ssr/src/index.ts): Точка входа SSR компилятора.
+- [`packages/compiler-ssr/src/transforms/ssrTransformComponent.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-ssr/src/transforms/ssrTransformComponent.ts): Трансформация вызовов компонентов.
+- [`packages/compiler-ssr/src/transforms/ssrTransformElement.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-ssr/src/transforms/ssrTransformElement.ts): Превращение обычных HTML-элементов в строковые литералы.
 
 ## Разбор реализации
 
@@ -56,9 +56,9 @@ sequenceDiagram
 export function ssrTransformElement(node: PlainElementNode, context: TransformContext) {
   // На этапе трансформации мы собираем статические куски HTML (pre-strings)
   // и динамические вставки (динамические атрибуты, интерполяции).
-  
+
   let templateString = `<${node.tag}`
-  
+
   // Компиляция статических атрибутов
   for (const prop of node.props) {
     if (prop.type === NodeTypes.ATTRIBUTE) {
@@ -66,14 +66,14 @@ export function ssrTransformElement(node: PlainElementNode, context: TransformCo
     }
   }
   templateString += `>`
-  
+
   // Добавляем вызов `ssrRenderAttrs` для динамических биндингов (v-bind)
   // В Codegen это превратится в: _push('<div' + _ssrRenderAttrs(attrs) + '>')
-  
+
   // ... обработка детей ...
-  
+
   templateString += `</${node.tag}>`
-  
+
   // node заменяется на специальный SSR_NODE, который генератор кода (Codegen)
   // преобразует в вызовы конкатенации строк.
   context.replaceNode(createSSRStringNode(templateString))
@@ -88,9 +88,9 @@ export function ssrRender(_ctx, _push, _parent, _attrs) {
   const _component_MyComp = resolveComponent("MyComp")
 
   _push(`<div${_ssrRenderAttrs(_attrs)}>`)
-  
+
   _push(_ssrRenderComponent(_component_MyComp, { foo: _ctx.bar }, null, _parent))
-  
+
   _push(`</div>`)
 }
 ```

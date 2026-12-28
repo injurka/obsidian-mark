@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>От высадки к рубке, вокруг маяка и обратно</name>
+    <desc>План на 2027 г. по данным © участники OpenStreetMap (ODbL), 28.12.2026. Короткий круг без спуска к якорю. Состояние дорожек проверить на месте.</desc>
+    <link href="https://www.openstreetmap.org/copyright"><text>© OpenStreetMap contributors</text></link>
+  </metadata>
+  <wpt lat="68.9857320" lon="33.0947690"><name>Высадка у дорожки</name></wpt>
+  <wpt lat="68.9855378" lon="33.0941609"><name>У рубки «Курска»</name></wpt>
+  <wpt lat="68.9853142" lon="33.0937126"><name>Маяк, верх лестницы к якорю</name></wpt>
+  <wpt lat="68.9857320" lon="33.0947690"><name>Обратно к такси</name></wpt>
+  <trk>
+    <name>От высадки к рубке, вокруг маяка и обратно</name>
+    <type>walking</type>
+    <trkseg>
+      <trkpt lat="68.9857320" lon="33.0947690"/>
+      <trkpt lat="68.9857059" lon="33.0945966"/>
+      <trkpt lat="68.9857240" lon="33.0942029"/>
+      <trkpt lat="68.9855378" lon="33.0941609"/>
+      <trkpt lat="68.9855435" lon="33.0937527"/>
+      <trkpt lat="68.9854865" lon="33.0937401"/>
+      <trkpt lat="68.9854781" lon="33.0938288"/>
+      <trkpt lat="68.9854589" lon="33.0939011"/>
+      <trkpt lat="68.9854276" lon="33.0939527"/>
+      <trkpt lat="68.9853955" lon="33.0939647"/>
+      <trkpt lat="68.9853615" lon="33.0939393"/>
+      <trkpt lat="68.9853358" lon="33.0938842"/>
+      <trkpt lat="68.9853169" lon="33.0937851"/>
+      <trkpt lat="68.9853142" lon="33.0937126"/>
+      <trkpt lat="68.9853234" lon="33.0936155"/>
+      <trkpt lat="68.9853417" lon="33.0935481"/>
+      <trkpt lat="68.9853707" lon="33.0934986"/>
+      <trkpt lat="68.9854007" lon="33.0934839"/>
+      <trkpt lat="68.9854351" lon="33.0935042"/>
+      <trkpt lat="68.9854621" lon="33.0935564"/>
+      <trkpt lat="68.9854815" lon="33.0936428"/>
+      <trkpt lat="68.9854865" lon="33.0937401"/>
+      <trkpt lat="68.9855435" lon="33.0937527"/>
+      <trkpt lat="68.9857427" lon="33.0937967"/>
+      <trkpt lat="68.9857240" lon="33.0942029"/>
+      <trkpt lat="68.9857059" lon="33.0945966"/>
+      <trkpt lat="68.9857320" lon="33.0947690"/>
+    </trkseg>
+  </trk>
+</gpx>

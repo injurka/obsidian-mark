@@ -10,84 +10,83 @@ vue_version: "3.5.47"
 canonical: "[[Reactivity in Depth]]"
 ---
 
-# Watch Cleanup (Очистка сайд-эффектов)
+# Когда выполняется очистка наблюдателя
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Reactivity in Depth]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · watch.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/watch.ts). Примеры показывают поведение этой версии.
 
-## 1. Концепция и Архитектура (Mental Model)
+## Предыдущая работа должна закончиться перед новой
 
-- **`doWatch` держит `let cleanup` в замыкании;** `onCleanup(fn)` записывает `cleanup = effect.onStop = ...` и обнуляет его после вызова.
-- **`job()` вызывает сохранённый `cleanup()` до `effect.run()`** и нового `cb(newValue, oldValue, onCleanup)` — так отменяется предыдущий запрос.
-- **`effect.onStop`** покрывает и финальную остановку вотчера (размонтирование), не только повторный запуск.
-- **Vue 3.5+:** `onWatcherCleanup(fn)` регистрирует колбэк через глобальный стейт (аналог `activeEffect`), без прокидывания аргумента.
-- **Ошибка в cleanup** идёт в `callWithErrorHandling` (`WATCH_CLEANUP`) и не роняет планировщик.
-- **Без cleanup** `window.addEventListener` в вотчере накапливает слушателей на каждом триггере.
+```js
+import { ref, watch, onWatcherCleanup } from 'vue'
 
-## 2. Визуализация (Mermaid)
+const id = ref('42')
+const log = []
+const stop = watch(id, (value, old, onCleanup) => {
+  log.push('start ' + value)
+  onCleanup(() => log.push('close ' + value))
+  onWatcherCleanup(() => log.push('cancel ' + value))
+}, { immediate: true, flush: 'sync' })
+id.value = '43'
+stop()
+console.log(log)
+```
+
+Сначала появляется `start 42`. При переходе на 43 срабатывают обе очистки для 42, затем `start 43`. Остановка вызывает две последние очистки для 43. В версии 3.5.47 обработчики в этом примере выполняются в порядке регистрации.
+
+## Где проходит граница watch
+
+Схема показывает очистка предыдущего запуска при изменении результата.
 
 ```mermaid
 sequenceDiagram
-    participant User
-    participant Watcher
-    participant Hook as onCleanup Hook
-    participant API as Fetch Request
-
-    User->>Watcher: id = 1
-    Watcher->>Hook: register(abortController.abort)
-    Watcher->>API: fetch(/api/1)
-    
-    User->>Watcher: id = 2 (через 50мс)
-    Watcher->>Hook: Исполняет старый хук
-    Hook->>API: abort() - отмена fetch(/api/1)
-    
-    Watcher->>Hook: register(newAbortController.abort)
-    Watcher->>API: fetch(/api/2)
-    
-    API-->>Watcher: return /api/2
-    Note over Watcher: UI получает актуальные данные
+  participant J as Задача наблюдателя
+  participant E as Эффект источника
+  participant C as Очистки
+  participant F as Callback
+  J->>E: Прочитать новое значение
+  E-->>J: Вернуть результат
+  alt Нужен новый callback
+    J->>C: Завершить прошлый вызов
+    J->>F: Передать новое и старое значения
+    F->>C: Зарегистрировать следующие очистки
+  else Результат стабилен
+    J->>J: Сохранить текущую работу
+  end
 ```
 
-## 3. Ссылки на исходный код
-- `packages/runtime-core/src/apiWatch.ts` (Тип `WatchOnCleanup` и функция вызова)
-- Канон темы: [[Reactivity in Depth]]
+У `watch(source, cb)` сначала выполняется `effect.run()` для чтения источника. Затем проверяются изменение, глубокий режим, принудительное уведомление и первый немедленный запуск. Когда callback действительно нужен, сначала выполняются прежние очистки, затем новый callback. У `watchEffect` очистка встроена в геттер перед повторным запуском тела.
 
-## 4. Разбор реализации (Code Deep Dive)
+Функции хранятся в `cleanupMap` по ключу эффекта. При регистрации добавляется очередной обработчик. После вызова набор удаляется. Финальное завершение проходит через `effect.onStop`.
 
-В реализации `apiWatch` под каждый вотчер аллоцируется переменная для хранения хука очистки (`cleanup`).
+## Что учитывать при await
 
-```typescript
-// Упрощенная логика из packages/runtime-core/src/apiWatch.ts
+`onWatcherCleanup` использует текущий `activeWatcher`. Зарегистрируй отмену синхронно, до первого `await`. Аргумент `onCleanup` уже связан с конкретным эффектом. Даже с ним откладывать регистрацию опасно, поскольку предыдущий запуск может устареть во время ожидания.
 
-function doWatch(source, cb) {
-  let cleanup: (() => void) | undefined
-
-  // Эта функция передается третьим аргументом в пользовательский коллбэк
-  const onCleanup = (fn: () => void) => {
-    // Привязываем функцию очистки к текущему эффекту
-    cleanup = effect.onStop = () => {
-      callWithErrorHandling(fn, instance, ErrorCodes.WATCH_CLEANUP)
-      cleanup = undefined
-    }
+```ts
+watch(id, async (value, _old, onCleanup) => {
+  const controller = new AbortController()
+  onCleanup(() => controller.abort())
+  try {
+    const response = await fetch('/api/products/' + value, {
+      signal: controller.signal
+    })
+    if (!response.ok) throw new Error('Ошибка каталога')
+    const product = await response.json()
+    if (!controller.signal.aborted && id.value === value) show(product)
+  } catch (error) {
+    if (!controller.signal.aborted && id.value === value) report(error)
   }
-
-  const job = () => {
-    if (cleanup) {
-      // ПЕРЕД выполнением нового коллбэка, запускаем старый cleanup
-      cleanup()
-    }
-    const newValue = effect.run()
-    // Выполняем вотчер
-    cb(newValue, oldValue, onCleanup)
-  }
-}
+})
 ```
 
-*Vue 3.5+ Note:* Добавлен `onWatcherCleanup(() => {})`, который использует глобальный стейт (подобно `inject` или `activeEffect`), чтобы зарегистрировать очистку без необходимости прокидывать аргумент `onCleanup` через параметры коллбэка.
+`show` и `report` здесь функции приложения. Проверка сигнала отличает старый запрос A от нового A при быстром переходе A → B → A. Одного сравнения идентификаторов для этого недостаточно.
 
-## 5. Оптимизации и Edge Cases (Подводные камни)
+[[watch api scheduler]] · [[10 effect scopes]] · [[12 memory leaks prevention]]
 
-- **Где выполняется Cleanup?** Он выполняется в том же тике, в котором начинает работать новый триггер вотчера. Ошибка внутри `onCleanup` перехватывается глобальным обработчиком `app.config.errorHandler`, чтобы не уронить весь планировщик (Scheduler).
-- **Использование с AbortController:** Идеальный паттерн использования `onCleanup` — это вызов `controller.abort()` для отмены HTTP-запросов (fetch / axios).
-- **Утечки памяти:** Если внутри вотчера подписываться на глобальные события (`window.addEventListener`), и не отписываться в `onCleanup`, каждый триггер вотчера будет добавлять нового слушателя, что приведет к катастрофической утечке памяти.
+## Ссылки на исходный код
+
+- [`packages/reactivity/src/watch.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/watch.ts)
+- [`packages/reactivity/src/effect.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effect.ts)
+- [`packages/runtime-core/src/apiWatch.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiWatch.ts)

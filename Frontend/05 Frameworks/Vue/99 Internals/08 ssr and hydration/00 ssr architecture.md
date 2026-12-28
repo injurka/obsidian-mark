@@ -14,7 +14,7 @@ canonical: "[[Server-Side Rendering (SSR)]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Server-Side Rendering (SSR)]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · renderToString.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/server-renderer/src/renderToString.ts). Листинги упрощены для разбора.
 
 ## Концепция и Архитектура (Mental Model)
 
@@ -50,9 +50,9 @@ flowchart TD
 
 ## Списки исходного кода
 
-- `packages/server-renderer/src/renderToString.ts`: Точка входа для строкового рендеринга.
-- `packages/compiler-ssr/src/index.ts`: Компилятор SSR.
-- `packages/runtime-core/src/apiCreateApp.ts`: Разделение `mount` и `hydrate`.
+- [`packages/server-renderer/src/renderToString.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/server-renderer/src/renderToString.ts): Точка входа для строкового рендеринга.
+- [`packages/compiler-ssr/src/index.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/compiler-ssr/src/index.ts): Компилятор SSR.
+- [`packages/runtime-core/src/apiCreateApp.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/runtime-core/src/apiCreateApp.ts): Разделение `mount` и `hydrate`.
 
 ## Разбор реализации
 

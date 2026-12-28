@@ -14,7 +14,7 @@ canonical: "[[Pinia]]"
 
 > [!info] Канон темы
 > Пользовательская семантика и примеры — в [[Pinia]].
-> Здесь — устройство исходников и ссылки на код.
+> Версия исходников · [Vue 3.5.47 · effectScope.ts](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effectScope.ts). Листинги упрощены для разбора.
 
 ## 1. Концепция и Архитектура (Mental Model)
 - `createPinia()` собирает: корневой `effectScope(true)` (`_e`), `ref({})` как `state` (важно для SSR-гидратации), `_s: Map` кэша инстансов сторов и `install`, который делает `app.provide(piniaSymbol, pinia)` + `app.config.globalProperties.$pinia`.
@@ -52,7 +52,7 @@ classDiagram
 ## 3. Ссылки на исходный код (Source Code References)
 - `pinia/src/rootStore.ts` (Создание корневого экземпляра Pinia и плагина)
 - `pinia/src/store.ts` (Функция `defineStore`, создание `setup` и `options` сторов)
-- `packages/reactivity/src/effectScope.ts` (API управления эффектами в Vue Core, на котором строится Pinia)
+- [`packages/reactivity/src/effectScope.ts`](https://github.com/vuejs/core/blob/v3.5.47/packages/reactivity/src/effectScope.ts) (API управления эффектами в Vue Core, на котором строится Pinia)
 - Канон: [[Vue Router 5]] — пользовательская семантика и примеры.
 
 ## 4. Разбор реализации (Code Deep Dive)
@@ -63,7 +63,7 @@ Pinia регистрируется как плагин и создает гло�
 export function createPinia(): Pinia {
   // Изолируем все сторы в одном глобальном EffectScope
   const scope = effectScope(true)
-  
+
   // Корневой state (ref словаря), куда монтируются все сторы
   const state = scope.run<Ref<Record<string, StateTree>>>(() => ref({}))!
 
@@ -88,7 +88,7 @@ export function createPinia(): Pinia {
 // pinia/src/store.ts (концепт setup store)
 function createSetupStore($id, setup, pinia) {
   let scope!
-  
+
   // Создаем дочерний EffectScope для конкретного стора
   const setupStore = pinia._e.run(() => {
     scope = effectScope()

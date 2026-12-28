@@ -1,14 +1,24 @@
+Источники иллюстраций · Сингапур и Малайзия
+
+28.12.2026 · Для просмотра в поездке 117 фотографий сжаты в WebP с качеством 85 и длинной стороной до 2048 пикселей. Кадрирование сохранено. Ссылки ниже ведут к исходным материалам.
+
+Числа в названиях файлов обозначают исходные подборки. Актуальный порядок остановок и время см. в заметках по дням. Снимки меню, вывесок и входов показывают место на дату съёмки. Цены и проходы могли измениться.
+Для части ранних снимков автор или условия использования неизвестны. Перед публикацией или передачей подборки проверить права на каждый файл.
+
+-------------------
+
 Ипох — старый город и пещерные храмы
 
-sgmy-10-gua-tempurung.jpg · [Gua Tempurung](https://commons.wikimedia.org/wiki/File:Gua_Tempurung.jpg) · Calvin Teo (атрибуция Wikimedia Commons) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · без изменений.
+sgmy-10-gua-tempurung.webp · [Gua Tempurung](https://commons.wikimedia.org/wiki/File:Gua_Tempurung.jpg) · Calvin Teo (атрибуция Wikimedia Commons) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · копия в WebP.
 
-Birch Memorial Clock Tower · [Фото башни](https://commons.wikimedia.org/wiki/File%3ABirch_Memorial_Clocktower.JPG) — Travelpleb, общественное достояние.
+sgmy-10-birch-memorial.jpg · Birch Memorial Clock Tower · [Фото башни](https://commons.wikimedia.org/wiki/File%3ABirch_Memorial_Clocktower.JPG) — Travelpleb, общественное достояние.
 
 -------------------
 
 Пенанг — Джорджтаун и природа
 
-[Карта троп · справочное фото](https://commons.wikimedia.org/wiki/File%3APenang-national-park-map-hiking-trails.jpg) · Hgcle · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+sgmy-09-kerachut-trail-map.jpg · [Карта троп · справочное фото](https://commons.wikimedia.org/wiki/File%3APenang-national-park-map-hiking-trails.jpg) · Hgcle · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Penang-national-park-map-hiking-trails.jpg/500px-Penang-national-park-map-hiking-trails.jpg
 
 -------------------
 
@@ -20,25 +30,28 @@ Birch Memorial Clock Tower · [Фото башни](https://commons.wikimedia.or
 
 | Файл | Автор и оригинал | Лицензия |
 | --- | --- | --- |
-| `sgmy-05-sentosa-start.jpg` | [Lavanvikaan](https://commons.wikimedia.org/wiki/File:Sentosa_Boardwalk_Start_Point.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `sgmy-05-sentosa-start.webp` | [Lavanvikaan](https://commons.wikimedia.org/wiki/File:Sentosa_Boardwalk_Start_Point.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `sgmy-05-sentosa-boardwalk.jpg` | [Lavanvikaan](https://commons.wikimedia.org/wiki/File:Sentosa_Boardwalk_Full_View.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| `sgmy-05-sentosa-sensoryscape.jpg` | [ScribblingGeek](https://commons.wikimedia.org/wiki/File:Sentosa_Sensoryscape_2026.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| `sgmy-05-sentosa-siloso.jpg` | [Grayswoodsurrey](https://commons.wikimedia.org/wiki/File:Siloso_Beach,_Sentosa.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `sgmy-05-sentosa-sensoryscape.webp` | [ScribblingGeek](https://commons.wikimedia.org/wiki/File:Sentosa_Sensoryscape_2026.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `sgmy-05-sentosa-siloso.webp` | [Grayswoodsurrey](https://commons.wikimedia.org/wiki/File:Siloso_Beach,_Sentosa.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `sgmy-05-sentosa-view.jpg` | [FN-082](https://commons.wikimedia.org/wiki/File:View_of_Sentosa,_Singapore_202410.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 -------------------
 
 07 Пенанг (вт) ✈️ Перелёт и первый вечер
 
-`sgmy-07-fort-cornwallis-moat.jpg`, `sgmy-07-fort-cornwallis-gate.jpg`, `sgmy-07-fort-cornwallis-galleries.jpg` · [On Penang · Fort Cornwallis](https://onpenang.com/fort-cornwallis/) · автор статьи Jenny Lynn · © издателя, свободная лицензия не указана. Личные путевые заметки, без изменений.
+`sgmy-07-fort-cornwallis-moat.webp`, `sgmy-07-fort-cornwallis-gate.webp`, `sgmy-07-fort-cornwallis-galleries.webp` · [On Penang · Fort Cornwallis](https://onpenang.com/fort-cornwallis/) · автор статьи Jenny Lynn · © издателя, свободная лицензия не указана. Личные путевые заметки, копия в WebP.
 
 `sgmy-07-hameed-pata-stall.jpg`, `sgmy-07-hameed-pata-mee-goreng-sotong.jpg` · [SmartDory · Hameed Pata Mee Sotong](https://smartdory.com/2016/10/hameed-pata-mee-sotong/) · автор статьи Doris Lim · © издателя, свободная лицензия не указана. Личные путевые заметки, без изменений.
 
-* **15:43 - 15:50** — Пешком от Capri до 1st Avenue:
-`sgmy-07-1st-avenue-exterior.png`, `sgmy-07-1st-avenue-atrium.png` · предоставлены пользователем, автор, страница и лицензия не указаны · без изменений.
+• Пешком от Capri до 1st Avenue
+`sgmy-07-1st-avenue-exterior.webp`, `sgmy-07-1st-avenue-atrium.webp` · предоставлены пользователем, автор, страница и лицензия не указаны · копия в WebP.
 
-* **19:00 - 20:05** — Ужин на Kimberley Street:
+Пенанг · варианты вечерних лотков
+08/sgmy-08-hawker-centres-01.webp · Red Garden Food Paradise, сцена · водяной знак cavinteo.blogspot.com · [Entree Kibbles, август 2016](https://cavinteo.blogspot.com/2016/08/red-garden-food-paradise-georgetown.html) · свободная лицензия не указана.
+06/sgmy-06-kimberley-night.jpg · Lebuh Kimberley
 [Вечерние лотки на Lebuh Kimberley](https://commons.wikimedia.org/wiki/File%3AHawker_stalls_at_night_on_Lebuh_Kimberley_%28Kimberley_Street%29_in_George_Town%2C_Penang_-_53799515524.jpg) · philip.mallis · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Hawker_stalls_at_night_on_Lebuh_Kimberley_%28Kimberley_Street%29_in_George_Town%2C_Penang_-_53799515524.jpg/960px-Hawker_stalls_at_night_on_Lebuh_Kimberley_%28Kimberley_Street%29_in_George_Town%2C_Penang_-_53799515524.jpg
 
 -------------------
 
@@ -47,233 +60,214 @@ Birch Memorial Clock Tower · [Фото башни](https://commons.wikimedia.or
 [ChinaHouse · DanielFoodDiary.com](https://danielfooddiary.com/2023/12/14/chinahousepenang/) · 14.12.2023 · фотограф отдельно не указан, свободная лицензия не указана · личные путевые заметки, без изменений.
 [sgmy-08-chinahouse-beach-street.jpg](https://danielfooddiary.com/wp-content/uploads/2023/12/chinahouse9.jpg)
 [sgmy-08-chinahouse-cafe.jpg](https://danielfooddiary.com/wp-content/uploads/2023/12/chinahouse11.jpg)
-[sgmy-08-chinahouse-courtyard.jpg](https://danielfooddiary.com/wp-content/uploads/2023/12/chinahouse19.jpg)
+[sgmy-08-chinahouse-courtyard.webp](https://danielfooddiary.com/wp-content/uploads/2023/12/chinahouse19.jpg)
 [sgmy-08-chinahouse-omelette.jpg](https://danielfooddiary.com/wp-content/uploads/2023/12/chinahouse6.jpg)
 [sgmy-08-chinahouse-fried-eggs.jpg](https://danielfooddiary.com/wp-content/uploads/2023/12/chinahouse7.jpg)
 [sgmy-08-chinahouse-cake.jpg](https://danielfooddiary.com/wp-content/uploads/2023/12/chinahouse12.jpg)
 
 Улица Гармонии · Wikimedia Commons
-sgmy-08-kapitan-keling.jpg · [Anwaralias](https://commons.wikimedia.org/wiki/File:Kapitan_Kling_Mosque_in_Penang.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · без изменений.
-sgmy-08-kuan-yin-teng.jpg · [kimubert](https://commons.wikimedia.org/wiki/File:Kuan_Yin_Teng_Goddess_of_Mercy_Penang.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · без изменений.
-sgmy-08-st-georges-church.jpg · [Deepak-nsk](https://commons.wikimedia.org/wiki/File:St._George%27s_Church,_George_Town,_Penang.jpg) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) · без изменений.
-sgmy-08-sri-maha-mariamman.jpg · [Hajotthu](https://commons.wikimedia.org/wiki/File:Mahamariamman_Temple,_Penang.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · без изменений.
+sgmy-08-kapitan-keling.webp · [Anwaralias](https://commons.wikimedia.org/wiki/File:Kapitan_Kling_Mosque_in_Penang.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · копия в WebP.
+sgmy-08-kuan-yin-teng.webp · [kimubert](https://commons.wikimedia.org/wiki/File:Kuan_Yin_Teng_Goddess_of_Mercy_Penang.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · копия в WebP.
+sgmy-08-st-georges-church.webp · [Deepak-nsk](https://commons.wikimedia.org/wiki/File:St._George%27s_Church,_George_Town,_Penang.jpg) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) · копия в WebP.
+sgmy-08-sri-maha-mariamman.webp · [Hajotthu](https://commons.wikimedia.org/wiki/File:Mahamariamman_Temple,_Penang.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · копия в WebP.
 
 Restoran Kapitan · 93 Lebuh Chulia
-`sgmy-08-kapitan-chulia.png`, `sgmy-08-kapitan-chicken-briyani.png` · [Amie, Amie's Little Kitchen](https://salamisimon1.blogspot.com/2024/10/makan-malam-di-restoran-kapitan-di.html) · свободная лицензия не указана · личные путевые заметки, без изменений.
-`sgmy-08-kapitan-tandoori-naan.jpg` · [Mark Wiens, Migrationology](https://www.migrationology.com/restoran-kapitan-restaurant-penang/) · свободная лицензия не указана · личные путевые заметки, без изменений.
+`sgmy-08-kapitan-chulia.webp`, `sgmy-08-kapitan-chicken-briyani.webp` · [Amie, Amie's Little Kitchen](https://salamisimon1.blogspot.com/2024/10/makan-malam-di-restoran-kapitan-di.html) · свободная лицензия не указана · личные путевые заметки, копия в WebP.
+`sgmy-08-kapitan-tandoori-naan.webp` · [Mark Wiens, Migrationology](https://www.migrationology.com/restoran-kapitan-restaurant-penang/) · свободная лицензия не указана · личные путевые заметки, копия в WebP.
 
 -------------------
 
 10 Пенанг (пт) 🌿 Penang National Park
 
-* **11:30 - 12:10** — Прогулка к озеру и черепашьему центру:
+• Прогулка к озеру и черепашьему центру
 Фото — [Shimworld](https://shimworld.wordpress.com/2011/08/26/turtle-sanctuary-at-kerachut-beach-penang-malaysia/)
 
 -------------------
 
 11 Ипох (сб) 🚆 Поезд и Старый город
 
-* **12:05 - 12:55** — Обед и white coffee:
+10/sgmy-10-white-coffee.jpg · Ipoh white coffee
 [Ipoh white coffee](https://commons.wikimedia.org/wiki/File%3AWhite_coffee_001%2C_Ipoh%2C_Malaysia.JPG) · Shoestring (WT-shared) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-* **12:55 - 13:45** — Прогулка через Kong Heng и Concubine Lane:
-[Concubine Lane](https://commons.wikimedia.org/wiki/File:Concubine_Lane_1.jpg) · Wikimedia Commons
+• Прогулка через Kong Heng и Concubine Lane
+sgmy-10-concubine-lane.webp · [Concubine Lane](https://commons.wikimedia.org/wiki/File:Concubine_Lane_1.jpg) · Wikimedia Commons
 
-* **12:55 - 13:45** — Прогулка через Kong Heng и Concubine Lane:
-[Kong Heng · исторические фасады](https://commons.wikimedia.org/wiki/File%3AIpoh_Kong_Heng.jpg) · Michael · общественное достояние
+sgmy-10-kong-heng.webp · [Kong Heng · исторические фасады](https://commons.wikimedia.org/wiki/File%3AIpoh_Kong_Heng.jpg) · Michael · общественное достояние
 
-* **14:00 - 15:30** — Музей Han Chin Pet Soo:
-[Han Chin Pet Soo · зал клуба](https://commons.wikimedia.org/wiki/File%3AHCPS_Dining_hall.jpg) · Chriscwy5435 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+• Han Chin Pet Soo · фотография интерьера для заметки об Ипохе
+sgmy-10-han-chin-pet-soo-hall.jpg · [Han Chin Pet Soo · зал клуба](https://commons.wikimedia.org/wiki/File%3AHCPS_Dining_hall.jpg) · Chriscwy5435 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-* **17:00 - 17:45** — Прогулка по Kinta Riverwalk:
-[Река Кинта · вид на мост](https://commons.wikimedia.org/wiki/File%3AKinta_River_1.jpg) · Slleong · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+• Прогулка по Kinta Riverwalk
+sgmy-10-kinta-river.webp · [Река Кинта · вид на мост](https://commons.wikimedia.org/wiki/File%3AKinta_River_1.jpg) · Slleong · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-* **18:20 - 19:35** — Ужин в Lou Wong:
-[Курица по-ипохски](https://commons.wikimedia.org/wiki/File%3AIpoh_Chicken.jpg) · brown_colour · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+• Пример блюда · курица по-ипохски
+sgmy-10-ipoh-chicken.jpg · [Курица по-ипохски](https://commons.wikimedia.org/wiki/File%3AIpoh_Chicken.jpg) · brown_colour · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
 
 -------------------
 
 12 Куала-Лумпур (вс) 🚆 Из Ипоха к KL Sentral
 
-* **08:15 - 08:45** — Grab → Sam Poh Tong:
-Фото входа — [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sam_Poh_Tong_cave_entrance.jpg)
+• Sam Poh Tong · запасной вариант при закрытии Kek Lok Tong. Подборка в заметке об Ипохе.
+sgmy-11-sam-poh-tong-entrance.webp · Фото входа — [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sam_Poh_Tong_cave_entrance.jpg)
 
-* **08:45 - 09:25** — Пещерный храм Sam Poh Tong:
-Фото фасада — [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sam_Poh_Tong_Temple.jpg)
+sgmy-11-sam-poh-tong.jpg · Фото фасада — [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sam_Poh_Tong_Temple.jpg)
 
-* **08:45 - 09:25** — Пещерный храм Sam Poh Tong:
-[Sam Poh Tong · сад](https://commons.wikimedia.org/wiki/File%3ASAM_POH_TONG_LOKE_399.jpg) · Hannah 50 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+sgmy-11-sam-poh-tong-garden.jpg · [Sam Poh Tong · сад](https://commons.wikimedia.org/wiki/File%3ASAM_POH_TONG_LOKE_399.jpg) · Hannah 50 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 
-* **09:50 - 10:50** — Смотровая Tasik Cermin 1:
-Фото — [Tasik Cermin](https://tasikcermin.com/)
+• Смотровая Tasik Cermin 1
+Подборка sgmy-11-tasik-cermin-tunnel.webp, sgmy-11-tasik-cermin-lake.webp · [Tasik Cermin](https://tasikcermin.com/)
 
-* **09:50 - 10:50** — Смотровая Tasik Cermin 1:
-[Зеркальное озеро · отражения](https://commons.wikimedia.org/wiki/File%3AMirror_Lake_in_Ipoh%2C_Perak%2C_Malaysia.jpg) · hams Nocete · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+sgmy-11-tasik-cermin-reflections.webp · [Зеркальное озеро · отражения](https://commons.wikimedia.org/wiki/File%3AMirror_Lake_in_Ipoh%2C_Perak%2C_Malaysia.jpg) · hams Nocete · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
 
-* **13:10 - 13:45** — Grab → вокзал Ипоха:
-[Главный вход на вокзал Ипоха](https://commons.wikimedia.org/wiki/File%3AStesen_Keretapi_Ipoh_gate_entrance_%28230920%29.jpg) · \*angys\* · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+• Вокзал Ипоха
+sgmy-11-ipoh-station-main-door.jpg · [Главный вход на вокзал Ипоха](https://commons.wikimedia.org/wiki/File%3AStesen_Keretapi_Ipoh_gate_entrance_%28230920%29.jpg) · \*angys\* · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-* **17:05 - 17:35** — От платформы ETS к Muzium Negara:
-[Фото](https://commons.wikimedia.org/wiki/File%3AKL_Sentral_MRT_Linkway_5.jpg) · Slleong · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+• От платформы ETS к Muzium Negara
+sgmy-11-kl-linkway.jpg · [Фото](https://commons.wikimedia.org/wiki/File%3AKL_Sentral_MRT_Linkway_5.jpg) · Slleong · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 -------------------
 
 13 Куала-Лумпур (пн) 💻 Свободное утро в Кампунг-Бару
 
-* **10:15 - 11:45** — Прогулка к мосту Saloma:
-[Фото](https://commons.wikimedia.org/wiki/File%3AKampung_Baru_Kuala_Lumpur_20230317.jpg) · InterEdit88 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+• Прогулка к мосту Saloma
+sgmy-12-kampung-baru.webp · [Фото](https://commons.wikimedia.org/wiki/File%3AKampung_Baru_Kuala_Lumpur_20230317.jpg) · InterEdit88 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-* **10:15 - 11:45** — Прогулка к мосту Saloma:
-[Фото](https://commons.wikimedia.org/wiki/File%3ASaloma_Link_-_2020-02-21_2.jpg) · Renek78 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+sgmy-12-saloma-link.jpg · [Фото](https://commons.wikimedia.org/wiki/File%3ASaloma_Link_-_2020-02-21_2.jpg) · Renek78 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 -------------------
 
 14 Куала-Лумпур (вт) 💻 Petronas и парк KLCC
 
-* **12:50 - 13:00** — От выхода A пешком в ibis Styles:
-[Фото](https://commons.wikimedia.org/wiki/File%3APY06_Sri_Damansara_Barat_MRT_Entrance_A_20221213_105747.jpg) · Wiki Farazi · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+• От выхода A пешком в ibis Styles
+sgmy-13-barat-exit-a.jpg · [Фото](https://commons.wikimedia.org/wiki/File%3APY06_Sri_Damansara_Barat_MRT_Entrance_A_20221213_105747.jpg) · Wiki Farazi · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 -------------------
 
 15 Куала-Лумпур (ср) 💻 Тропы Taman Tugu
 
-* **09:25 - 09:35** — Схема у входа E1:
-Фото — [tamantugu.my](https://tamantugu.my/things-to-do/)
+• Схема у входа E1
+Подборка sgmy-14-taman-tugu-map.webp, sgmy-14-taman-tugu-board.webp · [tamantugu.my](https://tamantugu.my/things-to-do/)
 
-* **09:35 - 10:55** — Прогулка по Green и Yellow:
+• Тропа Green и Yellow · sgmy-14-taman-tugu.webp
 Фото — [tamantugu.my](https://tamantugu.my/things-to-do/)
 
 -------------------
 
 16 Куала-Лумпур (чт) 💻 Chinatown и REXKL
 
-* **11:00 - 11:30** — Книжный лабиринт REXKL:
-Фото — [bookxcess.com](https://www.bookxcess.com/pages/rex-kl) · [The Edge Malaysia, вход изнутри](https://theedgemalaysia.com/article/carrying-predecessors-spirit)
+• Книжный лабиринт REXKL · страницы о месте, отдельные авторы снимков не установлены
+Подборка sgmy-15-rexkl-entrance.webp, sgmy-15-rexkl-hall.jpg, sgmy-15-rexkl-aisle.jpg · [bookxcess.com](https://www.bookxcess.com/pages/rex-kl) · [The Edge Malaysia, вход изнутри](https://theedgemalaysia.com/article/carrying-predecessors-spirit)
 
 -------------------
 
 17 Куала-Лумпур (пт) 💻 Сады Перданы
 
-* **09:55 - 10:20** — От выхода B к Laman Perdana:
-[Фото](https://commons.wikimedia.org/wiki/File%3ASBK_Line_Muzium_Negara_Entrance_B_1.jpg) · Slleong · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+• От выхода B к Laman Perdana
+sgmy-16-muzium-b.jpg · [Фото](https://commons.wikimedia.org/wiki/File%3ASBK_Line_Muzium_Negara_Entrance_B_1.jpg) · Slleong · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-* **10:20 - 12:00** — Прогулка вокруг озера Перданы:
-[Озеро](https://commons.wikimedia.org/wiki/File:Lake_Gardens,_Kuala_Lumpur_03.jpg) · Renek78 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Павильон](https://commons.wikimedia.org/wiki/File:Canopy_at_the_Main_Square_%28Laman_Perdana%29.jpg)
+• Прогулка вокруг озера Перданы
+sgmy-16-perdana-lake.jpg · [Озеро](https://commons.wikimedia.org/wiki/File:Lake_Gardens,_Kuala_Lumpur_03.jpg) · Renek78 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+sgmy-16-laman-perdana.webp · [Павильон](https://commons.wikimedia.org/wiki/File:Canopy_at_the_Main_Square_%28Laman_Perdana%29.jpg)
 
 -------------------
 
-18 Куала-Селангор (сб) 🐢 Мангры и светлячки
+Архив источников · Куала-Селангор, мангры и светлячки (в поездку не входит)
 
-* **12:05 - 14:05** — Прогулка по дамбе и манграм:
+• Прогулка по дамбе и манграм
 Фото — [Wikimedia Commons · 1](https://commons.wikimedia.org/wiki/File:%E6%B1%BD%E6%B0%B4%E6%B9%96.jpg) · [CK Liew, Mangrove swamp Boardwalk](https://www.flickr.com/photos/196561307@N03/52388091693)
 
-* **18:45 - 19:30** — Касса и очередь у причала:
+• Касса и очередь у причала
 Фото — [tourmab.wordpress.com](https://tourmab.wordpress.com/2018/02/22/a-river-where-its-christmas-all-year-round/) · [gyppotravelreviews.wordpress.com](https://gyppotravelreviews.wordpress.com/2018/06/20/kelip-kelip-kampung-kuantan/)
 
-* **19:30 - 20:30** — Лодка к светлячкам:
+• Лодка к светлячкам
 Фото — [gyppotravelreviews.wordpress.com](https://gyppotravelreviews.wordpress.com/2018/06/20/kelip-kelip-kampung-kuantan/)
 
 -------------------
 
 21 Куала-Лумпур (вт) 💻 Batu Caves
 
-* **08:45 - 09:10** — Пересадка на KTM Komuter:
-[Фото](https://commons.wikimedia.org/wiki/File%3AKampung_Batu_KTM_Station_Jalan_1_18B_entrance_%28220710%29.jpg) · \*angys\* · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+• Пересадка на KTM Komuter
+sgmy-20-kampung-batu-ktm.jpg · [Фото](https://commons.wikimedia.org/wiki/File%3AKampung_Batu_KTM_Station_Jalan_1_18B_entrance_%28220710%29.jpg) · \*angys\* · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 -------------------
 
 22 Куала-Лумпур (ср) 💻 FRIM Forest Skywalk
 
-* **09:30 - 10:00** — Касса сада и подход к Skywalk:
-Фото — [tejaonthehorizon.com](https://www.tejaonthehorizon.com/walkthrough/frim-new-forest-canopy-skywalk-in-kepong-botanic-gardens/)
+• Касса сада и подход к Skywalk
+sgmy-21-forest-skywalk-ticket-counter.jpg · Фото — [tejaonthehorizon.com](https://www.tejaonthehorizon.com/walkthrough/frim-new-forest-canopy-skywalk-in-kepong-botanic-gardens/)
 
-* **10:00 - 10:40** — Смотровая FRIM Forest Skywalk:
+• Вид с мостков · дополнительный материал о FRIM
 Фото — [tejaonthehorizon.com](https://www.tejaonthehorizon.com/walkthrough/frim-new-forest-canopy-skywalk-in-kepong-botanic-gardens/)
 
 -------------------
 
 23 Куала-Лумпур (чт) 💻 Парк Titiwangsa
 
-* **09:30 - 09:50** — От выхода B к озеру:
-[Фото](https://commons.wikimedia.org/wiki/File%3APintu_B_MRT_Hospital_Kuala_Lumpur_%28230317%29.jpg) · LegendaryLim · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+• От выхода B к озеру
+sgmy-22-hkl-b.jpg · [Фото](https://commons.wikimedia.org/wiki/File%3APintu_B_MRT_Hospital_Kuala_Lumpur_%28230317%29.jpg) · LegendaryLim · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-* **09:50 - 10:35** — Панорама с берега Titiwangsa:
-Фото — [Wikimedia Commons · 1](https://commons.wikimedia.org/wiki/File:Taman_Tasik_Titiwangsa_%28220413%29_08.jpg)
+• Панорама с берега Titiwangsa
+Виды парка · [Wikimedia Commons · 1](https://commons.wikimedia.org/wiki/File:Taman_Tasik_Titiwangsa_%28220413%29_08.jpg)
 
 -------------------
 
 25 Куала-Лумпур (сб) 🧳 Вылет домой
 
-* **13:00 - 13:30** — Переход на Lower Ground и касса:
-[Фото](https://commons.wikimedia.org/wiki/File%3AKL_Sentral_bus_station_%28230313%29_02.jpg) · \*angys\* · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+• Переход на Lower Ground и касса
+sgmy-24-bus-platform.jpg · [Фото](https://commons.wikimedia.org/wiki/File%3AKL_Sentral_bus_station_%28230313%29_02.jpg) · \*angys\* · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 -------------------
 
-История Малайзия
+История Малайзии
 
-*Малайзия: полуостров и Восточная Малайзия на Борнео. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Malaysia_municipal_location_map.svg)*
+malaysia-map.png · Малайзия: полуостров и Восточная Малайзия на Борнео. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Malaysia_municipal_location_map.svg)
 
-*Stadthuys и Christ Church, Малакка. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Malacca_stadhuys1.jpg)*
+stadthuys.webp · Stadthuys и Christ Church, Малакка. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Malacca_stadhuys1.jpg)
 
-*Вход в пещеры Ниа, Саравак. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_main_entrance_to_the_Niah_Caves_at_sunset..jpg)*
+niah.jpg · Вход в пещеры Ниа, Саравак. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_main_entrance_to_the_Niah_Caves_at_sunset..jpg)
 
-*Башни Петронас. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_Petronas-Twin-Towers-01.jpg)*
+petronas.webp · Башни Петронас. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_Petronas-Twin-Towers-01.jpg)
 
-*Джорджтаун, Пенанг. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Skyline_of_George_Town,_Penang_at_night_Nov2024-29-17.jpg)*
+georgetown.webp · Джорджтаун, Пенанг. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Skyline_of_George_Town,_Penang_at_night_Nov2024-29-17.jpg)
 
-*Merdeka 118. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Merdeka_Tower_20241022_-_full_2_%28Cropped%29.jpg)*
+merdeka118.jpg · Merdeka 118. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Merdeka_Tower_20241022_-_full_2_%28Cropped%29.jpg)
 
-*Чайные поля Камерон-Хайлендс. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tea_fields_%28Will_Ellis%29.jpg)*
+cameron-tea.webp · Чайные поля Камерон-Хайлендс. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tea_fields_%28Will_Ellis%29.jpg)
 
-*Гора Кинабалу, Сабах. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kinabalu_Sabah_Borneo_Kampong_Kundasang_panorama_2.jpg)*
+kinabalu.jpg · Гора Кинабалу, Сабах. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kinabalu_Sabah_Borneo_Kampong_Kundasang_panorama_2.jpg)
 
 -------------------
 
-История Сингапур
+История Сингапура
 
-*Современный Сингапур: Marina Bay и небоскрёбы. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Singapore_Skyline_2019-10.jpg)*
+singapore-skyline.webp · Современный Сингапур: Marina Bay и небоскрёбы. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Singapore_Skyline_2019-10.jpg)
 
-*Стэмфорд Раффлз. Портрет Джорджа Фрэнсиса Джозефа. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:George_Francis_Joseph_-_Sir_Thomas_Stamford_Bingley_Raffles.jpg)*
+raffles.jpg · Стэмфорд Раффлз. Портрет Джорджа Фрэнсиса Джозефа. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:George_Francis_Joseph_-_Sir_Thomas_Stamford_Bingley_Raffles.jpg)
 
-*Современные HDB-кварталы Bishan — наследники жилищной революции. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bishan_HDB.JPG)*
+hdb-bishan.webp · Современные HDB-кварталы Bishan — наследники жилищной революции. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bishan_HDB.JPG)
 
-*Supertree Grove, Gardens by the Bay. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore_-_20120712-02.jpg)*
+supertrees.webp · Supertree Grove, Gardens by the Bay. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore_-_20120712-02.jpg)
 
-*Marina Bay Sands — символ нового Сингапура. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_%28I%29.jpg)*
-
-09/sgmy-09-kerachut-trail-map.jpg · Карта троп · справочное фото
-https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Penang-national-park-map-hiking-trails.jpg/500px-Penang-national-park-map-hiking-trails.jpg
-
-06/sgmy-06-kimberley-night.jpg · Вечерние лотки на Lebuh Kimberley
-https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Hawker_stalls_at_night_on_Lebuh_Kimberley_%28Kimberley_Street%29_in_George_Town%2C_Penang_-_53799515524.jpg/960px-Hawker_stalls_at_night_on_Lebuh_Kimberley_%28Kimberley_Street%29_in_George_Town%2C_Penang_-_53799515524.jpg
-
-10/sgmy-10-raja-tun-uda-sign.jpg · Вывеска Raja Tun Uda
-https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Raja_Tun_Uda_Ferry_Terminal_signboard_%28220723%29.jpg/960px-Raja_Tun_Uda_Ferry_Terminal_signboard_%28220723%29.jpg
-[Вывеска Raja Tun Uda](https://commons.wikimedia.org/wiki/File%3ARaja_Tun_Uda_Ferry_Terminal_signboard_%28220723%29.jpg) · \*angys\* · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-
-10/sgmy-10-butterworth-walkway.jpg · Крытый переход к станции Butterworth
-https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Covered_walkway_connecting_KTM_Butterworth_Railway_Station_with_Butterworth_Ferry_Terminal_in_Butterworth%2C_Penang_-_53766670327.jpg/960px-Covered_walkway_connecting_KTM_Butterworth_Railway_Station_with_Butterworth_Ferry_Terminal_in_Butterworth%2C_Penang_-_53766670327.jpg
-[Крытый переход к станции Butterworth](https://commons.wikimedia.org/wiki/File%3ACovered_walkway_connecting_KTM_Butterworth_Railway_Station_with_Butterworth_Ferry_Terminal_in_Butterworth%2C_Penang_-_53766670327.jpg) · philip.mallis · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+marina-bay-sands.webp · Marina Bay Sands — символ нового Сингапура. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_%28I%29.jpg)
 
 Снимки из заметок и вложений пользователя · 20.12.2026
 
 Файлы перенесены без изменения изображений. Авторы и условия использования не указаны.
 
-05/sgmy-05-sentosa-sensoryscape-day.png · Pasted image 20261220114205.png
-05/sgmy-05-sentosa-palawan-bridge.png · Pasted image 20261220114255.png
-05/sgmy-05-sentosa-palawan-beach.png · Pasted image 20261220114443.png
-05/sgmy-05-sentosa-siloso-lagoon.png · Pasted image 20261220114513.png
-05/sgmy-05-fort-siloso-skywalk.png · Pasted image 20261220114623.png
-05/sgmy-05-fort-siloso-lift.png · Pasted image 20261220114641.png
-06/sgmy-06-town-hall.png · Pasted image 20261220114810.png
-08/sgmy-08-kek-lok-si-guanyin.png · Pasted image 20261220115606.png
-08/sgmy-08-church-street-pier-front.png · вид с улицы, знак TCE · вложение к сообщению о [Church Street Pier](https://gtwhi.com.my/church-street-pier/)
-08/sgmy-08-church-street-pier-arches.png · лестница и арки · второе изображение в галерее, предоставлено пользователем
+05/sgmy-05-sentosa-sensoryscape-day.webp · Pasted image 20261220114205.png
+05/sgmy-05-sentosa-palawan-bridge.webp · Pasted image 20261220114255.png
+05/sgmy-05-sentosa-palawan-beach.webp · Pasted image 20261220114443.png
+05/sgmy-05-sentosa-siloso-lagoon.webp · Pasted image 20261220114513.png
+05/sgmy-05-fort-siloso-skywalk.webp · Pasted image 20261220114623.png
+05/sgmy-05-fort-siloso-lift.webp · Pasted image 20261220114641.png
+06/sgmy-06-town-hall.webp · Pasted image 20261220114810.png
+08/sgmy-08-kek-lok-si-guanyin.webp · Pasted image 20261220115606.png
+08/sgmy-08-church-street-pier-front.webp · вид с улицы, знак TCE · вложение к сообщению о [Church Street Pier](https://gtwhi.com.my/church-street-pier/)
+08/sgmy-08-church-street-pier-arches.webp · лестница и арки · второе изображение в галерее, предоставлено пользователем
 
 sgmy-04-transit-card.png | Оригинальная схема для Travel, ChatGPT, 20.12.2026 | Условный вид карты, без сторонних снимков | Данные: https://simplygo.com.sg/travel-cards | Без переработки чужих изображений.
 
 sgmy-07-transit-card.png | Оригинальная схема для Travel, ChatGPT, 20.12.2026 | Условный вид карты, без сторонних снимков | Данные: https://myrapid.com.my/wp-content/uploads/2026/01/ENG-RAPID-KEMBARA-FAQ-DEC-2025.pdf#page=2 | Без переработки чужих изображений.
-
 
 sgmy-03-chengdu-skp-14.jpg — Chengdu SKP · The Paper https://m.thepaper.cn/newsDetail_forward_21238011 · https://imagepphcloud.thepaper.cn/pph/image/230/464/14.jpg
 
@@ -283,30 +277,38 @@ sgmy-03-chengdu-skp-12.jpg — Chengdu SKP · The Paper https://m.thepaper.cn/ne
 
 Гентинг-Хайлендс · день 18
 
-sgmy27-18-awana-forest.jpg · Fahmi Rosli · https://commons.wikimedia.org/wiki/File:Cable_car_featuring_nature.jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · оригинал, без изменений
-sgmy27-18-awana-chin-swee.jpg · Ariyanto · https://commons.wikimedia.org/wiki/File:2024_Genting_Highlands_kereta_gantung_skyway.jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · оригинал, без изменений
-sgmy27-18-awana-peak.jpg · Chongkian · https://commons.wikimedia.org/wiki/File:Awana_Skyway.jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · оригинал, без изменений
-sgmy27-18-skysymphony.jpg · Chongkian · https://commons.wikimedia.org/wiki/File:SkyAvenue_%282022%29.jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · оригинал, без изменений
-sgmy27-18-awana-gondola.jpg · Micolash · https://commons.wikimedia.org/wiki/File:Awana_Skyway_Gondola_lift.jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · оригинал, без изменений
+sgmy27-18-awana-forest.webp · Fahmi Rosli · https://commons.wikimedia.org/wiki/File:Cable_car_featuring_nature.jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · копия в WebP
+sgmy27-18-awana-chin-swee.webp · Ariyanto · https://commons.wikimedia.org/wiki/File:2024_Genting_Highlands_kereta_gantung_skyway.jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · копия в WebP
+sgmy27-18-awana-peak.webp · Chongkian · https://commons.wikimedia.org/wiki/File:Awana_Skyway.jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · копия в WebP
+sgmy27-18-skysymphony.webp · Chongkian · https://commons.wikimedia.org/wiki/File:SkyAvenue_%282022%29.jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · копия в WebP
+sgmy27-18-awana-gondola.webp · Micolash · https://commons.wikimedia.org/wiki/File:Awana_Skyway_Gondola_lift.jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · копия в WebP
 
 Фотографии, добавленные пользователем 25 декабря 2026 года
 
-Автор, страница источника и лицензия не указаны. PNG сохранены без изменений.
+Автор, страница источника и лицензия не указаны. Исходники получены в PNG. Для просмотра в поездке сделаны копии в WebP.
 
-sgmy27-18-chin-swee-courtyard.png
-sgmy27-18-chin-swee-temple-and-pagoda.png
-sgmy27-18-chin-swee-mountain-view.png
-sgmy27-18-chin-swee-buddha.png
-sgmy27-18-skyavenue-light-show.png
-sgmy27-19-putra-mosque-facade.png
-sgmy27-19-putra-mosque-waterfront.png
-sgmy27-19-putra-mosque-reflection.png
-sgmy27-21-batu-caves-temple-interior.png
-sgmy27-21-batu-caves-cavern-stairs.png
-sgmy27-21-batu-caves-colourful-stairs.png
-sgmy27-22-frim-suspension-bridge.png
-sgmy27-22-frim-skywalk-canopy.png
+sgmy27-18-chin-swee-courtyard.webp
+sgmy27-18-chin-swee-temple-and-pagoda.webp
+sgmy27-18-chin-swee-mountain-view.webp
+sgmy27-18-chin-swee-buddha.webp
+sgmy27-18-skyavenue-light-show.webp
+sgmy27-19-putra-mosque-facade.webp
+sgmy27-19-putra-mosque-waterfront.webp
+sgmy27-19-putra-mosque-reflection.webp
+sgmy27-21-batu-caves-temple-interior.webp
+sgmy27-21-batu-caves-cavern-stairs.webp
+sgmy27-21-batu-caves-colourful-stairs.webp
+sgmy27-22-frim-suspension-bridge.webp
+sgmy27-22-frim-skywalk-canopy.webp
 sgmy27-22-frim-skywalk-map.png
+
+10/sgmy-10-raja-tun-uda-sign.webp · Вывеска Raja Tun Uda
+https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Raja_Tun_Uda_Ferry_Terminal_signboard_%28220723%29.jpg/960px-Raja_Tun_Uda_Ferry_Terminal_signboard_%28220723%29.jpg
+[Вывеска Raja Tun Uda](https://commons.wikimedia.org/wiki/File%3ARaja_Tun_Uda_Ferry_Terminal_signboard_%28220723%29.jpg) · \*angys\* · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+10/sgmy-10-butterworth-walkway.jpg · Крытый переход к станции Butterworth
+https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Covered_walkway_connecting_KTM_Butterworth_Railway_Station_with_Butterworth_Ferry_Terminal_in_Butterworth%2C_Penang_-_53766670327.jpg/960px-Covered_walkway_connecting_KTM_Butterworth_Railway_Station_with_Butterworth_Ferry_Terminal_in_Butterworth%2C_Penang_-_53766670327.jpg
+[Крытый переход к станции Butterworth](https://commons.wikimedia.org/wiki/File%3ACovered_walkway_connecting_KTM_Butterworth_Railway_Station_with_Butterworth_Ferry_Terminal_in_Butterworth%2C_Penang_-_53766670327.jpg) · philip.mallis · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
 
 День 11 · Pangkalan Raja Tun Uda → Butterworth · фотографии для личных путевых заметок, без изменений. Свободная лицензия не указана.
 11/sgmy-11-raja-tun-uda-entrance.jpg · [RailTravel Station](https://railtravelstation.com/new-penang-ferry-georgetown-butterworth/)
@@ -342,7 +344,7 @@ https://onpenang.com/wp-content/uploads/2024/04/KL-Penang-train-Butterworth-1024
 
 Где поесть · Сингапур и Малайзия · 27.12.2026
 
-11/sgmy27-11-oldtown-side-wall.jpg · [Natsudragon](https://commons.wikimedia.org/wiki/File:Old_Uncle_with_White_Coffee.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Мурал Эрнеста Захаревича. Боковая стена у филиала Ipoh Padang.
+11/sgmy27-11-oldtown-side-wall.webp · [Natsudragon](https://commons.wikimedia.org/wiki/File:Old_Uncle_with_White_Coffee.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Мурал Эрнеста Захаревича. Боковая стена у филиала Ipoh Padang.
 
 11/sgmy27-11-oldtown-order.png · «OldTown White Coffee» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://www.oldtownmy.com/wp-content/uploads/2025/09/Menu.pdf#page=46 · https://malaymenu.my/oldtown-white-coffee-menu/
 
@@ -350,49 +352,49 @@ https://onpenang.com/wp-content/uploads/2024/04/KL-Penang-train-Butterworth-1024
 
 11/sgmy27-11-lou-wong-order.png · «Lou Wong» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://danielfooddiary.com/2024/10/07/louwong/ · https://ipoh.my/explore/lou-wong
 
-12/sgmy27-12-yong-suan-shopfront.jpg · Shades of Qaeds · [Nasi Ganja Yong Suan](https://www.flickr.com/photos/144922629@N04/48863570147) · [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) · Flickr, без изменений.
+12/sgmy27-12-yong-suan-shopfront.webp · Shades of Qaeds · [Nasi Ganja Yong Suan](https://www.flickr.com/photos/144922629@N04/48863570147) · [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) · Flickr, без изменений.
 
-12/sgmy27-12-yong-suan-counter.jpg · Shades of Qaeds · [Nasi Ganja Yong Suan](https://www.flickr.com/photos/144922629@N04/48862851283) · [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) · Flickr, без изменений.
+12/sgmy27-12-yong-suan-counter.webp · Shades of Qaeds · [Nasi Ganja Yong Suan](https://www.flickr.com/photos/144922629@N04/48862851283) · [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) · Flickr, без изменений.
 
-12/sgmy27-12-yong-suan-inside.jpg · Shades of Qaeds · [Nasi Ganja Yong Suan](https://www.flickr.com/photos/144922629@N04/48863574662) · [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) · Flickr, без изменений.
+12/sgmy27-12-yong-suan-inside.webp · Shades of Qaeds · [Nasi Ganja Yong Suan](https://www.flickr.com/photos/144922629@N04/48863574662) · [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) · Flickr, без изменений.
 
 12/sgmy27-12-yong-suan-order.png · «Kedai Kopi Yong Suan» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://pixietail78.blogspot.com/2026/07/malaysia-road-trip-day-19-ipoh.html · https://where2go.com.my/ipoh/hawker-food/nasi-ganja/
 
-04/sgmy27-04-kaya-breakfast.jpg · [Zheng Zhou](https://commons.wikimedia.org/wiki/File:Singaporean_breakfast_set_%28kaya_toast,_eggs,_and_kopi%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Пример подачи в Сингапуре, конкретная кофейня не выбрана.
+04/sgmy27-04-kaya-breakfast.webp · [Zheng Zhou](https://commons.wikimedia.org/wiki/File:Singaporean_breakfast_set_%28kaya_toast,_eggs,_and_kopi%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Пример подачи в Сингапуре, конкретная кофейня не выбрана.
 
-04/sgmy27-04-kaya-dip.jpg · [Pinklily08](https://commons.wikimedia.org/wiki/File:Kaya_toast_dip_into_soft_boiled_egg.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Как едят тост с яйцом.
+04/sgmy27-04-kaya-dip.webp · [Pinklily08](https://commons.wikimedia.org/wiki/File:Kaya_toast_dip_into_soft_boiled_egg.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Как едят тост с яйцом.
 
 04/sgmy27-04-beach-road-kopi.png · «Kaya toast & kopi» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://www.visitsingapore.com/things-to-do/dining/local-food-and-drinks/order-coffee-like-a-local/ · Сумма за набор из чек-листа «Что попробовать и купить».
 
-04/sgmy27-04-rasapura-hall.jpg · [RAGURAM RAMESHKUMAR](https://commons.wikimedia.org/wiki/File:Rasapura_Master_at_Marina_Bay_Sands_-_RAGURAM_33.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+04/sgmy27-04-rasapura-hall.webp · [RAGURAM RAMESHKUMAR](https://commons.wikimedia.org/wiki/File:Rasapura_Master_at_Marina_Bay_Sands_-_RAGURAM_33.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 04/sgmy27-04-rasapura-order.png · «Rasapura Masters» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://threebestrated.sg/food-courts/rasapura-masters-marina-bay-203728275 · https://www.marinabaysands.com/restaurants/rasapura-masters.html
 
-04/sgmy27-04-golden-garden-mcdonalds.jpg · [LN9267](https://commons.wikimedia.org/wiki/File:Gardens_by_the_Bay_McDonald%27s_08-11-2023%281%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+04/sgmy27-04-golden-garden-mcdonalds.webp · [LN9267](https://commons.wikimedia.org/wiki/File:Gardens_by_the_Bay_McDonald%27s_08-11-2023%281%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
-04/sgmy27-04-golden-garden-collect.jpg · [LN9267](https://commons.wikimedia.org/wiki/File:Gardens_by_the_Bay_McDonald%27s_08-11-2023%282%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+04/sgmy27-04-golden-garden-collect.webp · [LN9267](https://commons.wikimedia.org/wiki/File:Gardens_by_the_Bay_McDonald%27s_08-11-2023%282%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 04/sgmy27-04-golden-garden-order.png · «McDonald’s» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://www.mcdonalds.com.sg/index.php/food-menu/mcspicy · https://menussingapore.com/wp-content/uploads/2026/10/mcdonalds-menu-singapore-2026.pdf#page=1 · https://custcare.mcdonalds.com.sg/hc/en-us/articles/57903326106265-Is-the-pricing-the-same-across-all-restaurants
 
-05/sgmy27-05-katong-laksa.jpg · [JaventheAlderick](https://commons.wikimedia.org/wiki/File:Bowl_of_Katong_Laksa.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Пример блюда в Сингапуре, без привязки к лотку #02-055.
+05/sgmy27-05-katong-laksa.webp · [JaventheAlderick](https://commons.wikimedia.org/wiki/File:Bowl_of_Katong_Laksa.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Пример блюда в Сингапуре, без привязки к лотку #02-055.
 
 05/sgmy27-05-chinatown-laksa-order.png · «The Asian Makanstall» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://danielfooddiary.com/2025/01/06/theasianmakanstall/ · https://sethlui.com/the-asian-makanstall-singapore/
 
-05/sgmy27-05-zam-zam-sign.jpg · [Zairon](https://commons.wikimedia.org/wiki/File:Singapore_North_Bridge_Road_5.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+05/sgmy27-05-zam-zam-sign.webp · [Zairon](https://commons.wikimedia.org/wiki/File:Singapore_North_Bridge_Road_5.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
-05/sgmy27-05-zam-zam-kitchen.jpg · [Orderinchaos](https://commons.wikimedia.org/wiki/File:Singapore_Zam_Zam_-_Preparation_area.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+05/sgmy27-05-zam-zam-kitchen.webp · [Orderinchaos](https://commons.wikimedia.org/wiki/File:Singapore_Zam_Zam_-_Preparation_area.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 05/sgmy27-05-zam-zam-murtabak.jpg · [Orderinchaos](https://commons.wikimedia.org/wiki/File:Singapore_Zam_Zam_-_Murtabak_and_iced_tea.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 05/sgmy27-05-zam-zam-order.png · «Singapore Zam Zam» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://zamzam.sg/menu · https://zamzam.sg/menu-src/menu-002.jpg?260904
 
-06/sgmy27-06-vivocity-food-republic.jpg · [Hason-LEK-SIN](https://commons.wikimedia.org/wiki/File:Food_Republic_VivoCity_L3_10_Sept_2026.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+06/sgmy27-06-vivocity-food-republic.webp · [Hason-LEK-SIN](https://commons.wikimedia.org/wiki/File:Food_Republic_VivoCity_L3_10_Sept_2026.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 06/sgmy27-06-vivocity-sergeant-order.png · «Sergeant Chicken Rice» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://www.foodpanda.sg/restaurant/s8kr/sergeant-chicken-rice-food-republic-vivo-city?opening_type=pickup · https://foodrepublic.com.sg/our-brands/
 
-06/sgmy27-06-golden-mile-front.jpg · [Kbseah](https://commons.wikimedia.org/wiki/File:Golden_Mile_Food_Centre.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+06/sgmy27-06-golden-mile-front.webp · [Kbseah](https://commons.wikimedia.org/wiki/File:Golden_Mile_Food_Centre.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
-06/sgmy27-06-golden-mile-food-centre.jpg · [Kbseah](https://commons.wikimedia.org/wiki/File:Golden_Mile_Food_Centre,_interior_%2819866%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+06/sgmy27-06-golden-mile-food-centre.webp · [Kbseah](https://commons.wikimedia.org/wiki/File:Golden_Mile_Food_Centre,_interior_%2819866%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 06/sgmy27-06-golden-mile-order.png · «Liang Seah Street» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://sethlui.com/liang-seah-street-prawn-noodles-singapore/ · https://singaporefoodie.com/liang-seah-street-prawn-mee-at-golden-mile/
 
@@ -410,15 +412,15 @@ https://onpenang.com/wp-content/uploads/2024/04/KL-Penang-train-Butterworth-1024
 
 08/sgmy27-08-george-town-wantan-mee.jpg · suanie · [Penang Aug 09 - 68 Chulia Street wantan mee](https://www.flickr.com/photos/suanie/3924816703) · [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) · Flickr, 2009, без изменений. Та же серия, что и у снимка лотка. Chulia Street, 2009 год.
 
-09/sgmy27-09-sister-curry-mee.jpg · [JB Macatulad](https://commons.wikimedia.org/wiki/File:Curry_Mee_at_Sister_Curry_Mee_in_Penang.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+09/sgmy27-09-sister-curry-mee.webp · [JB Macatulad](https://commons.wikimedia.org/wiki/File:Curry_Mee_at_Sister_Curry_Mee_in_Penang.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 09/sgmy27-09-sister-curry-order.png · «Sister Curry Mee» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://guide.michelin.com/my/en/pulau-pinang/my-george-town/restaurant/air-itam-sister-curry-mee · https://sethlui.com/air-itam-sister-curry-mee-co-founder-passes-away-penang-malaysia-jun-2025/
 
-09/sgmy27-09-new-lane-lorong-baru.jpg · Charles Haynes · [Lorong Baru ('New Lane') Hawker Food](https://www.flickr.com/photos/87232391@N00/4221541291) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · Flickr, без изменений. Указатель улицы и один из лотков. За рисовыми блюдами к соседним стойкам.
+09/sgmy27-09-new-lane-lorong-baru.webp · Charles Haynes · [Lorong Baru ('New Lane') Hawker Food](https://www.flickr.com/photos/87232391@N00/4221541291) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · Flickr, без изменений. Указатель улицы и один из лотков. За рисовыми блюдами к соседним стойкам.
 
 09/sgmy27-09-new-lane-order.png · «New Lane» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://www.visitpenang.com/food/price-index · https://idealmagazine.co.uk/ideal-eats-new-lane-george-town-penang/
 
-09/sgmy27-09-new-lane-tables.jpg · Charles Haynes · [New Lane Hawker Center](https://www.flickr.com/photos/87232391@N00/4222237850) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · Flickr, без изменений.
+09/sgmy27-09-new-lane-tables.webp · Charles Haynes · [New Lane Hawker Center](https://www.flickr.com/photos/87232391@N00/4222237850) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · Flickr, без изменений.
 
 10/sgmy27-10-coco-nana-dessert.png · «Coco Nana» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://thesmartlocal.my/beach-cafes-penang/ · https://ferringhibay.com/
 
@@ -426,13 +428,13 @@ https://onpenang.com/wp-content/uploads/2024/04/KL-Penang-train-Butterworth-1024
 
 12/sgmy27-12-nasi-lemak-ayam.jpg · [Dr.Francostein1975](https://commons.wikimedia.org/wiki/File:Nasi_lemak_with_fried_chicken_and_fried_egg.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Пример подачи с курицей и яйцом, ресторан на снимке не установлен.
 
-13/sgmy27-13-roti-griddle.jpg · Yun Huang Yong · [Roti canai man :D](https://www.flickr.com/photos/goosmurf/8597664686) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2013, без изменений. Пример приготовления roti canai, без привязки к лавке.
+13/sgmy27-13-roti-griddle.webp · Yun Huang Yong · [Roti canai man :D](https://www.flickr.com/photos/goosmurf/8597664686) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2013, без изменений. Пример приготовления roti canai, без привязки к лавке.
 
 13/sgmy27-13-roti-canai.jpg · Yun Huang Yong · [Roti Canai](https://www.flickr.com/photos/goosmurf/8596561713) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2013, без изменений. Пример подачи roti canai.
 
 13/sgmy27-13-kopi-roti-order.png · «Завтрак в лавке» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://storage.dosm.gov.my/cpi/cpi_2026-11.pdf#page=52
 
-14/sgmy27-14-suria-klcc-park.jpg · [User:Two hundred percent .](https://commons.wikimedia.org/wiki/File:Suria_KLCC_%28park_entrance%29,_Kuala_Lumpur.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) · Wikimedia Commons, без изменений.
+14/sgmy27-14-suria-klcc-park.webp · [User:Two hundred percent .](https://commons.wikimedia.org/wiki/File:Suria_KLCC_%28park_entrance%29,_Kuala_Lumpur.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) · Wikimedia Commons, без изменений.
 
 14/sgmy27-14-dome-klcc-hall.jpg · MyLifeStory · [Dome KLCC](https://www.flickr.com/photos/mylifestory/1691222170) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2007, без изменений.
 
@@ -442,61 +444,61 @@ https://onpenang.com/wp-content/uploads/2024/04/KL-Penang-train-Butterworth-1024
 
 16/sgmy27-16-lai-foong-lala-order.png · «Lai Foong Lala Noodles» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://www.kl-lifestyle.com.my/wp-content/uploads/2025/11/KL-Lifestyle-Nov-2025-Issue-Free-e-copy.pdf#page=22 · https://danielfooddiary.com/2024/02/03/laifoonglalanoodles/ · https://guide.michelin.com/my/en/kuala-lumpur-region/kuala-lumpur/restaurant/lai-fong-lala-noodles
 
-18/sgmy27-18-jom-makan-street-food.jpg · [Chongkian](https://commons.wikimedia.org/wiki/File:Jom_Makan_Street_Food.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+18/sgmy27-18-jom-makan-street-food.webp · [Chongkian](https://commons.wikimedia.org/wiki/File:Jom_Makan_Street_Food.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 18/sgmy27-18-jom-makan-orders.png · «Jom Makan Street Food» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://www.rwgenting.com/en/things-to-do/dining/jom-makan-street-food.html · https://www.rwgenting.com/content/rw-genting/web/en/things-to-do/shopping/skyavenue-complex.html · https://visitgenting.com/shop/jom-makan-street-food
 
-19/sgmy27-19-selera-putra-arches.jpg · [*angys*](https://commons.wikimedia.org/wiki/File:Selera_Putra.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+19/sgmy27-19-selera-putra-arches.webp · [*angys*](https://commons.wikimedia.org/wiki/File:Selera_Putra.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 19/sgmy27-19-selera-putra-orders.png · «Selera Putra» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://storage.dosm.gov.my/cpi/cpi_2026-11.pdf#page=52 · https://souqputrajaya.com/ · https://wanderlog.com/place/details/7296358/selera-putra-souq-putrajaya
 
-20/sgmy27-20-teh-tarik-pour.jpg · [Cheng from Austin, US](https://commons.wikimedia.org/wiki/File:Teh_tarik_man_pulling_tea.jpg) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) · Wikimedia Commons, без изменений. Пример техники приготовления.
+20/sgmy27-20-teh-tarik-pour.webp · [Cheng from Austin, US](https://commons.wikimedia.org/wiki/File:Teh_tarik_man_pulling_tea.jpg) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) · Wikimedia Commons, копия в WebP. Пример техники приготовления.
 
 20/sgmy27-20-teh-tarik-breakfast.png · «Чай и roti canai» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://storage.dosm.gov.my/cpi/cpi_2026-11.pdf#page=52
 
 20/sgmy27-20-roti-telur-teh-tarik.jpg · [Azreey](https://commons.wikimedia.org/wiki/File:Roti_Telur_and_Teh_Tarik.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Пример подачи лепёшки с яйцом и чая.
 
-25/sgmy27-25-nu-sentral-atrium.jpg · [*angys*](https://commons.wikimedia.org/wiki/File:Nu_Sentral_interior_%28211110%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Атриум торгового центра.
+25/sgmy27-25-nu-sentral-atrium.webp · [*angys*](https://commons.wikimedia.org/wiki/File:Nu_Sentral_interior_%28211110%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Атриум торгового центра.
 
 25/sgmy27-25-quizinn-rice-order.png · «Quizinn by Rasa» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://www.nusentral.com/portfolio-item/quizinn-by-rasa-food-arena/ · https://storage.dosm.gov.my/cpi/cpi_2026-11.pdf#page=52 · https://wanderlog.com/place/details/9818983
 
-04/sgmy27-04-rasapura-stands.jpg · Choo Yut Shing · [Rasapura Masters](https://www.flickr.com/photos/25802865@N08/54953578662) · [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/) · Flickr, 2025, без изменений.
+04/sgmy27-04-rasapura-stands.webp · Choo Yut Shing · [Rasapura Masters](https://www.flickr.com/photos/25802865@N08/54953578662) · [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/) · Flickr, 2025, без изменений.
 
-04/sgmy27-04-chicken-rice-example.jpg · [Pauloleong2002](https://commons.wikimedia.org/wiki/File:Hainanese_chicken_rice_in_Singapore.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Пример подачи в Сингапуре, без привязки к прилавку.
+04/sgmy27-04-chicken-rice-example.webp · [Pauloleong2002](https://commons.wikimedia.org/wiki/File:Hainanese_chicken_rice_in_Singapore.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Пример подачи в Сингапуре, без привязки к прилавку.
 
-05/sgmy27-05-chinatown-complex-front.jpg · [LN9267](https://commons.wikimedia.org/wiki/File:Chinatown_Complex_09-11-2023%281%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+05/sgmy27-05-chinatown-complex-front.webp · [LN9267](https://commons.wikimedia.org/wiki/File:Chinatown_Complex_09-11-2023%281%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 08/sgmy27-08-chulia-wantan-stall.jpg · suanie · [Penang Aug 09 - 67 Chulia Street wantan mee](https://www.flickr.com/photos/suanie/3925601762) · [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) · Flickr, 2009, без изменений.
 
-09/sgmy27-09-sister-curry-mee-front.jpg · Yun Huang Yong · [Breakfast #1: Sister Curry Mee, since 1946](https://www.flickr.com/photos/goosmurf/34991480604) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2016, без изменений.
+09/sgmy27-09-sister-curry-mee-front.webp · Yun Huang Yong · [Breakfast #1: Sister Curry Mee, since 1946](https://www.flickr.com/photos/goosmurf/34991480604) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2016, без изменений.
 
-09/sgmy27-09-sister-curry-mee-2016.jpg · WIL · [Sister Curry Mee Ayer Itam](https://www.flickr.com/photos/14320857@N08/28972203551) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2016, без изменений.
+09/sgmy27-09-sister-curry-mee-2016.webp · WIL · [Sister Curry Mee Ayer Itam](https://www.flickr.com/photos/14320857@N08/28972203551) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2016, без изменений.
 
 09/sgmy27-09-chee-cheong-fun.jpg · Santo Chino · [Macallister Street Hawkers](https://www.flickr.com/photos/santochino/3278492999) · [CC BY-NC 2.0](https://creativecommons.org/licenses/by-nc/2.0/) · Flickr, 2009, без изменений. Пример пенангского блюда с Jalan Macalister, точный прилавок не определён.
 
 11/sgmy27-11-oldtown-white-coffee.jpg · [Hhaithait](https://commons.wikimedia.org/wiki/File:IpohWhiteCoffee..jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) · Wikimedia Commons, без изменений. Подача в сети OldTown White Coffee. Филиал не установлен.
 
-12/sgmy27-12-ipoh-nasi-ganja.jpg · byte · [Nasi ganja. People brave the queues for takeaway. Lines are long. Food so good #ipoh #perak](https://www.flickr.com/photos/17956027@N00/27159809662) · [CC BY-NC-ND 2.0](https://creativecommons.org/licenses/by-nc-nd/2.0/) · Flickr, без изменений. Пример подачи в Ипохе. В описании снимка указано блюдо, заведение не названо.
+12/sgmy27-12-ipoh-nasi-ganja.webp · byte · [Nasi ganja. People brave the queues for takeaway. Lines are long. Food so good #ipoh #perak](https://www.flickr.com/photos/17956027@N00/27159809662) · [CC BY-NC-ND 2.0](https://creativecommons.org/licenses/by-nc-nd/2.0/) · Flickr, без изменений. Пример подачи в Ипохе. В описании снимка указано блюдо, заведение не названо.
 
-all/sgmy27-all-tekka-centre.jpg · [Nick-D](https://commons.wikimedia.org/wiki/File:Hawker_market_in_the_Tekka_Centre_September_2015.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+all/sgmy27-all-tekka-centre.webp · [Nick-D](https://commons.wikimedia.org/wiki/File:Hawker_market_in_the_Tekka_Centre_September_2015.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 all/sgmy27-all-tekka-kopi.png · «Tekka Centre» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://wheretoeat.com.sg/best-stalls-at-tekka-market/ · https://www.generationcoffee.sg/pages/faqs · Стоимость набора из чек-листа поездки.
 
-all/sgmy27-all-albert-centre-front.jpg · [Kbseah](https://commons.wikimedia.org/wiki/File:Albert_Centre_Market_and_Food_Centre,_exterior.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+all/sgmy27-all-albert-centre-front.webp · [Kbseah](https://commons.wikimedia.org/wiki/File:Albert_Centre_Market_and_Food_Centre,_exterior.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
-all/sgmy27-all-albert-centre-inside.jpg · [Kbseah](https://commons.wikimedia.org/wiki/File:Albert_Centre_Market_and_Food_Centre,_interior.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+all/sgmy27-all-albert-centre-inside.webp · [Kbseah](https://commons.wikimedia.org/wiki/File:Albert_Centre_Market_and_Food_Centre,_interior.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 all/sgmy27-all-albert-centre-order.png · «Albert Centre» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://singaporehawkercentres.com/albert-centre-market-food-centre/ · https://burpple.com/tong-fong-fatt-hainanese-boneless-chicken-rice-albert-centre-mar
 
-all/sgmy27-all-maxwell-entrance.jpg · [S5A-0043](https://commons.wikimedia.org/wiki/File:%28SGP-Singapore%29_Maxwell_Food_Centre_2025-09-12.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) · Wikimedia Commons, без изменений.
+all/sgmy27-all-maxwell-entrance.webp · [S5A-0043](https://commons.wikimedia.org/wiki/File:%28SGP-Singapore%29_Maxwell_Food_Centre_2025-09-12.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) · Wikimedia Commons, без изменений.
 
-all/sgmy27-all-maxwell-hall.jpg · [S5A-0043](https://commons.wikimedia.org/wiki/File:%28SGP-Singapore%29_Maxwell_Food_Centre_Interior_2025-09-12.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) · Wikimedia Commons, без изменений.
+all/sgmy27-all-maxwell-hall.webp · [S5A-0043](https://commons.wikimedia.org/wiki/File:%28SGP-Singapore%29_Maxwell_Food_Centre_Interior_2025-09-12.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) · Wikimedia Commons, без изменений.
 
-all/sgmy27-all-maxwell-tian-tian.jpg · [RM Bulseco from Davao City, Philippines.](https://commons.wikimedia.org/wiki/File:Hainanese_chicken_rice_in_Singapore_-_20140213.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) · Wikimedia Commons, без изменений.
+all/sgmy27-all-maxwell-tian-tian.webp · [RM Bulseco from Davao City, Philippines.](https://commons.wikimedia.org/wiki/File:Hainanese_chicken_rice_in_Singapore_-_20140213.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) · Wikimedia Commons, копия в WebP.
 
 all/sgmy27-all-maxwell-or-chinatown.png · «Два обеда в Чайнатауне» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://morebetter.sg/blog/chinatown-food-singapore · https://sethlui.com/char-kway-teow-showdown-singapore/ · https://www.tiantianchickenrice.com.sg/pages/outlets · https://www.thebestsingapore.com/biz-review/tian-tian-hainanese-chicken-rice/
 
-all/sgmy27-all-lau-pa-sat-satay-street.jpg · [kallerna](https://commons.wikimedia.org/wiki/File:Satay_Street_Lau_Pa_Sat_Singapore.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+all/sgmy27-all-lau-pa-sat-satay-street.webp · [kallerna](https://commons.wikimedia.org/wiki/File:Satay_Street_Lau_Pa_Sat_Singapore.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 all/sgmy27-all-satay-grill.jpg · Dion Hinchcliffe · [Getting the famous chicken satay skewers at Lau Pa Sat](https://www.flickr.com/photos/dionhinchcliffe/5646200737) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · Flickr, 2011, без изменений.
 
@@ -504,27 +506,27 @@ all/sgmy27-all-satay-plate.jpg · Dion Hinchcliffe · [chicken satay skewers @ L
 
 all/sgmy27-all-satay-order.png · «Satay Street» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://www.laupasat.sg/sataystreet/ · https://www.sgjbrtslink.com/food/sg-b13-satay-street.html · https://www.livingsingapore.com/lau-pa-sat-satay-street/
 
-all/sgmy27-all-jumbo-riverside-front.jpg · Choo Yut Shing · [JUMBO Seafood](https://www.flickr.com/photos/25802865@N08/54041806835) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2024, без изменений.
+all/sgmy27-all-jumbo-riverside-front.webp · Choo Yut Shing · [JUMBO Seafood](https://www.flickr.com/photos/25802865@N08/54041806835) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2024, без изменений.
 
 all/sgmy27-all-jumbo-riverside-price.png · «JUMBO Riverside Point» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://www.jumboseafood.com.sg/en/riverside-point · https://jumbogroup.sg/eMenus/JS/JR_ALCMenu.pdf#page=30 · https://jumbogroup.sg/eMenus/JS/JR_ALCMenu.pdf#page=21
 
-all/sgmy27-all-singapore-chilli-crab.jpg · [Zheng Zhou](https://commons.wikimedia.org/wiki/File:Singaporean_chili_crab_%28made_with_mud_crab%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Пример чили-краба в Сингапуре, без привязки к филиалу.
+all/sgmy27-all-singapore-chilli-crab.webp · [Zheng Zhou](https://commons.wikimedia.org/wiki/File:Singaporean_chili_crab_%28made_with_mud_crab%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Пример чили-краба в Сингапуре, без привязки к филиалу.
 
 all/sgmy27-all-founder-shop.jpg · Jnzl's Photos · [Founder Bak Kut Teh eatery along Balestier Road](https://www.flickr.com/photos/surveying/14254573090) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2014, без изменений.
 
 all/sgmy27-all-founder-hall.jpg · Jnzl's Photos · [Packed at dinner time: Founder Bak Kut Teh eatery along Balestier Road](https://www.flickr.com/photos/surveying/14418059606) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2014, без изменений.
 
-all/sgmy27-all-founder-bak-kut-teh.jpg · [Zheng Zhou](https://commons.wikimedia.org/wiki/File:Bak_kut_teh_%28Founder_bak_kut_teh%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+all/sgmy27-all-founder-bak-kut-teh.webp · [Zheng Zhou](https://commons.wikimedia.org/wiki/File:Bak_kut_teh_%28Founder_bak_kut_teh%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 all/sgmy27-all-founder-order.png · «Founder Bak Kut Teh» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://founderbkt.com.sg/en/our-outlets · https://singaporehawkercentres.com/founder-bak-kut-teh/
 
-all/sgmy27-all-old-airport-road-front.jpg · [Kbseah](https://commons.wikimedia.org/wiki/File:51_Old_Airport_Road_Food_Centre,_exterior.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+all/sgmy27-all-old-airport-road-front.webp · [Kbseah](https://commons.wikimedia.org/wiki/File:51_Old_Airport_Road_Food_Centre,_exterior.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
-all/sgmy27-all-toa-payoh-rojak.jpg · Richard Lee · [Old Airport Road - Toa Payoh Rojak](https://www.flickr.com/photos/70109407@N00/8369835287) · [CC BY-NC-ND 2.0](https://creativecommons.org/licenses/by-nc-nd/2.0/) · Flickr, 2012, без изменений.
+all/sgmy27-all-toa-payoh-rojak.webp · Richard Lee · [Old Airport Road - Toa Payoh Rojak](https://www.flickr.com/photos/70109407@N00/8369835287) · [CC BY-NC-ND 2.0](https://creativecommons.org/licenses/by-nc-nd/2.0/) · Flickr, 2012, без изменений.
 
 all/sgmy27-all-toa-payoh-order.png · «Toa Payoh Rojak» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://oldairportroadfoodcentre.com/toa-payoh-rojak/ · https://singaporehawkercentres.com/toa-payoh-rojak/
 
-all/sgmy27-all-line-clear-entrance.jpg · Krista · [line clear nasi kandar entrance](https://www.flickr.com/photos/scaredykat/4431262520) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2010, без изменений.
+all/sgmy27-all-line-clear-entrance.webp · Krista · [line clear nasi kandar entrance](https://www.flickr.com/photos/scaredykat/4431262520) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2010, без изменений.
 
 all/sgmy27-all-line-clear-counter.jpg · Krista · [line clear nasi kandar serving](https://www.flickr.com/photos/scaredykat/4430493515) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2010, без изменений.
 
@@ -536,7 +538,7 @@ all/sgmy27-all-one-corner-order.png · «One Corner Cafe» · авторская
 
 all/sgmy27-all-assam-laksa-penang.jpg · Jonathan Lin · [Assam Laksa](https://www.flickr.com/photos/jonolist/3754069349) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · Flickr, 2009, без изменений. Пример блюда с Gurney Drive. Не фото One Corner.
 
-all/sgmy27-all-teochew-chendul-stall.jpg · jhecking · [Penang Road famous Teochew Chendul](https://www.flickr.com/photos/27844104@N00/2274568480) · [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) · Flickr, без изменений.
+all/sgmy27-all-teochew-chendul-stall.webp · jhecking · [Penang Road famous Teochew Chendul](https://www.flickr.com/photos/27844104@N00/2274568480) · [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) · Flickr, без изменений.
 
 all/sgmy27-all-teochew-chendul-bowl.jpg · Eugene Phoen · [Penang Road Famous Teochew Chendul](https://www.flickr.com/photos/57929952@N07/46897209552) · [CC BY-NC-ND 2.0](https://creativecommons.org/licenses/by-nc-nd/2.0/) · Flickr, без изменений.
 
@@ -548,25 +550,25 @@ all/sgmy27-all-penang-hokkien-mee.jpg · [Melissa Law](https://commons.wikimedia
 
 all/sgmy27-all-presgrave-hokkien-order.png · «888 Hokkien Mee» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://guide.michelin.com/en/pulau-pinang/my-george-town/restaurant/888-hokkien-mee-lebuh-presgrave · https://where2go.com.my/penang/hawker-food/888-hokkien-mee/
 
-all/sgmy27-all-kimberley-street.jpg · Philip Mallis · [Hawker stalls on Lebuh Kimberley (Kimberley Street) in George Town, Penang](https://www.flickr.com/photos/philipmallis/53799428668) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · Flickr, 2024, без изменений.
+all/sgmy27-all-kimberley-street.webp · Philip Mallis · [Hawker stalls on Lebuh Kimberley (Kimberley Street) in George Town, Penang](https://www.flickr.com/photos/philipmallis/53799428668) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · Flickr, 2024, без изменений.
 
 all/sgmy27-all-red-garden-tables.jpg · [User: (WT-shared) Shoestring at  wts wikivoyage](https://commons.wikimedia.org/wiki/File:Red_Garden_Food_Paradise,_Georgetown,_Penang,_Malaysia.JPG) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 all/sgmy27-all-kimberley-red-garden-order.png · «Вечерние лотки» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://where2go.com.my/penang/hawker-food/kimberley-street/ · https://redgarden-food.com/ · Цена лапши из чек-листа.
 
-all/sgmy27-all-penang-char-koay-teow.jpg · [Lim Ee Thong](https://commons.wikimedia.org/wiki/File:Penang_Char_Kuey_Teow_%28Stir_fried_flat_rice_noodle%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений. Пример пенангской char koay teow.
+all/sgmy27-all-penang-char-koay-teow.webp · [Lim Ee Thong](https://commons.wikimedia.org/wiki/File:Penang_Char_Kuey_Teow_%28Stir_fried_flat_rice_noodle%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, копия в WebP. Пример пенангской char koay teow.
 
 all/sgmy27-all-ghee-hiang-pastry.png · «Ghee Hiang» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://ghee-hiang.com/find-us/ · https://ghee-hiang.justorder.today/v2/product/small-tau-sar-pneah-16pcs
 
 all/sgmy27-all-ghee-hiang-pack.jpg · babe_kl · [DSC01338](https://www.flickr.com/photos/babeinthecitykl/428835954) · [CC BY-NC 2.0](https://creativecommons.org/licenses/by-nc/2.0/) · Flickr, 2007, без изменений. Старая коробка больших Tau Sar Pneah, 2007 год. Сверять по названию и числу штук в упаковке.
 
-all/sgmy27-all-kong-heng-coffee-shop.jpg · [Michael](https://commons.wikimedia.org/wiki/File:Ipoh_Kong_Heng.jpg) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) · Wikimedia Commons, без изменений.
+all/sgmy27-all-kong-heng-coffee-shop.webp · [Michael](https://commons.wikimedia.org/wiki/File:Ipoh_Kong_Heng.jpg) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) · Wikimedia Commons, без изменений.
 
 all/sgmy27-all-kong-heng-orders.png · «Kedai Kopi Kong Heng» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://wanderlog.com/place/details/507295/kong-heng-coffee-shop · Диапазон из чек-листа.
 
 all/sgmy27-all-ipoh-hor-fun.jpg · GT#2...Off permanently · [Local food - shredded chicken ipoh hor fun](https://www.flickr.com/photos/j0035002_2/48129161312) · [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/) · Flickr, 2019, без изменений. Пример подачи блюда, место съёмки не подтверждено.
 
-all/sgmy27-all-onn-kee-sign.jpg · [Slleong](https://commons.wikimedia.org/wiki/File:Onn_Kee_Restaurant_1.jpg) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) · Wikimedia Commons, без изменений.
+all/sgmy27-all-onn-kee-sign.webp · [Slleong](https://commons.wikimedia.org/wiki/File:Onn_Kee_Restaurant_1.jpg) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) · Wikimedia Commons, без изменений.
 
 all/sgmy27-all-onn-kee-order.png · «Onn Kee» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://ipoh.my/explore/onn-kee · https://burpple.com/restoran-ong-kee-tauge-ayam
 
@@ -574,32 +576,115 @@ all/sgmy27-all-banana-leaf-meal.jpg · CCFoodTravel.com · [P2121923](https://ww
 
 all/sgmy27-all-vishal-orders.png · «Vishal Food & Catering» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://www.vishalfood.com/ · https://www.citybreakgeek.com/kuala-lumpur/where-to-eat/ · https://www.foodpanda.my/restaurant/c5ig/vishal-food?opening_type=pickup
 
-all/sgmy27-all-hutong-escalator.jpg · [*angys*](https://commons.wikimedia.org/wiki/File:Lot_10_Hutong_escalator_entrance_%28211030%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+all/sgmy27-all-hutong-escalator.webp · [*angys*](https://commons.wikimedia.org/wiki/File:Lot_10_Hutong_escalator_entrance_%28211030%29.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
-all/sgmy27-all-hutong-hall.jpg · [Brownc](https://commons.wikimedia.org/wiki/File:Lot_10_Hutong_View_1.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
+all/sgmy27-all-hutong-hall.webp · [Brownc](https://commons.wikimedia.org/wiki/File:Lot_10_Hutong_View_1.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Wikimedia Commons, без изменений.
 
 all/sgmy27-all-hutong-orders.png · «Lot 10 Hutong» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://sethlui.com/lot-10-hutong-food-guide-malaysia/ · https://bubiguide.com/lot-10-hutong-food-court/ · https://shopklcc.com/shop/pin-qian-klang-bak-kut-teh · Сумма на десерт из чек-листа.
 
 all/sgmy27-all-hutong-cendol.jpg · Yun Huang Yong · [Meal #6 - a delicious cendol to top it all off](https://www.flickr.com/photos/goosmurf/8624098541) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2013, без изменений.
 
-all/sgmy27-all-jalan-alor-at-night.jpg · [John Walker from Chicago, IL, USA](https://commons.wikimedia.org/wiki/File:Street_food_at_Jalan_Alor,_Kuala_Lumpur,_Malaysia.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) · Wikimedia Commons, без изменений.
+all/sgmy27-all-jalan-alor-at-night.webp · [John Walker from Chicago, IL, USA](https://commons.wikimedia.org/wiki/File:Street_food_at_Jalan_Alor,_Kuala_Lumpur,_Malaysia.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) · Wikimedia Commons, без изменений.
 
 all/sgmy27-all-petaling-alor-snacks.png · «Два коротких перекуса» · авторская памятка для Travel, 27.12.2026 · собственная вёрстка и графика, без снимков меню · https://where2go.com.my/kuala-lumpur/drinks/air-mata-kucing/ · https://wanderlog.com/place/details/1468692 · https://www.cktravels.com/jalan-alor-food-street-kuala-lumpur/ · Плановый диапазон из чек-листа.
 
-all/sgmy27-all-apam-balik.jpg · Yun Huang Yong · [Apam Balik](https://www.flickr.com/photos/goosmurf/8634313524) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2013, без изменений. Пример приготовления apam balik в Малайзии, конкретный лоток не установлен.
+all/sgmy27-all-apam-balik.webp · Yun Huang Yong · [Apam Balik](https://www.flickr.com/photos/goosmurf/8634313524) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2013, копия в WebP. Пример приготовления apam balik в Малайзии, конкретный лоток не установлен.
 
 06/sgmy27-06-golden-mile-prawn-noodles.jpg · Myna Bird · [IMG_0374](https://www.flickr.com/photos/myna_bird/7233406660) · [CC BY-NC 2.0](https://creativecommons.org/licenses/by-nc/2.0/) · Flickr, 2012, без изменений. Пример подачи лапши в Golden Mile Food Centre. Стойка не установлена.
 
 04/sgmy27-04-mcspicy-singapore.jpg · Felix Chia · [My #foodporn series. | $2.90 McSpicy. Grab it before the offer ends!](https://www.flickr.com/photos/felixchia/6931441275) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2012, без изменений. Пример бургера в Сингапуре. Фото из другого филиала, цена из названия снимка устарела.
 
-07/sgmy27-07-changi-t4-heritage-zone.jpg · Choo Yut Shing · [Changi Airport Terminal 4 (Open House)](https://www.flickr.com/photos/25802865@N08/36349910250) · [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) · Flickr, 2017, без изменений. Транзитная зона T4 в Changi. Разноцветные дома Heritage Zone по пути к выходам. Сама стойка Heavenly Wang в кадр не попала.
+07/sgmy27-07-changi-t4-heritage-zone.webp · Choo Yut Shing · [Changi Airport Terminal 4 (Open House)](https://www.flickr.com/photos/25802865@N08/36349910250) · [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) · Flickr, 2017, копия в WebP. Транзитная зона T4 в Changi. Разноцветные дома Heritage Zone по пути к выходам. Сама стойка Heavenly Wang в кадр не попала.
 
-07/sgmy27-07-penang-char-hor-fun.jpg · Charles Haynes · [Char Hor Fun](https://www.flickr.com/photos/haynes/4225062126) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · Flickr, 2009, без изменений. Пример лапши в подливке на Пенанге, снятый у другого продавца. Начинка в Food Hall на выбор.
+07/sgmy27-07-penang-char-hor-fun.webp · Charles Haynes · [Char Hor Fun](https://www.flickr.com/photos/haynes/4225062126) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · Flickr, 2009, без изменений. Пример лапши в подливке на Пенанге, снятый у другого продавца. Начинка в Food Hall на выбор.
 
-13/sgmy27-13-nasi-campur-trays.jpg · Alpha · [Nasi campur vendor - Tanjung Api Fish Market](https://www.flickr.com/photos/avlxyz/7731141640) · [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) · Flickr, 2012, без изменений. Пример раздачи на рынке Tanjung Api. Снято за пределами Кампунг-Бару.
+13/sgmy27-13-nasi-campur-trays.webp · Alpha · [Nasi campur vendor - Tanjung Api Fish Market](https://www.flickr.com/photos/avlxyz/7731141640) · [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) · Flickr, 2012, без изменений. Пример раздачи на рынке Tanjung Api. Снято за пределами Кампунг-Бару.
 
 13/sgmy27-13-nasi-campur-plate.jpg · azedkae · [Nasi campur lauk at my aunt's #travel #malaysia #kualalumpur #food #homecooked](https://www.flickr.com/photos/azedkae/11290746685) · [CC BY-NC-ND 2.0](https://creativecommons.org/licenses/by-nc-nd/2.0/) · Flickr, 2013, без изменений. Пример домашней подачи в Куала-Лумпуре.
 
-14/sgmy27-14-nasi-goreng-kampung.jpg · shankar s. · [Nasi Goreng Kampung](https://www.flickr.com/photos/shankaronline/11967588375) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2013, без изменений. Пример малайзийской подачи блюда в Сабахе. Снято в Poring Hot Springs, за пределами Куала-Лумпура.
+14/sgmy27-14-nasi-goreng-kampung.webp · shankar s. · [Nasi Goreng Kampung](https://www.flickr.com/photos/shankaronline/11967588375) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Flickr, 2013, без изменений. Пример малайзийской подачи блюда в Сабахе. Снято в Poring Hot Springs, за пределами Куала-Лумпура.
 
 all/sgmy27-all-tau-sar-pneah-example.jpg · Carina Ong · [bebola](https://www.flickr.com/photos/carinasuyin/299915839) · [CC BY-NC-ND 2.0](https://creativecommons.org/licenses/by-nc-nd/2.0/) · Flickr, 2005, без изменений. Пример выпечки с бобовой начинкой, пекарня неизвестна.
+
+-------------------
+
+Файлы из ранних подборок · учёт на 28.12.2026
+
+В метаданных пяти фотографий указан автор. Лицензию по имени автора установить нельзя.
+
+sgmy-11-brickfields.webp · EXIF Artist — Maxim Shesterikov
+sgmy-13-petronas-skyline.webp · EXIF Artist — CEphoto / Uwe Aranas
+sgmy-13-symphony-lake.webp · EXIF Artist — Marcin Konsek
+sgmy-15-petaling-street.webp · EXIF Artist — Maxim Shesterikov
+sgmy-18-putra-mosque.jpg · EXIF Artist — CEphoto / Uwe Aranas
+
+У следующих файлов нет однозначной привязки к первоисточнику в подборке. Сгруппированы по папкам, чтобы их было легко найти при уточнении авторства.
+
+03 · 19
+sgmy-03-active-garden-01.webp, sgmy-03-active-garden-02.webp, sgmy-03-active-garden-03.webp, sgmy-03-changi-01.webp
+sgmy-03-changi-02.webp, sgmy-03-changi-03.webp, sgmy-03-esplanade-theatres.webp, sgmy-03-helix-bridge-01.webp
+sgmy-03-helix-bridge-02.webp, sgmy-03-heritage-gardens-01.webp, sgmy-03-heritage-gardens-02.webp, sgmy-03-heritage-gardens.webp
+sgmy-03-jubilee-bridge.webp, sgmy-03-merlion-01.webp, sgmy-03-merlion-02.webp, sgmy-03-supertrees-01.webp
+sgmy-03-supertrees-02.webp, sgmy-03-supertrees-03.webp, sgmy-03-supertrees-04.webp
+
+04 · 11
+sgmy-04-chinatown-01.webp, sgmy-04-chinatown-02.webp, sgmy-04-chinatown-03.webp, sgmy-04-chinatown-04.webp
+sgmy-04-kampong-gelam-01.webp, sgmy-04-kampong-gelam-02.webp, sgmy-04-kampong-gelam-03.webp, sgmy-04-orchid-garden-01.webp
+sgmy-04-orchid-garden-02.webp, sgmy-04-orchid-garden-03.webp, sgmy-04-swan-lake-01.webp
+
+05 · 6
+sgmy-05-southern-ridges-01.webp, sgmy-05-southern-ridges-02.webp, sgmy-05-southern-ridges-03.webp, sgmy-05-southern-ridges-04.webp
+sgmy-05-telok-blangah-01.webp, sgmy-05-telok-blangah-02.webp
+
+06 · 1
+sgmy-06-esplanade.jpg
+
+07 · 10
+sgmy-07-armenian-street-01.webp, sgmy-07-armenian-street-02.webp, sgmy-07-armenian-street.webp, sgmy-07-chew-jetty-01.webp
+sgmy-07-chew-jetty-02.webp, sgmy-07-chew-jetty-03.webp, sgmy-07-chulia-street-01.webp, sgmy-07-chulia-street-02.webp
+sgmy-07-khoo-kongsi-01.webp, sgmy-07-khoo-kongsi-02.webp
+
+08 · 9
+sgmy-08-hawker-centres-02.webp, sgmy-08-kek-lok-si-01.webp, sgmy-08-kek-lok-si-02.webp, sgmy-08-kek-lok-si-03.webp
+sgmy-08-komtar-01.webp, sgmy-08-komtar-02.webp, sgmy-08-peranakan-mansion-01.webp, sgmy-08-peranakan-mansion-02.webp
+sgmy-08-peranakan-mansion-03.webp
+
+09 · 12
+sgmy-09-batu-ferringhi-01.webp, sgmy-09-batu-ferringhi-02.webp, sgmy-09-batu-ferringhi-03.webp, sgmy-09-bus-101.png
+sgmy-09-kerachut-path-01.webp, sgmy-09-kerachut-path-02.webp, sgmy-09-kerachut-path-03.webp, sgmy-09-meromictic-lake-sign.webp
+sgmy-09-pantai-kerachut-01.webp, sgmy-09-pantai-kerachut-02.webp, sgmy-09-pantai-kerachut-03.webp, sgmy-09-penang-wooden-jetty.webp
+
+10 · 6
+sgmy-10-gua-tempurung-walkway.webp, sgmy-10-han-chin-pet-soo-01.webp, sgmy-10-ipoh-station.jpg, sgmy-10-penang-ferry.jpg
+sgmy-10-penang-sentral-ferry-terminal.webp, sgmy-10-raja-tun-uda.webp
+
+11 · 2
+sgmy-11-kek-lok-tong-entrance.webp, sgmy-11-kek-lok-tong-garden.jpg
+
+13 · 1
+sgmy-13-petronas-klcc.webp
+
+15 · 1
+sgmy-15-central-market.webp
+
+20 · 1
+sgmy-20-batu-caves-steps.webp
+
+22 · 2
+sgmy-22-titiwangsa-park.webp, sgmy-22-titiwangsa.jpg
+
+24 · 1
+sgmy-24-klia-terminal.webp
+
+all · 1
+sgmy-cover-kuala-lumpur.webp
+
+all/История Сингапура · 2
+geopolitics.svg, maritime-routes.svg
+
+hotels · 17
+capri_by_fraser_penang_bathroom.webp, capri_by_fraser_penang_room_amenities.jpg, capri_by_fraser_penang_twin_room.jpg, ibis_styles_sri_damansara_bedroom_1.jpg
+ibis_styles_sri_damansara_bedroom_2.jpg, ibis_styles_sri_damansara_shower.jpg, ibis_styles_sri_damansara_vanity.jpg, mu_petite_ipoh_bathroom.jpg
+mu_petite_ipoh_exterior.jpg, mu_petite_ipoh_queen_room.jpg, mu_petite_ipoh_queen_room_alt.jpg, residence_kl_city_centre_bedroom.jpg
+residence_kl_city_centre_living_dining.jpg, residence_kl_city_centre_living_tv.jpg, the_pod_beach_road_1.webp, the_pod_beach_road_2.jpg
+the_pod_beach_road_3.jpg

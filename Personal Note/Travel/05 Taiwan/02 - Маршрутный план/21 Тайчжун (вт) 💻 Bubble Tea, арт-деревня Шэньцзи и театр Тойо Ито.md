@@ -70,9 +70,9 @@ routes:
 ```gallery
 title: "Chun Shui Tang Original Store"
 images: [
-  "Pasted image 20260929114241.png",
-  "Pasted image 20260929114328.png",
-  "Pasted image 20260929114354.png"
+  "Pasted image 20260929114241.webp",
+  "Pasted image 20260929114328.webp",
+  "Pasted image 20260929114354.webp"
 ]
 ```
 
@@ -94,9 +94,9 @@ images: [
 ```gallery
 title: "Shenji New Village"
 images: [
-  "Pasted image 20260929115020.png",
-  "Pasted image 20260929115037.png",
-  "Pasted image 20260929115114.png"
+  "Pasted image 20260929115020.webp",
+  "Pasted image 20260929115037.webp",
+  "Pasted image 20260929115114.webp"
 ]
 ```
 
@@ -112,10 +112,10 @@ images: [
 ```gallery
 title: "Calligraphy Greenway и Park Lane"
 images: [
-  "Pasted image 20260929115238.png",
-  "Pasted image 20260929115336.png",
-  "Pasted image 20260929115306.png",
-  "Pasted image 20260929115322.png"
+  "Pasted image 20260929115238.webp",
+  "Pasted image 20260929115336.webp",
+  "Pasted image 20260929115306.webp",
+  "Pasted image 20260929115322.webp"
 ]
 ```
 

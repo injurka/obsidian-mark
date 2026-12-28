@@ -1,66 +1,41 @@
-# Progressive Hydration
+# Progressive Hydration · в каком порядке подключать действия
 
-## Что это и какую боль решаем?
-Прогрессивная гидратация — это стратегия, при которой процесс оживления (гидратации) страницы разбивается на части и выполняется постепенно с течением времени или по мере необходимости.
-**Боль:** Даже при частичной гидратации, если интерактивных элементов много, браузер может "поперхнуться" выполнением всего JS в один момент, блокируя Main Thread и ухудшая метрику FID (First Input Delay) / INP (Interaction to Next Paint).
+На телефоне сразу видна кнопка «Продолжить», а редактор отзывов находится ниже нескольких экранов текста. Если оба блока начинают подключаться одновременно, обработка тяжёлого редактора может задержать первое действие. Распределим работу по моменту, когда она нужна читателю.
 
-## Как это работает?
-Вместо того чтобы гидрировать всё сразу на событии `DOMContentLoaded`, мы расставляем приоритеты:
-1. Гидрируем видимую часть (Above the fold).
-2. Гидрируем невидимые части при скролле (Intersection Observer).
-3. Гидрируем элементы при наведении (hover) или клике.
-4. Откладываем гидратацию тяжелых компонентов (Idle).
-
-## Архитектура
 ```mermaid
-gantt
-    title Progressive Hydration Timeline
-    dateFormat  YYYY-MM-DD
-    axisFormat %S
-    
-    section Network
-    Download HTML       :done,    2023-01-01, 1ds
-    Download JS Bundle  :active,  1s, 3s
-    
-    section Main Thread
-    Hydrate Hero Section (Priority 1) :crit, 3s, 4s
-    Hydrate Footer (On Scroll)        :      6s, 7s
-    Hydrate Modal (On Hover/Click)    :      9s, 10s
+sequenceDiagram
+  participant H as HTML
+  participant U as Читатель
+  participant B as Браузер
+  H-->>U: Заголовок и обычная ссылка на чтение
+  H->>B: Подключение основных действий
+  U->>B: Прокрутка к отзывам
+  B->>B: Подключение панели до входа в экран
+  B-->>U: Доступен редактор
 ```
 
-## Примеры кода
-**Паттерн: Гидратация по Intersection Observer (псевдокод)**
-```tsx
-import { useState, useEffect, useRef } from 'react';
+## Vue 3.5 и более новые версии с SSR
 
-function withProgressiveHydration(Component) {
-  return function HydrationWrapper(props) {
-    const [shouldHydrate, setShouldHydrate] = useState(false);
-    const ref = useRef(null);
+```vue
+<script setup lang="ts">
+import { defineAsyncComponent, hydrateOnVisible } from "vue"
 
-    useEffect(() => {
-      const observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldHydrate(true);
-          observer.disconnect();
-        }
-      });
-      if (ref.current) observer.observe(ref.current);
-      return () => observer.disconnect();
-    }, []);
+const ReviewPanel = defineAsyncComponent({
+  loader: () => import("./ReviewPanel.vue"),
+  hydrate: hydrateOnVisible({ rootMargin: "300px" })
+})
+</script>
 
-    // До гидратации возвращаем статический HTML (от SSR), 
-    // после - полноценный компонент
-    return (
-      <div ref={ref} suppressHydrationWarning>
-        {shouldHydrate ? <Component {...props} /> : <div dangerouslySetInnerHTML={{ __html: '' }} />}
-      </div>
-    );
-  };
-}
+<template>
+  <a href="/books/42/read">Продолжить чтение</a>
+  <ReviewPanel />
+</template>
 ```
 
-## Неочевидные нюансы и трейдоффы
-- **Потерянные события (Lost Clicks):** Если пользователь кликнет на кнопку до того, как компонент успел гидрироваться (например, скрипт загружался по наведению, но пользователь кликнул очень быстро), событие пропадет. Решение: библиотеки-перехватчики (event replaying), которые запоминают клики и воспроизводят их после гидратации.
-- **Сложность реализации:** Нативная поддержка во фреймворках (кроме базового Suspense) часто ограничена, приходится писать сложные обертки или использовать специфичные инструменты (Vue 3 поддерживает ленивую гидратацию из коробки).
-- **Layout Shifts:** Если отложенный компонент рендерится на клиенте иначе, чем на сервере, произойдет сдвиг верстки.
+`rootMargin` расширяет наблюдаемую область, чтобы начать гидратацию панели до попадания её в видимую часть страницы. 300 px — начальное допущение для проверки. Стратегия регулирует момент гидратации. Модуль может загрузиться раньше, поэтому отдельно сравнивайте сеть и работу основного потока.
+
+## Как понять, что момент выбран неверно
+
+Ограничьте скорость CPU и быстро перейдите к отзывам, в том числе по ссылке на фрагмент страницы. Попробуйте сразу поставить курсор в редактор. Если первое действие не обрабатывается, увеличьте запас, вынесите основное действие в простую форму или подключите блок раньше. Если задерживается чтение вверху, проверьте, сколько панелей попало в расширенную область при старте.
+
+[[Progressive Hydration|Стратегии подключения]] · [[Partial Hydration (Rendering стратегии)]] · [[Hydration (Архитектура)]] · [[Performance Tab]] · [Стратегии гидратации Vue](https://vuejs.org/guide/components/async.html)

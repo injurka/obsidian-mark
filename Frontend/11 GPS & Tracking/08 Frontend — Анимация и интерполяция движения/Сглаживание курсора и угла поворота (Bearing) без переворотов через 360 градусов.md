@@ -1,181 +1,84 @@
 # Сглаживание курсора и угла поворота (Bearing) без переворотов через 360 градусов
 
-> [!info] Навигация
-> Родительский раздел: [[GPS & Tracking MOC]]
+[[GPS & Tracking MOC]]
 
-## Проблема «вертолетного винта» (The 360° Wrap-around Problem)
-
-В навигации и картографии азимут (курс, heading, bearing) измеряется в градусах от $0^\circ$ до $360^\circ$ по часовой стрелке от истинного Севера:
-- $0^\circ$ / $360^\circ$ — Север
-- $90^\circ$ — Восток
-- $180^\circ$ — Юг
-- $270^\circ$ — Запад
-
-Представьте автомобиль, который едет строго на север ($355^\circ$) и плавно поворачивает чуть правее ($5^\circ$). 
-Если наивный разработчик применит обычную линейную интерполяцию угла:
-
-$$\theta(t) = \theta_0 + (\theta_1 - \theta_0) \cdot t$$
-$$\Delta \theta = 5^\circ - 355^\circ = -350^\circ$$
-
-Вместо короткого поворота вправо на $+10^\circ$ стрелка или 3D-модель машинки на экране совершит безумный оборот почти на полный круг против часовой стрелки ($-350^\circ$). Этот дефект называют эффектом «вертолетного винта».
+Последний курс автомобиля 355°, новый 5°. Обычное вычитание даёт −350°, хотя физически достаточно повернуть на 10° по часовой стрелке. Чтобы на середине поворота значок смотрел на север, вычислим знаковую разность по короткой дуге.
 
 ```mermaid
 flowchart LR
-    subgraph Bug ["Наивная интерполяция (Ошибка)"]
-        direction TB
-        B1["Курс A = 355°"]
-        B2["Курс B = 5°"]
-        B3["Дельта = -350°<br/>Машина бешено крутится на 350° назад!"]
-        B1 --> B2 --> B3
-    end
-
-    subgraph Fix ["Интерполяция кратчайшей дуги (Shortest Path)"]
-        direction TB
-        F1["Курс A = 355°"]
-        F2["Курс B = 5°"]
-        F3["Нормализованная дельта = +10°<br/>Плавный поворот на 10° вправо"]
-        F1 --> F2 --> F3
-    end
+  A["355°"] -->|Короткая дуга| B["0° · север"]
+  B --> C["5°"]
+  A -.->|Прямое вычитание| D["180° · юг"]
+  D -.-> C
 ```
 
----
+## Разность и интерполяция
 
-## Математика кратчайшей дуги (Shortest Angular Distance)
-
-Чтобы найти минимальную угловую разность между двумя углами в диапазоне $[-180^\circ, +180^\circ]$, используется формула модульного смещения:
-
-$$\Delta \theta = ((\theta_1 - \theta_0 + 540^\circ) \pmod{360^\circ}) - 180^\circ$$
-
-### Доказательство работы формулы:
-1. Пусть $\theta_0 = 355^\circ$, $\theta_1 = 5^\circ$.
-2. $\theta_1 - \theta_0 = -350^\circ$.
-3. $-350 + 540 = 190^\circ$.
-4. $190 \pmod{360} = 190^\circ$.
-5. $190 - 180 = +10^\circ$.
-Результат строго равен $+10^\circ$ (поворот на 10 градусов по часовой стрелке).
-
----
-
-## TypeScript реализация: Плавный интерполятор угла
+Сохраните следующие три блока как `BearingSmoothing.ts`.
 
 ```typescript
-/**
- * Вычисляет кратчайшую угловую разность между двумя углами в градусах.
- * Возвращает значение в диапазоне [-180, +180].
- */
-export function getShortestAngleDelta(fromDeg: number, toDeg: number): number {
-  return ((((toDeg - fromDeg + 540) % 360) + 360) % 360) - 180;
+const norm = (angle: number) => ((angle % 360) + 360) % 360;
+
+export function getShortestAngleDelta(from: number, to: number) {
+  return norm(to - from + 180) - 180;
 }
 
-/**
- * Интерполирует угол от `fromDeg` к `toDeg` по кратчайшей траектории.
- * @param fromDeg Исходный угол в градусах [0..360]
- * @param toDeg Целевой угол в градусах [0..360]
- * @param t Фактор интерполяции [0..1]
- * @returns Нормализованный угол в диапазоне [0..360)
- */
-export function lerpAngle(fromDeg: number, toDeg: number, t: number): number {
-  const delta = getShortestAngleDelta(fromDeg, toDeg);
-  const interpolated = fromDeg + delta * Math.max(0, Math.min(1, t));
-  // Нормализация результата в диапазон [0..360)
-  return ((interpolated % 360) + 360) % 360;
+export function lerpAngle(from: number, to: number, t: number) {
+  const u = Math.min(1, Math.max(0, t));
+  return norm(from + getShortestAngleDelta(from, to) * u);
 }
 ```
 
----
+Оператор `%` в JavaScript возвращает остаток со знаком делимого. Двойное приведение работает и для отрицательных углов. У диапазона `[-180, 180)` на границе выбран поворот −180°. При наличии данных о направлении вращения можно разрешать эту неоднозначность по предыдущему шагу.
 
-## Вычисление Bearing по двум координатам (Forward Azimuth)
+## Начальный курс по двум координатам
 
-Часто трекеры не присылают угол курса в пакете или присылают нули, если машина двигалась слишком медленно. В таких ситуациях фронтенд должен самостоятельно вычислить курс движения между двумя гео-точками по формуле **сферической тригонометрии (Great Circle Bearing)**:
-
-$$\theta = \operatorname{atan2}\left(\sin(\Delta\lambda)\cos(\phi_2), \; \cos(\phi_1)\sin(\phi_2) - \sin(\phi_1)\cos(\phi_2)\cos(\Delta\lambda)\right)$$
-
-где $\phi_1, \phi_2$ — широты в радианах, $\Delta\lambda$ — разность долгот $(\lambda_2 - \lambda_1)$ в радианах.
+Измерение положения само по себе не даёт ориентации корпуса машины. Из двух точек на сфере можно получить начальное направление движения по кратчайшей дуге. При совпадении точек или противоположных точках сферы однозначного направления нет.
 
 ```typescript
-export function calculateBearing(
-  startLng: number,
-  startLat: number,
-  endLng: number,
-  endLat: number
-): number {
-  const toRad = Math.PI / 180;
-  const toDeg = 180 / Math.PI;
-
-  const lat1 = startLat * toRad;
-  const lat2 = endLat * toRad;
-  const dLng = (endLng - startLng) * toRad;
-
-  const y = Math.sin(dLng) * Math.cos(lat2);
-  const x =
-    Math.cos(lat1) * Math.sin(lat2) -
-    Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
-
-  const radians = Math.atan2(y, x);
-  const degrees = radians * toDeg;
-
-  // Приведение к диапазону 0..360
-  return (degrees + 360) % 360;
+export function calculateBearing(lng1: number, lat1: number,
+                                 lng2: number, lat2: number): number | null {
+  const rad = Math.PI / 180;
+  const a = lat1 * rad, b = lat2 * rad;
+  const d = getShortestAngleDelta(lng1, lng2) * rad;
+  const y = Math.sin(d) * Math.cos(b);
+  const x = Math.cos(a)*Math.sin(b) - Math.sin(a)*Math.cos(b)*Math.cos(d);
+  return Math.hypot(x, y) < 1e-12 ? null : norm(Math.atan2(y, x) / rad);
 }
 ```
 
----
+Переход от 179° к −179° по экватору даёт 90°. Если смещение сравнимо с погрешностью измерения, численно определённый курс всё равно может оказаться шумом. Для остановки нужно отдельное решение.
 
-## Фильтрация «дребезга» стоящей машины (Deadband & Low-Pass Filter)
+## Сглаживание с учётом времени
 
-Когда автомобиль стоит на светофоре, из-за естественного GPS-шума (multipath, погрешность псевдодальностей) вычисленные координаты хаотично колеблются в радиусе $1-3\text{ метров}$.
-Если в этот момент рассчитывать курс по формуле `calculateBearing`, маркер машины начнет судорожно крутиться во все стороны, как стрелка компаса в аномальной зоне.
-
-### Решение: Порог минимальной скорости (Deadband) + Экспоненциальный фильтр
+При неизменном коэффициенте на кадр экран с частотой 120 Гц успевает сделать вдвое больше шагов, чем экран 60 Гц. Для одинакового затухания за секунду пусть вес зависит от длительности шага. Постоянная времени `tauS` задаёт время, за которое остаток угловой ошибки уменьшится до доли $e^{-1}$.
 
 ```typescript
 export class RobustBearingSmoother {
-  private currentBearing: number = 0;
-  private readonly minSpeedThresholdKmh: number;
-  private readonly smoothingFactor: number; // 0..1 (чем меньше, тем плавнее)
-
-  constructor(initialBearing: number = 0, minSpeedThresholdKmh: number = 3.0, smoothingFactor: number = 0.15) {
-    this.currentBearing = initialBearing;
-    this.minSpeedThresholdKmh = minSpeedThresholdKmh;
-    this.smoothingFactor = smoothingFactor;
+  constructor(private angle: number, private minKmh = 3, private tauS = .25) {
+    if (!(tauS > 0) || !Number.isFinite(angle)) throw new RangeError("Параметры курса");
+    this.angle = norm(angle);
   }
-
-  /**
-   * Обновление угла с защитой от стоячего шума и сглаживанием
-   */
-  public update(targetBearing: number, speedKmh: number): number {
-    // Если машина стоит или двигается медленнее порога шума (3 км/ч), курс замораживается
-    if (speedKmh < this.minSpeedThresholdKmh) {
-      return this.currentBearing;
-    }
-
-    // Экспоненциальное сглаживание по кратчайшей дуге
-    const delta = getShortestAngleDelta(this.currentBearing, targetBearing);
-    this.currentBearing = ((this.currentBearing + delta * this.smoothingFactor) % 360 + 360) % 360;
-
-    return this.currentBearing;
+  update(target: number | null, speedKmh: number, dtS: number) {
+    if (target === null || ![target, speedKmh, dtS].every(Number.isFinite) ||
+        speedKmh < this.minKmh || dtS <= 0) return this.angle;
+    const alpha = 1 - Math.exp(-dtS / this.tauS);
+    this.angle = lerpAngle(this.angle, target, alpha);
+    return this.angle;
   }
-
-  public getBearing(): number {
-    return this.currentBearing;
-  }
+  getBearing() { return this.angle; }
 }
 ```
 
----
+На стоянке передайте нулевую скорость. После разрыва начните новый экземпляр с первым надёжным курсом. При зашумлённой скорости используйте разные пороги входа и выхода из остановки, чтобы курс не дрожал вокруг одной границы.
 
-## Применение в MapLibre GL JS
-
-При повороте маркера на холсте MapLibre необходимо вращать слой символов через свойство `icon-rotate`:
+## Отображение в MapLibre
 
 ```typescript
-map.setLayoutProperty('vehicle-layer', 'icon-rotate', smoothedBearing);
+marker.setRotation(smoothedBearing);
+map.setLayoutProperty("vehicle-layer", "icon-rotate", ["get", "bearing"]);
 ```
 
-Либо для DOM-маркеров (`maplibregl.Marker`):
-```typescript
-markerElement.style.transform = `rotate(${smoothedBearing}deg)`;
-```
+Первая строка предназначена для отдельного DOM-маркера. Прямая запись в его `style.transform` может затереть позиционирование, которое выполняет карта. Вторая строка задаёт поворот по свойству каждой географической сущности слоя. Для значка, направленного вверх при нулевом угле, проверьте север и восток при повёрнутой карте.
 
-> [!tip] Производительность
-> Для DOM-маркеров свойство `transform: rotate(...)` выполняется аппаратным компоновщиком GPU (Compositor Thread) и не вызывает пересчета Layout/Reflow страницы.
+[[Режимы слежения камеры (Follow mode, Heading-up vs North-up, Smooth lerping)|Слежение камеры]] · [[Детекция остановок (Stop Detection) и сегментация поездок|Стоянки]] · [MapLibre Marker](https://maplibre.org/maplibre-gl-js/docs/API/classes/Marker/)
