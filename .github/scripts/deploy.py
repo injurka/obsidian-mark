@@ -6,6 +6,8 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
 
+from travel_export import verify_public
+
 
 def managed(key):
     return key == 'config/server.json' or (isinstance(key, str) and not key.startswith('/')
@@ -40,6 +42,7 @@ def deploy(s3, bucket, prefix, output):
             raise ValueError(f'Symlinks are not supported: {file}')
         if file.is_file():
             key = file.relative_to(output).as_posix()
+            verify_public(file, key)
             if not managed(key):
                 raise ValueError(f'Unexpected output file: {key}')
             if any(part != part.strip() for part in key.split('/')):

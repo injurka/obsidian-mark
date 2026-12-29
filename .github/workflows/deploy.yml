@@ -46,18 +46,16 @@ jobs:
           # Заменяем абсолютные пути /home/injurka/Documents/obsidian-mark на ${{ github.workspace }}
           sed -i "s|/home/injurka/Documents/obsidian-mark|${{ github.workspace }}|g" "$CONFIG"
 
-      - name: Generate export
-        run: |
-          bun "$(command -v wander-mark)" \
-            --config "${{ github.workspace }}/.obsidian/export/config.json"
-
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Install S3 client
-        run: python -m pip install boto3
+      - name: Install export dependencies
+        run: python -m pip install boto3 PyYAML
+
+      - name: Generate export
+        run: python .github/scripts/export_vaults.py --cli "$(command -v wander-mark)"
 
       - name: Deploy changed export files
         run: python .github/scripts/deploy.py

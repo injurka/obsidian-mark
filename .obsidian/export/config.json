@@ -9,7 +9,10 @@
   },
   "ignore": {
     "folders": [
-      "Src"
+      "Src",
+      "PrivateDocument",
+      "PrivateDocuments",
+      "00 - Checklist"
     ]
   },
   "vaults": [
@@ -52,6 +55,10 @@
     {
       "sourcePath": "/Personal Note/Visa",
       "exportPath": "/Visa"
+    },
+    {
+      "sourcePath": "/Personal Note/Travel",
+      "exportPath": "/Travel"
     }
   ],
   "deploy": {
