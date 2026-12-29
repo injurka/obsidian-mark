@@ -4,7 +4,7 @@ cssclasses: activity-timeline
 date: "2027-01-10"
 weekday: "Воскресенье"
 title: "🚆 Kek Lok Tong, Зеркальное озеро и поезд в Куала-Лумпур"
-location: "Brick Box ➔ Kek Lok Tong ➔ Tasik Cermin 1 ➔ Yong Suan ➔ Brick Box ➔ Ipoh Station ➔ KL Sentral ➔ Raja Uda"
+location: "Brick Box ➔ Kek Lok Tong ➔ Tasik Cermin 1 ➔ Plan B Ipoh ➔ Brick Box ➔ Ipoh Station ➔ KL Sentral ➔ Raja Uda"
 phase: "🌴 Отпуск"
 accommodation: "Residence KL City Centre - 2mins MRT, 10–12 января"
 highlight: >-
@@ -33,7 +33,7 @@ booking_status: planned
 > * **17:55** · С KL Sentral к MRT Muzium Negara. В Residence к 19:15. При задержке предупредить Dion Homestay до **21:00**.
 
 > [!IMPORTANT] Если ключ остался у тебя
-> Чемодан остаётся в номере. В **09:25** выехать из грота. Если не успеваешь к кассе озера до 10:00, из [Kek Lok Tong ехать сразу в отель](https://www.google.com/maps/dir/4.558964,101.129404/4.5971588,101.076902/data=!4m2!4m1!3e0). К 11:30 вернуться в Brick Box, сдать номер до 12:00. Затем обедать в Старом городе рядом с отелем, без перехода с чемоданом через реку. Телефон стойки +60 5 253 3131.
+> Чемодан остаётся в номере. В **09:25** выехать из грота. Если не успеваешь к кассе озера до 10:00, из [Kek Lok Tong ехать сразу в отель](https://www.google.com/maps/dir/4.558964,101.129404/4.5971588,101.076902/data=!4m2!4m1!3e0). К 11:30 вернуться в Brick Box, сдать номер до 12:00. Если на стойке возьмут чемодан до 13:00, дойти до Plan B за пять минут. Иначе взять обед с собой по пути на вокзал. Телефон стойки +60 5 253 3131.
 
 > [!NOTE]- Погода и вход на озеро
 > * Утром проверить доступ в грот и сад. В [плохую погоду](https://www.thestar.com.my/news/nation/2026/11/09/gunung-rapat-returns-with-safety-in-mind) возможны ограничения. При грозе или ливне остаться в городе.
@@ -116,31 +116,30 @@ images: [
 ]
 ```
 
-* **11:00 - 11:45** — Grab от Tasik Cermin к Yong Suan:
-    * Если ключ сдан, ехать с парковки прямо к **Kedai Kopi Yong Suan, 2 Jalan Yang Kalsom**. Так не придётся дважды переходить реку ради обеда. Время включает ожидание подачи.
-    * _Маршрут на карте (машина)_: [Google Maps: Tasik Cermin → Yong Suan](https://www.google.com/maps/dir/4.55983,101.11864/4.5926845,101.084727/?travelmode=driving)
+* **11:00 - 11:45** — Grab от Tasik Cermin к Kong Heng Square:
+    * Если ключ сдан, с парковки ехать к **Plan B Ipoh, 75 Jalan Panglima**. Время включает ожидание машины. Если водитель не может заехать к кафе, выйти у Brick Box и пройти около 170 м к знакомому со вчерашнего вечера двору Kong Heng.
+    * _Маршрут на карте (машина)_: [Google Maps: Tasik Cermin → Plan B Ipoh](https://www.google.com/maps/dir/4.55983,101.11864/4.5965944,101.0778763/?travelmode=driving)
 
-### День · обед и прямой поезд в Куала-Лумпур
+### День · обед в Старом городе и прямой поезд в Куала-Лумпур
 
-* **11:45 - 12:25** — Обед в Taman Jubilee:
-    * На углу у дома **2 Jalan Yang Kalsom** зайди в [Kedai Kopi Yong Suan](https://where2go.com.my/ipoh/hawker-food/nasi-ganja/). Внутри ищи лоток **Nasi Kandar Ayam Merah**. В [июле 2026 года](https://pixietail78.blogspot.com/2026/07/malaysia-road-trip-day-19-ipoh.html) порция риса с курицей и солёным яйцом обошлась в **RM12,50**. Мясные добавки считают отдельно. При длинной очереди выбрать кафе поблизости. Если задержались с выездом, взять еду навынос.
-    * У **nasi kandar** в названии сохранилось коромысло уличного торговца. На одном конце он нёс корзину с рисом, на другом — с добавками к нему. Сегодня у прилавка можно выбрать курицу и попросить полить рис понемногу разными карри.
-    * _Ссылка на локацию_: [Google Maps: Yong Suan · 2 Jalan Yang Kalsom](https://maps.google.com/?q=4.5926845,101.084727)
+* **11:45 - 12:50** — Обед в Plan B Ipoh:
+    * Ориентир — оранжевые буквы **Plan b.** на кирпичной стене. За стеклянным фасадом длинный зал с высокими потолками. [В воскресенье кафе открыто с 10:00](https://restaurantguru.com/Plan-B-Restaurant-Ipoh-Ipoh), пасту готовят с 11:00.
+    * На [странице 4 меню филиала](https://thebiggroup.co/eMenu/PlanBIpoh_byBIG) в разделе **Pastabilities** выбрать **Kam Heong Sifu** — тонкие спагетти с креветками, кальмаром и хрустящими листьями карри за **RM33**. Вариант без морепродуктов — **Rigatoni a la Bolognese** с говядиной за RM28. Сверх цены добавят 10% за обслуживание и налог.
+    * При очереди уточнить, успеют ли подать до **12:25**. Если нет, взять готовую выпечку в квартале. В **12:50** выйти за багажом.
+    * _Ссылка на локацию_: [Google Maps: Plan B Ipoh · 75 Jalan Panglima](https://maps.google.com/?q=4.5965944,101.0778763)
 
 ```gallery
-title: "Yong Suan · вход, стойка, заказ, пример nasi ganja в Ипохе и зал"
+title: "Plan B Ipoh · вывеска и вход, зал и меню с ценами на пасту"
 images: [
-"sgmy27-12-yong-suan-shopfront.webp",
-"sgmy27-12-yong-suan-counter.webp",
-"sgmy27-12-yong-suan-order.png",
-"sgmy27-12-ipoh-nasi-ganja.webp",
-"sgmy27-12-yong-suan-inside.webp"
+"sgmy27-12-plan-b-entrance.jpg",
+"sgmy27-12-plan-b-hall.jpg",
+"sgmy27-12-plan-b-menu-p4.jpg"
 ]
 ```
 
-* **12:25 - 13:00** — Пешком от Yong Suan в Brick Box:
-    * По Jalan Masjid вернуться к реке. Через мост пройти в Старый город до Brick Box. На 1,76 км заложено 35 минут с запасом на светофоры.
-    * _Маршрут на карте (пешком)_: [Google Maps: Kedai Kopi Yong Suan 2 Jalan Yang Kalsom Ipoh → Brick Box Hotel @ Oldtown Ipoh](https://www.google.com/maps/dir/4.5926845,101.084727/4.5971588,101.076902/data=!4m2!4m1!3e2)
+* **12:50 - 13:00** — Пешком от Plan B в Brick Box:
+    * Вернуться через квартал Kong Heng к красной вывеске Brick Box на Jalan Dato Maharajalela. До отеля около **170 м**, на дорогу с запасом есть 10 минут.
+    * _Маршрут на карте (пешком)_: [Google Maps: Plan B Ipoh → Brick Box](https://www.google.com/maps/dir/4.5965944,101.0778763/4.5971588,101.076902/?travelmode=walking)
 
 * **13:00 - 13:10** — Забрать чемодан в Brick Box:
     * Показать бирку и получить вещи. Проверить QR билета, паспорт и инструкцию Dion Homestay с фотографией входа, кодом и контактом хозяина.
@@ -211,36 +210,38 @@ routes:
     * Получить ключи до 21:00. Внести возвратный залог RM200, сохранить квитанцию. Уточнить, как вернуть ключи и забрать залог до полудня 12 января. Сразу проверить стол, розетки и Wi-Fi.
     * _Ссылка на локацию_: [Google Maps: Armani Residence · Lorong Raja Uda 1](https://maps.google.com/?q=3.16718,101.71225)
 
-* **19:55 - 20:20** — Пешком на Jalan Raja Muda Musa:
-    * На карте отмечен Wanjo, 8 Jalan Raja Muda Musa. От дома чуть больше километра. Если заселение затянулось или темно на подходах, выбрать освещённую лавку ближе к дому.
-    * _Маршрут на карте (пешком)_: [Google Maps: Armani Residence Lorong Raja Uda 1 → Jalan Raja Muda Musa Kampung Baru](https://www.google.com/maps/dir/3.16718,101.71225/3.1624352,101.704428/data=!4m2!4m1!3e2)
-
-* **20:20 - 21:00** — Ужин в Кампунг-Бару:
-    * На Jalan Raja Muda Musa присмотреть место, куда захочется вернуться утром. Ориентир — [синяя вывеска Wanjo у дома 8](https://kltheguide.com.my/assets/pdf/ebook/kltg/KLTG_49_EBOOK_2025.pdf#page=62). Здесь подают **nasi lemak**. В [меню Wanjo](https://ayampanas.com/spot/nasi-lemak-wanjo-kampung-baru) порция с яйцом стоит около RM5,50, с жареной курицей или рендангом — RM11,50. Сначала попробовать тёплый рис с кокосовым молоком, потом собрать в ложке понемногу самбала, хрустящих анчоусов и арахиса. Огурец оставить на случай, если перца окажется много.
-    * Если хочется самому выбрать гарниры, подойдёт **nasi campur**. Мост Saloma оставить на завтра.
-    * _Ссылка на локацию_: [Google Maps: Wanjo · 8 Jalan Raja Muda Musa](https://maps.google.com/?q=3.1624352,101.704428)<iframe src="https://maps.google.com/maps?q=3.1624352,101.704428&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+* **19:55 - 21:10** — Ужин в Orchid House рядом с Armani Residence:
+    * Из лобби выйти на **Lorong Raja Uda 1**. У дома **02** рядом со станцией Raja Uda искать синий цветок над входом. У стойки видна надпись **Orchid House**. До столика заложено пять минут. В сухую погоду попросить столик [во дворе у фонтана](https://restaurantorchid.com/orchid-house-restaurant-kampung-baru/#gallery), в дождь — в зале с арками.
+    * На ужин взять [Kofta Bl Seniah](https://restaurantorchid.com/orchid-house-restaurant-kampung-baru/#om-house-11d20abf) — рубленую баранину, запечённую с помидорами, луком и чили (**RM38**). Если хочется морепродуктов, [Grill Prawn](https://restaurantorchid.com/orchid-house-restaurant-kampung-baru/#om-house-d2aed29e) — маринованные креветки на гриле с картофелем фри, петрушкой и луком (**RM45**). Сервис и налог SST добавят к счёту.
+    * Если поезд или заселение задержатся, спокойно сдвинуть ужин. [Ресторан работает круглосуточно](https://restaurantorchid.com/orchid-house-restaurant-kampung-baru/#visit).
+    * _Ссылка на локацию_: [Google Maps: Orchid House Restaurant · 02 Lorong Raja Uda 1](https://maps.google.com/?q=3.1672726,101.7123225)
 
 ```gallery
-title: "Кампунг-Бару · заказ в Wanjo и пример подачи nasi lemak с курицей"
+title: "Orchid House · баранина и креветки на ужин, последние два фото — из меню Lunch Time"
 images: [
-"sgmy27-12-wanjo-menu.png",
-"sgmy27-12-nasi-lemak-ayam.jpg"
+"sgmy27-12-orchid-house-entrance.jpg",
+"sgmy27-12-orchid-arches.webp",
+"sgmy27-12-orchid-kofta.webp",
+"sgmy27-12-orchid-prawn.webp",
+"sgmy27-12-orchid-house-order.png",
+"sgmy27-12-orchid-house-terrace.jpg",
+"sgmy27-12-orchid-house-reception.jpg",
+"sgmy27-12-orchid-house-hall.jpg",
+"sgmy27-12-orchid-mandi.webp",
+"sgmy27-12-orchid-kebab.webp"
 ]
 ```
 
-* **21:00 - 21:25** — Пешком от Кампунг-Бару до Armani Residence:
-    * Вернуться по знакомому пути к Armani Residence на Lorong Raja Uda 1.
-    * _Маршрут на карте (пешком)_: [Google Maps: Wanjo · 8 Jalan Raja Muda Musa → Armani Residence Lorong Raja Uda 1](https://www.google.com/maps/dir/3.1624352,101.704428/3.16718,101.71225/data=!4m2!4m1!3e2)
-
-* **21:25 - 21:45** — Проверка связи в студии:
-    * Проверить видеозвонок с VPN через Wi-Fi и мобильный интернет.
+* **21:10 - 21:45** — Возвращение в Armani Residence и отдых:
+    * Вернуться пешком по Lorong Raja Uda 1. В студии проверить видеозвонок с VPN через Wi-Fi и мобильный интернет. Остаток вечера свободен.
+    * _Ссылка на локацию_: [Google Maps: Armani Residence · Lorong Raja Uda 1](https://maps.google.com/?q=3.16718,101.71225)
 
 ---
 
 ## 💰 Финансовые затраты на день
 
 * Транспорт: `2 197,24 ₽`. EP9031 оплачен (RM64). На три Grab в Ипохе и метро в Куала-Лумпуре заложено RM45.
-* Питание: `907 ₽`.
+* Питание: `907 ₽`. Базовый лимит RM45. С обедом в Plan B и ужином в Orchid House заложить на день около RM100. Дополнительные RM55 (≈1 109 ₽) в итог не включены.
 * Входные билеты и активности (Tasik Cermin, RM12): `242 ₽`.
 * **Итого за день:** `3 346,24 ₽`. [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы|Финансы]]
 
@@ -248,4 +249,6 @@ images: [
 
 ## Источники
 
-Проверено 20.12.2026 · [Доступ в Kek Lok Tong после ремонта](https://eatipoh.com/news/kek-lok-tong-ipoh-reopens-october-2026) · [Условия Tasik Cermin](https://tasikcermin.com/termscondition/) · [Сады пещерных храмов Ипоха](https://www.malaysia.travel/explore/5-stunning-cave-temples-to-visit-in-ipoh) · [Откуда взялось название nasi kandar](https://www.malaysia.travel/index.php/explore/a-gastronomic-journey-through-penang-s-culinary-gems) · [Что входит в nasi lemak](https://www.malaysia.travel/explore/malaysian-food-52-top-picks-you-shouldn-t-miss)
+Проверено 20.12.2026 · [Доступ в Kek Lok Tong после ремонта](https://eatipoh.com/news/kek-lok-tong-ipoh-reopens-october-2026) · [Условия Tasik Cermin](https://tasikcermin.com/termscondition/) · [Сады пещерных храмов Ипоха](https://www.malaysia.travel/explore/5-stunning-cave-temples-to-visit-in-ipoh)
+
+Проверено 29.12.2026 · [Plan B Ipoh](https://restaurantguru.com/Plan-B-Restaurant-Ipoh-Ipoh) · [Меню Plan B, с. 4](https://thebiggroup.co/eMenu/PlanBIpoh_byBIG) · [Пешком по © OpenStreetMap](https://www.openstreetmap.org/copyright), расчёт [OSRM](https://routing.openstreetmap.de/) · [Orchid House в Кампунг-Бару · адрес, часы и меню с фотографиями](https://restaurantorchid.com/orchid-house-restaurant-kampung-baru/#menu) · [Расположение относительно Armani Residence](https://www.tripadvisor.co.uk/HotelsNear-g298570-d33055605-Orchid_House_Restaurant-Kuala_Lumpur_Wilayah_Persekutuan.html)

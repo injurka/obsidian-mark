@@ -200,7 +200,7 @@ images: [
 
 * **13:50 - 14:30** — Обед в Rasapura Masters:
     * Спуститься на B2 к **B2-50**. Найти прилавок с надписью **Chicken Rice**. В [подборке цен фуд-корта](https://threebestrated.sg/food-courts/rasapura-masters-marina-bay-203728275) крыло с рисом стоит S$8, бедро с рисом S$9. Для курицы на пару спросить «Steamed chicken rice, please» и сверить цену на табло. [Фуд-корт](https://www.marinabaysands.com/restaurants/rasapura-masters.html)
-    * У **chicken rice** сначала попробовать ложку риса без добавок, а затем понемногу подмешать имбирь и чили. В Ипохе будет с чем сравнить — там к курице закажем целую тарелку хрустящих ростков.
+    * У **chicken rice** сначала попробовать ложку риса без добавок, а затем понемногу подмешать имбирь и чили.
     * _Ссылка на локацию_: [Google Maps: Rasapura Masters](https://maps.google.com/?q=1.2857318,103.8596987)
 
 ```gallery

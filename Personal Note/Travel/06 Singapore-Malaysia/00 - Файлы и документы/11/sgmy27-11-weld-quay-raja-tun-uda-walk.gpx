@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Travel" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><desc>29.12.2026 · © OpenStreetMap contributors · https://www.openstreetmap.org/copyright · ODbL 1.0. Схема по тротуару 1208476219, через переход 975344133 и крытые проходы к причалу Raja Tun Uda. Подход от тротуара к светофору показан условно. Место высадки ориентировочное.</desc></metadata>
+<wpt lat="5.4141627" lon="100.3414682"><name>Pengkalan Weld · ориентир для высадки</name></wpt>
+<wpt lat="5.4144009" lon="100.3417882"><name>Светофор у Gat Lebuh Pasar</name></wpt>
+<wpt lat="5.4131567" lon="100.3438952"><name>Raja Tun Uda</name></wpt>
+<trk><name>Pengkalan Weld → Raja Tun Uda · пешком через светофор, схема</name><type>walking</type><trkseg>
+<trkpt lat="5.4141627" lon="100.3414682"/>
+<trkpt lat="5.4143281" lon="100.3416641"/>
+<trkpt lat="5.4144062" lon="100.3417545"/>
+<trkpt lat="5.4144009" lon="100.3417882"/>
+<trkpt lat="5.4143378" lon="100.3418428"/>
+<trkpt lat="5.4142874" lon="100.3418866"/>
+<trkpt lat="5.4142581" lon="100.3418514"/>
+<trkpt lat="5.4142359" lon="100.3418343"/>
+<trkpt lat="5.4141605" lon="100.3418013"/>
+<trkpt lat="5.4140649" lon="100.3418711"/>
+<trkpt lat="5.4140587" lon="100.3418621"/>
+<trkpt lat="5.4140078" lon="100.3419057"/>
+<trkpt lat="5.4139241" lon="100.3419776"/>
+<trkpt lat="5.413564" lon="100.3422822"/>
+<trkpt lat="5.4138323" lon="100.3425944"/>
+<trkpt lat="5.4138527" lon="100.3426485"/>
+<trkpt lat="5.4138665" lon="100.3426852"/>
+<trkpt lat="5.4138804" lon="100.3427367"/>
+<trkpt lat="5.413785" lon="100.3428843"/>
+<trkpt lat="5.4138375" lon="100.3429146"/>
+<trkpt lat="5.4137638" lon="100.3430328"/>
+<trkpt lat="5.4137995" lon="100.3430946"/>
+<trkpt lat="5.4137596" lon="100.3431577"/>
+<trkpt lat="5.4134875" lon="100.3435882"/>
+<trkpt lat="5.4134379" lon="100.3436667"/>
+<trkpt lat="5.413396" lon="100.343733"/>
+<trkpt lat="5.413327" lon="100.3436851"/>
+<trkpt lat="5.4133043" lon="100.343675"/>
+<trkpt lat="5.4131567" lon="100.3438952"/>
+</trkseg></trk>
+</gpx>

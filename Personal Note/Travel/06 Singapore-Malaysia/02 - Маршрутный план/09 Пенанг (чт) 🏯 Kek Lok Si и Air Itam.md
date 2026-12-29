@@ -4,7 +4,7 @@ cssclasses: activity-timeline
 date: "2027-01-07"
 weekday: "Четверг"
 title: "🏯 Kek Lok Si и рынок Air Itam"
-location: "Capri ➔ KOMTAR ➔ Air Itam ➔ Kek Lok Si ➔ Church Street Pier ➔ Pinang Peranakan Mansion ➔ Capri ➔ New Lane"
+location: "Capri ➔ KOMTAR ➔ Air Itam ➔ Kek Lok Si ➔ Church Street Pier ➔ Pinang Peranakan Mansion ➔ Capri ➔ Pizzahana ➔ Capri"
 phase: "🌴 Отпуск"
 accommodation: "Capri by Fraser Penang"
 highlight: >-
@@ -245,36 +245,36 @@ images: [
     * Вернуться с Church Street к отелю.
     * _Маршрут на карте (пешком)_: [Google Maps: Pinang Peranakan Mansion Penang → Capri by Fraser Penang](https://www.google.com/maps/dir/5.4177917,100.3411285/5.411945,100.332656/data=!4m2!4m1!3e2)
 
-### Вечер · подготовка к треку и New Lane
+### Вечер · подготовка к треку и пицца рядом с Capri
 
 * **17:25 - 18:15** — Отдых и сборы в Capri:
     * Купить воду и еду на утро и на тропу. Проверить погоду и доступ к Pantai Kerachut. Сохранить офлайн схему парка и три трека GPX из [[10 Пенанг (пт) 🌿 Penang National Park|завтрашнего маршрута]]. Приготовить паспорт. Для входа взять банковскую карту, работающую в Малайзии, для проезда — наличные. Сверить развилку на Kerachut Beach.
     * Согласовать [[Personal Note/Travel/06 Singapore-Malaysia/03 - Бронирования/Транспорт#9 января · Пенанг → Ипох|обе поездки в Гопенге на 9 января]] и общую цену. От Stesen Bas Gopeng к Gua Tempurung в 12:45, от касс обратно в 15:40. Уточнить время последнего входа на Tour 2 и проверить ответ Brick Box о хранении чемодана с 11:05.
 
-* **18:15 - 18:45** — Пешком на New Lane:
-    * Идти к лоткам на Lorong Baru.
-    * _Маршрут на карте (пешком)_: [Google Maps: Capri by Fraser Penang → New Lane Hawker Centre Lorong Baru Penang](https://www.google.com/maps/dir/5.411945,100.332656/5.41486,100.32654/data=!4m2!4m1!3e2)
+* **18:15 - 18:25** — Пешком из Capri в Pizzahana:
+    * С Jalan Magazine свернуть на **Jalan C.Y. Choy** и пройти до дома **76** у перекрёстка с Lebuh Presgrave. Около **290 м** от отеля. Ориентир — белый фасад с чёрной надписью PIZZAHANA.
+    * _Маршрут на карте (пешком)_: [Google Maps: Capri by Fraser Penang → Pizzahana](https://www.google.com/maps/dir/5.411945,100.332656/5.411676,100.333561/5.4106555,100.3323681/?travelmode=walking)
 
-* **18:45 - 20:00** — Ужин на New Lane:
-    * Ориентир — [оранжевая стена 118 Hotel с рисунком мальчика](https://idealmagazine.co.uk/ideal-eats-new-lane-george-town-penang/). Сегодня можно выбрать рис по звуку. Если на сковороде шипят кубики рисового пирога с яйцом, это **char koay kak**, [около RM5–7](https://www.visitpenang.com/food/price-index). Если на тарелку нарезают мягкие рулеты, это [**chee cheong fun**](https://mypenang.gov.my/uploads/downloads/SFA_Penang-Street-Food_V04Sep24-EN.pdf#page=1). На Пенанге к ним часто добавляют густую креветочную пасту **hae ko**. Если льёт, выбрать крытое кафе поблизости.
-    * _Ссылка на локацию_: [Google Maps: New Lane Hawker Centre Lorong Baru Penang](https://maps.google.com/?q=5.41486,100.32654)<iframe src="https://maps.google.com/maps?q=5.41486,100.32654&amp;output=embed" style="width: 100%; height: 320px; border: 0; border-radius: 8px; margin: 10px 0 15px;" loading="lazy"></iframe>
+* **18:25 - 19:40** — Ужин в Pizzahana:
+    * За длинной деревянной стойкой видно, как готовят пиццу. Взять **Calabrese** с острой салями и моцареллой. В [меню на фото за февраль 2025 года](https://www.kenhuntfood.com/2025/02/pizzahana-cy-choy-georgetown-penang.html) она стоила RM43, у [Chiefeater](https://chiefeater.com/chiefeaters/pizzahana-george-town-pizza/) — RM47,61. На пиццу заложить около **RM50**. Если хочется без острого, есть Margherita с томатами и базиликом.
+    * [По четвергам открыто с 17:30 до 22:00](https://restaurantguru.com/Pizzahana-George-Town). Если стойка занята, спросить, когда будет готова пицца навынос. До отеля несколько минут.
+    * _Ссылка на локацию_: [Google Maps: Pizzahana · 76 Jalan C.Y. Choy](https://maps.google.com/?q=5.4106555,100.3323681)
 
 ```gallery
-title: "New Lane · фасад 118 Hotel, лоток, цены и пример chee cheong fun на Пенанге"
+title: "Pizzahana · фасад, зал, пицца Calabrese и меню · февраль 2025"
 images: [
-"sgmy-08-hawker-centres-02.webp",
-"sgmy27-09-new-lane-lorong-baru.webp",
-"sgmy27-09-new-lane-order.png",
-"sgmy27-09-chee-cheong-fun.jpg",
-"sgmy27-09-new-lane-tables.webp"
+"sgmy27-09-pizzahana-front.jpg",
+"sgmy27-09-pizzahana-counter.jpg",
+"sgmy27-09-pizzahana-calabrese.jpg",
+"sgmy27-09-pizzahana-menu.jpg"
 ]
 ```
 
-* **20:00 - 20:30** — Пешком в Capri:
-    * Вернуться на Jalan Magazine.
-    * _Маршрут на карте (пешком)_: [Google Maps: New Lane Hawker Centre Lorong Baru Penang → Capri by Fraser Penang](https://www.google.com/maps/dir/5.41486,100.32654/5.411945,100.332656/data=!4m2!4m1!3e2)
+* **19:40 - 19:50** — Пешком в Capri:
+    * По Jalan C.Y. Choy вернуться к Jalan Magazine и пройти к входу в отель. Обратно около **290 м**.
+    * _Маршрут на карте (пешком)_: [Google Maps: Pizzahana → Capri by Fraser Penang](https://www.google.com/maps/dir/5.4106555,100.3323681/5.411676,100.333561/5.411945,100.332656/?travelmode=walking)
 
-* **20:30 - 20:50** — Сборы в Capri перед выездом в Ипох:
+* **19:50 - 20:10** — Сборы в Capri перед выездом в Ипох:
     * Если вносили залог сами, уточнить на стойке, как получить его до выхода в 06:15 **9 января**. Сохранить офлайн билет ETS, адрес Raja Tun Uda, номер брони пещеры и контакт водителя.
     * Убрать в чемодан всё, что не понадобится завтра. Рюкзак для нацпарка оставить отдельно. Будильник на **06:00**, выход из Capri в **06:45**.
 
@@ -283,7 +283,7 @@ images: [
 ## 💰 Финансовые затраты на день
 
 * Транспорт: `202 ₽`.
-* Питание: `907 ₽`.
+* Питание: `907 ₽`. Базовый лимит RM45. С ужином в Pizzahana ориентир на день RM80. Дополнительные RM35 (≈706 ₽) в итог не включены.
 * Входные билеты и активности (Kek Lok Si RM20 + Pinang Peranakan Mansion RM30): `1 008 ₽`.
 * **Итого за день:** `2 117 ₽`. [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы|Финансы]]
 * При выборе Blue Mansion (RM25) вместо Pinang Peranakan Mansion (RM30): экономия ~101 ₽.
@@ -293,3 +293,5 @@ images: [
 ## Источники
 
 [Tourism Malaysia · архитектура пагоды и статуя Гуаньинь](https://storage.ebrochures.malaysia.travel/storage/Map_Guide_PENANG_Eng.pdf#page=2)
+
+Ужин 7 января, проверено 29.12.2026. [Pizzahana, адрес и часы](https://restaurantguru.com/Pizzahana-George-Town) · [Фото зала и меню](https://www.kenhuntfood.com/2025/02/pizzahana-cy-choy-georgetown-penang.html) · [Цены на пиццу](https://chiefeater.com/chiefeaters/pizzahana-george-town-pizza/). Длина пеших переходов рассчитана по данным © [OpenStreetMap](https://www.openstreetmap.org/copyright) через [OSRM](https://routing.openstreetmap.de/).
