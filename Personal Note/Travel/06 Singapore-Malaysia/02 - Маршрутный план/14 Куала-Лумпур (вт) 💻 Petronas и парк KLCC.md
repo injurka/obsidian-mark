@@ -203,8 +203,8 @@ images: [
 
 * Транспорт: `242 ₽` (RM12: MRT до KLCC, обратно и до Sri Damansara Barat).
 * Питание: `907 ₽` (RM45).
-* Прочее: `1 108,80 ₽`. Сбор RM55 при заселении в ibis Styles.
-* **Итого за день:** `2 257,80 ₽`. [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы|Финансы]]
+* Прочее: `1 108 ₽`. Сбор RM55 при заселении в ibis Styles.
+* **Итого за день:** `2 257 ₽`. [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы|Финансы]]
 
 Залоги по [[Personal Note/Travel/06 Singapore-Malaysia/03 - Бронирования/Отели|бронированиям]] · получить обратно RM200 за студию, подготовить RM100 наличными в ibis.
 

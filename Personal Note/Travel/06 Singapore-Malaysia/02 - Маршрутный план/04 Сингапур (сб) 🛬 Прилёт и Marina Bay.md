@@ -35,15 +35,17 @@ booking_status: confirmed
 > [!NOTE]- Бронь и связь
 > * [[Personal Note/Travel/06 Singapore-Malaysia/00 - Файлы и документы/PrivateDocument/Билеты и заказы — Сингапур и Малайзия|Заказ трансфера]] · Время ожидания не ограничено. Контакт поставщика +65-88973808, данные водителя ожидаются до 22:40 1 января. Поездка 19 км, ориентир 19 минут. [[Personal Note/Travel/06 Singapore-Malaysia/03 - Бронирования/Транспорт|Транспорт]]
 > * The Pod @ Beach Road, 289 Beach Rd, Level 3, Singapore 199552. Стойка 24/7, +65-62988505. Single Pod Side Entry Mixed. [[Personal Note/Travel/06 Singapore-Malaysia/03 - Бронирования/Отели|Отели]]
-> * До вылета установить eSIM, сохранить настройки офлайн. По прилёте активировать по инструкции оператора. [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы|Финансы]]
+> * [[Билеты и заказы — Сингапур и Малайзия#eSIM Trip.com|eSIM «Сингапур»]] оплачена. Всего 20 ГБ на 5 суток с первого подключения, затем до 384 кбит/с. Звонков и SMS нет.
 
 ## Маршрут
 
 ### Ночной прилёт и сон
 
 * **00:10 - 01:30** — Прилёт в Changi T2:
-    * Пройти паспортный контроль. Держать под рукой паспорт, SGAC, билет SIN → PEN и адрес отеля для VFTF. Забрать чемодан. Если пришёл [e-Pass](https://eservices.ica.gov.sg/sgarrivalcard/epassenquiry), сразу проверить срок пребывания. Включить связь и сверить место встречи с водителем в T2. [Карта Changi](https://www.changiairport.com/en/at-changi/map.html) · [Багаж](https://www.changiairport.com/en/help/changi-app/baggage-tracker.html)
-    * Если SGD ещё нет, в [зале прилёта T2, уровень 1](https://www.changiairport.com/content/dam/changiairport/sg/airport/evergreen/at-changi/map/map-changi-airport-t2.pdf#page=1) отмечены круглосуточные Prosegur Change и Travelex. Сначала связаться с водителем. На утро нужны деньги на завтрак и S$20 на EZ-Link.
+    * После посадки отключить «Китай», выбрать eSIM «Сингапур» для мобильных данных и включить на ней роуминг. Открыть чат трансфера в Trip.com и сверить место встречи в T2. Если сеть ещё не появилась, использовать Wi-Fi аэропорта.
+    * Пройти паспортный контроль. Держать под рукой паспорт, SGAC, билет SIN → PEN и адрес отеля для VFTF. Забрать чемодан. Если пришёл [e-Pass](https://eservices.ica.gov.sg/sgarrivalcard/epassenquiry), сразу проверить срок пребывания. [Карта Changi](https://www.changiairport.com/en/at-changi/map.html) · [Багаж](https://www.changiairport.com/en/help/changi-app/baggage-tracker.html)
+    * Если SGD куплены в Москве, идти сразу к водителю. На утро отложить S$20 на EZ-Link и деньги на завтрак.
+    * Если SGD нет, сначала связаться с водителем. В [зале прилёта T2, уровень 1](https://www.changiairport.com/content/dam/changiairport/sg/airport/evergreen/at-changi/map/map-changi-airport-t2.pdf#page=1) найти круглосуточную стойку Prosegur Change или Travelex. Из отложенных на Сингапур USD обменять столько, чтобы получить около S$150 после комиссии. [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы#💱 Остаток по валютам|По смете нужно S$128]].
     * _Ссылка на локацию_: [Google Maps: Changi T2 · зал прилёта](https://maps.google.com/?q=1.3575574,103.9884812)<iframe src="https://maps.google.com/maps?q=1.3575574,103.9884812&output=embed" style="width: 100%; min-width: 100%; height: 350px; display: block; border: 0; border-radius: 8px; margin-top: 10px; margin-bottom: 15px;" loading="lazy"></iframe>
 
 ```gallery
@@ -332,8 +334,8 @@ routes:
 
 ## 💰 Финансовые затраты на день
 
-* Транспорт: `4 104,09 ₽`. Оплаченный трансфер, MRT S$5 и выпуск EZ-Link S$5.
+* Транспорт: `4 104 ₽`. Оплаченный трансфер, MRT S$5 и выпуск EZ-Link S$5.
 * Питание: `1 619 ₽` (S$25).
-* Связь: `500 ₽` — eSIM для Сингапура (план).
-* **Итого за день:** `6 223,09 ₽`. [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы|Финансы]]
+* Связь: `230 ₽` — eSIM для Сингапура, оплачено.
+* **Итого за день:** `5 953 ₽`. [[Personal Note/Travel/06 Singapore-Malaysia/04 - Финансы/Финансы|Финансы]]
 * Cloud Forest в базовую сумму не входит. В смете S$46 (+2 979 ₽) за две оранжереи оставлены для ориентира. Перед покупкой проверить тариф на выбранный билет.
